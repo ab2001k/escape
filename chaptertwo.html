@@ -1,0 +1,3062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Help me to escape! — Chapter 2: The Blackout Fork</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & BASE RESET (Mobile-First Horror-Suspense Glassmorphism)
+       ========================================================================= */
+    :root {
+      --bg-void: #04060d;
+      --glass-bg: rgba(9, 12, 24, 0.88);
+      --glass-card: rgba(15, 20, 36, 0.94);
+      --border-dim: rgba(255, 200, 120, 0.18);
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --electric: #38bdf8;
+      --danger: #ef4444;
+      --safe: #10b981;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+    }
+
+    /* =========================================================================
+       2. APP SHELL (100vw x 100dvh, Zero Clipping on Portrait & Landscape)
+       ========================================================================= */
+    #app {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100dvh;
+      background: var(--bg-void);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* =========================================================================
+       3. SLIM TOP HUD BAR (Consistent with index.html & chapterone.html)
+       ========================================================================= */
+    #top-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 8px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-dim);
+      z-index: 25;
+      flex-shrink: 0;
+    }
+
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex-wrap: nowrap;
+      overflow: hidden;
+    }
+
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+
+    .home-btn:hover {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: var(--amber-bright);
+      color: var(--amber-bright);
+    }
+
+    .home-btn svg { width: 15px; height: 15px; }
+
+    .chapter-stack {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .chapter-badge {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(245, 158, 11, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    .next-ch-sub {
+      display: none;
+      font-size: 0.58rem;
+      color: var(--text-muted);
+      padding-left: 4px;
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 680px) {
+      .next-ch-sub { display: block; }
+    }
+
+    .tension-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 4px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .tension-label {
+      display: none;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    @media (min-width: 480px) {
+      .tension-label { display: inline; }
+    }
+
+    .tension-track {
+      width: 44px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    @media (min-width: 560px) {
+      .tension-track { width: 76px; }
+    }
+
+    .tension-fill {
+      height: 100%;
+      width: 35%;
+      background: var(--amber);
+      border-radius: 999px;
+      transition: width 0.35s ease, background-color 0.35s ease;
+    }
+
+    .tension-status {
+      font-size: 0.63rem;
+      font-weight: 800;
+      min-width: 46px;
+      color: var(--amber-bright);
+      text-transform: uppercase;
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .hint-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 32px;
+      padding: 0 8px;
+      border-radius: 9px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .hint-btn:hover {
+      background: rgba(245, 158, 11, 0.3);
+      border-color: var(--amber-bright);
+    }
+
+    .hint-btn.empty {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn.muted-dot { position: relative; border-color: rgba(239, 68, 68, 0.45); }
+    .icon-btn.muted-dot::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--danger);
+      box-shadow: 0 0 6px var(--danger);
+    }
+    .icon-btn svg { width: 16px; height: 16px; }
+
+    /* =========================================================================
+       4. FULL-VIEWPORT CANVAS STAGE & OVERLAYS
+       ========================================================================= */
+    #stage-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      background: #04060d;
+      overflow: hidden;
+    }
+
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    /* Compact Translucent Intro Card */
+    #intro-card {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      max-width: 340px;
+      background: rgba(7, 10, 20, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 14px;
+      padding: 12px 14px;
+      z-index: 20;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.72);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    #intro-card.hidden {
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+    }
+
+    .intro-kicker {
+      font-size: 0.63rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      margin-bottom: 3px;
+    }
+
+    .intro-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+
+    .intro-desc {
+      font-size: 0.76rem;
+      line-height: 1.44;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+
+    /* Blackout Transition Overlay for Cutscenes */
+    #transition-overlay {
+      position: absolute;
+      inset: 0;
+      background: #03040a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.7s ease;
+      text-align: center;
+      padding: 20px;
+    }
+
+    #transition-overlay.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .trans-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: #ef4444;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .trans-title {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #f8fafc;
+      text-transform: uppercase;
+    }
+
+    /* Safe Passage Floating Action Prompt */
+    #enter-ekdalia-banner {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 22;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(6, 78, 59, 0.92);
+      border: 1.5px solid #34d399;
+      border-radius: 12px;
+      padding: 8px 12px;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+      cursor: pointer;
+      animation: nextPulse 1.5s infinite ease-in-out;
+    }
+
+    #enter-ekdalia-banner.show { display: flex; }
+
+    #enter-ekdalia-banner span {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #ecfdf5;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      color: #090c16;
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.07);
+      color: #f1f5f9;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--amber-bright);
+    }
+
+    #objective { position:absolute; left:50%; top:8px; transform:translateX(-50%); z-index:15; display:none;
+      max-width:92%; padding:6px 14px; border-radius:999px; background:rgba(7,10,20,.85); border:1px solid var(--border-dim);
+      color:#fde68a; font-size:.72rem; font-weight:700; text-align:center; pointer-events:none; }
+    #rotate-tip { display:none; position:absolute; left:50%; top:44px; transform:translateX(-50%); white-space:nowrap; font-size:.7rem; color:var(--text-muted); pointer-events:none; }
+    @media (orientation: portrait) and (max-width:600px) { #rotate-tip { display:block; } }
+
+    .modal-btn-stack { display: flex; flex-direction: column; gap: 8px; }
+    .modal-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .sfx-test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+    /* =========================================================================
+       5. SLIM BOTTOM HUD DOCK (Click-Next Dialogue Strip + Inventory)
+       ========================================================================= */
+    #bottom-dock {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 7px 10px 9px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-dim);
+      z-index: 25;
+      flex-shrink: 0;
+    }
+
+    #dialogue-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 19, 34, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 11px;
+      padding: 7px 10px;
+      min-height: 52px;
+      cursor: pointer;
+    }
+
+    #speaker-badge {
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--amber-bright);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    #speaker-badge.speaker-abhik { background: rgba(59, 130, 246, 0.2); border-color: rgba(96, 165, 250, 0.45); color: #93c5fd; }
+    #speaker-badge.speaker-electric { background: rgba(56, 189, 248, 0.2); border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; }
+    #speaker-badge.speaker-mashi { background: rgba(168, 85, 247, 0.22); border-color: rgba(192, 132, 252, 0.5); color: #e9d5ff; }
+    #speaker-badge.speaker-guddi { background: rgba(236, 72, 153, 0.2); border-color: rgba(244, 114, 182, 0.45); color: #f9a8d4; }
+    #speaker-badge.speaker-hint { background: rgba(16, 185, 129, 0.2); border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+
+    #dialogue-text {
+      font-size: 0.8rem;
+      line-height: 1.35;
+      color: #e2e8f0;
+      flex: 1;
+      min-width: 0;
+    }
+
+    #btn-next {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    #btn-next.waiting {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      border-color: #fef3c7;
+      color: #090c16;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
+      animation: nextPulse 1.3s infinite ease-in-out;
+    }
+
+    @keyframes nextPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    #inventory-dock {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      min-height: 44px;
+    }
+
+    .inv-meta {
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      padding-right: 4px;
+    }
+
+    .inv-title {
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .inv-hint { font-size: 0.6rem; color: #64748b; }
+
+    #inventory-cards {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .inv-card {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 5px 10px;
+      min-height: 40px;
+      cursor: grab;
+      touch-action: none;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .inv-card:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+
+    .inv-card.selected {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--amber-bright);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+    }
+
+    .inv-card.glow-torch {
+      border-color: #34d399;
+      background: rgba(16, 185, 129, 0.18);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+    }
+
+    .inv-card svg { width: 24px; height: 24px; flex-shrink: 0; }
+    .inv-card-name { font-size: 0.73rem; font-weight: 700; color: #f8fafc; }
+
+    /* =========================================================================
+       6. MODALS (Phone 1912 Dialer, Mashi SMS, Settings, Endings)
+       ========================================================================= */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(4, 6, 14, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s ease;
+    }
+
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 430px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, #13182d 0%, #0b0e1c 100%);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.84);
+    }
+
+    .modal-box.phone-frame {
+      max-width: 310px;
+      border-radius: 28px;
+      border: 3px solid #334155;
+      background: linear-gradient(180deg, #0b1120 0%, #050811 100%);
+      padding: 16px;
+    }
+
+    .modal-box.danger {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: linear-gradient(160deg, #271016 0%, #0e0a12 100%);
+      text-align: center;
+    }
+
+    .modal-box.victory {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: linear-gradient(160deg, #0d2420 0%, #0b101f 100%);
+      text-align: center;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title { font-size: 1.12rem; font-weight: 800; color: #ffffff; }
+
+    .modal-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .danger .modal-tag { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+    .victory .modal-tag { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+
+    .modal-body-text {
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    .logic-note {
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 3px solid var(--amber);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      color: #e2e8f0;
+      text-align: left;
+      margin-bottom: 14px;
+      line-height: 1.42;
+    }
+
+    .danger .logic-note { border-left-color: var(--danger); }
+    .victory .logic-note { border-left-color: var(--safe); }
+
+    .sms-preview {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .sms-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+
+    .sms-body { font-size: 0.78rem; color: #f8fafc; line-height: 1.42; }
+
+    .endings-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }
+
+    .ending-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 6px 4px;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .ending-chip.unlocked { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; background: rgba(16, 185, 129, 0.12); }
+    .ending-chip.unlocked-bad { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; background: rgba(239, 68, 68, 0.12); }
+
+    /* Phone Dialer Styles */
+    .phone-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      color: #94a3b8;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .bat-crit { color: #ef4444; font-weight: 800; }
+
+    .phone-lock-warn {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.72rem;
+      color: #fca5a5;
+      margin-bottom: 12px;
+      line-height: 1.38;
+    }
+
+    .phone-call-card {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .phone-num { font-size: 1.45rem; font-weight: 900; color: #f8fafc; letter-spacing: 0.08em; }
+    .phone-label { font-size: 0.72rem; color: #7dd3fc; margin-bottom: 10px; }
+
+    /* Settings Controls */
+    .setting-group { margin-bottom: 13px; }
+    .setting-label { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
+    .mode-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+    .mode-pill {
+      padding: 7px 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+      font-size: 0.71rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .mode-pill.active {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--amber-bright);
+      color: var(--amber-bright);
+    }
+
+    input[type="range"] { width: 100%; accent-color: var(--amber); cursor: pointer; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.79rem;
+      color: #e2e8f0;
+    }
+
+    .switch-btn {
+      width: 42px;
+      height: 22px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .switch-btn::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.2s ease;
+    }
+
+    .switch-btn.on { background: var(--amber); }
+    .switch-btn.on::after { transform: translateX(20px); }
+    .switch-btn.danger-on { background: var(--danger); }
+    .switch-btn.danger-on::after { transform: translateX(20px); }
+
+    .danger .btn-primary { background: linear-gradient(135deg, #f87171 0%, #dc2626 100%); color: #ffffff; }
+    .victory .btn-primary { background: linear-gradient(135deg, #34d399 0%, #059669 100%); color: #022c22; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- ==================== SLIM TOP HUD BAR ==================== -->
+    <header id="top-hud">
+      <div class="hud-left">
+        <a class="home-btn" id="link-home" href="index.html" title="Go to Home Page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>Home</span>
+        </a>
+
+        <div class="chapter-stack">
+          <span class="chapter-badge">Ch. 2: Blackout Fork</span>
+          <span class="next-ch-sub">Next: Ch. 3 — Midnight Bus Stand</span>
+        </div>
+
+        <div class="tension-pill" title="Situation Tension Meter">
+          <span class="tension-label">Tension</span>
+          <div class="tension-track"><div class="tension-fill" id="tension-fill"></div></div>
+          <span class="tension-status" id="tension-status">Uneasy</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button class="hint-btn" id="btn-hint-quota" title="Use Contextual Hint (3 per hour across all chapters)">
+          <span>💡</span><span id="hint-count-text">3/3</span>
+        </button>
+
+        <button class="icon-btn" id="btn-settings" title="Audio &amp; Horror Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="btn-restart" title="Restart Chapter 2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== FULL-VIEWPORT CANVAS STAGE ==================== -->
+    <main id="stage-wrap">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Compact Translucent Intro Card -->
+      <div id="intro-card">
+        <div class="intro-kicker" id="intro-kicker">Help me to escape! • Chapter 2</div>
+        <h1 class="intro-title">The Blackout Fork</h1>
+        <p class="intro-desc">
+          Safe from Udaychal Lane's dogs, Abhik reaches the NH-37 fork between <strong>Chandan Sarani</strong> and <strong>Ek Dalia Lane</strong> (Mashi's house). Suddenly, the roadside 11kV transformer blows! Find a way to identify the right lane in the dark.
+        </p>
+        <button class="btn-primary" id="btn-begin">Tap to Begin</button>
+      </div>
+
+      <div id="objective"></div>
+      <div id="rotate-tip">🔄 Rotate phone for a bigger view</div>
+
+      <!-- Verified Safe Passage Quick Banner -->
+      <div id="enter-ekdalia-banner" title="Walk safely into Ek Dalia Lane">
+        <span>✅ Ek Dalia Lane Verified! Tap to Enter →</span>
+      </div>
+
+      <!-- Blackout Transition Overlay for Cutscenes -->
+      <div id="transition-overlay">
+        <div class="trans-kicker" id="trans-kicker">Emergency Ward</div>
+        <div class="trans-title" id="trans-title">1 Hour Later — City Clinic</div>
+      </div>
+    </main>
+
+    <!-- ==================== SLIM BOTTOM HUD DOCK ==================== -->
+    <section id="bottom-dock">
+      <div id="dialogue-strip" title="Tap to finish text or advance story">
+        <span id="speaker-badge">Narrator</span>
+        <div id="dialogue-text">The National Highway hums quietly ahead as Abhik leaves Udaychal Lane behind...</div>
+        <button id="btn-next" type="button">Explore</button>
+      </div>
+
+      <div id="inventory-dock">
+        <div class="inv-meta">
+          <span class="inv-title">Inventory</span>
+          <span class="inv-hint">Drag to combine / use</span>
+        </div>
+        <div id="inventory-cards"></div>
+      </div>
+    </section>
+
+    <!-- ==================== MINI SVG PHONE DIALER (1912 HELPLINE) ==================== -->
+    <div class="modal-backdrop" id="modal-phone">
+      <div class="modal-box phone-frame">
+        <div class="phone-status">
+          <span>4G • NH-37</span>
+          <span class="bat-crit" id="phone-bat-label">🪫 3% Battery</span>
+        </div>
+
+        <div class="phone-lock-warn">
+          <strong>🔦 Flashlight Disabled:</strong> Android low-battery protection locks the torch below 5% battery.
+        </div>
+
+        <div class="phone-call-card">
+          <div class="phone-num">1912</div>
+          <div class="phone-label">Electric Dept. Emergency Helpline</div>
+          <button class="btn-primary" id="btn-dial-1912" style="background:linear-gradient(135deg,#38bdf8,#0284c7); color:#04121d;">
+            📞 Call 1912 Helpline
+          </button>
+        </div>
+
+        <button class="btn-secondary" id="btn-close-phone">Put Phone Away</button>
+      </div>
+    </div>
+
+    <!-- ==================== AUDIO & HORROR SETTINGS MODAL ==================== -->
+    <div class="modal-backdrop" id="modal-settings">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 class="modal-title">Audio &amp; Horror Settings</h2>
+          <button class="icon-btn" id="btn-close-settings" title="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-label"><span>Horror Intensity Mode</span></div>
+          <div class="mode-pills" id="horror-mode-pills">
+            <button class="mode-pill" data-mode="mild">Mild Tension</button>
+            <button class="mode-pill active" data-mode="horror">Horror</button>
+            <button class="mode-pill" data-mode="extreme">Extreme</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-label"><span>Test Chapter 2 SFX</span></div>
+          <div class="sfx-test-grid">
+            <button class="btn-secondary" id="btn-test-spark" type="button">⚡ Spark</button>
+            <button class="btn-secondary" id="btn-test-horn" type="button">🚛 Horn</button>
+            <button class="btn-secondary" id="btn-test-torch" type="button">🔦 Torch</button>
+          </div>
+        </div>
+
+        <div class="toggle-row" style="border-top:none; padding-top:0; margin-bottom:6px;">
+          <span>Mute All Audio (Synced)</span>
+          <button class="switch-btn" id="tog-mute" type="button" aria-label="Mute All Audio"></button>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-label"><span>Master Volume</span><span id="val-master">85%</span></div>
+          <input type="range" id="rng-master" min="0" max="100" value="85" />
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-label"><span>Ambience &amp; Wind Drone</span><span id="val-ambience">75%</span></div>
+          <input type="range" id="rng-ambience" min="0" max="100" value="75" />
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-label"><span>SFX (Arcs, Trucks, Clicks)</span><span id="val-sfx">90%</span></div>
+          <input type="range" id="rng-sfx" min="0" max="100" value="90" />
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-label"><span>Dynamic Heartbeat</span><span id="val-heartbeat">80%</span></div>
+          <input type="range" id="rng-heartbeat" min="0" max="100" value="80" />
+        </div>
+
+        <div class="toggle-row">
+          <span>Narrator Voice (Web Speech)</span>
+          <button class="switch-btn" id="tog-voice"></button>
+        </div>
+        <div class="toggle-row">
+          <span>Show Visual Hotspot Labels</span>
+          <button class="switch-btn on" id="tog-hints"></button>
+        </div>
+        <div class="toggle-row">
+          <span>Screen Flicker &amp; Shake Effects</span>
+          <button class="switch-btn on" id="tog-fx"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== BAD ENDING MODAL ==================== -->
+    <div class="modal-backdrop" id="modal-bad">
+      <div class="modal-box danger">
+        <span class="modal-tag" id="bad-tag">Bad Ending</span>
+        <h2 class="modal-title" id="bad-title" style="margin-bottom:8px;">Wrong Move!</h2>
+        <p class="modal-body-text" id="bad-desc"></p>
+        <div class="logic-note" id="bad-logic"></div>
+        <div class="endings-row">
+          <div class="ending-chip" id="chip-bad-lane-1">Wrong Lane: Locked</div>
+          <div class="ending-chip" id="chip-bad-shock-1">11kV Shock: Locked</div>
+          <div class="ending-chip" id="chip-good-1">Good Ending: Locked</div>
+        </div>
+        <div class="modal-btn-stack">
+          <button class="btn-primary" id="btn-retry-bad">Retry Chapter 2</button>
+          <button class="btn-secondary" id="btn-home-bad">Go to Home</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== GOOD ENDING MODAL (LEADS TO CHAPTER 3) ==================== -->
+    <div class="modal-backdrop" id="modal-good">
+      <div class="modal-box victory">
+        <span class="modal-tag">Chapter 2 Survived • Good Ending</span>
+        <h2 class="modal-title" style="margin-bottom:8px;">Safe Passage to Ek Dalia Lane</h2>
+        <p class="modal-body-text">
+          With the repaired torch beam cutting through the blackout, Abhik verified Ek Dalia Lane and avoided Chandan Sarani's construction trench. Just as he turned in, his phone's final 1% buzzed...
+        </p>
+
+        <div class="sms-preview">
+          <div class="sms-head">
+            <span>📩 Urgent SMS • Mashi</span>
+            <span style="color:#ef4444;">1% 🪫</span>
+          </div>
+          <div class="sms-body">
+            "Abhik! Uncle had a sudden checkup—we rushed to the clinic beside the <strong>Midnight Bus Stand</strong>! Come to the Midnight Bus Stand right away, I have the house keys!"
+          </div>
+        </div>
+
+        <div class="endings-row">
+          <div class="ending-chip" id="chip-bad-lane-2">Wrong Lane: Locked</div>
+          <div class="ending-chip" id="chip-bad-shock-2">11kV Shock: Locked</div>
+          <div class="ending-chip unlocked" id="chip-good-2">Good Ending: Found</div>
+        </div>
+
+        <div class="modal-btn-stack">
+          <button class="btn-primary" id="btn-next-ch3">Continue to Chapter 3: Midnight Bus Stand →</button>
+          <div class="modal-btn-row">
+            <button class="btn-secondary" id="btn-replay-good">Replay Chapter 2</button>
+            <button class="btn-secondary" id="btn-home-good">Go to Home</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. SHARED HMTE_CORE (Synced with index.html, chapterone.html, chapterthree.html)
+       ========================================================================= */
+    const HMTE_CORE = {
+      SAVE_KEY: 'hmte_save_v1',
+      HINTS_KEY: 'hmte_hints_v1',
+      MAX_HINTS: 3,
+      HINT_WINDOW_MS: 3600000, // 60 minutes rolling window
+      VALID_MODES: ['mild', 'horror', 'extreme'],
+      MODE_LABELS: {
+        mild: 'Mild Tension',
+        horror: 'Horror',
+        extreme: 'Extreme'
+      },
+      DEFAULT_AUDIO: {
+        muted: false,
+        master: 0.85,
+        ambience: 0.75,
+        sfx: 0.90,
+        heartbeat: 0.80,
+        voice: false,
+        hints: true,
+        fx: true
+      },
+
+      _clamp01(val, fallback) {
+        const n = Number(val);
+        return Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : fallback;
+      },
+
+      getSave() {
+        const base = {
+          currentChapter: 'chaptertwo.html',
+          lastChapter: 'chaptertwo.html',
+          completedChapters: [],
+          audioMuted: false,
+          mode: 'horror',
+          audio: Object.assign({}, this.DEFAULT_AUDIO),
+          endings: { ch1: {}, ch2: {}, ch3: {} }
+        };
+        try {
+          const raw = localStorage.getItem(this.SAVE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              const merged = Object.assign(base, parsed);
+              merged.completedChapters = Array.isArray(parsed.completedChapters) ? parsed.completedChapters : [];
+              merged.audio = Object.assign({}, this.DEFAULT_AUDIO, parsed.audio || {});
+              if (typeof parsed.audioMuted === 'boolean' && !(parsed.audio && typeof parsed.audio.muted === 'boolean')) {
+                merged.audio.muted = parsed.audioMuted;
+              }
+              merged.audioMuted = Boolean(merged.audio.muted);
+              merged.endings = Object.assign({ ch1: {}, ch2: {}, ch3: {} }, parsed.endings || {});
+              return merged;
+            }
+          }
+        } catch (e) {}
+        return base;
+      },
+
+      setSave(patch) {
+        const current = this.getSave();
+        const next = Object.assign({}, current, patch);
+        if (patch && patch.audio) {
+          next.audio = Object.assign({}, current.audio, patch.audio);
+        }
+        if (patch && typeof patch.audioMuted === 'boolean' && !(patch.audio && typeof patch.audio.muted === 'boolean')) {
+          next.audio = Object.assign({}, next.audio, { muted: patch.audioMuted });
+        }
+        if (next.audio) next.audioMuted = Boolean(next.audio.muted);
+        if (patch && patch.endings) {
+          next.endings = {
+            ch1: Object.assign({}, current.endings.ch1, patch.endings.ch1 || {}),
+            ch2: Object.assign({}, current.endings.ch2, patch.endings.ch2 || {}),
+            ch3: Object.assign({}, current.endings.ch3, patch.endings.ch3 || {})
+          };
+        }
+        try { localStorage.setItem(this.SAVE_KEY, JSON.stringify(next)); } catch (e) {}
+        return next;
+      },
+
+      getAudioSettings() {
+        const s = this.getSave();
+        const a = s.audio || {};
+        return {
+          muted: Boolean(s.audioMuted || a.muted),
+          master: this._clamp01(a.master, this.DEFAULT_AUDIO.master),
+          ambience: this._clamp01(a.ambience, this.DEFAULT_AUDIO.ambience),
+          sfx: this._clamp01(a.sfx, this.DEFAULT_AUDIO.sfx),
+          heartbeat: this._clamp01(a.heartbeat, this.DEFAULT_AUDIO.heartbeat),
+          voice: typeof a.voice === 'boolean' ? a.voice : this.DEFAULT_AUDIO.voice,
+          hints: typeof a.hints === 'boolean' ? a.hints : this.DEFAULT_AUDIO.hints,
+          fx: typeof a.fx === 'boolean' ? a.fx : this.DEFAULT_AUDIO.fx
+        };
+      },
+
+      setAudioSettings(patch) {
+        const current = this.getAudioSettings();
+        const next = Object.assign({}, current, patch);
+        next.muted = Boolean(next.muted);
+        next.master = this._clamp01(next.master, current.master);
+        next.ambience = this._clamp01(next.ambience, current.ambience);
+        next.sfx = this._clamp01(next.sfx, current.sfx);
+        next.heartbeat = this._clamp01(next.heartbeat, current.heartbeat);
+        next.voice = Boolean(next.voice);
+        next.hints = Boolean(next.hints);
+        next.fx = Boolean(next.fx);
+        this.setSave({ audio: next, audioMuted: next.muted });
+        return next;
+      },
+
+      syncModeUrl(mode) {
+        try {
+          const url = new URL(window.location.href);
+          if (url.searchParams.has('mode')) {
+            url.searchParams.set('mode', mode);
+            history.replaceState(null, '', url);
+          }
+        } catch (e) {}
+      },
+
+      getMode() {
+        const fromUrl = new URLSearchParams(window.location.search).get('mode');
+        if (this.VALID_MODES.includes(fromUrl)) {
+          this.setSave({ mode: fromUrl });
+          return fromUrl;
+        }
+        const saved = this.getSave().mode;
+        return this.VALID_MODES.includes(saved) ? saved : 'horror';
+      },
+
+      setMode(mode) {
+        const clean = this.VALID_MODES.includes(mode) ? mode : 'horror';
+        this.setSave({ mode: clean });
+        this.syncModeUrl(clean);
+        return clean;
+      },
+
+      withModeUrl(file) {
+        const mode = this.getMode();
+        const sep = file.includes('?') ? '&' : '?';
+        return `${file}${sep}mode=${encodeURIComponent(mode)}`;
+      },
+
+      getChapterEndings(chKey) {
+        return Object.assign({}, this.getSave().endings[chKey] || {});
+      },
+
+      markEnding(chKey, endingKey) {
+        const patch = { endings: {} };
+        patch.endings[chKey] = { [endingKey]: true };
+        this.setSave(patch);
+      },
+
+      markCompleted(file) {
+        const save = this.getSave();
+        const done = Array.isArray(save.completedChapters) ? [...save.completedChapters] : [];
+        if (!done.includes(file)) done.push(file);
+        this.setSave({ completedChapters: done, currentChapter: 'chapterthree.html', lastChapter: 'chapterthree.html' });
+      },
+
+      getHintTimestamps() {
+        const now = Date.now();
+        let list = [];
+        try {
+          const raw = localStorage.getItem(this.HINTS_KEY);
+          if (raw) list = JSON.parse(raw);
+        } catch (e) {}
+        if (!Array.isArray(list)) list = [];
+        const valid = list.filter(ts => typeof ts === 'number' && (now - ts) < this.HINT_WINDOW_MS);
+        if (valid.length !== list.length) {
+          try { localStorage.setItem(this.HINTS_KEY, JSON.stringify(valid)); } catch (e) {}
+        }
+        return valid;
+      },
+
+      getHintStatus() {
+        const valid = this.getHintTimestamps();
+        const remaining = Math.max(0, this.MAX_HINTS - valid.length);
+        let nextRechargeMs = 0;
+        if (valid.length > 0) {
+          nextRechargeMs = Math.max(0, this.HINT_WINDOW_MS - (Date.now() - Math.min(...valid)));
+        }
+        return { remaining, max: this.MAX_HINTS, nextRechargeMs };
+      },
+
+      useHint() {
+        const st = this.getHintStatus();
+        if (st.remaining <= 0) return { ok: false, ...st };
+        const valid = this.getHintTimestamps();
+        valid.push(Date.now());
+        try { localStorage.setItem(this.HINTS_KEY, JSON.stringify(valid)); } catch (e) {}
+        return { ok: true, ...this.getHintStatus() };
+      },
+
+      formatMMSS(ms) {
+        const totalSec = Math.ceil(ms / 1000);
+        const m = Math.floor(totalSec / 60);
+        const s = totalSec % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+    };
+
+    HMTE_CORE.setSave({ currentChapter: 'chaptertwo.html', lastChapter: 'chaptertwo.html', mode: HMTE_CORE.getMode() });
+
+    const MODE_CONFIG = {
+      mild:    { label: 'Mild Tension', startTension: 25, blackoutTension: 32, sparkMin: 6.5, sparkSpread: 4.5, truckMin: 14, truckSpread: 8, hbMin: 65 },
+      horror:  { label: 'Horror',       startTension: 35, blackoutTension: 45, sparkMin: 4.5, sparkSpread: 3.5, truckMin: 11, truckSpread: 7, hbMin: 28 },
+      extreme: { label: 'Extreme',      startTension: 50, blackoutTension: 62, sparkMin: 2.2, sparkSpread: 2.0, truckMin: 8,  truckSpread: 5, hbMin: 8 }
+    };
+
+    /* =========================================================================
+       2. INVENTORY ITEMS & INLINE SVG ICONS
+       ========================================================================= */
+    const ITEMS = {
+      phone: {
+        id: 'phone',
+        name: "Abhik's Phone (3%)",
+        shortTag: '3% • No Torch',
+        iconSvg: `<svg viewBox="0 0 36 36"><rect x="10" y="4" width="16" height="28" rx="3" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/><rect x="13" y="8" width="10" height="17" rx="1" fill="#0f172a"/><rect x="15" y="13" width="6" height="4" fill="#ef4444"/><circle cx="18" cy="28.5" r="1.3" fill="#94a3b8"/></svg>`
+      },
+      dead_torch: {
+        id: 'dead_torch',
+        name: 'Dead Torch',
+        shortTag: 'Needs Batteries',
+        x: 344, y: 462, r: 34,
+        label: 'Dead Torch',
+        iconSvg: `<svg viewBox="0 0 36 36"><rect x="6" y="14" width="18" height="8" rx="2" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/><polygon points="24,12 31,9 31,27 24,24" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5"/></svg>`
+      },
+      batteries: {
+        id: 'batteries',
+        name: '2x D-Cell Batteries',
+        shortTag: 'Combine w/ Torch',
+        iconSvg: `<svg viewBox="0 0 36 36"><rect x="7" y="10" width="9" height="18" rx="2" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/><rect x="10" y="7" width="3" height="3" fill="#e2e8f0"/><rect x="20" y="10" width="9" height="18" rx="2" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/><rect x="23" y="7" width="3" height="3" fill="#e2e8f0"/></svg>`
+      },
+      working_torch: {
+        id: 'working_torch',
+        name: 'Working Beam Torch',
+        shortTag: 'Shine on Signs!',
+        iconSvg: `<svg viewBox="0 0 36 36"><rect x="4" y="14" width="16" height="8" rx="2" fill="#059669" stroke="#a7f3d0" stroke-width="1.5"/><polygon points="20,12 26,9 26,27 20,24" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5"/><polygon points="26,11 35,5 35,31 26,25" fill="#fde047" opacity="0.75"/></svg>`
+      },
+      wrench: {
+        id: 'wrench',
+        name: 'Rusty Iron Wrench',
+        shortTag: 'Metal • Conductive',
+        x: 912, y: 616, r: 34,
+        label: 'Wrench',
+        iconSvg: `<svg viewBox="0 0 36 36"><path d="M9 28 L23 14" stroke="#94a3b8" stroke-width="4.5" stroke-linecap="round"/><circle cx="25" cy="12" r="5.5" fill="none" stroke="#94a3b8" stroke-width="3.2"/><rect x="24" y="5" width="6" height="6" fill="#0f172a" transform="rotate(45 27 8)"/></svg>`
+      }
+    };
+
+    /* =========================================================================
+       3. PROCEDURAL WEB AUDIO ENGINE (3 MODES + TRANSFORMER + TRUCKS + PHONE)
+       ========================================================================= */
+    const AudioEngine = {
+      ctx: null,
+      masterGain: null,
+      ambienceGain: null,
+      sfxGain: null,
+      heartbeatGain: null,
+      droneOsc1: null,
+      droneOsc2: null,
+      humOsc: null,
+      humGain: null,
+      windGain: null,
+      windFilter: null,
+      started: false,
+      heartbeatTimer: null,
+      ecgTimer: null,
+
+      settings: Object.assign({ mode: HMTE_CORE.getMode() }, HMTE_CORE.getAudioSettings()),
+
+      init() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!this.ctx) {
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.ambienceGain = this.ctx.createGain();
+          this.sfxGain = this.ctx.createGain();
+          this.heartbeatGain = this.ctx.createGain();
+
+          this.ambienceGain.connect(this.masterGain);
+          this.sfxGain.connect(this.masterGain);
+          this.heartbeatGain.connect(this.masterGain);
+          this.masterGain.connect(this.ctx.destination);
+
+          this.startAmbienceLayers();
+          this.scheduleHeartbeat();
+          this.started = true;
+        }
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+        this.applyModeAndVolumes();
+      },
+
+      startAmbienceLayers() {
+        // 1. Horror Night Drone
+        const osc1 = this.ctx.createOscillator(), osc2 = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        osc1.type = 'sawtooth'; osc2.type = 'triangle';
+        filter.type = 'lowpass'; filter.frequency.value = 135;
+        osc1.connect(filter); osc2.connect(filter); filter.connect(this.ambienceGain);
+        osc1.start(); osc2.start();
+        this.droneOsc1 = osc1; this.droneOsc2 = osc2;
+
+        // 2. 50Hz/100Hz Transformer Electrical Hum
+        const hum = this.ctx.createOscillator();
+        const humG = this.ctx.createGain();
+        hum.type = 'sawtooth'; hum.frequency.value = 100;
+        const humF = this.ctx.createBiquadFilter();
+        humF.type = 'lowpass'; humF.frequency.value = 180;
+        humG.gain.value = 0.06;
+        hum.connect(humF); humF.connect(humG); humG.connect(this.ambienceGain);
+        hum.start();
+        this.humOsc = hum; this.humGain = humG;
+
+        // 3. Highway Wind Noise
+        const len = this.ctx.sampleRate * 2;
+        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+        const noise = this.ctx.createBufferSource(); noise.buffer = buf; noise.loop = true;
+        this.windFilter = this.ctx.createBiquadFilter();
+        this.windFilter.type = 'bandpass'; this.windFilter.frequency.value = 320; this.windFilter.Q.value = 2.8;
+        this.windGain = this.ctx.createGain(); this.windGain.gain.value = 0.08;
+        noise.connect(this.windFilter); this.windFilter.connect(this.windGain); this.windGain.connect(this.ambienceGain);
+        noise.start();
+      },
+
+      applyModeAndVolumes() {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const mode = this.settings.mode;
+        const mult = mode === 'mild' ? 0.55 : mode === 'extreme' ? 1.35 : 1.0;
+
+        this.masterGain.gain.setTargetAtTime(this.settings.muted ? 0 : this.settings.master, now, 0.05);
+        this.sfxGain.gain.setTargetAtTime(this.settings.sfx * (mode === 'mild' ? 0.8 : mode === 'extreme' ? 1.15 : 1.0), now, 0.05);
+        this.heartbeatGain.gain.setTargetAtTime(this.settings.heartbeat * mult, now, 0.08);
+
+        const ambActive = (state.scene === 'hospital') ? 0.02 : 1.0;
+        this.ambienceGain.gain.setTargetAtTime(this.settings.ambience * 0.28 * mult * ambActive, now, 0.12);
+
+        if (this.droneOsc1 && this.droneOsc2) {
+          if (mode === 'mild') {
+            this.droneOsc1.frequency.setTargetAtTime(65.4, now, 0.2);
+            this.droneOsc2.frequency.setTargetAtTime(98.0, now, 0.2);
+            this.windGain.gain.setTargetAtTime(0.05, now, 0.2);
+            this.humGain.gain.setTargetAtTime(0.04, now, 0.2);
+          } else if (mode === 'horror') {
+            this.droneOsc1.frequency.setTargetAtTime(46.0, now, 0.2);
+            this.droneOsc2.frequency.setTargetAtTime(48.4, now, 0.2);
+            this.windGain.gain.setTargetAtTime(0.10, now, 0.2);
+            this.humGain.gain.setTargetAtTime(0.07, now, 0.2);
+          } else {
+            this.droneOsc1.frequency.setTargetAtTime(36.7, now, 0.2);
+            this.droneOsc2.frequency.setTargetAtTime(51.9, now, 0.2); // Tritone
+            this.windGain.gain.setTargetAtTime(0.18, now, 0.2);
+            this.humGain.gain.setTargetAtTime(0.11, now, 0.2);
+          }
+        }
+      },
+
+      playModePreviewCue() {
+        if (!this.ctx || this.settings.muted) return;
+        const mode = this.settings.mode;
+        if (mode === 'mild') this.playTorchClick();
+        else if (mode === 'horror') this.playTruckHorn();
+        else this.playElectricArc(true);
+      },
+
+      scheduleHeartbeat() {
+        clearTimeout(this.heartbeatTimer);
+        if (!this.ctx) return;
+        const mode = this.settings.mode;
+        const minT = getModeCfg().hbMin;
+        if (state.started && !document.hidden && !this.settings.muted && state.scene === 'highway' && state.tension >= minT && state.phase !== 'victory') {
+          const vol = (mode === 'extreme' ? 0.22 : 0.12) + (state.tension / 100) * 0.3;
+          this.playLubDub(vol);
+        }
+        const interval = Math.max(350, (mode === 'extreme' ? 920 : 1140) - state.tension * 7.0);
+        this.heartbeatTimer = setTimeout(() => this.scheduleHeartbeat(), interval);
+      },
+
+      playLubDub(vol) {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [0, 0.15].forEach((off, idx) => {
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(idx === 0 ? 64 : 50, now + off);
+          o.frequency.exponentialRampToValueAtTime(26, now + off + 0.13);
+          g.gain.setValueAtTime(vol * (idx === 0 ? 1 : 0.72), now + off);
+          g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.14);
+          o.connect(g); g.connect(this.heartbeatGain);
+          o.start(now + off); o.stop(now + off + 0.15);
+        });
+      },
+
+      playPowerDownBoom() {
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        // Heavy sub-thwump + pitch-down power grid drop
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(220, now);
+        o.frequency.exponentialRampToValueAtTime(28, now + 0.85);
+        g.gain.setValueAtTime(0.32, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+        o.connect(g); g.connect(this.sfxGain);
+        o.start(now); o.stop(now + 0.92);
+        this.playElectricArc(true);
+      },
+
+      playElectricArc(heavy = false) {
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const dur = heavy ? 0.45 : 0.16;
+        const len = Math.floor(this.ctx.sampleRate * dur);
+        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          d[i] = (Math.random() * 2 - 1) * (Math.random() > 0.35 ? 1 : 0.2) * Math.exp(-i / (len * 0.65));
+        }
+        const src = this.ctx.createBufferSource(); src.buffer = buf;
+        const bp = this.ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = heavy ? 2200 : 3200; bp.Q.value = 1.6;
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(heavy ? 0.45 : 0.22, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        src.connect(bp); bp.connect(g); g.connect(this.sfxGain);
+        src.start(now);
+
+        if (heavy) {
+          const buzz = this.ctx.createOscillator(), bg = this.ctx.createGain();
+          buzz.type = 'sawtooth'; buzz.frequency.setValueAtTime(120, now);
+          bg.gain.setValueAtTime(0.24, now); bg.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+          buzz.connect(bg); bg.connect(this.sfxGain); buzz.start(now); buzz.stop(now + 0.52);
+        }
+      },
+
+      playTruckPass() {
+        if (!this.ctx || state.scene !== 'highway') return;
+        const now = this.ctx.currentTime;
+        // Doppler engine roar
+        const o = this.ctx.createOscillator(), f = this.ctx.createBiquadFilter(), g = this.ctx.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(86, now);
+        o.frequency.linearRampToValueAtTime(98, now + 1.1);
+        o.frequency.linearRampToValueAtTime(58, now + 2.6);
+        f.type = 'lowpass'; f.frequency.value = 210;
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.14, now + 1.0);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 2.7);
+        o.connect(f); f.connect(g); g.connect(this.sfxGain);
+        o.start(now); o.stop(now + 2.75);
+
+        // Distant Indian dual-tone air horn
+        if (Math.random() < 0.7) {
+          setTimeout(() => this.playTruckHorn(), 650);
+        }
+      },
+
+      playTruckHorn() {
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [370, 466].forEach(freq => {
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = 'sawtooth';
+          o.frequency.setValueAtTime(freq, now);
+          o.frequency.linearRampToValueAtTime(freq * 0.96, now + 0.42);
+          const f = this.ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 780;
+          g.gain.setValueAtTime(0.075, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
+          o.connect(f); f.connect(g); g.connect(this.sfxGain);
+          o.start(now); o.stop(now + 0.46);
+        });
+      },
+
+      playTorchClick() {
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [0, 0.045].forEach((off, i) => {
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = 'square';
+          o.frequency.setValueAtTime(i === 0 ? 1400 : 2200, now + off);
+          g.gain.setValueAtTime(0.14, now + off);
+          g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.025);
+          o.connect(g); g.connect(this.sfxGain);
+          o.start(now + off); o.stop(now + off + 0.03);
+        });
+      },
+
+      playPickup() {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(440, now);
+        o.frequency.exponentialRampToValueAtTime(760, now + 0.12);
+        g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        o.connect(g); g.connect(this.sfxGain); o.start(now); o.stop(now + 0.15);
+      },
+
+      playDialAndRing() {
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        // 4 DTMF dial beeps for 1-9-1-2
+        [697, 852, 697, 770].forEach((f, i) => {
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = 'sine'; o.frequency.value = f;
+          g.gain.setValueAtTime(0.09, now + i * 0.14);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.09);
+          o.connect(g); g.connect(this.sfxGain);
+          o.start(now + i * 0.14); o.stop(now + i * 0.14 + 0.1);
+        });
+        // Ringback tone
+        const rStart = now + 0.72;
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = 'sine'; o.frequency.value = 440;
+        g.gain.setValueAtTime(0.08, rStart);
+        g.gain.exponentialRampToValueAtTime(0.001, rStart + 0.55);
+        o.connect(g); g.connect(this.sfxGain);
+        o.start(rStart); o.stop(rStart + 0.58);
+      },
+
+      playSmsBuzz() {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [0, 0.2].forEach(off => {
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(880, now + off);
+          o.frequency.exponentialRampToValueAtTime(1180, now + off + 0.09);
+          g.gain.setValueAtTime(0.14, now + off); g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.12);
+          o.connect(g); g.connect(this.sfxGain); o.start(now + off); o.stop(now + off + 0.13);
+        });
+      },
+
+      playAmbulanceSiren() {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(660, now);
+        o.frequency.linearRampToValueAtTime(880, now + 0.45);
+        o.frequency.linearRampToValueAtTime(660, now + 0.9);
+        o.frequency.linearRampToValueAtTime(880, now + 1.35);
+        g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 1.8);
+        o.connect(g); g.connect(this.sfxGain); o.start(now); o.stop(now + 1.85);
+      },
+
+      startHospitalECG() {
+        this.stopHospitalECG();
+        this.applyModeAndVolumes();
+        this.ecgTimer = setInterval(() => {
+          if (!this.ctx || document.hidden || this.settings.muted || state.scene !== 'hospital') return;
+          const now = this.ctx.currentTime;
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = 'sine'; o.frequency.value = 880;
+          g.gain.setValueAtTime(0.075, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+          o.connect(g); g.connect(this.sfxGain); o.start(now); o.stop(now + 0.09);
+          state.hospital.ecgPulse = 1.0;
+        }, 1050);
+      },
+
+      stopHospitalECG() { clearInterval(this.ecgTimer); this.ecgTimer = null; },
+
+      playVictoryChime() {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(f, now + i * 0.13);
+          g.gain.setValueAtTime(0.13, now + i * 0.13); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.13 + 0.45);
+          o.connect(g); g.connect(this.sfxGain); o.start(now + i * 0.13); o.stop(now + i * 0.13 + 0.46);
+        });
+      },
+
+      speak(text, speaker) {
+        if (this.settings.muted || !this.settings.voice || !('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.rate = speaker === 'Narrator' ? 0.95 : 1.05;
+          u.pitch = (speaker === 'Guddi' || speaker === 'Mashi') ? 1.22 : speaker === 'Abhik' ? 1.05 : 0.9;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+    };
+
+    const getModeCfg = () => MODE_CONFIG[AudioEngine.settings.mode] || MODE_CONFIG.horror;
+
+    /* =========================================================================
+       4. GAME STATE & VIRTUAL CANVAS (1280 x 720)
+       ========================================================================= */
+    const VW = 1280, VH = 720;
+    const canvas = document.getElementById('game-canvas');
+    const ctx = canvas.getContext('2d');
+    let viewTransform = { scale: 1, offsetX: 0, offsetY: 0, dpr: 1, width: 1280, height: 720 };
+
+    const state = {
+      started: false,
+      scene: 'highway', // 'highway' | 'chandan_bad' | 'hospital'
+      phase: 'explore', // 'explore' | 'walking_out' | 'bad_ending' | 'victory'
+      tension: getModeCfg().startTension,
+      blackoutActive: false,
+      phoneBattery: 3,
+      called1912: false,
+      radioOpened: false,
+      chandanRevealed: false,
+      ekDaliaRevealed: false,
+      chandanWarned: false,
+      transformerTouched: 0,
+      inventory: ['phone'],
+      selectedItem: null,
+      endings: Object.assign({ bad_lane: false, bad_shock: false, good: false }, HMTE_CORE.getChapterEndings('ch2')),
+      // Visual FX
+      sparkTimer: 0,
+      nextSparkTime: 2.2,
+      truckX: -300,
+      nextTruckTime: 6.5,
+      shakeTime: 0,
+      flashAlpha: 0,
+      flashColor: '#38bdf8',
+      torchAim: { active: false, x: 780, y: 360 },
+      // Dialogue Queue
+      dialogueQueue: [],
+      isTyping: false,
+      typeTimer: null,
+      fullDialogue: '',
+      // Floating World Callouts
+      callouts: [],
+      // Drag State
+      drag: { active: false, itemId: null, fromInv: false, startX: 0, startY: 0, currX: 0, currY: 0, isDragging: false },
+      // Abhik (25)
+      abhik: { x: 635, y: 548, targetX: 635, targetY: 548, holdingTorch: false },
+      // Hospital Cutscene
+      hospital: { visitorsX: 1180, targetVisitorsX: 830, ecgPulse: 0 }
+    };
+
+    /* =========================================================================
+       5. UI HELPERS, CLICK-NEXT DIALOGUE & FLOATING CALLOUTS
+       ========================================================================= */
+    const dom = {
+      tensionFill: document.getElementById('tension-fill'),
+      tensionStatus: document.getElementById('tension-status'),
+      introCard: document.getElementById('intro-card'),
+      introKicker: document.getElementById('intro-kicker'),
+      homeLink: document.getElementById('link-home'),
+      enterBanner: document.getElementById('enter-ekdalia-banner'),
+      transitionOverlay: document.getElementById('transition-overlay'),
+      transKicker: document.getElementById('trans-kicker'),
+      transTitle: document.getElementById('trans-title'),
+      speakerBadge: document.getElementById('speaker-badge'),
+      dialogueText: document.getElementById('dialogue-text'),
+      dialogueStrip: document.getElementById('dialogue-strip'),
+      btnNext: document.getElementById('btn-next'),
+      inventoryCards: document.getElementById('inventory-cards'),
+      hintBtn: document.getElementById('btn-hint-quota'),
+      hintCountText: document.getElementById('hint-count-text'),
+      modalPhone: document.getElementById('modal-phone'),
+      phoneBatLabel: document.getElementById('phone-bat-label'),
+      btnDial1912: document.getElementById('btn-dial-1912'),
+      modalSettings: document.getElementById('modal-settings'),
+      modalBad: document.getElementById('modal-bad'),
+      badTag: document.getElementById('bad-tag'),
+      badTitle: document.getElementById('bad-title'),
+      badDesc: document.getElementById('bad-desc'),
+      badLogic: document.getElementById('bad-logic'),
+      modalGood: document.getElementById('modal-good')
+    };
+
+    function spawnCallout(x, y, title, sub = '') {
+      state.callouts.push({
+        x: Math.max(120, Math.min(VW - 120, x)),
+        y: Math.max(80, y),
+        title, sub,
+        life: 2.5, maxLife: 2.5
+      });
+    }
+
+    function updateNextButton() {
+      if (state.isTyping) {
+        dom.btnNext.textContent = 'Skip ⏭';
+        dom.btnNext.classList.add('waiting');
+      } else if (state.dialogueQueue.length > 0) {
+        dom.btnNext.textContent = 'Next ▶';
+        dom.btnNext.classList.add('waiting');
+      } else {
+        dom.btnNext.textContent = state.scene === 'highway' ? 'Explore' : 'Cutscene';
+        dom.btnNext.classList.remove('waiting');
+      }
+    }
+
+    function displayBeat(beat) {
+      clearInterval(state.typeTimer);
+      state.fullDialogue = beat.text;
+      state.isTyping = true;
+
+      dom.speakerBadge.textContent = beat.speaker;
+      dom.speakerBadge.className = '';
+      if (beat.speaker === 'Abhik') dom.speakerBadge.classList.add('speaker-abhik');
+      if (beat.speaker === 'Electric Dept') dom.speakerBadge.classList.add('speaker-electric');
+      if (beat.speaker === 'Mashi') dom.speakerBadge.classList.add('speaker-mashi');
+      if (beat.speaker === 'Guddi') dom.speakerBadge.classList.add('speaker-guddi');
+      if (beat.speaker === 'Hint') dom.speakerBadge.classList.add('speaker-hint');
+      dom.dialogueText.textContent = '';
+
+      if (typeof beat.onShow === 'function') beat.onShow();
+      AudioEngine.speak(beat.text, beat.speaker);
+      updateNextButton();
+
+      let i = 0;
+      state.typeTimer = setInterval(() => {
+        dom.dialogueText.textContent += beat.text.charAt(i);
+        i++;
+        if (i >= beat.text.length) {
+          clearInterval(state.typeTimer);
+          state.isTyping = false;
+          updateNextButton();
+        }
+      }, 16);
+    }
+
+    function queueDialogue(beats, replace = true) {
+      if (replace) state.dialogueQueue = [];
+      state.dialogueQueue.push(...beats);
+      if (replace || !state.isTyping) {
+        const next = state.dialogueQueue.shift();
+        if (next) displayBeat(next);
+      }
+    }
+
+    function showDialogue(speaker, text) { queueDialogue([{ speaker, text }], true); }
+
+    function advanceDialogue() {
+      AudioEngine.init();
+      if (state.isTyping) {
+        clearInterval(state.typeTimer);
+        dom.dialogueText.textContent = state.fullDialogue;
+        state.isTyping = false;
+        updateNextButton();
+        return;
+      }
+      if (state.dialogueQueue.length > 0) {
+        const next = state.dialogueQueue.shift();
+        displayBeat(next);
+      }
+    }
+
+    dom.dialogueStrip.addEventListener('click', advanceDialogue);
+    dom.btnNext.addEventListener('click', (e) => { e.stopPropagation(); advanceDialogue(); });
+
+    function setTension(val) {
+      state.tension = Math.max(0, Math.min(100, val));
+      dom.tensionFill.style.width = state.tension + '%';
+      if (state.tension < 25) {
+        dom.tensionFill.style.backgroundColor = '#10b981';
+        dom.tensionStatus.textContent = 'Calm';
+        dom.tensionStatus.style.color = '#6ee7b7';
+      } else if (state.tension < 55) {
+        dom.tensionFill.style.backgroundColor = '#f59e0b';
+        dom.tensionStatus.textContent = 'Uneasy';
+        dom.tensionStatus.style.color = '#fbbf24';
+      } else if (state.tension < 85) {
+        dom.tensionFill.style.backgroundColor = '#f97316';
+        dom.tensionStatus.textContent = 'Tense';
+        dom.tensionStatus.style.color = '#fdba74';
+      } else {
+        dom.tensionFill.style.backgroundColor = '#ef4444';
+        dom.tensionStatus.textContent = 'Critical';
+        dom.tensionStatus.style.color = '#fca5a5';
+      }
+    }
+
+    function refreshHintBadge() {
+      const st = HMTE_CORE.getHintStatus();
+      if (st.remaining > 0) {
+        dom.hintCountText.textContent = `${st.remaining}/${st.max}`;
+        dom.hintBtn.classList.remove('empty');
+      } else {
+        dom.hintCountText.textContent = `0/3 (${HMTE_CORE.formatMMSS(st.nextRechargeMs)})`;
+        dom.hintBtn.classList.add('empty');
+      }
+    }
+
+    function getProgressiveHint() {
+      if (!state.inventory.includes('working_torch')) {
+        if (!state.inventory.includes('dead_torch')) {
+          return "Check Raju's closed Tea & Paan Stall on the left side of the highway—there is a Dead Torch resting on the wooden ledge!";
+        }
+        if (!state.inventory.includes('batteries')) {
+          return "The Dead Torch is missing batteries. Tap the Old Transistor Radio sitting on the tea stall's wooden bench to remove its 2x D-Cell Batteries!";
+        }
+        return "Combine your 2x D-Cell Batteries with the Dead Torch! Drag one onto the other in your Inventory (or tap one, then tap the other).";
+      }
+      if (!state.ekDaliaRevealed) {
+        return "You have a Working Beam Torch! Drag it (or select & tap) onto the rusted lane Signboards at the fork to read which lane is Ek Dalia Lane.";
+      }
+      return "Ek Dalia Lane (right fork) is verified safe! Tap the Right Lane or the green 'Enter Ek Dalia Lane' banner to escape.";
+    }
+
+    dom.hintBtn.addEventListener('click', () => {
+      if (!state.started || state.phase !== 'explore') return;
+      AudioEngine.init();
+      const res = HMTE_CORE.useHint();
+      refreshHintBadge();
+      if (res.ok) {
+        showDialogue('Hint', `${getProgressiveHint()} (${res.remaining}/${res.max} hints left this hour)`);
+      } else {
+        showDialogue('Hint', `All 3 hourly hints used! Next hint recharges in ${HMTE_CORE.formatMMSS(res.nextRechargeMs)}.`);
+      }
+    });
+
+    function updateEndingsChips() {
+      const setChip = (id, unlocked, label, isBad) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = `${label}: ${unlocked ? 'Found' : 'Locked'}`;
+        el.className = 'ending-chip' + (unlocked ? (isBad ? ' unlocked-bad' : ' unlocked') : '');
+      };
+      ['1', '2'].forEach(n => {
+        setChip(`chip-bad-lane-${n}`, state.endings.bad_lane, 'Wrong Lane', true);
+        setChip(`chip-bad-shock-${n}`, state.endings.bad_shock, '11kV Shock', true);
+        setChip(`chip-good-${n}`, state.endings.good, 'Good Ending', false);
+      });
+    }
+
+    /* =========================================================================
+       6. INVENTORY RENDERING & ITEM COMBINATION (DRAG OR TAP-TO-COMBINE)
+       ========================================================================= */
+    function tryCombineItems(idA, idB) {
+      const pair = [idA, idB].sort().join('+');
+      if (pair === 'batteries+dead_torch') {
+        state.inventory = state.inventory.filter(i => i !== 'dead_torch' && i !== 'batteries');
+        state.inventory.push('working_torch');
+        state.selectedItem = 'working_torch';
+        state.abhik.holdingTorch = true;
+        AudioEngine.playTorchClick();
+        setTension(Math.max(20, state.tension - 15));
+        renderInventory();
+        spawnCallout(state.abhik.x, state.abhik.y - 100, 'Working Beam Torch!', 'Crafted');
+        showDialogue('Abhik', "Click! The 2x D-Cell Batteries snapped right in—now I have a Working Beam Torch! Let me shine it on the lane signboards.");
+        return true;
+      }
+      return false;
+    }
+
+    function renderInventory() {
+      dom.inventoryCards.innerHTML = '';
+      state.inventory.forEach(id => {
+        const item = ITEMS[id];
+        const card = document.createElement('div');
+        card.className = 'inv-card' + (state.selectedItem === id ? ' selected' : '') + (id === 'working_torch' ? ' glow-torch' : '');
+        card.dataset.itemId = id;
+        const displayName = id === 'phone' ? `Abhik's Phone (${state.phoneBattery}%)` : item.name;
+        card.innerHTML = `${item.iconSvg}<span class="inv-card-name">${displayName}</span>`;
+
+        card.addEventListener('pointerdown', (e) => {
+          if (!state.started || state.phase !== 'explore') return;
+          e.preventDefault();
+          AudioEngine.init();
+          state.drag = {
+            active: true, itemId: id, fromInv: true,
+            startX: e.clientX, startY: e.clientY, currX: e.clientX, currY: e.clientY, isDragging: false
+          };
+        });
+        dom.inventoryCards.appendChild(card);
+      });
+    }
+
+    /* =========================================================================
+       7. PUZZLE ACTIONS, PHONE 1912 CALL & 3 ENDINGS
+       ========================================================================= */
+    function openPhoneModal() {
+      dom.phoneBatLabel.textContent = `🪫 ${state.phoneBattery}% Battery`;
+      dom.btnDial1912.disabled = state.called1912;
+      dom.btnDial1912.textContent = state.called1912 ? '✓ Already Called 1912 (Wait 60 min)' : '📞 Call 1912 Helpline';
+      dom.modalPhone.classList.add('open');
+    }
+
+    dom.btnDial1912.addEventListener('click', () => {
+      if (state.called1912) return;
+      state.called1912 = true;
+      state.phoneBattery = 1;
+      AudioEngine.playDialAndRing();
+      dom.modalPhone.classList.remove('open');
+      renderInventory();
+      setTension(state.tension + 10);
+
+      queueDialogue([
+        { speaker: 'Abhik', text: "Hello? Electric Dept? The transformer at the NH-37 Chandan Sarani / Ek Dalia fork just blew!" },
+        { speaker: 'Electric Dept', text: "*Yawn... static* ...1912 Helpline. Yeah, 11kV feeder fault logged. Our crew is out on another line—restoration will take 50 to 60 minutes." },
+        { speaker: 'Electric Dept', text: "And listen carefully, young man: it's a live 11kV fault—do NOT touch that transformer box under any circumstances! *Click*" },
+        { speaker: 'Abhik', text: "Great... 1% battery left and an hour's wait on a dark highway. I need to find a real light source around here!" }
+      ], true);
+    });
+
+    document.getElementById('btn-close-phone').addEventListener('click', () => dom.modalPhone.classList.remove('open'));
+
+    function useTorchOnSign(side) {
+      AudioEngine.playTorchClick();
+      state.abhik.holdingTorch = true;
+      state.selectedItem = null;
+      renderInventory();
+
+      if (side === 'left') {
+        state.chandanRevealed = true;
+        state.torchAim = { active: true, x: 482, y: 355 };
+        spawnCallout(482, 305, '← CHANDAN SARANI', 'DEAD END / DRAIN WORK');
+        showDialogue('Abhik', "Aha! The torch beam reveals the rusted plate: '← CHANDAN SARANI — DEAD END / DRAIN WORK'. Good thing I didn't walk in there!");
+      } else {
+        state.ekDaliaRevealed = true;
+        state.torchAim = { active: true, x: 798, y: 355 };
+        setTension(15);
+        dom.enterBanner.classList.add('show');
+        spawnCallout(798, 305, 'EK DALIA LANE →', "MASHI'S HOUSE • SAFE");
+        showDialogue('Abhik', "Yes!! The beam lights up the plate: 'EK DALIA LANE →'! That's Mashi's lane! Tap Ek Dalia Lane to walk in safely.");
+      }
+    }
+
+    function enterEkDaliaLane() {
+      if (state.phase !== 'explore') return;
+      if (!state.ekDaliaRevealed) {
+        spawnCallout(798, 375, 'Dark Right Lane', 'Unverified');
+        showDialogue('Abhik', "Wait—both lanes look identical in this weak moonlight. If I pick Chandan Sarani by mistake I'll end up trapped in the construction ditch. I must shine light on the signboard to be 100% sure!");
+        return;
+      }
+
+      // GOOD ENDING!
+      state.phase = 'walking_out';
+      state.phoneBattery = 1; renderInventory();
+      dom.enterBanner.classList.remove('show');
+      state.abhik.holdingTorch = true;
+      state.torchAim = { active: true, x: 850, y: 410 };
+      state.abhik.targetX = 835;
+      state.abhik.targetY = 445;
+      AudioEngine.playVictoryChime();
+
+      queueDialogue([
+        { speaker: 'Narrator', text: "With the steady beam of the repaired torch cutting through the darkness, Abhik steps confidently into Ek Dalia Lane..." },
+        {
+          speaker: 'Abhik',
+          text: "Wait—my phone just buzzed on its last 1%! It's an urgent SMS from Mashi!",
+          onShow: () => {
+            AudioEngine.playSmsBuzz();
+            if (navigator.vibrate) try { navigator.vibrate([80, 40, 80]); } catch (e) {}
+          }
+        },
+        {
+          speaker: 'Mashi',
+          text: "\"Abhik! Uncle had a sudden checkup—we rushed to the clinic beside the Midnight Bus Stand! Come to the Midnight Bus Stand right away, I have the keys!\"",
+          onShow: () => {}
+        },
+        {
+          speaker: 'Narrator',
+          text: "Chapter 2 Survived! Tap Next to continue to Chapter 3: Midnight Bus Stand.",
+          onShow: () => {
+            state.phase = 'victory';
+            state.endings.good = true;
+            HMTE_CORE.markEnding('ch2', 'good');
+            HMTE_CORE.markCompleted('chaptertwo.html');
+            updateEndingsChips();
+            dom.modalGood.classList.add('open');
+          }
+        }
+      ], true);
+    }
+
+    let cutsceneTimers = [];
+    function later(fn, ms) { cutsceneTimers.push(setTimeout(fn, ms)); }
+
+    function triggerBadEndingWrongLane() {
+      state.phase = 'bad_ending';
+      setTension(100);
+      dom.transKicker.textContent = 'Wrong Turn • Chandan Sarani';
+      dom.transTitle.textContent = '10 Minutes Later — Flooded Trench';
+      dom.transitionOverlay.classList.add('visible');
+
+      later(() => {
+        state.scene = 'chandan_bad';
+        dom.transitionOverlay.classList.remove('visible');
+        queueDialogue([
+          { speaker: 'Narrator', text: "Blinded by the blackout, Abhik walked deep into Chandan Sarani—straight into an unmarked municipal drainwork trench!" },
+          { speaker: 'Abhik', text: "Agh!! My ankle! The mud is knee-deep and my phone just died completely... I'm stranded down here!" },
+          {
+            speaker: 'Narrator',
+            text: "Bad Ending Found: Lost in Chandan Sarani.",
+            onShow: () => {
+              state.endings.bad_lane = true;
+              HMTE_CORE.markEnding('ch2', 'bad_lane');
+              updateEndingsChips();
+              dom.badTag.textContent = 'Bad Ending 1 • Wrong Lane';
+              dom.badTitle.textContent = 'Lost in Chandan Sarani';
+              dom.badDesc.textContent = "Without a light source to read the faded lane signboards, Abhik took the wrong turn and fell into an uncovered construction drain.";
+              dom.badLogic.innerHTML = "<strong>Survival Logic:</strong> Never enter an unlit unfamiliar lane blindly. Repair the Dead Torch with D-Cell Batteries from the radio to read the signboards first.";
+              dom.modalBad.classList.add('open');
+            }
+          }
+        ], true);
+      }, 1700);
+    }
+
+    function triggerBadEndingShock(reason) {
+      state.phase = 'bad_ending';
+      setTension(100);
+      if (AudioEngine.settings.fx) {
+        state.shakeTime = 1.0;
+        state.flashAlpha = 1.0;
+        state.flashColor = '#38bdf8';
+      }
+      AudioEngine.playElectricArc(true);
+      if (navigator.vibrate) try { navigator.vibrate([120, 40, 180, 40, 220]); } catch (e) {}
+      showDialogue('Narrator', reason);
+
+      later(() => {
+        dom.transKicker.textContent = '11kV Arc-Flash Shock';
+        dom.transTitle.textContent = '1 Hour Later — City Clinic';
+        dom.transitionOverlay.classList.add('visible');
+        AudioEngine.playAmbulanceSiren();
+      }, 1250);
+
+      later(() => {
+        state.scene = 'hospital';
+        state.hospital.visitorsX = 1180;
+        state.hospital.targetVisitorsX = 835;
+        AudioEngine.startHospitalECG();
+        dom.transitionOverlay.classList.remove('visible');
+
+        queueDialogue([
+          { speaker: 'Narrator', text: "City Clinic Emergency Ward. The heart monitor beeps steadily beside Abhik's bed as Mashi and Guddi hurry in..." },
+          { speaker: 'Mashi', text: "Abhik! Thank goodness a passing truck driver saw the flash and brought you here! Why on earth did you touch an 11kV transformer?!" },
+          { speaker: 'Guddi', text: "First the street dogs on Udaychal Lane, and now high-voltage lines?! The lineman literally told you not to touch it!" },
+          { speaker: 'Abhik', text: "Ugh... lesson learned. Never play electrician on a dark highway..." },
+          {
+            speaker: 'Narrator',
+            text: "Bad Ending Found: 11kV Arc-Flash Shock.",
+            onShow: () => {
+              state.endings.bad_shock = true;
+              HMTE_CORE.markEnding('ch2', 'bad_shock');
+              updateEndingsChips();
+              dom.badTag.textContent = 'Bad Ending 2 • High Voltage';
+              dom.badTitle.textContent = '11kV Arc-Flash Shock';
+              dom.badDesc.textContent = reason;
+              dom.badLogic.innerHTML = "<strong>Survival Logic:</strong> High-voltage 11kV transformers can arc-flash through metal wrenches or bare hands. Never attempt DIY electrical repairs—find a portable light source instead.";
+              dom.modalBad.classList.add('open');
+            }
+          }
+        ], true);
+      }, 3300);
+    }
+
+    function resetChapter() {
+      cutsceneTimers.forEach(clearTimeout); cutsceneTimers = [];
+      state.carSeen = false; state.wrenchWarned = false;
+      AudioEngine.stopHospitalECG();
+      state.scene = 'highway';
+      state.phase = 'explore';
+      state.blackoutActive = true;
+      state.phoneBattery = 3;
+      state.called1912 = false;
+      state.radioOpened = false;
+      state.chandanRevealed = false;
+      state.ekDaliaRevealed = false;
+      state.chandanWarned = false;
+      state.transformerTouched = 0;
+      state.inventory = ['phone'];
+      state.selectedItem = null;
+      state.torchAim = { active: false, x: 780, y: 360 };
+      state.callouts = [];
+      state.shakeTime = 0;
+      state.flashAlpha = 0;
+      state.abhik = { x: 635, y: 548, targetX: 635, targetY: 548, holdingTorch: false };
+
+      AudioEngine.applyModeAndVolumes();
+      setTension(getModeCfg().blackoutTension);
+      renderInventory();
+      dom.enterBanner.classList.remove('show');
+      dom.transitionOverlay.classList.remove('visible');
+      dom.modalBad.classList.remove('open');
+      dom.modalGood.classList.remove('open');
+      showDialogue('Abhik', "Okay, deep breath. The highway is dark—let me inspect the tea stall, my phone, and the fork carefully.");
+    }
+
+    /* =========================================================================
+       8. CANVAS POINTER INPUT (CLICK, INSPECT, DRAG-AND-DROP)
+       ========================================================================= */
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      const scale = Math.min(rect.width / VW, rect.height / VH);
+      viewTransform = {
+        scale,
+        offsetX: (rect.width - VW * scale) / 2,
+        offsetY: (rect.height - VH * scale) / 2,
+        dpr, width: rect.width, height: rect.height
+      };
+    }
+    window.addEventListener('resize', resizeCanvas);
+    if (window.ResizeObserver) new ResizeObserver(resizeCanvas).observe(canvas.parentElement);
+    resizeCanvas();
+
+    function clientToVirtual(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: (clientX - rect.left - viewTransform.offsetX) / viewTransform.scale,
+        y: (clientY - rect.top - viewTransform.offsetY) / viewTransform.scale
+      };
+    }
+
+    function applyItemToCanvasPoint(itemId, vx, vy) {
+      // 1. Working Torch on Left Signboard / Left Lane
+      if (itemId === 'working_torch') {
+        if (vx >= 390 && vx <= 595 && vy >= 280 && vy <= 490) {
+          useTorchOnSign('left'); return true;
+        }
+        if (vx >= 695 && vx <= 915 && vy >= 280 && vy <= 490) {
+          useTorchOnSign('right'); return true;
+        }
+        showDialogue('Abhik', "Shine the Working Beam Torch directly onto the Left or Right Lane Signboards at the fork!");
+        return true;
+      }
+      // 2. Rusty Wrench on 11kV Transformer
+      if (itemId === 'wrench' && vx >= 1005 && vx <= 1220 && vy >= 180 && vy <= 560) {
+        if (!state.wrenchWarned) {
+          state.wrenchWarned = true; state.sparkTimer = 0.4;
+          showDialogue('Abhik', "Stop... metal on a live 11kV box? The wrench is already humming. Bad idea. (Try again only if you want to risk it.)");
+          return true;
+        }
+        triggerBadEndingShock("Abhik jammed the Rusty Iron Wrench into the live 11kV transformer feeder box—a blinding blue arc-flash threw him backward!");
+        return true;
+      }
+      // 3. Phone tapped/dropped anywhere -> open 1912 dialer
+      if (itemId === 'phone') {
+        openPhoneModal(); return true;
+      }
+      return false;
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      AudioEngine.init();
+      if (!state.started || state.scene !== 'highway' || state.phase !== 'explore') return;
+      const pt = clientToVirtual(e.clientX, e.clientY);
+
+      // 1. If an inventory item is selected and player taps a valid world target
+      if (state.selectedItem) {
+        if (applyItemToCanvasPoint(state.selectedItem, pt.x, pt.y)) return;
+      }
+
+      // 2. Collectible Scene Items: Dead Torch & Rusty Wrench
+      if (!state.inventory.includes('dead_torch') && !state.inventory.includes('working_torch')) {
+        if (Math.hypot(pt.x - ITEMS.dead_torch.x, pt.y - ITEMS.dead_torch.y) <= 56) {
+          state.inventory.push('dead_torch');
+          AudioEngine.playPickup();
+          renderInventory();
+          spawnCallout(ITEMS.dead_torch.x, ITEMS.dead_torch.y - 36, 'Dead Torch', 'Empty Battery Slot');
+          showDialogue('Abhik', "Picked up a Dead Torch from Raju's tea stall ledge! The bulb looks intact, but the battery compartment is completely empty.");
+          return;
+        }
+      }
+      if (!state.inventory.includes('wrench')) {
+        if (Math.hypot(pt.x - ITEMS.wrench.x, pt.y - ITEMS.wrench.y) <= 56) {
+          state.inventory.push('wrench');
+          AudioEngine.playPickup();
+          renderInventory();
+          spawnCallout(ITEMS.wrench.x, ITEMS.wrench.y - 36, 'Rusty Iron Wrench', 'Metal • Conductive');
+          showDialogue('Abhik', "A Rusty Iron Wrench left near the curb. Solid metal—definitely NOT safe to poke near a live 11kV transformer.");
+          return;
+        }
+      }
+
+      // 3. Old Transistor Radio on Tea Stall Bench -> yields 2x D-Cell Batteries
+      if (pt.x >= 200 && pt.x <= 300 && pt.y >= 490 && pt.y <= 575) {
+        if (!state.radioOpened) {
+          state.radioOpened = true;
+          state.inventory.push('batteries');
+          AudioEngine.playTorchClick();
+          renderInventory();
+          spawnCallout(250, 480, 'Old Transistor Radio', 'Found 2x D-Cell Batteries!');
+          showDialogue('Abhik', "Popped open the back cover of Raju's Old Transistor Radio—score! 2x D-Cell Batteries inside! Maybe they fit a torch.");
+        } else {
+          spawnCallout(250, 480, 'Old Transistor Radio', 'Empty');
+          showDialogue('Abhik', "Already took the 2x D-Cell Batteries from this old radio.");
+        }
+        return;
+      }
+
+      // 4. Raju's Closed Tea & Paan Stall
+      if (pt.x >= 135 && pt.x <= 395 && pt.y >= 260 && pt.y <= 495) {
+        spawnCallout(265, 255, "Raju's Tea & Paan Stall", 'Closed for Night');
+        showDialogue('Abhik', "Raju's roadside tea stall is shuttered for the night. Look closely at the wooden ledge and bench.");
+        return;
+      }
+
+      // 5. Left Signboard (Chandan Sarani)
+      if (pt.x >= 435 && pt.x <= 535 && pt.y >= 310 && pt.y <= 405) {
+        if (state.chandanRevealed) {
+          spawnCallout(482, 305, '← CHANDAN SARANI', 'DEAD END / DRAIN WORK');
+          showDialogue('Abhik', "Confirmed: Left lane is Chandan Sarani (dead end with open drain work). Do NOT go this way.");
+        } else {
+          spawnCallout(482, 305, 'Rusted Left Signboard', 'Too Dark to Read');
+          showDialogue('Abhik', "A faded, rusted tin nameplate. The moonlight is too weak for me to read it—I need a bright torch beam!");
+        }
+        return;
+      }
+
+      // 6. Right Signboard (Ek Dalia Lane)
+      if (pt.x >= 745 && pt.x <= 850 && pt.y >= 310 && pt.y <= 405) {
+        if (state.ekDaliaRevealed) {
+          spawnCallout(798, 305, 'EK DALIA LANE →', "MASHI'S HOUSE • SAFE");
+          showDialogue('Abhik', "Confirmed: Right lane is Ek Dalia Lane! Tap the lane mouth to head to Mashi's house.");
+        } else {
+          spawnCallout(798, 305, 'Rusted Right Signboard', 'Too Dark to Read');
+          showDialogue('Abhik', "Another faded tin nameplate. I can't make out the letters without shining a working torch on it.");
+        }
+        return;
+      }
+
+      // 7. Left Lane Mouth (Chandan Sarani)
+      if (pt.x >= 420 && pt.x <= 590 && pt.y >= 380 && pt.y <= 515) {
+        if (state.chandanRevealed) {
+          spawnCallout(505, 395, 'Chandan Sarani', 'DANGEROUS DEAD END');
+          showDialogue('Abhik', "No way I'm walking into Chandan Sarani—it's a dark dead end with uncovered drainwork!");
+        } else if (!state.chandanWarned) {
+          state.chandanWarned = true;
+          setTension(state.tension + 20);
+          spawnCallout(505, 395, 'Dark Left Lane', 'Warning: Unverified!');
+          showDialogue('Abhik', "Wait... it's pitch black down this left lane! If I guess wrong and walk into Chandan Sarani, I could get hurt. (Tap again only if you want to risk it blind!)");
+        } else {
+          triggerBadEndingWrongLane();
+        }
+        return;
+      }
+
+      // 8. Right Lane Mouth (Ek Dalia Lane)
+      if (pt.x >= 700 && pt.x <= 890 && pt.y >= 380 && pt.y <= 515) {
+        enterEkDaliaLane();
+        return;
+      }
+
+      // 9. 11kV Pole Transformer
+      if (pt.x >= 1010 && pt.x <= 1220 && pt.y >= 170 && pt.y <= 555) {
+        state.transformerTouched++;
+        AudioEngine.playElectricArc(false);
+        state.sparkTimer = 0.45;
+        if (state.transformerTouched >= 2) {
+          triggerBadEndingShock("Abhik reached bare-handed into the sparking 11kV feeder box to reset the trip switch—a massive arc-flash shocked him unconscious!");
+        } else {
+          setTension(state.tension + 20);
+          spawnCallout(1110, 210, '11kV Pole Transformer', 'DANGER • HIGH VOLTAGE');
+          showDialogue('Abhik', "BZZT! That 11kV transformer is spitting live blue arcs! Touching it again or poking it with metal would be suicidal.");
+        }
+        return;
+      }
+
+      // 10. NH-37 Milestone, Udaychal Marker, Abhik
+      if (pt.x >= 70 && pt.x <= 165 && pt.y >= 555 && pt.y <= 640) {
+        spawnCallout(118, 545, 'NH-37 Milestone', '4 KM • National Highway');
+        showDialogue('Narrator', "Yellow-and-white concrete milestone: NH-37, 4 KM. Heavy highway trucks roar past periodically.");
+        return;
+      }
+      if (pt.x >= 20 && pt.x <= 145 && pt.y >= 360 && pt.y <= 445) {
+        spawnCallout(82, 355, '← Udaychal Lane', "Guddi's House (Behind)");
+        showDialogue('Abhik', "That's Udaychal Lane behind me—where I just escaped Guddi's street dogs. Not going back there!");
+        return;
+      }
+      if (Math.hypot(pt.x - state.abhik.x, pt.y - (state.abhik.y - 25)) <= 58) {
+        spawnCallout(state.abhik.x, state.abhik.y - 98, 'Abhik (25)', 'Protagonist');
+        showDialogue('Abhik', "I need to figure out which lane is Ek Dalia Lane before I make a move.");
+      }
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!state.drag.active) return;
+      state.drag.currX = e.clientX;
+      state.drag.currY = e.clientY;
+      if (!state.drag.isDragging && Math.hypot(e.clientX - state.drag.startX, e.clientY - state.drag.startY) > 10) {
+        state.drag.isDragging = true;
+      }
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      if (!state.drag.active) return;
+      const d = state.drag;
+      state.drag.active = false;
+
+      if (d.isDragging) {
+        // Check if dropped onto another inventory card (Drag-to-Combine!)
+        const targetEl = document.elementFromPoint(e.clientX, e.clientY);
+        const targetCard = targetEl ? targetEl.closest('.inv-card') : null;
+        if (targetCard && targetCard.dataset.itemId && targetCard.dataset.itemId !== d.itemId) {
+          if (tryCombineItems(d.itemId, targetCard.dataset.itemId)) return;
+        }
+        // Otherwise check Canvas world target
+        const pt = clientToVirtual(e.clientX, e.clientY);
+        applyItemToCanvasPoint(d.itemId, pt.x, pt.y);
+      } else {
+        // Tapped an inventory card
+        if (d.itemId === 'phone') {
+          openPhoneModal();
+          return;
+        }
+        if (state.selectedItem && state.selectedItem !== d.itemId) {
+          if (tryCombineItems(state.selectedItem, d.itemId)) return;
+        }
+        state.selectedItem = (state.selectedItem === d.itemId) ? null : d.itemId;
+        renderInventory();
+        if (state.selectedItem) {
+          showDialogue('Abhik', `Selected ${ITEMS[d.itemId].name}. Drag or tap a target in the scene (or another inventory item to combine).`);
+        }
+      }
+    });
+
+    /* =========================================================================
+       9. RICH CANVAS RENDERERS (HIGHWAY FORK, TRANSFORMER, TEA STALL, CUTSCENES)
+       ========================================================================= */
+    function carFlash() { return state.truckX > 150 && state.truckX < 750; }
+
+    function drawHighwayScene(t) {
+      const mode = AudioEngine.settings.mode;
+      // 1. Moonlit Indigo/Slate Night Sky (Comfortable player visibility!)
+      const sky = ctx.createLinearGradient(0, 0, 0, 420);
+      if (mode === 'mild') {
+        sky.addColorStop(0, '#0f1b33'); sky.addColorStop(0.6, '#1e2e4d'); sky.addColorStop(1, '#2b3a59');
+      } else if (mode === 'extreme') {
+        sky.addColorStop(0, '#03060f'); sky.addColorStop(0.6, '#0b1224'); sky.addColorStop(1, '#151e34');
+      } else {
+        sky.addColorStop(0, '#070e1f'); sky.addColorStop(0.6, '#13203b'); sky.addColorStop(1, '#1f2d4a');
+      }
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, VW, 420);
+
+      // Hazy Crescent Moon & Drifting Clouds
+      ctx.save();
+      const moonGlow = ctx.createRadialGradient(640, 92, 12, 640, 92, 140);
+      moonGlow.addColorStop(0, 'rgba(226, 232, 240, 0.35)');
+      moonGlow.addColorStop(1, 'rgba(226, 232, 240, 0)');
+      ctx.fillStyle = moonGlow; ctx.beginPath(); ctx.arc(640, 92, 140, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(640, 92, 26, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = mode === 'mild' ? '#14223d' : '#081022';
+      ctx.beginPath(); ctx.arc(651, 86, 23, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Drifting Night Clouds
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.08)';
+      const cOff = (t * 10) % 1400;
+      ctx.beginPath();
+      ctx.ellipse(220 + cOff * 0.4, 115, 160, 26, 0, 0, Math.PI * 2);
+      ctx.ellipse(980 - cOff * 0.3, 145, 190, 30, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Distant Residential Silhouettes & Coconut/Neem Trees
+      ctx.fillStyle = '#0c1324';
+      ctx.fillRect(0, 220, 420, 210);
+      ctx.fillRect(585, 200, 125, 230);
+      ctx.fillRect(885, 215, 395, 215);
+
+      // Far-left continuity marker: "← Udaychal Lane"
+      ctx.fillStyle = '#334155'; ctx.fillRect(76, 385, 6, 80);
+      ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(24, 372, 114, 24, 4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText('← Udaychal Lane', 81, 388);
+
+      // 2. Two Branching Residential Lanes (Left: Chandan Sarani | Right: Ek Dalia Lane)
+      // Left Fork (Chandan Sarani)
+      const leftLane = ctx.createLinearGradient(505, 340, 505, 515);
+      leftLane.addColorStop(0, '#040711'); leftLane.addColorStop(1, '#182238');
+      ctx.fillStyle = leftLane;
+      ctx.beginPath(); ctx.moveTo(455, 345); ctx.lineTo(565, 345); ctx.lineTo(605, 515); ctx.lineTo(415, 515); ctx.closePath(); ctx.fill();
+      // Right Fork (Ek Dalia Lane)
+      const rightLane = ctx.createLinearGradient(795, 340, 795, 515);
+      rightLane.addColorStop(0, state.ekDaliaRevealed ? '#063329' : '#040711');
+      rightLane.addColorStop(1, '#182238');
+      ctx.fillStyle = rightLane;
+      ctx.beginPath(); ctx.moveTo(725, 345); ctx.lineTo(835, 345); ctx.lineTo(895, 515); ctx.lineTo(695, 515); ctx.closePath(); ctx.fill();
+
+      // Verified soft green glow on Ek Dalia Lane once illuminated
+      if (state.ekDaliaRevealed) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.7)'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(725, 345); ctx.lineTo(835, 345); ctx.lineTo(895, 515); ctx.lineTo(695, 515); ctx.closePath(); ctx.stroke();
+        ctx.restore();
+      }
+
+      // 3. Rusted Tin Lane Signboards (Faded until illuminated by Working Beam Torch!)
+      // Left Signboard
+      ctx.fillStyle = '#475569'; ctx.fillRect(480, 355, 6, 85);
+      ctx.fillStyle = state.chandanRevealed ? '#451a1a' : '#263042';
+      ctx.strokeStyle = state.chandanRevealed ? '#f87171' : '#64748b'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(430, 326, 108, 38, 4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = state.chandanRevealed ? '#fecaca' : '#64748b';
+      ctx.font = 'bold 9.5px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText(state.chandanRevealed ? '← CHANDAN SARANI' : carFlash() ? 'CH_ND_N ...' : '??? [DARK]', 484, 342);
+      ctx.font = 'bold 8px system-ui';
+      ctx.fillText(state.chandanRevealed ? 'DEAD END / DRAIN' : 'SHINE TORCH', 484, 356);
+
+      // Right Signboard
+      ctx.fillStyle = '#475569'; ctx.fillRect(796, 355, 6, 85);
+      ctx.fillStyle = state.ekDaliaRevealed ? '#064e3b' : '#263042';
+      ctx.strokeStyle = state.ekDaliaRevealed ? '#34d399' : '#64748b'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(746, 326, 108, 38, 4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = state.ekDaliaRevealed ? '#a7f3d0' : '#64748b';
+      ctx.font = 'bold 9.5px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText(state.ekDaliaRevealed ? 'EK DALIA LANE →' : carFlash() ? 'EK D_L__ ...' : '??? [DARK]', 800, 342);
+      ctx.font = 'bold 8px system-ui';
+      ctx.fillText(state.ekDaliaRevealed ? "MASHI'S HOUSE" : 'SHINE TORCH', 800, 356);
+
+      // 4. National Highway NH-37 Shoulder & Asphalt Foreground
+      ctx.fillStyle = '#1e2638'; ctx.fillRect(0, 505, VW, 34); // Gravel shoulder
+      const road = ctx.createLinearGradient(0, 539, 0, VH);
+      road.addColorStop(0, '#161c2c'); road.addColorStop(1, '#090d16');
+      ctx.fillStyle = road; ctx.fillRect(0, 539, VW, VH - 539);
+
+      // White Dashed Highway Stripes & Reflective Cat's-Eye Studs
+      ctx.fillStyle = 'rgba(226, 232, 240, 0.55)';
+      for (let x = 30; x < VW; x += 130) {
+        ctx.fillRect(x, 628, 72, 7);
+        ctx.fillStyle = '#fbbf24'; ctx.fillRect(x + 95, 630, 8, 4);
+        ctx.fillStyle = 'rgba(226, 232, 240, 0.55)';
+      }
+
+      // NH-37 Concrete Milestone (Bottom Left)
+      ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.roundRect(92, 566, 52, 22, [14, 14, 0, 0]); ctx.fill();
+      ctx.fillStyle = '#e2e8f0'; ctx.fillRect(92, 588, 52, 34);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText('NH-37', 118, 581); ctx.fillText('4 KM', 118, 608);
+
+      // 5. Raju's Closed Tea & Paan Stall (Left-Center)
+      ctx.fillStyle = '#334155'; // Corrugated tin roof
+      ctx.beginPath(); ctx.moveTo(138, 290); ctx.lineTo(392, 278); ctx.lineTo(398, 304); ctx.lineTo(132, 312); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(150, 308, 232, 175); // Body
+      // Rolled-down blue-grey shutter
+      ctx.fillStyle = '#3b4a63'; ctx.fillRect(166, 336, 200, 134);
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2;
+      for (let sy = 350; sy < 470; sy += 14) {
+        ctx.beginPath(); ctx.moveTo(166, sy); ctx.lineTo(366, sy); ctx.stroke();
+      }
+      // Shop Signboard
+      ctx.fillStyle = '#92400e'; ctx.fillRect(172, 308, 188, 24);
+      ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText("RAJU'S TEA & PAAN", 266, 324);
+      // Wooden Ledge & Bench
+      ctx.fillStyle = '#78350f'; ctx.fillRect(156, 470, 220, 12);
+      ctx.fillStyle = '#5c2b0e'; ctx.fillRect(175, 526, 145, 12);
+      ctx.fillRect(186, 538, 10, 24); ctx.fillRect(300, 538, 10, 24);
+
+      // Old Transistor Radio on Bench
+      ctx.fillStyle = state.radioOpened ? '#334155' : '#475569';
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(222, 496, 54, 30, 4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(238, 511, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fbbf24'; ctx.fillRect(252, 502, 18, 6);
+      ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(270, 496); ctx.lineTo(286, 470); ctx.stroke();
+
+      // 6. Roadside 11kV Pole-Mounted Distribution Transformer (Far Right)
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(1058, 175, 14, 355);
+      ctx.fillRect(1148, 175, 14, 355);
+      ctx.fillStyle = '#334155'; ctx.fillRect(1042, 265, 136, 10); // Crossbar
+      // Transformer Tank + Cooling Fins
+      ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(1072, 200, 76, 65, 5); ctx.fill(); ctx.stroke();
+      // Ceramic Insulators
+      ctx.fillStyle = '#94a3b8';
+      [1086, 1110, 1134].forEach(ix => ctx.fillRect(ix - 4, 182, 8, 18));
+      // Metal Feeder Pillar Box + Yellow Danger Skull Plaque
+      ctx.fillStyle = '#334155'; ctx.fillRect(1082, 340, 56, 78);
+      ctx.fillStyle = '#facc15'; ctx.fillRect(1092, 354, 36, 24);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 9px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText('11kV ⚡', 1110, 369);
+
+      // Animated Jagged Blue Electric Arc Sparks on Transformer!
+      if (state.sparkTimer > 0) {
+        ctx.save();
+        ctx.strokeStyle = '#7dd3fc'; ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 16; ctx.lineWidth = 3;
+        ctx.beginPath();
+        let sx = 1110, sy = 205;
+        ctx.moveTo(sx, sy);
+        for (let k = 0; k < 5; k++) {
+          sx += (Math.random() - 0.5) * 48;
+          sy += (Math.random() - 0.3) * 32;
+          ctx.lineTo(sx, sy);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 7. Periodic Passing Highway Truck Headlight Sweep
+      if (state.truckX > -280 && state.truckX < VW + 380) {
+        ctx.save();
+        const beam = ctx.createLinearGradient(state.truckX, 662, state.truckX + 360, 662);
+        beam.addColorStop(0, 'rgba(254, 249, 195, 0.45)');
+        beam.addColorStop(1, 'rgba(254, 249, 195, 0)');
+        ctx.fillStyle = beam;
+        ctx.beginPath();
+        ctx.moveTo(state.truckX, 657);
+        ctx.lineTo(state.truckX + 360, 560);
+        ctx.lineTo(state.truckX + 360, 712);
+        ctx.lineTo(state.truckX, 668);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function drawCar() {
+      const x = state.truckX;
+      if (x <= -280 || x >= VW + 380) return;
+      ctx.save(); ctx.translate(x - 200, 0);
+      ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.beginPath(); ctx.ellipse(102, 708, 118, 9, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#b91c1c';
+      ctx.beginPath(); ctx.roundRect(0, 648, 205, 46, [18, 26, 8, 8]); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(34, 650); ctx.lineTo(60, 614); ctx.lineTo(134, 614); ctx.lineTo(170, 650); ctx.fill();
+      ctx.fillStyle = '#93c5fd';
+      ctx.beginPath(); ctx.moveTo(48, 647); ctx.lineTo(66, 621); ctx.lineTo(94, 621); ctx.lineTo(94, 647); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(102, 621); ctx.lineTo(130, 621); ctx.lineTo(156, 647); ctx.lineTo(102, 647); ctx.fill();
+      ctx.fillStyle = '#fef9c3'; ctx.fillRect(197, 657, 10, 11);
+      ctx.fillStyle = '#fca5a5'; ctx.fillRect(-2, 657, 7, 12);
+      [46, 160].forEach(wx => {
+        ctx.fillStyle = '#020617'; ctx.beginPath(); ctx.arc(wx, 692, 19, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.arc(wx, 692, 8, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    function drawAbhikAndTorch(t) {
+      const a = state.abhik;
+      ctx.save();
+      ctx.translate(a.x, a.y);
+
+      const breathe = Math.sin(t * 2.8) * 1.4;
+      const walkSwing = (Math.abs(a.targetX - a.x) > 3 || Math.abs(a.targetY - a.y) > 3) ? Math.sin(t * 11) * 12 : 0;
+
+      // Shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.5)';
+      ctx.beginPath(); ctx.ellipse(0, 48, 28, 8, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Jeans & Sneakers
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 11; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-4, 6); ctx.lineTo(-6 - walkSwing, 42); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(6, 6); ctx.lineTo(8 + walkSwing, 42); ctx.stroke();
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(-10 - walkSwing, 40, 16, 7); ctx.fillRect(4 + walkSwing, 40, 16, 7);
+
+      // Dark Zip Jacket over Grey Tee
+      ctx.fillStyle = '#161d2f'; ctx.beginPath(); ctx.roundRect(-15, -48 + breathe, 30, 56, 8); ctx.fill();
+      ctx.fillStyle = '#64748b'; ctx.fillRect(-4, -46 + breathe, 10, 48);
+
+      // Head, Curly Dark Hair, Mustache/Goatee
+      ctx.fillStyle = '#d89d76'; ctx.beginPath(); ctx.arc(2, -64 + breathe, 15, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0d101b'; ctx.beginPath(); ctx.arc(1, -69 + breathe, 15.5, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(9, -64 + breathe, 2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#141724'; ctx.fillRect(5, -58 + breathe, 8, 2.5); ctx.fillRect(6, -53 + breathe, 6, 3);
+
+      // Arm + Glowing Torch
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 8.5;
+      ctx.beginPath(); ctx.moveTo(6, -38 + breathe);
+      if (a.holdingTorch) {
+        ctx.lineTo(26, -42 + breathe); ctx.stroke();
+        ctx.fillStyle = '#10b981'; ctx.fillRect(24, -47 + breathe, 16, 8);
+      } else {
+        ctx.lineTo(18, -16 + breathe); ctx.stroke();
+      }
+      ctx.restore();
+
+      // Volumetric Working Torch Light Cone
+      if (a.holdingTorch && state.torchAim.active) {
+        ctx.save();
+        const sx = a.x + 36, sy = a.y - 43;
+        const tx = state.torchAim.x, ty = state.torchAim.y;
+        const angle = Math.atan2(ty - sy, tx - sx);
+        const dist = Math.hypot(tx - sx, ty - sy) + 75;
+        const grad = ctx.createRadialGradient(sx, sy, 8, sx, sy, dist);
+        grad.addColorStop(0, 'rgba(254, 240, 138, 0.52)');
+        grad.addColorStop(0.65, 'rgba(254, 240, 138, 0.16)');
+        grad.addColorStop(1, 'rgba(254, 240, 138, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.arc(sx, sy, dist, angle - 0.24, angle + 0.24);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function drawItemsAndCallouts(t) {
+      const pulse = 0.5 + 0.5 * Math.sin(t * 4.2);
+
+      // Dead Torch on Tea Stall Ledge
+      if (!state.inventory.includes('dead_torch') && !state.inventory.includes('working_torch')) {
+        const it = ITEMS.dead_torch;
+        ctx.save(); ctx.translate(it.x, it.y);
+        ctx.fillStyle = '#64748b'; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.roundRect(-16, -6, 24, 12, 3); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#94a3b8'; ctx.fillRect(8, -9, 8, 18);
+        if (AudioEngine.settings.hints && state.phase === 'explore') {
+          ctx.strokeStyle = `rgba(251, 191, 36, ${0.35 + pulse * 0.55})`; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(0, 0, 24 + pulse * 5, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = 'rgba(10, 13, 24, 0.86)'; ctx.beginPath(); ctx.roundRect(-40, -44, 80, 19, 6); ctx.fill();
+          ctx.fillStyle = '#fde68a'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText('Dead Torch', 0, -31);
+        }
+        ctx.restore();
+      }
+
+      // Radio Hotspot Label
+      if (!state.radioOpened && AudioEngine.settings.hints && state.phase === 'explore') {
+        ctx.save(); ctx.translate(249, 511);
+        ctx.strokeStyle = `rgba(56, 189, 248, ${0.35 + pulse * 0.55})`; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(0, 0, 28 + pulse * 5, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = 'rgba(10, 13, 24, 0.86)'; ctx.beginPath(); ctx.roundRect(-34, -44, 68, 19, 6); ctx.fill();
+        ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText('Old Radio', 0, -31);
+        ctx.restore();
+      }
+
+      // Rusty Wrench on Curb
+      if (!state.inventory.includes('wrench')) {
+        const it = ITEMS.wrench;
+        ctx.save(); ctx.translate(it.x, it.y);
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(-18, 10); ctx.lineTo(14, -8); ctx.stroke();
+        ctx.beginPath(); ctx.arc(17, -10, 6, 0, Math.PI * 2); ctx.stroke();
+        if (AudioEngine.settings.hints && state.phase === 'explore') {
+          ctx.strokeStyle = `rgba(251, 191, 36, ${0.35 + pulse * 0.55})`; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(0, 0, 24 + pulse * 5, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = 'rgba(10, 13, 24, 0.86)'; ctx.beginPath(); ctx.roundRect(-34, -44, 68, 19, 6); ctx.fill();
+          ctx.fillStyle = '#fde68a'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText('Wrench', 0, -31);
+        }
+        ctx.restore();
+      }
+
+      // Floating World Callout Pills
+      state.callouts.forEach(c => {
+        const alpha = Math.min(1, c.life * 1.4);
+        const floatY = c.y - (c.maxLife - c.life) * 14;
+        ctx.save(); ctx.globalAlpha = alpha;
+        ctx.font = 'bold 13px system-ui';
+        const w = Math.max(125, ctx.measureText(c.title).width + 28);
+        const h = c.sub ? 38 : 26;
+        ctx.fillStyle = 'rgba(10, 14, 28, 0.94)';
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.roundRect(c.x - w / 2, floatY - h / 2, w, h, 9); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
+        ctx.fillText(c.title, c.x, floatY - (c.sub ? 2 : -4));
+        if (c.sub) {
+          ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 10px system-ui';
+          ctx.fillText(c.sub, c.x, floatY + 12);
+        }
+        ctx.restore();
+      });
+
+      // Drag Ghost
+      if (state.drag.active && state.drag.isDragging) {
+        const pt = clientToVirtual(state.drag.currX, state.drag.currY);
+        ctx.save(); ctx.translate(pt.x, pt.y);
+        ctx.fillStyle = 'rgba(15, 20, 38, 0.92)'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(0, 0, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fde68a'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText(ITEMS[state.drag.itemId].name.split(' ')[0], 0, 4);
+        ctx.restore();
+      }
+    }
+
+    function drawChandanBadCutscene(t) {
+      ctx.fillStyle = '#05070f'; ctx.fillRect(0, 0, VW, VH);
+      // Narrow dark alley walls
+      ctx.fillStyle = '#111827'; ctx.fillRect(0, 0, 360, VH); ctx.fillRect(920, 0, 360, VH);
+      // Flooded mud trench
+      ctx.fillStyle = '#1c1917'; ctx.fillRect(360, 470, 560, 250);
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.14)'; ctx.fillRect(380, 520, 520, 120);
+      // Red/white construction barricade fallen
+      ctx.fillStyle = '#dc2626'; ctx.fillRect(420, 450, 140, 18);
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(450, 450, 28, 18); ctx.fillRect(505, 450, 28, 18);
+      // Abhik sitting in trench holding ankle
+      ctx.save(); ctx.translate(640, 535);
+      ctx.fillStyle = '#161d2f'; ctx.beginPath(); ctx.roundRect(-24, -36, 48, 52, 10); ctx.fill();
+      ctx.fillStyle = '#d89d76'; ctx.beginPath(); ctx.arc(0, -54, 18, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0d101b'; ctx.beginPath(); ctx.arc(-1, -60, 18, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
+      ctx.restore();
+    }
+
+    function drawHospitalCutscene(t) {
+      const wall = ctx.createLinearGradient(0, 0, 0, 520);
+      wall.addColorStop(0, '#0f2027'); wall.addColorStop(1, '#1a333b');
+      ctx.fillStyle = wall; ctx.fillRect(0, 0, VW, 520);
+      ctx.fillStyle = '#13242b'; ctx.fillRect(0, 520, VW, 200);
+
+      // Live Green ECG Heart Monitor
+      ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.roundRect(700, 170, 190, 120, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#05140e'; ctx.fillRect(712, 182, 166, 96);
+      ctx.save();
+      ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.5; ctx.shadowColor = '#10b981'; ctx.shadowBlur = 8;
+      ctx.beginPath();
+      for (let x = 0; x < 166; x += 3) {
+        const phase = ((x + t * 90) % 70) / 70;
+        let dy = 0;
+        if (phase > 0.42 && phase < 0.48) dy = -26;
+        else if (phase >= 0.48 && phase < 0.54) dy = 14;
+        else if (phase >= 0.54 && phase < 0.6) dy = -8;
+        if (x === 0) ctx.moveTo(712 + x, 234 + dy); else ctx.lineTo(712 + x, 234 + dy);
+      }
+      ctx.stroke(); ctx.restore();
+      ctx.fillStyle = state.hospital.ecgPulse > 0.3 ? '#34d399' : '#065f46';
+      ctx.font = 'bold 12px monospace'; ctx.fillText('HR 82 BPM', 722, 200);
+
+      // Hospital Bed & Bandaged Abhik
+      ctx.fillStyle = '#334155'; ctx.fillRect(420, 420, 320, 140);
+      ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.roundRect(430, 410, 300, 62, 10); ctx.fill();
+      ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(475, 385, 95, 55, 12); ctx.fill();
+      ctx.fillStyle = '#d89d76'; ctx.beginPath(); ctx.arc(500, 355, 22, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0d101b'; ctx.beginPath(); ctx.arc(498, 349, 22, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(482, 336, 34, 8);
+      ctx.fillStyle = '#0284c7'; ctx.beginPath(); ctx.roundRect(535, 412, 190, 56, 8); ctx.fill();
+
+      // Mashi (Purple Saree) & Guddi (Pink Kurta) Visiting
+      const vx = state.hospital.visitorsX;
+      [
+        { dx: 0, col: '#9333ea', label: 'Mashi' },
+        { dx: 74, col: '#db2777', label: 'Guddi' }
+      ].forEach(p => {
+        ctx.save(); ctx.translate(vx + p.dx, 475);
+        ctx.fillStyle = p.col; ctx.beginPath(); ctx.roundRect(-20, -45, 40, 98, 12); ctx.fill();
+        ctx.fillStyle = '#f3c6a5'; ctx.beginPath(); ctx.arc(0, -68, 18, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#1e1b2e'; ctx.beginPath(); ctx.arc(2, -72, 19, Math.PI * 0.85, Math.PI * 2.15); ctx.fill();
+        ctx.restore();
+      });
+    }
+
+    /* =========================================================================
+       10. MAIN 60FPS ANIMATION LOOP
+       ========================================================================= */
+    let lastTime = performance.now();
+
+    function updateAndRender(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      const t = now / 1000;
+
+      if (state.scene === 'highway') {
+        // Periodic transformer electric arc sparks
+        const mc = getModeCfg();
+        if (state.started && AudioEngine.settings.fx && t > state.nextSparkTime) {
+          state.sparkTimer = 0.25 + Math.random() * 0.2;
+          if (AudioEngine.settings.mode !== 'mild') AudioEngine.playElectricArc(false);
+          state.nextSparkTime = t + mc.sparkMin + Math.random() * mc.sparkSpread;
+        }
+        if (state.sparkTimer > 0) state.sparkTimer = Math.max(0, state.sparkTimer - dt);
+
+        // Periodic passing highway truck headlight sweep
+        if (state.started && t > state.nextTruckTime && state.truckX <= -280) {
+          state.truckX = -270;
+          AudioEngine.playTruckPass();
+          state.nextTruckTime = t + mc.truckMin + Math.random() * mc.truckSpread;
+        }
+        if (state.truckX > -280) {
+          state.truckX += 540 * dt;
+          if (state.truckX > VW + 400) state.truckX = -300;
+        }
+
+        // Smooth Abhik movement
+        const dx = state.abhik.targetX - state.abhik.x;
+        const dy = state.abhik.targetY - state.abhik.y;
+        if (Math.abs(dx) > 2) state.abhik.x += Math.sign(dx) * Math.min(Math.abs(dx), 180 * dt);
+        if (Math.abs(dy) > 2) state.abhik.y += Math.sign(dy) * Math.min(Math.abs(dy), 140 * dt);
+
+        for (let i = state.callouts.length - 1; i >= 0; i--) {
+          state.callouts[i].life -= dt;
+          if (state.callouts[i].life <= 0) state.callouts.splice(i, 1);
+        }
+      } else if (state.scene === 'hospital') {
+        const dxV = state.hospital.targetVisitorsX - state.hospital.visitorsX;
+        if (Math.abs(dxV) > 2) state.hospital.visitorsX += Math.sign(dxV) * Math.min(Math.abs(dxV), 140 * dt);
+        if (state.hospital.ecgPulse > 0) state.hospital.ecgPulse = Math.max(0, state.hospital.ecgPulse - dt * 2.5);
+      }
+
+      if (state.shakeTime > 0) state.shakeTime = Math.max(0, state.shakeTime - dt);
+      if (state.flashAlpha > 0) state.flashAlpha = Math.max(0, state.flashAlpha - dt * 1.4);
+
+      const obj = document.getElementById('objective');
+      obj.style.display = state.started && state.phase === 'explore' ? 'block' : 'none';
+      const has = id => state.inventory.includes(id);
+      const goal = state.ekDaliaRevealed ? '✅ Enter Ek Dalia Lane'
+        : has('working_torch') ? '🔦 Shine the torch on a signboard'
+        : has('dead_torch') && has('batteries') ? '🔧 Combine torch + batteries'
+        : has('dead_torch') ? '🔋 Find batteries'
+        : has('batteries') ? '🔦 Find a torch' : '🎯 Find a way to read the signs';
+      if (obj.textContent !== goal) obj.textContent = goal;
+      if (state.phase === 'explore' && state.started && !state.carSeen && carFlash() && !state.isTyping && !state.dialogueQueue.length) {
+        state.carSeen = true;
+        if (!state.ekDaliaRevealed) showDialogue('Abhik', "That car's headlights hit the signboards! I caught a few letters, but it passed too fast. I need my own light.");
+      }
+
+      // ================= RENDER =================
+      ctx.save();
+      ctx.scale(viewTransform.dpr, viewTransform.dpr);
+      ctx.fillStyle = '#04060d';
+      ctx.fillRect(0, 0, viewTransform.width, viewTransform.height);
+
+      let shakeX = 0, shakeY = 0;
+      if (AudioEngine.settings.fx && state.shakeTime > 0) {
+        shakeX = (Math.random() - 0.5) * 24 * state.shakeTime;
+        shakeY = (Math.random() - 0.5) * 18 * state.shakeTime;
+      }
+
+      ctx.translate(viewTransform.offsetX + shakeX, viewTransform.offsetY + shakeY);
+      ctx.scale(viewTransform.scale, viewTransform.scale);
+      ctx.beginPath(); ctx.rect(0, 0, VW, VH); ctx.clip();
+
+      if (state.scene === 'highway') {
+        drawHighwayScene(t);
+        drawItemsAndCallouts(t);
+        drawAbhikAndTorch(t);
+        drawCar();
+      } else if (state.scene === 'chandan_bad') {
+        drawChandanBadCutscene(t);
+      } else {
+        drawHospitalCutscene(t);
+      }
+
+      if (state.flashAlpha > 0) {
+        ctx.fillStyle = state.flashColor === '#38bdf8'
+          ? `rgba(125, 211, 252, ${state.flashAlpha * 0.72})`
+          : `rgba(239, 68, 68, ${state.flashAlpha * 0.65})`;
+        ctx.fillRect(0, 0, VW, VH);
+      }
+
+      ctx.restore();
+      requestAnimationFrame(updateAndRender);
+    }
+
+    /* =========================================================================
+       11. BUTTONS, SETTINGS & MULTI-CHAPTER NAVIGATION
+       ========================================================================= */
+    document.getElementById('btn-begin').addEventListener('click', () => {
+      AudioEngine.init();
+      state.started = true;
+      state.blackoutActive = true;
+      dom.introCard.classList.add('hidden');
+      state.sparkTimer = 0.65;
+      if (AudioEngine.settings.fx) { state.shakeTime = 0.45; state.flashAlpha = 0.85; }
+      AudioEngine.playPowerDownBoom();
+      setTension(getModeCfg().blackoutTension);
+
+      queueDialogue([
+        { speaker: 'Narrator', text: "BOOM-BZZT!! The roadside 11kV transformer sparks violently and trips—plunging the entire highway fork into a sudden blackout!" },
+        { speaker: 'Abhik', text: "Great... just when I escaped Udaychal Lane's dogs! Mashi's house is in Ek Dalia Lane, but both lanes look identical in this weak moonlight." },
+        { speaker: 'Abhik', text: "My phone is at 3% so its flashlight is locked. Let me inspect the tea stall, the signboards, or try calling 1912!" }
+      ], true);
+    });
+
+    dom.enterBanner.addEventListener('click', enterEkDaliaLane);
+    document.getElementById('btn-settings').addEventListener('click', () => { AudioEngine.init(); syncAudioUI(); dom.modalSettings.classList.add('open'); });
+    document.getElementById('btn-close-settings').addEventListener('click', () => dom.modalSettings.classList.remove('open'));
+    dom.modalSettings.addEventListener('click', (e) => { if (e.target === dom.modalSettings) dom.modalSettings.classList.remove('open'); });
+    dom.modalPhone.addEventListener('click', (e) => { if (e.target === dom.modalPhone) dom.modalPhone.classList.remove('open'); });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        dom.modalSettings.classList.remove('open');
+        dom.modalPhone.classList.remove('open');
+      }
+    });
+    document.getElementById('btn-test-spark').addEventListener('click', () => { AudioEngine.init(); if (!AudioEngine.settings.muted) { state.sparkTimer = 0.4; AudioEngine.playElectricArc(true); } });
+    document.getElementById('btn-test-horn').addEventListener('click', () => { AudioEngine.init(); if (!AudioEngine.settings.muted) AudioEngine.playTruckHorn(); });
+    document.getElementById('btn-test-torch').addEventListener('click', () => { AudioEngine.init(); if (!AudioEngine.settings.muted) AudioEngine.playTorchClick(); });
+
+    document.getElementById('tog-mute').addEventListener('click', () => {
+      AudioEngine.init();
+      const nextMuted = !HMTE_CORE.getAudioSettings().muted;
+      if (nextMuted) try { window.speechSynthesis?.cancel(); } catch (e) {}
+      HMTE_CORE.setAudioSettings({ muted: nextMuted });
+      syncAudioUI();
+    });
+
+    document.getElementById('btn-restart').addEventListener('click', resetChapter);
+    document.getElementById('btn-retry-bad').addEventListener('click', resetChapter);
+    document.getElementById('btn-replay-good').addEventListener('click', resetChapter);
+    document.getElementById('btn-home-bad').addEventListener('click', () => { window.location.href = HMTE_CORE.withModeUrl('index.html'); });
+    document.getElementById('btn-home-good').addEventListener('click', () => { window.location.href = HMTE_CORE.withModeUrl('index.html'); });
+    document.getElementById('btn-next-ch3').addEventListener('click', () => { window.location.href = HMTE_CORE.withModeUrl('chapterthree.html'); });
+
+    /* ---------- Audio & Game Mode sync across all chapters ---------- */
+    function syncAudioUI() {
+      const a = HMTE_CORE.getAudioSettings();
+      Object.assign(AudioEngine.settings, a);
+      const mapRange = (id, valId, v) => {
+        const el = document.getElementById(id), vEl = document.getElementById(valId);
+        const pct = Math.round(v * 100);
+        if (el) el.value = pct;
+        if (vEl) vEl.textContent = pct + '%';
+      };
+      mapRange('rng-master', 'val-master', a.master);
+      mapRange('rng-ambience', 'val-ambience', a.ambience);
+      mapRange('rng-sfx', 'val-sfx', a.sfx);
+      mapRange('rng-heartbeat', 'val-heartbeat', a.heartbeat);
+      const togMute = document.getElementById('tog-mute');
+      if (togMute) togMute.classList.toggle('danger-on', a.muted);
+      document.getElementById('tog-voice').classList.toggle('on', a.voice);
+      document.getElementById('tog-hints').classList.toggle('on', a.hints);
+      document.getElementById('tog-fx').classList.toggle('on', a.fx);
+      document.getElementById('btn-settings').classList.toggle('muted-dot', a.muted);
+      AudioEngine.applyModeAndVolumes();
+    }
+
+    function applyMode(mode, previewAudio = false) {
+      const clean = HMTE_CORE.setMode(mode);
+      AudioEngine.settings.mode = clean;
+      document.querySelectorAll('#horror-mode-pills .mode-pill').forEach(b => b.classList.toggle('active', b.dataset.mode === clean));
+      if (dom.introKicker) {
+        dom.introKicker.textContent = `Help me to escape! • Chapter 2 • ${getModeCfg().label}`;
+      }
+      if (dom.homeLink) {
+        dom.homeLink.href = HMTE_CORE.withModeUrl('index.html');
+      }
+      AudioEngine.applyModeAndVolumes();
+      if (previewAudio && !AudioEngine.settings.muted) AudioEngine.playModePreviewCue();
+      if (!state.started) {
+        setTension(getModeCfg().startTension);
+      }
+    }
+
+    document.querySelectorAll('#horror-mode-pills .mode-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        AudioEngine.init();
+        applyMode(btn.dataset.mode, true);
+      });
+    });
+
+    // Re-sync when coming back with the Back button, or when another tab changes settings/mode/hints
+    window.addEventListener('pageshow', () => {
+      syncAudioUI();
+      applyMode(HMTE_CORE.getMode(), false);
+      refreshHintBadge();
+    });
+    window.addEventListener('storage', (e) => {
+      if (e.key === HMTE_CORE.SAVE_KEY) {
+        syncAudioUI();
+        applyMode(HMTE_CORE.getMode(), false);
+      }
+      if (e.key === HMTE_CORE.HINTS_KEY) refreshHintBadge();
+    });
+
+    function bindSlider(id, valId, key) {
+      const el = document.getElementById(id), vEl = document.getElementById(valId);
+      el.addEventListener('input', () => {
+        const val = el.value / 100;
+        const patch = { [key]: val };
+        if (key === 'master' && val > 0 && AudioEngine.settings.muted) patch.muted = false;
+        const saved = HMTE_CORE.setAudioSettings(patch);
+        Object.assign(AudioEngine.settings, saved);
+        vEl.textContent = el.value + '%';
+        syncAudioUI();
+      });
+    }
+    bindSlider('rng-master', 'val-master', 'master');
+    bindSlider('rng-ambience', 'val-ambience', 'ambience');
+    bindSlider('rng-sfx', 'val-sfx', 'sfx');
+    bindSlider('rng-heartbeat', 'val-heartbeat', 'heartbeat');
+
+    document.getElementById('tog-voice').addEventListener('click', () => {
+      const next = !HMTE_CORE.getAudioSettings().voice;
+      if (!next) try { window.speechSynthesis?.cancel(); } catch (e) {}
+      HMTE_CORE.setAudioSettings({ voice: next });
+      syncAudioUI();
+    });
+    document.getElementById('tog-hints').addEventListener('click', () => {
+      HMTE_CORE.setAudioSettings({ hints: !HMTE_CORE.getAudioSettings().hints });
+      syncAudioUI();
+    });
+    document.getElementById('tog-fx').addEventListener('click', () => {
+      HMTE_CORE.setAudioSettings({ fx: !HMTE_CORE.getAudioSettings().fx });
+      syncAudioUI();
+    });
+
+    // Boot
+    syncAudioUI();
+    applyMode(HMTE_CORE.getMode(), false);
+    setTension(getModeCfg().startTension);
+    updateEndingsChips();
+    renderInventory();
+    refreshHintBadge();
+    setInterval(refreshHintBadge, 1000);
+    requestAnimationFrame(updateAndRender);
+  </script>
+</body>
+</html>

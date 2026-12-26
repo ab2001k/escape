@@ -1,0 +1,3858 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Help me to escape! — Chapter 3: Midnight Bus Stand</title>
+    <style>
+        /* =========================================================================
+       1. DESIGN TOKENS & BASE RESET
+       ========================================================================= */
+        :root {
+            --bg-void: #05070e;
+            --glass-bg: rgba(10, 13, 24, 0.88);
+            --border-dim: rgba(255, 200, 120, 0.18);
+            --amber: #f59e0b;
+            --amber-bright: #fbbf24;
+            --cyan: #38bdf8;
+            --danger: #ef4444;
+            --safe: #10b981;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--bg-void);
+            color: var(--text-main);
+            font-family: var(--font-ui);
+        }
+
+        /* =========================================================================
+       2. APP SHELL (100vw x 100dvh, Zero Clipping)
+       ========================================================================= */
+        #app {
+            display: flex;
+            flex-direction: column;
+            width: 100vw;
+            height: 100dvh;
+            background: var(--bg-void);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* =========================================================================
+       3. SLIM TOP HUD BAR
+       ========================================================================= */
+        #top-hud {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 5px;
+            padding: 6px 8px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-dim);
+            z-index: 25;
+            flex-shrink: 0;
+        }
+
+        .hud-left {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            height: 32px;
+            padding: 0 8px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: var(--text-main);
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-decoration: none;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.16s ease;
+        }
+
+        .home-btn:hover {
+            background: rgba(245, 158, 11, 0.2);
+            border-color: var(--amber-bright);
+            color: var(--amber-bright);
+        }
+
+        .home-btn span {
+            display: none;
+        }
+
+        @media (min-width: 440px) {
+            .home-btn span {
+                display: inline;
+            }
+        }
+
+        .home-btn svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .chapter-stack {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .chapter-badge {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(245, 158, 11, 0.12));
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: #bae6fd;
+            font-size: 0.62rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            padding: 2px 6px;
+            border-radius: 999px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-transform: uppercase;
+        }
+
+        .next-ch-sub {
+            display: none;
+            font-size: 0.58rem;
+            color: var(--text-muted);
+            padding-left: 4px;
+            margin-top: 1px;
+            white-space: nowrap;
+        }
+
+        @media (min-width: 720px) {
+            .next-ch-sub {
+                display: block;
+            }
+        }
+
+        .meter-pill {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 4px 6px;
+            border-radius: 999px;
+            flex-shrink: 0;
+        }
+
+        .meter-label {
+            display: none;
+            font-size: 0.6rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        @media (min-width: 540px) {
+            .meter-label {
+                display: inline;
+            }
+        }
+
+        .meter-track {
+            width: 36px;
+            height: 7px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        @media (min-width: 620px) {
+            .meter-track {
+                width: 70px;
+            }
+        }
+
+        .meter-fill {
+            height: 100%;
+            width: 55%;
+            background: var(--amber);
+            border-radius: 999px;
+            transition: width 0.25s ease, background-color 0.25s ease;
+        }
+
+        .meter-status {
+            font-size: 0.6rem;
+            font-weight: 800;
+            min-width: 40px;
+            color: var(--amber-bright);
+            text-transform: uppercase;
+        }
+
+        .timer-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 4px 7px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            font-size: 0.66rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            color: #fde68a;
+            flex-shrink: 0;
+        }
+
+        .timer-pill.urgent {
+            border-color: rgba(239, 68, 68, 0.7);
+            background: rgba(127, 29, 29, 0.45);
+            color: #fca5a5;
+            animation: timerPulse 0.9s infinite;
+        }
+
+        @keyframes timerPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.06);
+            }
+        }
+
+        .hud-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .hint-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            height: 32px;
+            padding: 0 7px;
+            border-radius: 9px;
+            background: rgba(245, 158, 11, 0.16);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            color: #fde68a;
+            font-size: 0.66rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            white-space: nowrap;
+        }
+
+        .hint-btn:hover {
+            background: rgba(245, 158, 11, 0.3);
+            border-color: var(--amber-bright);
+        }
+
+        .hint-btn.empty {
+            background: rgba(239, 68, 68, 0.16);
+            border-color: rgba(239, 68, 68, 0.45);
+            color: #fca5a5;
+        }
+
+        .icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.16s ease;
+            flex-shrink: 0;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: rgba(251, 191, 36, 0.45);
+        }
+
+        .icon-btn:active {
+            transform: scale(0.92);
+        }
+
+        .icon-btn.muted-dot {
+            position: relative;
+            border-color: rgba(239, 68, 68, 0.45);
+        }
+
+        .icon-btn.muted-dot::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--danger);
+            box-shadow: 0 0 6px var(--danger);
+        }
+
+        .icon-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* =========================================================================
+       4. FULL-VIEWPORT CANVAS STAGE
+       ========================================================================= */
+        #stage-wrap {
+            position: relative;
+            flex: 1 1 auto;
+            width: 100%;
+            min-height: 0;
+            background: #05070e;
+            overflow: hidden;
+        }
+
+        #game-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+            cursor: pointer;
+            transition: filter 0.25s ease;
+        }
+
+        /* Compact Checklist Pill (Top-Right of Stage) */
+        #checklist-pill {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            background: rgba(8, 12, 24, 0.84);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 8px 10px;
+            z-index: 15;
+            pointer-events: none;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            transition: opacity 0.3s ease;
+        }
+
+        #checklist-pill.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .chk-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .chk-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(148, 163, 184, 0.35);
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            flex-shrink: 0;
+        }
+
+        .chk-row.done {
+            color: #6ee7b7;
+        }
+
+        .chk-row.done .chk-dot {
+            background: #10b981;
+            border-color: #6ee7b7;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+        }
+
+        /* Compact Translucent Intro Card */
+        #intro-card {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            max-width: 350px;
+            background: rgba(8, 11, 22, 0.90);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 14px;
+            padding: 13px 15px;
+            z-index: 20;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.68);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        #intro-card.hidden {
+            opacity: 0;
+            transform: translateY(-10px);
+            pointer-events: none;
+        }
+
+        .intro-kicker {
+            font-size: 0.63rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--cyan);
+            margin-bottom: 3px;
+        }
+
+        .intro-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .intro-desc {
+            font-size: 0.77rem;
+            line-height: 1.44;
+            color: #cbd5e1;
+            margin-bottom: 10px;
+        }
+
+        /* Transition Overlay */
+        #transition-overlay {
+            position: absolute;
+            inset: 0;
+            background: #03040a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 40;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.65s ease;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #transition-overlay.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .trans-kicker {
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.2em;
+            color: #f59e0b;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .trans-title {
+            font-size: 1.45rem;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            color: #f8fafc;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            color: #090c16;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+            transition: transform 0.14s ease, filter 0.14s ease;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.08);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.07);
+            color: #f1f5f9;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--amber-bright);
+        }
+
+        .modal-btn-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .modal-btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        /* =========================================================================
+       5. SLIM BOTTOM HUD DOCK (Dialogue + Inventory)
+       ========================================================================= */
+        #bottom-dock {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 7px 10px 9px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border-dim);
+            z-index: 25;
+            flex-shrink: 0;
+        }
+
+        #dialogue-strip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(15, 19, 34, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 11px;
+            padding: 7px 10px;
+            min-height: 52px;
+            cursor: pointer;
+        }
+
+        #speaker-badge {
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: rgba(245, 158, 11, 0.18);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            color: var(--amber-bright);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        #speaker-badge.speaker-abhik {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: rgba(96, 165, 250, 0.45);
+            color: #93c5fd;
+        }
+
+        #speaker-badge.speaker-clerk,
+        #speaker-badge.speaker-conductor {
+            background: rgba(239, 68, 68, 0.18);
+            border-color: rgba(248, 113, 113, 0.45);
+            color: #fca5a5;
+        }
+
+        #speaker-badge.speaker-chai {
+            background: rgba(234, 179, 8, 0.2);
+            border-color: rgba(250, 204, 21, 0.45);
+            color: #fde047;
+        }
+
+        #speaker-badge.speaker-hint {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: rgba(52, 211, 153, 0.45);
+            color: #6ee7b7;
+        }
+
+        #dialogue-text {
+            font-size: 0.8rem;
+            line-height: 1.35;
+            color: #e2e8f0;
+            flex: 1;
+            min-width: 0;
+        }
+
+        #btn-next {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 6px 11px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.18s ease;
+        }
+
+        #btn-next.waiting {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            border-color: #fef3c7;
+            color: #090c16;
+            box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
+            animation: nextPulse 1.3s infinite ease-in-out;
+        }
+
+        @keyframes nextPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.06);
+            }
+        }
+
+        #inventory-dock {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            min-height: 44px;
+        }
+
+        .inv-meta {
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            padding-right: 4px;
+        }
+
+        .inv-title {
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+        }
+
+        .inv-hint {
+            font-size: 0.6rem;
+            color: #64748b;
+        }
+
+        #inventory-cards {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex: 1;
+        }
+
+        .inv-card {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1.5px solid rgba(255, 255, 255, 0.14);
+            border-radius: 10px;
+            padding: 5px 9px;
+            min-height: 40px;
+            cursor: grab;
+            touch-action: none;
+            transition: all 0.16s ease;
+            white-space: nowrap;
+        }
+
+        .inv-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(251, 191, 36, 0.55);
+        }
+
+        .inv-card.selected {
+            background: rgba(245, 158, 11, 0.22);
+            border-color: var(--amber-bright);
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+        }
+
+        .inv-card svg {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .inv-card-name {
+            font-size: 0.73rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        /* =========================================================================
+       6. MODALS (Settings, Bad Ending, Good Ending) & TOAST
+       ========================================================================= */
+        .modal-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(4, 6, 14, 0.86);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 60;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 440px;
+            max-height: 90dvh;
+            overflow-y: auto;
+            background: linear-gradient(160deg, #13182d 0%, #0b0e1c 100%);
+            border: 1px solid rgba(251, 191, 36, 0.32);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82);
+        }
+
+        .modal-box.danger {
+            border-color: rgba(239, 68, 68, 0.55);
+            background: linear-gradient(160deg, #271016 0%, #0e0a12 100%);
+            text-align: center;
+        }
+
+        .modal-box.victory {
+            border-color: rgba(16, 185, 129, 0.55);
+            background: linear-gradient(160deg, #0d2420 0%, #0b101f 100%);
+            text-align: center;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .modal-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .modal-tag {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .danger .modal-tag {
+            background: rgba(239, 68, 68, 0.22);
+            color: #fca5a5;
+        }
+
+        .victory .modal-tag {
+            background: rgba(16, 185, 129, 0.22);
+            color: #6ee7b7;
+        }
+
+        .modal-body-text {
+            font-size: 0.84rem;
+            line-height: 1.5;
+            color: #cbd5e1;
+            margin-bottom: 14px;
+        }
+
+        .logic-note {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 3px solid var(--amber);
+            border-radius: 6px;
+            padding: 8px 10px;
+            font-size: 0.76rem;
+            color: #e2e8f0;
+            text-align: left;
+            margin-bottom: 14px;
+            line-height: 1.42;
+        }
+
+        .danger .logic-note {
+            border-left-color: var(--danger);
+        }
+
+        .victory .logic-note {
+            border-left-color: var(--safe);
+        }
+
+        .endings-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .ending-chip {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 9px;
+            padding: 6px 8px;
+            font-size: 0.66rem;
+            color: var(--text-muted);
+        }
+
+        .ending-chip.unlocked {
+            border-color: rgba(16, 185, 129, 0.5);
+            color: #6ee7b7;
+            background: rgba(16, 185, 129, 0.12);
+        }
+
+        .ending-chip.unlocked-bad {
+            border-color: rgba(239, 68, 68, 0.5);
+            color: #fca5a5;
+            background: rgba(239, 68, 68, 0.12);
+        }
+
+        .setting-group {
+            margin-bottom: 13px;
+        }
+
+        .setting-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+
+        .mode-pills {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        .mode-pill {
+            padding: 7px 6px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.05);
+            color: #cbd5e1;
+            font-size: 0.71rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.15s ease;
+        }
+
+        .mode-pill.active {
+            background: rgba(245, 158, 11, 0.22);
+            border-color: var(--amber-bright);
+            color: var(--amber-bright);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--amber);
+            cursor: pointer;
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 7px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            font-size: 0.79rem;
+            color: #e2e8f0;
+        }
+
+        .switch-btn {
+            width: 42px;
+            height: 22px;
+            border-radius: 999px;
+            border: none;
+            background: rgba(255, 255, 255, 0.16);
+            position: relative;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .switch-btn::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #ffffff;
+            transition: transform 0.2s ease;
+        }
+
+        .switch-btn.on {
+            background: var(--amber);
+        }
+
+        .switch-btn.on::after {
+            transform: translateX(20px);
+        }
+
+        .switch-btn.danger-on {
+            background: var(--danger);
+        }
+
+        .switch-btn.danger-on::after {
+            transform: translateX(20px);
+        }
+
+        .danger .btn-primary {
+            background: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
+            color: #ffffff;
+        }
+
+        .victory .btn-primary {
+            background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+            color: #022c22;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(15, 20, 36, 0.96);
+            border: 1px solid var(--amber);
+            color: #fef3c7;
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            z-index: 95;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+            text-align: center;
+            max-width: 90vw;
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <!-- ==================== SLIM TOP HUD BAR ==================== -->
+        <header id="top-hud">
+            <div class="hud-left">
+                <a class="home-btn" id="link-home" href="index.html" title="Go to Home Page">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                        <polyline points="9 22 9 12 15 12 15 22" />
+                    </svg>
+                    <span>Home</span>
+                </a>
+
+                <div class="chapter-stack">
+                    <span class="chapter-badge">Ch. 3: Silchar → Kalain</span>
+                    <span class="next-ch-sub">Midnight Bus Stand · Fare ₹50</span>
+                </div>
+
+                <div class="meter-pill" title="Abhik's Sleepiness / Drowsiness Meter">
+                    <span class="meter-label">Sleepy</span>
+                    <div class="meter-track">
+                        <div class="meter-fill" id="sleep-fill"></div>
+                    </div>
+                    <span class="meter-status" id="sleep-status">Drowsy</span>
+                </div>
+
+                <div class="timer-pill" id="timer-pill" title="Last Kalain Bus Departure Timer">
+                    <span>🚌</span><span id="timer-text">01:30</span>
+                </div>
+            </div>
+
+            <div class="hud-actions">
+                <button class="hint-btn" id="btn-hint-quota" type="button"
+                    title="Use Contextual Hint (3 per hour across all chapters)">
+                    <span>💡</span><span id="hint-count-text">3/3</span>
+                </button>
+
+                <button class="icon-btn" id="btn-settings" type="button" title="Audio &amp; Horror Settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
+                </button>
+
+                <button class="icon-btn" id="btn-restart" type="button" title="Restart Chapter 3">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="1 4 1 10 7 10" />
+                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- ==================== FULL-VIEWPORT CANVAS STAGE ==================== -->
+        <main id="stage-wrap">
+            <canvas id="game-canvas"></canvas>
+
+            <!-- Live Boarding Checklist -->
+            <div id="checklist-pill" class="hidden" aria-label="Boarding Checklist">
+                <div class="chk-row" id="chk-awake"><span class="chk-dot"></span><span>Wake Up Clear-Headed</span></div>
+                <div class="chk-row" id="chk-bag"><span class="chk-dot"></span><span>Grab Travel Backpack</span></div>
+                <div class="chk-row" id="chk-ticket"><span class="chk-dot"></span><span>Buy ₹50 Kalain Ticket</span>
+                </div>
+                <div class="chk-row" id="chk-bus"><span class="chk-dot"></span><span>Board Correct Bus</span></div>
+            </div>
+
+            <!-- Compact Translucent Intro Card -->
+            <div id="intro-card">
+                <div class="intro-kicker" id="intro-kicker">Help me to escape! • Chapter 3</div>
+                <h1 class="intro-title">Midnight Bus Stand (Silchar → Kalain)</h1>
+                <p class="intro-desc">
+                    After checking in with Mashi at the clinic beside the terminus, an exhausted Abhik needs the last
+                    <strong>₹50</strong> bus back to Kalain. Three buses are idling and his backpack is on the bench.
+                    Wake up, pay the exact note, grab your bag, and board Bay 2 before departure!
+                </p>
+                <button class="btn-primary" id="btn-begin" type="button">Tap to Begin</button>
+            </div>
+
+            <!-- Dramatic Cutscene Transition Overlay -->
+            <div id="transition-overlay">
+                <div class="trans-kicker" id="trans-kicker">Midnight Terminus</div>
+                <div class="trans-title" id="trans-title">Bus Pulling Out...</div>
+            </div>
+        </main>
+
+        <!-- ==================== SLIM BOTTOM HUD DOCK ==================== -->
+        <section id="bottom-dock">
+            <div id="dialogue-strip" title="Tap to finish text or advance story">
+                <span id="speaker-badge">Narrator</span>
+                <div id="dialogue-text">Diesel fumes hang beneath the buzzing fluorescent lights of the Silchar Midnight
+                    Bus Stand...</div>
+                <button id="btn-next" type="button">Explore</button>
+            </div>
+
+            <div id="inventory-dock">
+                <div class="inv-meta">
+                    <span class="inv-title">Pocket &amp; Gear</span>
+                    <span class="inv-hint">Tap or drag onto targets</span>
+                </div>
+                <div id="inventory-cards"></div>
+            </div>
+        </section>
+
+        <!-- ==================== AUDIO & HORROR SETTINGS MODAL ==================== -->
+        <div class="modal-backdrop" id="modal-settings">
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h2 class="modal-title">Audio &amp; Horror Settings</h2>
+                    <button class="icon-btn" id="btn-close-settings" type="button" title="Close">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="setting-group">
+                    <div class="setting-label"><span>Horror Intensity Mode</span></div>
+                    <div class="mode-pills" id="horror-mode-pills">
+                        <button class="mode-pill" type="button" data-mode="mild">Mild Tension</button>
+                        <button class="mode-pill active" type="button" data-mode="horror">Horror</button>
+                        <button class="mode-pill" type="button" data-mode="extreme">Extreme</button>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <button class="btn-secondary" id="btn-test-horn" type="button">🔊 Test Bus Horn &amp; Station
+                        Audio</button>
+                </div>
+
+                <div class="toggle-row" style="border-top:none; padding-top:0; margin-bottom:6px;">
+                    <span>Mute All Audio (Synced)</span>
+                    <button class="switch-btn" id="tog-mute" type="button" aria-label="Mute All Audio"></button>
+                </div>
+
+                <div class="setting-group">
+                    <div class="setting-label"><span>Master Volume</span><span id="val-master">85%</span></div>
+                    <input type="range" id="rng-master" min="0" max="100" value="85" />
+                </div>
+
+                <div class="setting-group">
+                    <div class="setting-label"><span>Station Drone &amp; Engine Idle</span><span
+                            id="val-ambience">75%</span></div>
+                    <input type="range" id="rng-ambience" min="0" max="100" value="75" />
+                </div>
+
+                <div class="setting-group">
+                    <div class="setting-label"><span>SFX (Horns, Brakes, Chai, Coins)</span><span
+                            id="val-sfx">90%</span></div>
+                    <input type="range" id="rng-sfx" min="0" max="100" value="90" />
+                </div>
+
+                <div class="setting-group">
+                    <div class="setting-label"><span>Fatigue Heartbeat</span><span id="val-heartbeat">80%</span></div>
+                    <input type="range" id="rng-heartbeat" min="0" max="100" value="80" />
+                </div>
+
+                <div class="toggle-row">
+                    <span>Narrator Voice (Web Speech)</span>
+                    <button class="switch-btn" id="tog-voice" type="button"></button>
+                </div>
+                <div class="toggle-row">
+                    <span>Show Visual Hotspot Rings</span>
+                    <button class="switch-btn on" id="tog-hints" type="button"></button>
+                </div>
+                <div class="toggle-row">
+                    <span>Drowsy Blur, Flicker &amp; Shake FX</span>
+                    <button class="switch-btn on" id="tog-fx" type="button"></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== BAD ENDING MODAL ==================== -->
+        <div class="modal-backdrop" id="modal-bad">
+            <div class="modal-box danger">
+                <span class="modal-tag" id="bad-tag">Bad Ending</span>
+                <h2 class="modal-title" id="bad-title" style="margin-bottom:8px;">Mistake at the Stand</h2>
+                <p class="modal-body-text" id="bad-desc"></p>
+                <div class="logic-note" id="bad-logic"></div>
+                <div class="endings-grid" id="endings-grid-bad"></div>
+                <div class="modal-btn-stack">
+                    <button class="btn-primary" id="btn-retry-bad" type="button">Retry Chapter 3</button>
+                    <button class="btn-secondary" id="btn-home-bad" type="button">Go to Home</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== GOOD ENDING MODAL ==================== -->
+        <div class="modal-backdrop" id="modal-good">
+            <div class="modal-box victory">
+                <span class="modal-tag">Chapter 3 Survived • Good Ending</span>
+                <h2 class="modal-title" style="margin-bottom:8px;">Safe Ride Home to Kalain!</h2>
+                <p class="modal-body-text">
+                    Clear-headed after waking up, Abhik grabbed his backpack, paid the exact ₹50 fare at the counter,
+                    verified the <strong>Silchar → Kalain</strong> board on Bay 2, and settled into a window seat as the
+                    bus pulled smoothly out of the stand!
+                </p>
+                <div class="logic-note">
+                    <strong>Journey Continues:</strong> Tap below to advance to Chapter 4 if installed—otherwise you'll
+                    return safely to the Home page until more chapters are added.
+                </div>
+                <div class="endings-grid" id="endings-grid-good"></div>
+                <div class="modal-btn-stack">
+                    <button class="btn-primary" id="btn-next-ch4" type="button">Continue to Next Chapter →</button>
+                    <div class="modal-btn-row">
+                        <button class="btn-secondary" id="btn-replay-good" type="button">Replay Chapter 3</button>
+                        <button class="btn-secondary" id="btn-home-good" type="button">Go to Home</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        /* =========================================================================
+           1. SHARED HMTE_CORE (Synced identically with index, ch1, ch2)
+           ========================================================================= */
+        const HMTE_CORE = {
+            SAVE_KEY: 'hmte_save_v1',
+            HINTS_KEY: 'hmte_hints_v1',
+            MAX_HINTS: 3,
+            HINT_WINDOW_MS: 3600000,
+            VALID_MODES: ['mild', 'horror', 'extreme'],
+            MODE_LABELS: {
+                mild: 'Mild Tension',
+                horror: 'Horror',
+                extreme: 'Extreme'
+            },
+            DEFAULT_AUDIO: {
+                muted: false,
+                master: 0.85,
+                ambience: 0.75,
+                sfx: 0.90,
+                heartbeat: 0.80,
+                voice: false,
+                hints: true,
+                fx: true
+            },
+            CURRENT_CHAPTER: 'chapterthree.html',
+            NEXT_CHAPTER_FILE: 'chapterfour.html',
+
+            _clamp01(val, fallback) {
+                const n = Number(val);
+                return Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : fallback;
+            },
+
+            getSave() {
+                const base = {
+                    currentChapter: this.CURRENT_CHAPTER,
+                    lastChapter: this.CURRENT_CHAPTER,
+                    completedChapters: [],
+                    audioMuted: false,
+                    mode: 'horror',
+                    audio: Object.assign({}, this.DEFAULT_AUDIO),
+                    endings: { ch1: {}, ch2: {}, ch3: {} }
+                };
+                try {
+                    const raw = localStorage.getItem(this.SAVE_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (parsed && typeof parsed === 'object') {
+                            const merged = Object.assign(base, parsed);
+                            merged.completedChapters = Array.isArray(parsed.completedChapters) ? parsed.completedChapters : [];
+                            merged.audio = Object.assign({}, this.DEFAULT_AUDIO, parsed.audio || {});
+                            if (typeof parsed.audioMuted === 'boolean' && !(parsed.audio && typeof parsed.audio.muted === 'boolean')) {
+                                merged.audio.muted = parsed.audioMuted;
+                            }
+                            merged.audioMuted = Boolean(merged.audio.muted);
+                            merged.endings = Object.assign({ ch1: {}, ch2: {}, ch3: {} }, parsed.endings || {});
+                            return merged;
+                        }
+                    }
+                } catch (e) { }
+                return base;
+            },
+
+            setSave(patch) {
+                const current = this.getSave();
+                const next = Object.assign({}, current, patch);
+                if (patch && patch.audio) {
+                    next.audio = Object.assign({}, current.audio, patch.audio);
+                }
+                if (patch && typeof patch.audioMuted === 'boolean' && !(patch.audio && typeof patch.audio.muted === 'boolean')) {
+                    next.audio = Object.assign({}, next.audio, { muted: patch.audioMuted });
+                }
+                if (next.audio) next.audioMuted = Boolean(next.audio.muted);
+                if (patch && patch.endings) {
+                    next.endings = {
+                        ch1: Object.assign({}, current.endings.ch1, patch.endings.ch1 || {}),
+                        ch2: Object.assign({}, current.endings.ch2, patch.endings.ch2 || {}),
+                        ch3: Object.assign({}, current.endings.ch3, patch.endings.ch3 || {})
+                    };
+                }
+                try { localStorage.setItem(this.SAVE_KEY, JSON.stringify(next)); } catch (e) { }
+                return next;
+            },
+
+            getAudioSettings() {
+                const s = this.getSave();
+                const a = s.audio || {};
+                return {
+                    muted: Boolean(s.audioMuted || a.muted),
+                    master: this._clamp01(a.master, this.DEFAULT_AUDIO.master),
+                    ambience: this._clamp01(a.ambience, this.DEFAULT_AUDIO.ambience),
+                    sfx: this._clamp01(a.sfx, this.DEFAULT_AUDIO.sfx),
+                    heartbeat: this._clamp01(a.heartbeat, this.DEFAULT_AUDIO.heartbeat),
+                    voice: typeof a.voice === 'boolean' ? a.voice : this.DEFAULT_AUDIO.voice,
+                    hints: typeof a.hints === 'boolean' ? a.hints : this.DEFAULT_AUDIO.hints,
+                    fx: typeof a.fx === 'boolean' ? a.fx : this.DEFAULT_AUDIO.fx
+                };
+            },
+
+            setAudioSettings(patch) {
+                const current = this.getAudioSettings();
+                const next = Object.assign({}, current, patch);
+                next.muted = Boolean(next.muted);
+                next.master = this._clamp01(next.master, current.master);
+                next.ambience = this._clamp01(next.ambience, current.ambience);
+                next.sfx = this._clamp01(next.sfx, current.sfx);
+                next.heartbeat = this._clamp01(next.heartbeat, current.heartbeat);
+                next.voice = Boolean(next.voice);
+                next.hints = Boolean(next.hints);
+                next.fx = Boolean(next.fx);
+                this.setSave({ audio: next, audioMuted: next.muted });
+                return next;
+            },
+
+            syncModeUrl(mode) {
+                try {
+                    const url = new URL(window.location.href);
+                    if (url.searchParams.has('mode')) {
+                        url.searchParams.set('mode', mode);
+                        history.replaceState(null, '', url);
+                    }
+                } catch (e) { }
+            },
+
+            getMode() {
+                const fromUrl = new URLSearchParams(window.location.search).get('mode');
+                if (this.VALID_MODES.includes(fromUrl)) {
+                    this.setSave({ mode: fromUrl });
+                    return fromUrl;
+                }
+                const saved = this.getSave().mode;
+                return this.VALID_MODES.includes(saved) ? saved : 'horror';
+            },
+
+            setMode(mode) {
+                const clean = this.VALID_MODES.includes(mode) ? mode : 'horror';
+                this.setSave({ mode: clean });
+                this.syncModeUrl(clean);
+                return clean;
+            },
+
+            withModeUrl(file) {
+                const mode = this.getMode();
+                const sep = file.includes('?') ? '&' : '?';
+                return `${file}${sep}mode=${encodeURIComponent(mode)}`;
+            },
+
+            getChapterEndings(chKey) {
+                return Object.assign({}, this.getSave().endings[chKey] || {});
+            },
+
+            markEnding(chKey, endingKey) {
+                const patch = { endings: {} };
+                patch.endings[chKey] = { [endingKey]: true };
+                this.setSave(patch);
+            },
+
+            markCompleted(file) {
+                const save = this.getSave();
+                const done = Array.isArray(save.completedChapters) ? [...save.completedChapters] : [];
+                if (!done.includes(file)) done.push(file);
+                this.setSave({ completedChapters: done, currentChapter: file, lastChapter: file });
+            },
+
+            getHintTimestamps() {
+                const now = Date.now();
+                let list = [];
+                try {
+                    const raw = localStorage.getItem(this.HINTS_KEY);
+                    if (raw) list = JSON.parse(raw);
+                } catch (e) { }
+                if (!Array.isArray(list)) list = [];
+                const valid = list.filter(ts => typeof ts === 'number' && (now - ts) < this.HINT_WINDOW_MS);
+                if (valid.length !== list.length) {
+                    try { localStorage.setItem(this.HINTS_KEY, JSON.stringify(valid)); } catch (e) { }
+                }
+                return valid;
+            },
+
+            getHintStatus() {
+                const valid = this.getHintTimestamps();
+                const remaining = Math.max(0, this.MAX_HINTS - valid.length);
+                let nextRechargeMs = 0;
+                if (valid.length > 0) {
+                    nextRechargeMs = Math.max(0, this.HINT_WINDOW_MS - (Date.now() - Math.min(...valid)));
+                }
+                return { remaining, max: this.MAX_HINTS, nextRechargeMs };
+            },
+
+            useHint() {
+                const st = this.getHintStatus();
+                if (st.remaining <= 0) return { ok: false, ...st };
+                const valid = this.getHintTimestamps();
+                valid.push(Date.now());
+                try { localStorage.setItem(this.HINTS_KEY, JSON.stringify(valid)); } catch (e) { }
+                return { ok: true, ...this.getHintStatus() };
+            },
+
+            formatMMSS(ms) {
+                const totalSec = Math.ceil(ms / 1000);
+                const m = Math.floor(totalSec / 60);
+                const s = totalSec % 60;
+                return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            },
+
+            /* Auto-detects if chapterfour.html exists; otherwise returns safely to index.html */
+            async goToNextChapterOrHome(onFallbackNotice) {
+                const nextFile = this.NEXT_CHAPTER_FILE;
+                const proto = window.location.protocol;
+                const isSandbox = proto === 'blob:' || proto === 'data:' || window.location.href.startsWith('about:') || window.self !== window.top;
+
+                if (isSandbox) {
+                    if (onFallbackNotice) onFallbackNotice('No Chapter 4 found in preview — returning to Home...');
+                    setTimeout(() => { window.location.href = this.withModeUrl('index.html'); }, 1100);
+                    return;
+                }
+
+                if (proto === 'http:' || proto === 'https:') {
+                    try {
+                        const res = await fetch(nextFile, { method: 'HEAD', cache: 'no-store' });
+                        if (res.ok) {
+                            this.setSave({ currentChapter: nextFile, lastChapter: nextFile });
+                            window.location.href = this.withModeUrl(nextFile);
+                            return;
+                        }
+                    } catch (e) { }
+                    if (onFallbackNotice) onFallbackNotice('More chapters coming soon! Returning to Home...');
+                    setTimeout(() => { window.location.href = this.withModeUrl('index.html'); }, 1250);
+                    return;
+                }
+
+                try {
+                    const res = await fetch(nextFile);
+                    if (res && (res.ok || res.status === 0)) {
+                        this.setSave({ currentChapter: nextFile, lastChapter: nextFile });
+                        window.location.href = this.withModeUrl(nextFile);
+                        return;
+                    }
+                } catch (e) { }
+                if (onFallbackNotice) onFallbackNotice('Chapter 4 not added yet — returning to Home...');
+                setTimeout(() => { window.location.href = this.withModeUrl('index.html'); }, 1250);
+            }
+        };
+
+        HMTE_CORE.setSave({ currentChapter: HMTE_CORE.CURRENT_CHAPTER, lastChapter: HMTE_CORE.CURRENT_CHAPTER, mode: HMTE_CORE.getMode() });
+
+        /* =========================================================================
+           2. MODE CONFIGURATION & ITEM DEFINITIONS (Matches Design Draft)
+           ========================================================================= */
+        const MODE_CONFIG = {
+            mild: { label: 'Mild Tension', startSleep: 35, sleepRate: 0.8, startTime: 120, hornMin: 12, hornSpread: 5, hbMin: 68 },
+            horror: { label: 'Horror', startSleep: 55, sleepRate: 1.5, startTime: 90, hornMin: 8, hornSpread: 4, hbMin: 50 },
+            extreme: { label: 'Extreme', startSleep: 70, sleepRate: 2.4, startTime: 65, hornMin: 5, hornSpread: 3, hbMin: 25 }
+        };
+
+        const ITEMS = {
+            note500: {
+                id: 'note500',
+                name: '₹500 Note',
+                drowsyName: '₹50? Note',
+                shortTag: 'High Cash • Careful!',
+                iconSvg: `<svg viewBox="0 0 36 36"><rect x="3" y="9" width="30" height="18" rx="3" fill="#64748b" stroke="#e2e8f0" stroke-width="1.6"/><circle cx="18" cy="18" r="5" fill="#94a3b8"/><text x="18" y="21" text-anchor="middle" font-size="8.5" font-weight="900" fill="#0f172a">500</text></svg>`,
+                drowsyIconSvg: `<svg viewBox="0 0 36 36"><rect x="3" y="9" width="30" height="18" rx="3" fill="#4f6b82" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="3 1"/><circle cx="18" cy="18" r="5" fill="#7fa2bd"/><text x="18" y="21" text-anchor="middle" font-size="8.5" font-weight="900" fill="#0f172a" opacity="0.72">50?</text></svg>`
+            },
+            note50: {
+                id: 'note50',
+                name: '₹50 Note',
+                drowsyName: '₹50 Note',
+                shortTag: 'Exact Fare',
+                iconSvg: `<svg viewBox="0 0 36 36"><rect x="3" y="9" width="30" height="18" rx="3" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.6"/><circle cx="18" cy="18" r="5" fill="#38bdf8"/><text x="18" y="21" text-anchor="middle" font-size="9" font-weight="900" fill="#082f49">50</text></svg>`
+            },
+            coin10: {
+                id: 'coin10',
+                name: '₹10 Coin',
+                drowsyName: '₹10 Coin',
+                shortTag: 'Chai Change',
+                iconSvg: `<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="12" fill="#f59e0b" stroke="#fef3c7" stroke-width="2"/><circle cx="18" cy="18" r="8" fill="#cbd5e1"/><text x="18" y="21" text-anchor="middle" font-size="9" font-weight="900" fill="#0f172a">10</text></svg>`
+            },
+            backpack: {
+                id: 'backpack',
+                name: 'Travel Backpack',
+                drowsyName: 'Travel Backpack',
+                shortTag: 'Important Gear',
+                iconSvg: `<svg viewBox="0 0 36 36"><rect x="8" y="10" width="20" height="21" rx="5" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.6"/><path d="M13 10 V7 A5 5 0 0 1 23 7 V10" fill="none" stroke="#93c5fd" stroke-width="2"/><rect x="12" y="18" width="12" height="8" rx="2" fill="#172554"/></svg>`
+            },
+            ticket: {
+                id: 'ticket',
+                name: 'Kalain Ticket (₹50)',
+                drowsyName: 'Kalain Ticket',
+                shortTag: 'Bay 2 · Valid',
+                iconSvg: `<svg viewBox="0 0 36 36"><rect x="4" y="10" width="28" height="16" rx="2.5" fill="#10b981" stroke="#d1fae5" stroke-width="1.6"/><line x1="12" y1="10" x2="12" y2="26" stroke="#064e3b" stroke-width="1.5" stroke-dasharray="2 2"/><text x="22" y="20.5" text-anchor="middle" font-size="7.5" font-weight="900" fill="#022c22">₹50</text></svg>`
+            }
+        };
+
+        /* =========================================================================
+           3. PROCEDURAL BUS STAND WEB AUDIO ENGINE (3 MODES + SYNCED SETTINGS)
+           ========================================================================= */
+        const AudioEngine = {
+            ctx: null,
+            masterGain: null,
+            ambienceGain: null,
+            sfxGain: null,
+            heartbeatGain: null,
+            engineOsc1: null,
+            engineOsc2: null,
+            tubeOsc: null,
+            started: false,
+            heartbeatTimer: null,
+            ecgTimer: null,
+
+            settings: Object.assign({ mode: HMTE_CORE.getMode() }, HMTE_CORE.getAudioSettings()),
+
+            init() {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                if (!this.ctx) {
+                    this.ctx = new AudioCtx();
+                    this.masterGain = this.ctx.createGain();
+                    this.ambienceGain = this.ctx.createGain();
+                    this.sfxGain = this.ctx.createGain();
+                    this.heartbeatGain = this.ctx.createGain();
+
+                    this.ambienceGain.connect(this.masterGain);
+                    this.sfxGain.connect(this.masterGain);
+                    this.heartbeatGain.connect(this.masterGain);
+                    this.masterGain.connect(this.ctx.destination);
+
+                    this.startStationAmbience();
+                    this.scheduleHeartbeat();
+                    this.started = true;
+                }
+                if (this.ctx.state === 'suspended') this.ctx.resume();
+                this.applyModeAndVolumes();
+            },
+
+            startStationAmbience() {
+                const o1 = this.ctx.createOscillator();
+                const o2 = this.ctx.createOscillator();
+                const lp = this.ctx.createBiquadFilter();
+                o1.type = 'sawtooth';
+                o2.type = 'triangle';
+                lp.type = 'lowpass';
+                lp.frequency.value = 115;
+                o1.connect(lp);
+                o2.connect(lp);
+                lp.connect(this.ambienceGain);
+                o1.start();
+                o2.start();
+                this.engineOsc1 = o1;
+                this.engineOsc2 = o2;
+
+                const tube = this.ctx.createOscillator();
+                const tg = this.ctx.createGain();
+                tube.type = 'sine';
+                tube.frequency.value = 100;
+                tg.gain.value = 0.08;
+                tube.connect(tg);
+                tg.connect(this.ambienceGain);
+                tube.start();
+                this.tubeOsc = tube;
+            },
+
+            applyModeAndVolumes() {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const mode = this.settings.mode;
+                const modeMult = mode === 'mild' ? 0.6 : mode === 'extreme' ? 1.35 : 1.0;
+
+                this.masterGain.gain.setTargetAtTime(this.settings.muted ? 0 : this.settings.master, now, 0.05);
+                this.sfxGain.gain.setTargetAtTime(this.settings.sfx * (mode === 'mild' ? 0.8 : mode === 'extreme' ? 1.15 : 1.0), now, 0.05);
+                this.heartbeatGain.gain.setTargetAtTime(this.settings.heartbeat * modeMult, now, 0.08);
+                const ambActive = (state.scene === 'clinic' || state.scene === 'kalain_ride') ? 0.14 : (state.scene !== 'stand' ? 0.35 : 1.0);
+                this.ambienceGain.gain.setTargetAtTime(this.settings.ambience * 0.22 * modeMult * ambActive, now, 0.12);
+
+                if (this.engineOsc1 && this.engineOsc2) {
+                    if (mode === 'mild') {
+                        this.engineOsc1.frequency.setTargetAtTime(55, now, 0.2);
+                        this.engineOsc2.frequency.setTargetAtTime(82.4, now, 0.2);
+                    } else if (mode === 'extreme') {
+                        this.engineOsc1.frequency.setTargetAtTime(38, now, 0.2);
+                        this.engineOsc2.frequency.setTargetAtTime(53.7, now, 0.2);
+                    } else {
+                        this.engineOsc1.frequency.setTargetAtTime(44, now, 0.2);
+                        this.engineOsc2.frequency.setTargetAtTime(46.2, now, 0.2);
+                    }
+                }
+            },
+
+            scheduleHeartbeat() {
+                clearTimeout(this.heartbeatTimer);
+                if (!this.ctx) return;
+                const mc = getModeCfg();
+                if (state.started && !document.hidden && !this.settings.muted && state.scene === 'stand' && state.phase === 'explore' && state.sleepiness >= mc.hbMin) {
+                    const vol = (this.settings.mode === 'extreme' ? 0.24 : 0.13) + (state.sleepiness / 100) * 0.28;
+                    this.playLubDub(vol);
+                }
+                const interval = Math.max(380, 1100 - state.sleepiness * 6.5);
+                this.heartbeatTimer = setTimeout(() => this.scheduleHeartbeat(), interval);
+            },
+
+            playLubDub(vol) {
+                if (!this.ctx || this.settings.muted) return;
+                const now = this.ctx.currentTime;
+                [0, 0.15].forEach((off, idx) => {
+                    const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+                    o.type = 'sine';
+                    o.frequency.setValueAtTime(idx === 0 ? 64 : 50, now + off);
+                    o.frequency.exponentialRampToValueAtTime(28, now + off + 0.13);
+                    g.gain.setValueAtTime(vol * (idx === 0 ? 1 : 0.72), now + off);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.14);
+                    o.connect(g); g.connect(this.heartbeatGain);
+                    o.start(now + off); o.stop(now + off + 0.15);
+                });
+            },
+
+            playBusHorn(harsh = false) {
+                this.init();
+                if (!this.ctx || this.settings.muted || document.hidden) return;
+                const now = this.ctx.currentTime;
+                const freqs = harsh ? [277, 349, 415] : [261.6, 329.6];
+                const dur = harsh ? 0.65 : 0.42;
+                freqs.forEach(f => {
+                    const o = this.ctx.createOscillator();
+                    const filter = this.ctx.createBiquadFilter();
+                    const g = this.ctx.createGain();
+                    o.type = 'sawtooth';
+                    o.frequency.setValueAtTime(f, now);
+                    filter.type = 'bandpass'; filter.frequency.value = f * 2.2; filter.Q.value = 1.6;
+                    g.gain.setValueAtTime(0.001, now);
+                    g.gain.linearRampToValueAtTime(harsh ? 0.15 : 0.11, now + 0.03);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+                    o.connect(filter); filter.connect(g); g.connect(this.sfxGain);
+                    o.start(now); o.stop(now + dur + 0.03);
+                });
+            },
+
+            playReverseBeep() {
+                if (!this.ctx || this.settings.muted || document.hidden) return;
+                const now = this.ctx.currentTime;
+                const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+                o.type = 'square';
+                o.frequency.setValueAtTime(1180, now);
+                g.gain.setValueAtTime(0.045, now);
+                g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+                o.connect(g); g.connect(this.sfxGain);
+                o.start(now); o.stop(now + 0.15);
+            },
+
+            playAirBrake() {
+                if (!this.ctx || this.settings.muted || document.hidden) return;
+                const len = Math.floor(this.ctx.sampleRate * 0.36);
+                const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+                const d = buf.getChannelData(0);
+                for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.45));
+                const src = this.ctx.createBufferSource(); src.buffer = buf;
+                const f = this.ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 1800;
+                const g = this.ctx.createGain(); g.gain.value = 0.18;
+                src.connect(f); f.connect(g); g.connect(this.sfxGain); src.start();
+            },
+
+            playSplashOrChai(isChai = false) {
+                if (!this.ctx || this.settings.muted) return;
+                const now = this.ctx.currentTime;
+                const len = Math.floor(this.ctx.sampleRate * 0.35);
+                const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+                const d = buf.getChannelData(0);
+                for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI);
+                const src = this.ctx.createBufferSource(); src.buffer = buf;
+                const f = this.ctx.createBiquadFilter();
+                f.type = 'bandpass'; f.frequency.value = isChai ? 1400 : 850; f.Q.value = 1.5;
+                const g = this.ctx.createGain(); g.gain.value = 0.18;
+                src.connect(f); f.connect(g); g.connect(this.sfxGain); src.start();
+
+                [523.25, 659.25].forEach((freq, i) => {
+                    const o = this.ctx.createOscillator(), cg = this.ctx.createGain();
+                    o.type = 'sine'; o.frequency.setValueAtTime(freq, now + 0.15 + i * 0.09);
+                    cg.gain.setValueAtTime(0.11, now + 0.15 + i * 0.09);
+                    cg.gain.exponentialRampToValueAtTime(0.001, now + 0.42 + i * 0.09);
+                    o.connect(cg); cg.connect(this.sfxGain);
+                    o.start(now + 0.15 + i * 0.09); o.stop(now + 0.44 + i * 0.09);
+                });
+            },
+
+            playStampOrPickup() {
+                if (!this.ctx || this.settings.muted) return;
+                const now = this.ctx.currentTime;
+                const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+                o.type = 'triangle';
+                o.frequency.setValueAtTime(380, now);
+                o.frequency.exponentialRampToValueAtTime(720, now + 0.11);
+                g.gain.setValueAtTime(0.15, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+                o.connect(g); g.connect(this.sfxGain); o.start(now); o.stop(now + 0.15);
+            },
+
+            playFailStinger() {
+                if (!this.ctx || this.settings.muted) return;
+                const now = this.ctx.currentTime;
+                [220, 207.65, 164.8].forEach((f, idx) => {
+                    const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+                    o.type = 'sawtooth';
+                    o.frequency.setValueAtTime(f, now + idx * 0.1);
+                    o.frequency.exponentialRampToValueAtTime(f * 0.78, now + idx * 0.1 + 0.5);
+                    g.gain.setValueAtTime(0.11, now + idx * 0.1);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.55);
+                    o.connect(g); g.connect(this.sfxGain);
+                    o.start(now + idx * 0.1); o.stop(now + idx * 0.1 + 0.56);
+                });
+            },
+
+            playVictoryChime() {
+                if (!this.ctx || this.settings.muted) return;
+                const now = this.ctx.currentTime;
+                [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+                    const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+                    o.type = 'sine'; o.frequency.setValueAtTime(f, now + i * 0.13);
+                    g.gain.setValueAtTime(0.13, now + i * 0.13);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.13 + 0.45);
+                    o.connect(g); g.connect(this.sfxGain);
+                    o.start(now + i * 0.13); o.stop(now + i * 0.13 + 0.46);
+                });
+            },
+
+            startClinicECG() {
+                this.stopClinicECG();
+                this.applyModeAndVolumes();
+                this.ecgTimer = setInterval(() => {
+                    if (!this.ctx || document.hidden || this.settings.muted || state.scene !== 'clinic') return;
+                    const now = this.ctx.currentTime;
+                    const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+                    o.type = 'sine'; o.frequency.value = 880;
+                    g.gain.setValueAtTime(0.075, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+                    o.connect(g); g.connect(this.sfxGain);
+                    o.start(now); o.stop(now + 0.09);
+                    state.clinic.ecgPulse = 1.0;
+                }, 1050);
+            },
+
+            stopClinicECG() {
+                clearInterval(this.ecgTimer);
+                this.ecgTimer = null;
+            },
+
+            playModePreviewCue() {
+                if (!this.ctx || this.settings.muted) return;
+                const mode = this.settings.mode;
+                if (mode === 'mild') this.playStampOrPickup();
+                else if (mode === 'horror') this.playBusHorn(false);
+                else { this.playAirBrake(); this.playBusHorn(true); }
+            },
+
+            speak(text, speaker) {
+                if (this.settings.muted || !this.settings.voice || !('speechSynthesis' in window)) return;
+                try {
+                    window.speechSynthesis.cancel();
+                    const u = new SpeechSynthesisUtterance(text);
+                    u.rate = speaker === 'Narrator' ? 0.96 : 1.06;
+                    u.pitch = speaker === 'Abhik' ? 1.0 : speaker === 'Chaiwala' ? 1.15 : 0.88;
+                    window.speechSynthesis.speak(u);
+                } catch (e) { }
+            }
+        };
+
+        const getModeCfg = () => MODE_CONFIG[AudioEngine.settings.mode] || MODE_CONFIG.horror;
+
+        /* =========================================================================
+           4. GAME STATE & VIRTUAL CANVAS (1280 x 720)
+           ========================================================================= */
+        const VW = 1280, VH = 720;
+        const canvas = document.getElementById('game-canvas');
+        const ctx = canvas.getContext('2d');
+        let viewTransform = { scale: 1, offsetX: 0, offsetY: 0, dpr: 1, width: 1280, height: 720 };
+
+        const ZONES = {
+            chai: { x: 40, y: 255, w: 190, h: 215, label: 'Chai & Water Tap', cx: 135, cy: 360 },
+            counter: { x: 250, y: 240, w: 225, h: 225, label: 'Ticket Counter', cx: 362, cy: 350 },
+            bench: { x: 115, y: 515, w: 215, h: 95, label: 'Waiting Bench', cx: 222, cy: 560 },
+            bag: { x: 248, y: 518, r: 38, label: 'Travel Backpack' },
+            bus1: { x: 525, y: 270, w: 220, h: 175, label: 'Bay 1 Bus', cx: 635, cy: 355 },
+            bus2: { x: 775, y: 250, w: 235, h: 195, label: 'Bay 2 Bus', cx: 892, cy: 345 },
+            bus3: { x: 1030, y: 280, w: 215, h: 175, label: 'Bay 3 Bus', cx: 1137, cy: 365 }
+        };
+
+        const state = {
+            started: false,
+            scene: 'stand', // 'stand' | 'clinic' | 'badarpur' | 'crossing' | 'lostbag' | 'counter_loss' | 'nodded_off' | 'kalain_ride'
+            phase: 'explore', // 'explore' | 'ending' | 'victory'
+            sleepiness: getModeCfg().startSleep,
+            chaiBoost: 1.0,
+            timeLeft: getModeCfg().startTime,
+            inventory: ['note500', 'note50', 'coin10'],
+            selectedItem: null,
+            hasBag: false,
+            hasTicket: false,
+            drankChai: false,
+            splashedWater: false,
+            _bus1Warned: false,
+            _bus2NoTicketWarned: false,
+            _lastSplashMs: 0,
+            _lastShownSleepPct: -1,
+            _lastShownSec: -1,
+            endings: Object.assign({
+                good: false,
+                cashLoss: false,
+                wrongBus: false,
+                lostBag: false,
+                ticketless: false,
+                injury: false
+            }, HMTE_CORE.getChapterEndings('ch3')),
+            lampPower: 1,
+            nextFlickerTime: 3.0,
+            nextHornTime: 8.5,
+            nextReverseBeep: 2.0,
+            nextPuffTime: 0.4,
+            nextBlinkTime: 5.5,
+            shakeTime: 0,
+            redFlash: 0,
+            eyelidBlink: 0,
+            bus1Moving: false,
+            bus2Moving: false,
+            bus1DriveOffset: 0,
+            bus2DriveOffset: 0,
+            cutsceneClock: 0,
+            clinic: { visitorX: 1180, targetVisitorX: 830, ecgPulse: 0 },
+            dialogueQueue: [],
+            isTyping: false,
+            typeTimer: null,
+            fullDialogue: '',
+            callouts: [],
+            smokePuffs: [],
+            steamPuffs: [],
+            drag: { active: false, itemId: null, startX: 0, startY: 0, currX: 0, currY: 0, isDragging: false },
+            abhik: { x: 425, y: 580, targetX: 425, targetY: 580, hidden: false }
+        };
+
+        let cutsceneTimers = [];
+        function later(fn, ms) {
+            cutsceneTimers.push(setTimeout(fn, ms));
+        }
+        function clearCutsceneTimers() {
+            cutsceneTimers.forEach(clearTimeout);
+            cutsceneTimers = [];
+        }
+
+        /* =========================================================================
+           5. DOM REFERENCES & TOAST / DIALOGUE HELPERS
+           ========================================================================= */
+        const dom = {
+            sleepFill: document.getElementById('sleep-fill'),
+            sleepStatus: document.getElementById('sleep-status'),
+            timerPill: document.getElementById('timer-pill'),
+            timerText: document.getElementById('timer-text'),
+            checklistPill: document.getElementById('checklist-pill'),
+            introCard: document.getElementById('intro-card'),
+            introKicker: document.getElementById('intro-kicker'),
+            homeLink: document.getElementById('link-home'),
+            transitionOverlay: document.getElementById('transition-overlay'),
+            transKicker: document.getElementById('trans-kicker'),
+            transTitle: document.getElementById('trans-title'),
+            speakerBadge: document.getElementById('speaker-badge'),
+            dialogueText: document.getElementById('dialogue-text'),
+            dialogueStrip: document.getElementById('dialogue-strip'),
+            btnNext: document.getElementById('btn-next'),
+            inventoryCards: document.getElementById('inventory-cards'),
+            hintBtn: document.getElementById('btn-hint-quota'),
+            hintCountText: document.getElementById('hint-count-text'),
+            modalSettings: document.getElementById('modal-settings'),
+            modalBad: document.getElementById('modal-bad'),
+            badTag: document.getElementById('bad-tag'),
+            badTitle: document.getElementById('bad-title'),
+            badDesc: document.getElementById('bad-desc'),
+            badLogic: document.getElementById('bad-logic'),
+            modalGood: document.getElementById('modal-good'),
+            chkAwake: document.getElementById('chk-awake'),
+            chkBag: document.getElementById('chk-bag'),
+            chkTicket: document.getElementById('chk-ticket'),
+            chkBus: document.getElementById('chk-bus'),
+            toast: document.getElementById('toast')
+        };
+
+        let toastTimer = null;
+        function showToast(msg) {
+            dom.toast.textContent = msg;
+            dom.toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => dom.toast.classList.remove('show'), 3200);
+        }
+
+        function spawnCallout(x, y, title, sub = '') {
+            state.callouts.push({
+                x: Math.max(120, Math.min(VW - 120, x)),
+                y: Math.max(85, y),
+                title, sub,
+                life: 2.5, maxLife: 2.5
+            });
+        }
+
+        function updateNextButton() {
+            if (state.isTyping) {
+                dom.btnNext.textContent = 'Skip ⏭';
+                dom.btnNext.classList.add('waiting');
+            } else if (state.dialogueQueue.length > 0) {
+                dom.btnNext.textContent = 'Next ▶';
+                dom.btnNext.classList.add('waiting');
+            } else {
+                dom.btnNext.textContent = 'Explore';
+                dom.btnNext.classList.remove('waiting');
+            }
+        }
+
+        function displayBeat(beat) {
+            clearInterval(state.typeTimer);
+            state.fullDialogue = beat.text;
+            state.isTyping = true;
+
+            dom.speakerBadge.textContent = beat.speaker;
+            dom.speakerBadge.className = '';
+            if (beat.speaker === 'Abhik') dom.speakerBadge.classList.add('speaker-abhik');
+            if (beat.speaker === 'Clerk') dom.speakerBadge.classList.add('speaker-clerk');
+            if (beat.speaker === 'Conductor') dom.speakerBadge.classList.add('speaker-conductor');
+            if (beat.speaker === 'Chaiwala') dom.speakerBadge.classList.add('speaker-chai');
+            if (beat.speaker === 'Hint') dom.speakerBadge.classList.add('speaker-hint');
+            dom.dialogueText.textContent = '';
+
+            if (typeof beat.onShow === 'function') beat.onShow();
+            AudioEngine.speak(beat.text, beat.speaker);
+            updateNextButton();
+
+            let i = 0;
+            state.typeTimer = setInterval(() => {
+                dom.dialogueText.textContent += beat.text.charAt(i);
+                i++;
+                if (i >= beat.text.length) {
+                    clearInterval(state.typeTimer);
+                    state.isTyping = false;
+                    updateNextButton();
+                }
+            }, 15);
+        }
+
+        function queueDialogue(beats, replace = true) {
+            if (replace) state.dialogueQueue = [];
+            state.dialogueQueue.push(...beats);
+            if (replace || !state.isTyping) {
+                const next = state.dialogueQueue.shift();
+                if (next) displayBeat(next);
+            }
+        }
+
+        function showDialogue(speaker, text) {
+            queueDialogue([{ speaker, text }], true);
+        }
+
+        function advanceDialogue() {
+            AudioEngine.init();
+            if (state.isTyping) {
+                clearInterval(state.typeTimer);
+                dom.dialogueText.textContent = state.fullDialogue;
+                state.isTyping = false;
+                updateNextButton();
+                return;
+            }
+            if (state.dialogueQueue.length > 0) {
+                const next = state.dialogueQueue.shift();
+                displayBeat(next);
+            }
+        }
+
+        dom.dialogueStrip.addEventListener('click', advanceDialogue);
+        dom.btnNext.addEventListener('click', (e) => {
+            e.stopPropagation();
+            advanceDialogue();
+        });
+
+        /* =========================================================================
+           6. HUD METERS, CHECKLIST, HINT QUOTA & INVENTORY
+           ========================================================================= */
+        function isDrowsy() {
+            return state.sleepiness >= 45;
+        }
+
+        function setSleepiness(val) {
+            const prevDrowsy = isDrowsy();
+            state.sleepiness = Math.max(0, Math.min(100, val));
+            const pct = Math.round(state.sleepiness);
+            if (pct !== state._lastShownSleepPct) {
+                state._lastShownSleepPct = pct;
+                dom.sleepFill.style.width = state.sleepiness + '%';
+
+                if (state.sleepiness < 35) {
+                    dom.sleepFill.style.backgroundColor = '#10b981';
+                    dom.sleepStatus.textContent = 'Alert';
+                    dom.sleepStatus.style.color = '#6ee7b7';
+                } else if (state.sleepiness < 65) {
+                    dom.sleepFill.style.backgroundColor = '#f59e0b';
+                    dom.sleepStatus.textContent = 'Drowsy';
+                    dom.sleepStatus.style.color = '#fbbf24';
+                } else if (state.sleepiness < 88) {
+                    dom.sleepFill.style.backgroundColor = '#f97316';
+                    dom.sleepStatus.textContent = 'Heavy';
+                    dom.sleepStatus.style.color = '#fdba74';
+                } else {
+                    dom.sleepFill.style.backgroundColor = '#ef4444';
+                    dom.sleepStatus.textContent = 'Fading!';
+                    dom.sleepStatus.style.color = '#fca5a5';
+                }
+                updateChecklist();
+            }
+            if (prevDrowsy !== isDrowsy()) renderInventory();
+        }
+
+        function updateTimerUI() {
+            const sec = Math.max(0, Math.ceil(state.timeLeft));
+            if (sec === state._lastShownSec) return;
+            state._lastShownSec = sec;
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            dom.timerText.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            dom.timerPill.classList.toggle('urgent', sec <= 20);
+        }
+
+        function updateChecklist() {
+            dom.chkAwake.classList.toggle('done', !isDrowsy());
+            dom.chkBag.classList.toggle('done', state.hasBag);
+            dom.chkTicket.classList.toggle('done', state.hasTicket);
+            dom.chkBus.classList.toggle('done', state.phase === 'victory');
+        }
+
+        function refreshHintBadge() {
+            const st = HMTE_CORE.getHintStatus();
+            if (st.remaining > 0) {
+                dom.hintCountText.textContent = `${st.remaining}/${st.max}`;
+                dom.hintBtn.classList.remove('empty');
+            } else {
+                dom.hintCountText.textContent = `0/${st.max} (${HMTE_CORE.formatMMSS(st.nextRechargeMs)})`;
+                dom.hintBtn.classList.add('empty');
+            }
+        }
+
+        function getContextualHint() {
+            if (isDrowsy()) {
+                return state.inventory.includes('coin10')
+                    ? "Abhik is too sleepy to read the bus boards or notes clearly! Drag your ₹10 Coin onto the Chai Stall (or tap it for free cold water) to wake up."
+                    : "Tap the Chai & Water Tap on the far left to splash cold water and clear your drowsy vision!";
+            }
+            if (!state.hasBag) {
+                return "Don't leave your Travel Backpack sitting on the waiting bench! Tap it to sling it onto your shoulder before boarding.";
+            }
+            if (!state.hasTicket) {
+                return "The Silchar → Kalain fare is exact ₹50. Drag or use the ₹50 Note (NOT ₹500!) on the Ticket Counter.";
+            }
+            return "You're awake, have your backpack, and hold the ₹50 Kalain Ticket! Tap or drag your Ticket onto the Bay 2 bus (SILCHAR → KALAIN) to board safely.";
+        }
+
+        dom.hintBtn.addEventListener('click', () => {
+            AudioEngine.init();
+            const res = HMTE_CORE.useHint();
+            refreshHintBadge();
+            if (res.ok) {
+                showDialogue('Hint', `${getContextualHint()} (${res.remaining}/${res.max} hints left this hour)`);
+            } else {
+                showDialogue('Hint', `All 3 hourly hints used! Next hint recharges in ${HMTE_CORE.formatMMSS(res.nextRechargeMs)}.`);
+            }
+        });
+
+        function renderInventory() {
+            dom.inventoryCards.innerHTML = '';
+            const drowsy = isDrowsy();
+            state.inventory.forEach(id => {
+                const item = ITEMS[id];
+                const card = document.createElement('div');
+                card.className = 'inv-card' + (state.selectedItem === id ? ' selected' : '');
+                const label = (drowsy && id === 'note500') ? item.drowsyName : item.name;
+                const icon = (drowsy && id === 'note500' && item.drowsyIconSvg) ? item.drowsyIconSvg : item.iconSvg;
+                card.innerHTML = `${icon}<span class="inv-card-name">${label}</span>`;
+
+                card.addEventListener('pointerdown', (e) => {
+                    if (!state.started || state.phase !== 'explore') return;
+                    e.preventDefault();
+                    AudioEngine.init();
+                    state.drag = {
+                        active: true, itemId: id,
+                        startX: e.clientX, startY: e.clientY, currX: e.clientX, currY: e.clientY, isDragging: false
+                    };
+                });
+                dom.inventoryCards.appendChild(card);
+            });
+        }
+
+        function renderEndingsChips() {
+            const entries = [
+                { key: 'good', label: 'Safe Ride to Kalain', good: true },
+                { key: 'cashLoss', label: '₹500 Blunder', good: false },
+                { key: 'wrongBus', label: 'Wrong Bus (Badarpur)', good: false },
+                { key: 'lostBag', label: 'Forgotten Baggage', good: false },
+                { key: 'ticketless', label: 'Ticketless Drop-Off', good: false },
+                { key: 'injury', label: 'Injury / Nodded Off', good: false }
+            ];
+            const html = entries.map(e => {
+                const found = state.endings[e.key];
+                const cls = found ? (e.good ? 'ending-chip unlocked' : 'ending-chip unlocked-bad') : 'ending-chip';
+                return `<div class="${cls}">${e.label}: ${found ? 'Found' : 'Locked'}</div>`;
+            }).join('');
+            document.getElementById('endings-grid-bad').innerHTML = html;
+            document.getElementById('endings-grid-good').innerHTML = html;
+        }
+
+        /* =========================================================================
+           7. GAMEPLAY ACTIONS & ALL 6 ENDING TRIGGERS
+           ========================================================================= */
+        function moveAbhikTo(x, y = 580) {
+            state.abhik.targetX = Math.max(120, Math.min(1150, x));
+            state.abhik.targetY = Math.max(525, Math.min(615, y));
+        }
+
+        function triggerBadEnding(key, tag, title, desc, logic, transitionKicker, transitionTitle, options = {}) {
+            if (state.phase !== 'explore') return;
+            const isInjury = typeof options === 'boolean' ? options : Boolean(options.isInjury);
+            const cutscene = (typeof options === 'object' && options.scene) ? options.scene
+                : isInjury ? 'clinic'
+                    : key === 'wrongBus' ? 'badarpur'
+                        : key === 'ticketless' ? 'crossing'
+                            : key === 'lostBag' ? 'lostbag'
+                                : key === 'cashLoss' ? 'counter_loss'
+                                    : 'nodded_off';
+
+            state.phase = 'ending';
+            state.cutsceneClock = 0;
+            state.endings[key] = true;
+            HMTE_CORE.markEnding('ch3', key);
+
+            if (AudioEngine.settings.fx) {
+                state.shakeTime = isInjury ? 0.95 : 0.45;
+                state.redFlash = isInjury ? 1.0 : 0.55;
+            }
+            AudioEngine.playFailStinger();
+            if (isInjury) AudioEngine.playBusHorn(true);
+            if (navigator.vibrate) try { navigator.vibrate(isInjury ? [120, 40, 180] : [70, 40, 70]); } catch (e) { }
+
+            showDialogue('Narrator', desc);
+
+            later(() => {
+                dom.transKicker.textContent = transitionKicker;
+                dom.transTitle.textContent = transitionTitle;
+                dom.transitionOverlay.classList.add('visible');
+            }, 900);
+
+            later(() => {
+                state.scene = cutscene;
+                state.cutsceneClock = 0;
+                canvas.style.filter = 'none';
+                if (cutscene === 'clinic') {
+                    state.clinic.visitorX = 1180;
+                    state.clinic.targetVisitorX = 830;
+                    AudioEngine.startClinicECG();
+                }
+                AudioEngine.applyModeAndVolumes();
+                dom.transitionOverlay.classList.remove('visible');
+            }, 2100);
+
+            later(() => {
+                dom.badTag.textContent = tag;
+                dom.badTitle.textContent = title;
+                dom.badDesc.textContent = desc;
+                dom.badLogic.innerHTML = `<strong>Survival Lesson:</strong> ${logic}`;
+                renderEndingsChips();
+                dom.modalBad.classList.add('open');
+            }, 4200);
+        }
+
+        function triggerGoodEnding() {
+            if (state.phase !== 'explore') return;
+            const wasDrowsy = isDrowsy();
+            const timeSavedSec = Math.max(0, Math.ceil(state.timeLeft));
+            state.phase = 'victory';
+            state.abhik.hidden = true;
+            state.bus2Moving = true;
+            state.endings.good = true;
+            HMTE_CORE.markEnding('ch3', 'good');
+            HMTE_CORE.markCompleted(HMTE_CORE.CURRENT_CHAPTER);
+            updateChecklist();
+            AudioEngine.playAirBrake();
+            AudioEngine.playVictoryChime();
+
+            later(() => {
+                dom.transKicker.textContent = 'Bay 2 Departing • On Time';
+                dom.transTitle.textContent = 'En Route: Silchar → Kalain';
+                dom.transitionOverlay.classList.add('visible');
+            }, 1050);
+
+            later(() => {
+                state.scene = 'kalain_ride';
+                state.cutsceneClock = 0;
+                canvas.style.filter = 'none';
+                AudioEngine.applyModeAndVolumes();
+                dom.transitionOverlay.classList.remove('visible');
+            }, 2150);
+
+            const goodBody = dom.modalGood.querySelector('.modal-body-text');
+            if (goodBody) {
+                const wakeText = wasDrowsy
+                    ? 'Barely keeping his eyes open, Abhik still managed to grab his backpack'
+                    : 'Clear-headed after waking up, Abhik grabbed his backpack';
+                const chaiTag = state.drankChai ? ' (powered by ₹10 Ginger Chai)' : '';
+                goodBody.innerHTML = `${wakeText}${chaiTag}, paid the exact <strong>₹50</strong> fare while keeping his ₹500 safe, verified the <strong>Silchar → Kalain</strong> board on Bay 2, and settled into Seat 14 with <strong>${timeSavedSec}s</strong> to spare!`;
+            }
+
+            queueDialogue([
+                {
+                    speaker: 'Conductor',
+                    text: "₹50 Silchar–Kalain ticket checked! Backpack safe on your lap—hop in, Seat 14 by the window!"
+                },
+                {
+                    speaker: 'Abhik',
+                    text: wasDrowsy
+                        ? "Whoa, barely kept my eyes open... lucky I grabbed my bag and paid the right ₹50 note! Next stop: Kalain!"
+                        : "Phew... wide awake, kept my ₹500 safe, and my bag is right here. Next stop: Kalain!",
+                    onShow: () => {
+                        renderEndingsChips();
+                        later(() => {
+                            dom.modalGood.classList.add('open');
+                        }, 3400);
+                    }
+                }
+            ], true);
+        }
+
+        function useItemOnZone(itemId, zoneKey) {
+            if (state.phase !== 'explore') return;
+            state.selectedItem = null;
+            renderInventory();
+
+            // ---- CHAI & WATER STALL ----
+            if (zoneKey === 'chai') {
+                moveAbhikTo(165, 560);
+                if (itemId === 'coin10') {
+                    state.inventory = state.inventory.filter(i => i !== 'coin10');
+                    state.drankChai = true;
+                    state.chaiBoost = 0.45;
+                    setSleepiness(state.sleepiness - 55);
+                    AudioEngine.playSplashOrChai(true);
+                    spawnCallout(ZONES.chai.cx, 250, 'Hot Ginger Chai!', '-55% • WIDE AWAKE');
+                    renderInventory();
+                    showDialogue('Chaiwala', "Steaming adrak chai for ₹10! Drink up, brother—now you can read every bus board and note clearly!");
+                    return;
+                }
+                if (itemId === 'note500' || itemId === 'note50') {
+                    showDialogue('Chaiwala', "Chai is only ₹10, brother! Don't break your bus fare here—use your ₹10 coin or splash free cold water from the tap.");
+                    return;
+                }
+                showDialogue('Abhik', "No need to use that at the tea stall. Use the ₹10 Coin for chai or tap the stall for free cold water.");
+                return;
+            }
+
+            // ---- TICKET COUNTER ----
+            if (zoneKey === 'counter') {
+                moveAbhikTo(360, 565);
+                if (state.hasTicket) {
+                    showDialogue('Clerk', "You already have your ₹50 Kalain ticket! Hurry to Bay 2 before the bus leaves!");
+                    return;
+                }
+
+                if (itemId === 'note50') {
+                    state.inventory = state.inventory.filter(i => i !== 'note50');
+                    state.inventory.push('ticket');
+                    state.hasTicket = true;
+                    AudioEngine.playStampOrPickup();
+                    spawnCallout(ZONES.counter.cx, 232, 'Kalain Ticket!', 'BAY 2 • ₹50');
+                    renderInventory();
+                    updateChecklist();
+                    showDialogue('Clerk', "Exact ₹50! Here's your stamped Silchar → Kalain ticket. Board the blue bus in Bay 2—don't forget your bag!");
+                    return;
+                }
+
+                if (itemId === 'note500') {
+                    if (isDrowsy()) {
+                        state.inventory = state.inventory.filter(i => i !== 'note500');
+                        renderInventory();
+                        triggerBadEnding(
+                            'cashLoss',
+                            'Bad Ending • The ₹500 Blunder',
+                            '₹450 Lost in the Rush!',
+                            "Half-asleep, Abhik mistook his crisp ₹500 note for a ₹50 note and shoved it through the grill! In the midnight rush, the crowd pushed him aside without returning his ₹450 change.",
+                            "Always wake yourself up before handling money at a crowded counter. Check currency notes carefully—the Kalain fare is exact ₹50.",
+                            'Financial Loss',
+                            '₹450 Lost at the Counter',
+                            false
+                        );
+                    } else {
+                        AudioEngine.playStampOrPickup();
+                        setSleepiness(state.sleepiness + 5);
+                        spawnCallout(ZONES.counter.cx, 232, 'No Change for ₹500!', 'USE ₹50');
+                        showDialogue('Clerk', "Hey! I don't have loose change for ₹500 at midnight! Good thing you're awake—hand me the exact ₹50 note.");
+                    }
+                    return;
+                }
+
+                if (itemId === 'coin10') {
+                    showDialogue('Clerk', "₹10 won't get you to Kalain! The bus fare is ₹50. Spend that ₹10 coin at the chai stall instead.");
+                    return;
+                }
+
+                showDialogue('Clerk', "Next! Exact ₹50 cash only for the Silchar → Kalain ticket!");
+                return;
+            }
+
+            // ---- BAY 1 BUS (BADARPUR / SRIBHUMI — WRONG BUS!) ----
+            if (zoneKey === 'bus1') {
+                moveAbhikTo(635, 550);
+                state.abhik.hidden = true;
+                state.bus1Moving = true;
+                triggerBadEnding(
+                    'wrongBus',
+                    'Bad Ending • Wrong Route',
+                    'Stranded on the Wrong Bus',
+                    "Ignoring the destination board, Abhik climbed straight onto the Bay 1 express. He dozed off instantly—and woke up stranded in Badarpur at 2:00 AM with no return bus to Kalain!",
+                    "Multiple buses depart together at night. Always clear your drowsiness first and verify the 'SILCHAR → KALAIN' board on Bay 2.",
+                    'Wrong Destination',
+                    '2:00 AM — Stranded in Badarpur',
+                    false
+                );
+                return;
+            }
+
+            // ---- BAY 3 BUS (HAILAKANDI REVERSING — INJURY HAZARD!) ----
+            if (zoneKey === 'bus3') {
+                moveAbhikTo(1080, 560);
+                triggerBadEnding(
+                    'injury',
+                    'Bad Ending • Injury',
+                    'Slip & Sprain in Bay 3',
+                    "Rushing toward the reversing Hailakandi coach in Bay 3, Abhik didn't spot the wet diesel oil slick near the rear tires. He slipped hard, twisting his ankle as the driver slammed the air brakes!",
+                    "Watch out for reversing buses, beeping warning horns, and wet bays. Never rush into an active lane while sleepy.",
+                    'Emergency First Aid',
+                    'Sprained Ankle — Bus Stand Clinic',
+                    true
+                );
+                return;
+            }
+
+            // ---- BAY 2 BUS (SILCHAR → KALAIN — RIGHT BUS!) ----
+            if (zoneKey === 'bus2') {
+                attemptBoardKalainBus(itemId);
+                return;
+            }
+
+            showDialogue('Abhik', "That doesn't go there. Check the Chai Stall, Ticket Counter, Backpack, or the Bus Bays.");
+        }
+
+        function attemptBoardKalainBus(usedItemId = null) {
+            moveAbhikTo(885, 550);
+
+            if (!state.hasTicket) {
+                if (usedItemId === 'note50' || usedItemId === 'note500') {
+                    showDialogue('Conductor', "No cash onboard at the terminus! Buy your ₹50 ticket from the Ticket Counter first!");
+                    return;
+                }
+                triggerBadEnding(
+                    'ticketless',
+                    'Bad Ending • Ticketless Drop-Off',
+                    'Dropped Off Midway!',
+                    "Abhik hopped onto the Kalain bus without buying a counter ticket. Halfway down the dark highway, the ticket checker stopped the bus and forced him off at an empty crossing!",
+                    "Buy your official ₹50 ticket at the Ticket Counter before boarding the Bay 2 bus.",
+                    'Inconvenient Situation',
+                    'Forced Off at a Dark Crossing',
+                    false
+                );
+                return;
+            }
+
+            if (!state.hasBag) {
+                state.abhik.hidden = true;
+                state.bus2Moving = true;
+                triggerBadEnding(
+                    'lostBag',
+                    'Bad Ending • Forgotten Baggage',
+                    'Backpack Left Behind!',
+                    "Abhik showed his ₹50 ticket and slumped into a seat. Five kilometers past Silchar, he reached for his charger—and froze. His Travel Backpack was still sitting on the waiting bench!",
+                    "Always double-check your belongings before boarding a night bus. Pick up your Travel Backpack from the bench first.",
+                    'Lost Belongings',
+                    '5 km Out — Bag Left on Bench',
+                    false
+                );
+                return;
+            }
+
+            triggerGoodEnding();
+        }
+
+        function handleZoneTap(zoneKey) {
+            if (state.phase !== 'explore') return;
+
+            if (state.selectedItem && zoneKey !== 'bag' && zoneKey !== 'bench') {
+                useItemOnZone(state.selectedItem, zoneKey);
+                return;
+            }
+
+            if (zoneKey === 'bag') {
+                moveAbhikTo(255, 565);
+                if (!state.hasBag) {
+                    state.hasBag = true;
+                    state.inventory.push('backpack');
+                    AudioEngine.playStampOrPickup();
+                    spawnCallout(ZONES.bag.x, ZONES.bag.y - 48, 'Travel Backpack', 'SECURED');
+                    renderInventory();
+                    updateChecklist();
+                    showDialogue('Abhik', "Got my Travel Backpack! Documents, charger, and everything safe on my shoulder—can't risk forgetting this.");
+                }
+                return;
+            }
+
+            if (zoneKey === 'chai') {
+                moveAbhikTo(165, 560);
+                const nowMs = Date.now();
+                if (nowMs - state._lastSplashMs < 1100) return;
+                state._lastSplashMs = nowMs;
+                if (!state.splashedWater) {
+                    state.splashedWater = true;
+                    setSleepiness(state.sleepiness - 30);
+                    AudioEngine.playSplashOrChai(false);
+                    spawnCallout(ZONES.chai.cx, 250, 'Cold Water Splash!', '-30% SLEEPY');
+                    showDialogue('Chaiwala', "Cold water helps! Want hot Ginger Chai for ₹10? Drag your ₹10 Coin onto my stall—it'll keep you wide awake!");
+                } else {
+                    setSleepiness(state.sleepiness - 14);
+                    AudioEngine.playSplashOrChai(false);
+                    spawnCallout(ZONES.chai.cx, 250, 'Water Tap', '-14% REFRESHED');
+                    showDialogue('Chaiwala', state.inventory.includes('coin10')
+                        ? "Still feeling groggy? Give me that ₹10 Coin for strong Ginger Chai!"
+                        : "Stay sharp, brother—the Kalain bus in Bay 2 won't wait forever!");
+                }
+                return;
+            }
+
+            if (zoneKey === 'counter') {
+                moveAbhikTo(360, 565);
+                spawnCallout(ZONES.counter.cx, 232, 'Ticket Counter', isDrowsy() ? 'BLURRY RATE' : 'KALAIN ₹50');
+                if (state.hasTicket) {
+                    showDialogue('Clerk', "Ticket's already in your hand! Go board the blue Kalain bus in Bay 2.");
+                } else if (isDrowsy()) {
+                    showDialogue('Clerk', "Hurry up! Silchar to Kalain is ₹50! Don't mix up your notes—wake up first or drag the right cash here.");
+                } else {
+                    showDialogue('Clerk', "Silchar → Kalain bus fare is exact ₹50. Drag or select your ₹50 Note and tap the counter!");
+                }
+                return;
+            }
+
+            if (zoneKey === 'bench') {
+                moveAbhikTo(215, 575);
+                if (!state.hasBag) {
+                    spawnCallout(ZONES.bench.cx, 505, 'Waiting Bench', 'BAG HERE!');
+                    showDialogue('Abhik', "My Travel Backpack is still sitting on the bench! If I sit down, I'll fall asleep for sure.");
+                } else {
+                    setSleepiness(state.sleepiness + 8);
+                    spawnCallout(ZONES.bench.cx, 505, 'Almost Dozed Off!', '+8% SLEEPY');
+                    showDialogue('Abhik', "Whoa... almost slumped onto that bench! Better keep standing or I'll miss the Kalain bus!");
+                }
+                return;
+            }
+
+            if (zoneKey === 'bus1') {
+                AudioEngine.playBusHorn(false);
+                spawnCallout(ZONES.bus1.cx, 250, isDrowsy() ? 'B??D... / S??B' : 'BADARPUR / SRIBHUMI', 'BAY 1 · EXPRESS');
+                if (isDrowsy()) {
+                    if (state.hasTicket || state._bus1Warned) {
+                        useItemOnZone(state.hasTicket ? 'ticket' : null, 'bus1');
+                    } else {
+                        state._bus1Warned = true;
+                        showDialogue('Conductor', "Cholo, cholo! Leaving now! (Abhik's eyes are too blurry to read the board—tap again to board blindly, or wake up first!)");
+                    }
+                } else {
+                    showDialogue('Abhik', "Good thing I'm awake! That board clearly says BADARPUR / SRIBHUMI EXPRESS—definitely NOT the Kalain bus!");
+                }
+                return;
+            }
+
+            if (zoneKey === 'bus2') {
+                AudioEngine.playBusHorn(false);
+                spawnCallout(ZONES.bus2.cx, 230, isDrowsy() ? 'S...R → K...N?' : 'SILCHAR → KALAIN (₹50)', 'BAY 2 · LOCAL');
+                if (state.hasTicket) {
+                    attemptBoardKalainBus('ticket');
+                } else if (!state._bus2NoTicketWarned) {
+                    state._bus2NoTicketWarned = true;
+                    showDialogue('Conductor', "Silchar to Kalain, ₹50! Buy your ticket from the counter and grab your bag first! (Tap again only if you risk sneaking on ticketless.)");
+                } else {
+                    attemptBoardKalainBus(null);
+                }
+                return;
+            }
+
+            if (zoneKey === 'bus3') {
+                AudioEngine.playReverseBeep();
+                spawnCallout(ZONES.bus3.cx, 260, isDrowsy() ? '⚠ REVERSING!' : 'HAILAKANDI NIGHT', 'BAY 3 · WET OIL');
+                if (isDrowsy()) {
+                    useItemOnZone(null, 'bus3');
+                } else {
+                    showDialogue('Abhik', "Whoa! The Hailakandi bus in Bay 3 is reversing over a slippery diesel spill. Staying well clear of that lane!");
+                }
+            }
+        }
+
+        function resetChapter() {
+            clearCutsceneTimers();
+            clearInterval(state.typeTimer);
+            AudioEngine.stopClinicECG();
+            try { window.speechSynthesis?.cancel(); } catch (e) { }
+
+            const mc = getModeCfg();
+            const nowSec = performance.now() / 1000;
+            state.scene = 'stand';
+            state.phase = 'explore';
+            state.chaiBoost = 1.0;
+            state.timeLeft = mc.startTime;
+            state.inventory = ['note500', 'note50', 'coin10'];
+            state.selectedItem = null;
+            state.hasBag = false;
+            state.hasTicket = false;
+            state.drankChai = false;
+            state.splashedWater = false;
+            state._bus1Warned = false;
+            state._bus2NoTicketWarned = false;
+            state._lastSplashMs = 0;
+            state._lastShownSleepPct = -1;
+            state._lastShownSec = -1;
+            state.bus1Moving = false;
+            state.bus2Moving = false;
+            state.bus1DriveOffset = 0;
+            state.bus2DriveOffset = 0;
+            state.cutsceneClock = 0;
+            state.nextBlinkTime = nowSec + 4.5;
+            state.nextHornTime = nowSec + 7.5;
+            state.nextReverseBeep = nowSec + 2.0;
+            state.nextPuffTime = nowSec + 0.35;
+            state.clinic = { visitorX: 1180, targetVisitorX: 830, ecgPulse: 0 };
+            state.shakeTime = 0;
+            state.redFlash = 0;
+            state.eyelidBlink = 0;
+            state.callouts = [];
+            state.smokePuffs = [];
+            state.steamPuffs = [];
+            state.abhik = { x: 425, y: 580, targetX: 425, targetY: 580, hidden: false };
+            canvas.style.filter = 'none';
+
+            dom.transitionOverlay.classList.remove('visible');
+            dom.modalBad.classList.remove('open');
+            dom.modalGood.classList.remove('open');
+
+            setSleepiness(mc.startSleep);
+            updateTimerUI();
+            updateChecklist();
+            renderInventory();
+            AudioEngine.applyModeAndVolumes();
+            showDialogue('Abhik', "Okay, snap out of it! Wake up at the chai stall, grab my backpack, pay exact ₹50, and board the Kalain bus!");
+        }
+
+        /* =========================================================================
+           8. CANVAS POINTER INPUT (ANDROID-FRIENDLY TAP & DRAG)
+           ========================================================================= */
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.round(rect.width * dpr);
+            canvas.height = Math.round(rect.height * dpr);
+            const scale = Math.min(rect.width / VW, rect.height / VH);
+            viewTransform = {
+                scale,
+                offsetX: (rect.width - VW * scale) / 2,
+                offsetY: (rect.height - VH * scale) / 2,
+                dpr, width: rect.width, height: rect.height
+            };
+        }
+        window.addEventListener('resize', resizeCanvas);
+        if (window.ResizeObserver) new ResizeObserver(resizeCanvas).observe(canvas.parentElement);
+        resizeCanvas();
+
+        function clientToVirtual(clientX, clientY) {
+            const rect = canvas.getBoundingClientRect();
+            return {
+                x: (clientX - rect.left - viewTransform.offsetX) / viewTransform.scale,
+                y: (clientY - rect.top - viewTransform.offsetY) / viewTransform.scale
+            };
+        }
+
+        function hitTestZone(vx, vy) {
+            if (!state.hasBag && Math.hypot(vx - ZONES.bag.x, vy - ZONES.bag.y) <= ZONES.bag.r + 22) return 'bag';
+            for (const key of ['chai', 'counter', 'bus1', 'bus2', 'bus3', 'bench']) {
+                const z = ZONES[key];
+                if (vx >= z.x - 10 && vx <= z.x + z.w + 10 && vy >= z.y - 10 && vy <= z.y + z.h + 10) return key;
+            }
+            return null;
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+            AudioEngine.init();
+            if (!state.started || state.phase !== 'explore') return;
+            const pt = clientToVirtual(e.clientX, e.clientY);
+
+            const zone = hitTestZone(pt.x, pt.y);
+            if (zone) {
+                handleZoneTap(zone);
+                return;
+            }
+
+            if (Math.hypot(pt.x - state.abhik.x, pt.y - (state.abhik.y - 30)) <= 56) {
+                spawnCallout(state.abhik.x, state.abhik.y - 95, 'Abhik (25)', isDrowsy() ? 'VERY SLEEPY' : 'ALERT');
+                showDialogue('Abhik', isDrowsy()
+                    ? "My eyelids feel like lead... I need cold water or hot chai before I make a costly mistake!"
+                    : "Feeling much sharper now. Backpack, ₹50 ticket, and the Bay 2 Kalain bus!");
+            }
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            if (!state.drag.active) return;
+            state.drag.currX = e.clientX;
+            state.drag.currY = e.clientY;
+            if (!state.drag.isDragging && Math.hypot(e.clientX - state.drag.startX, e.clientY - state.drag.startY) > 10) {
+                state.drag.isDragging = true;
+            }
+        });
+
+        window.addEventListener('pointerup', (e) => {
+            if (!state.drag.active) return;
+            const d = state.drag;
+            state.drag.active = false;
+            const pt = clientToVirtual(e.clientX, e.clientY);
+
+            if (d.isDragging) {
+                const zone = hitTestZone(pt.x, pt.y);
+                if (zone) {
+                    useItemOnZone(d.itemId, zone);
+                }
+            } else {
+                state.selectedItem = (state.selectedItem === d.itemId) ? null : d.itemId;
+                renderInventory();
+                if (state.selectedItem) {
+                    const item = ITEMS[d.itemId];
+                    const shownName = (isDrowsy() && d.itemId === 'note500') ? item.drowsyName : item.name;
+                    showDialogue('Abhik', `Selected ${shownName}. Tap or drag it onto the Chai Stall, Ticket Counter, or a Bus!`);
+                }
+            }
+        });
+
+        /* =========================================================================
+           9. CANVAS ARTWORK: SILCHAR BUS STAND, 3 BUSES, COUNTER, CHAI STALL, ABHIK
+           ========================================================================= */
+        function drawBusStandBackdrop(t) {
+            const mode = AudioEngine.settings.mode;
+            // 1. Midnight Sky
+            const sky = ctx.createLinearGradient(0, 0, 0, 310);
+            if (mode === 'mild') {
+                sky.addColorStop(0, '#0f172a'); sky.addColorStop(1, '#1e293b');
+            } else if (mode === 'extreme') {
+                sky.addColorStop(0, '#020308'); sky.addColorStop(1, '#0b0e1c');
+            } else {
+                sky.addColorStop(0, '#050814'); sky.addColorStop(1, '#131a2f');
+            }
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, VW, 310);
+
+            // Subtle Stars & Crescent Moon
+            ctx.fillStyle = 'rgba(226, 232, 240, 0.55)';
+            [[90, 125], [260, 145], [560, 122], [720, 138], [980, 120], [1190, 148]].forEach(([sx, sy]) => {
+                ctx.fillRect(sx, sy, 2, 2);
+            });
+            ctx.save();
+            ctx.fillStyle = '#fef3c7';
+            ctx.beginPath(); ctx.arc(1030, 136, 18, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = mode === 'mild' ? '#131d31' : mode === 'extreme' ? '#04060d' : '#0b1123';
+            ctx.beginPath(); ctx.arc(1037, 132, 16, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+
+            // Distant Town Buildings Silhouette
+            ctx.fillStyle = '#0a0f1f';
+            ctx.fillRect(0, 210, 180, 100);
+            ctx.fillRect(210, 188, 150, 122);
+            ctx.fillRect(495, 198, 220, 112);
+            ctx.fillRect(790, 180, 175, 130);
+            ctx.fillRect(1080, 205, 200, 105);
+
+            // Terminus Overhead Canopy & Signboard
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, 56, VW, 42);
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(0, 94, VW, 10);
+
+            // Overhead Sign
+            ctx.fillStyle = '#0c1930';
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.roundRect(390, 20, 500, 44, 8); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#e0f2fe';
+            ctx.font = '900 18px system-ui';
+            ctx.textAlign = 'center';
+            ctx.fillText('SILCHAR BUS STAND · NIGHT DEPARTURES', 640, 48);
+
+            // Flickering Fluorescent Tube Lights under Canopy
+            [190, 490, 810, 1110].forEach((lx, idx) => {
+                const power = idx === 1 ? state.lampPower : (0.85 + 0.15 * state.lampPower);
+                ctx.fillStyle = `rgba(224, 242, 254, ${power})`;
+                ctx.fillRect(lx - 44, 102, 88, 6);
+                const glow = ctx.createRadialGradient(lx, 110, 10, lx, 220, 190);
+                glow.addColorStop(0, `rgba(186, 230, 253, ${0.22 * power})`);
+                glow.addColorStop(1, 'rgba(186, 230, 253, 0)');
+                ctx.fillStyle = glow;
+                ctx.fillRect(lx - 180, 106, 360, 260);
+            });
+
+            // Terminus Pillars
+            ctx.fillStyle = '#1e293b';
+            [28, 492, 1244].forEach(px => ctx.fillRect(px, 100, 18, 370));
+
+            // Wet Bus Bay Asphalt
+            const road = ctx.createLinearGradient(0, 305, 0, VH);
+            road.addColorStop(0, '#131826');
+            road.addColorStop(0.55, '#0f1422');
+            road.addColorStop(1, '#080b14');
+            ctx.fillStyle = road;
+            ctx.fillRect(0, 305, VW, VH - 305);
+
+            // Concrete Platform Strip & Yellow Tactile Edge Line
+            ctx.fillStyle = '#1f293b';
+            ctx.fillRect(0, 465, VW, 115);
+            ctx.fillStyle = '#eab308';
+            ctx.fillRect(0, 468, VW, 6);
+            ctx.fillStyle = '#334155';
+            ctx.fillRect(0, 578, VW, 8);
+
+            // Painted Bay Lines & Labels
+            ctx.strokeStyle = 'rgba(226, 232, 240, 0.25)';
+            ctx.lineWidth = 3;
+            ctx.setLineDash([12, 10]);
+            [515, 760, 1018].forEach(bx => {
+                ctx.beginPath(); ctx.moveTo(bx, 310); ctx.lineTo(bx, 465); ctx.stroke();
+            });
+            ctx.setLineDash([]);
+
+            [
+                { x: 635, label: 'BAY 1' },
+                { x: 892, label: 'BAY 2' },
+                { x: 1137, label: 'BAY 3' }
+            ].forEach(b => {
+                ctx.fillStyle = b.label === 'BAY 2' && !isDrowsy() ? 'rgba(16, 185, 129, 0.24)' : 'rgba(15, 23, 42, 0.78)';
+                ctx.beginPath(); ctx.roundRect(b.x - 42, 479, 84, 22, 6); ctx.fill();
+                ctx.fillStyle = b.label === 'BAY 2' && !isDrowsy() ? '#6ee7b7' : '#cbd5e1';
+                ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+                ctx.fillText(b.label, b.x, 494);
+            });
+
+            // Reflective Wet Puddles
+            [[340, 635, 95, 16], [640, 648, 120, 18], [910, 632, 105, 14]].forEach(([px, py, rx, ry]) => {
+                ctx.fillStyle = `rgba(56, 189, 248, ${0.07 * (0.7 + 0.3 * state.lampPower)})`;
+                ctx.beginPath(); ctx.ellipse(px, py, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+            });
+
+            // Diesel Oil Slick Hazard Patch behind Bay 3!
+            const oilGrad = ctx.createRadialGradient(1110, 456, 8, 1110, 456, 86);
+            oilGrad.addColorStop(0, 'rgba(30, 27, 75, 0.9)');
+            oilGrad.addColorStop(0.55, 'rgba(124, 58, 237, 0.28)');
+            oilGrad.addColorStop(0.85, 'rgba(16, 185, 129, 0.16)');
+            oilGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = oilGrad;
+            ctx.beginPath(); ctx.ellipse(1110, 458, 86, 22, -0.06, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#fca5a5';
+            ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center';
+            ctx.fillText('⚠ OIL SPILL', 1112, 463);
+
+            // Orange Traffic Hazard Cone beside oil patch
+            ctx.save();
+            ctx.translate(1038, 456);
+            ctx.fillStyle = '#0f172a'; ctx.fillRect(-10, 4, 20, 4);
+            ctx.fillStyle = '#f97316';
+            ctx.beginPath(); ctx.moveTo(-8, 4); ctx.lineTo(0, -18); ctx.lineTo(8, 4); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.fillRect(-4.5, -8, 9, 4);
+            ctx.restore();
+
+            // Subtle Distant Terminus Clock (shows live urgency)
+            ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc(270, 152, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(270, 152); ctx.lineTo(270, 134); ctx.stroke();
+            ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2;
+            ctx.beginPath();
+            const ang = (state.timeLeft / Math.max(1, getModeCfg().startTime)) * Math.PI * 2 - Math.PI / 2;
+            ctx.moveTo(270, 152); ctx.lineTo(270 + Math.cos(ang) * 16, 152 + Math.sin(ang) * 16); ctx.stroke();
+            ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center';
+            ctx.fillText('12:15 AM', 270, 188);
+        }
+
+        function drawChaiAndCounter(t) {
+            const drowsy = isDrowsy();
+
+            // ---- CHAI & WATER TAP STALL (LEFT) ----
+            const cs = ZONES.chai;
+            ctx.fillStyle = '#281f24';
+            ctx.fillRect(cs.x, cs.y + 18, cs.w, cs.h - 18);
+            // Tin Roof
+            ctx.fillStyle = '#475569';
+            ctx.beginPath();
+            ctx.moveTo(cs.x - 10, cs.y + 22); ctx.lineTo(cs.x + cs.w + 10, cs.y + 12);
+            ctx.lineTo(cs.x + cs.w + 12, cs.y + 34); ctx.lineTo(cs.x - 12, cs.y + 38);
+            ctx.closePath(); ctx.fill();
+            // Sign
+            ctx.fillStyle = '#78350f';
+            ctx.fillRect(cs.x + 12, cs.y + 36, cs.w - 24, 24);
+            ctx.fillStyle = '#fef08a';
+            ctx.font = '900 11px system-ui'; ctx.textAlign = 'center';
+            ctx.fillText('CHAI ₹10 · WATER TAP', cs.cx, cs.y + 52);
+
+            // Warm hanging tungsten bulb
+            const bulbGlow = ctx.createRadialGradient(cs.cx, cs.y + 72, 4, cs.cx, cs.y + 115, 95);
+            bulbGlow.addColorStop(0, 'rgba(253, 224, 71, 0.42)');
+            bulbGlow.addColorStop(1, 'rgba(253, 224, 71, 0)');
+            ctx.fillStyle = bulbGlow;
+            ctx.fillRect(cs.x, cs.y + 60, cs.w, 130);
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath(); ctx.arc(cs.cx, cs.y + 74, 6, 0, Math.PI * 2); ctx.fill();
+
+            // Chaiwala silhouette
+            ctx.fillStyle = '#1f2937';
+            ctx.beginPath(); ctx.roundRect(cs.cx - 22, cs.y + 104, 44, 52, 10); ctx.fill();
+            ctx.fillStyle = '#c48a64';
+            ctx.beginPath(); ctx.arc(cs.cx, cs.y + 92, 14, 0, Math.PI * 2); ctx.fill();
+
+            // Wooden Counter + Steaming Copper Kettle + Glasses
+            ctx.fillStyle = '#78350f';
+            ctx.fillRect(cs.x + 6, cs.y + 148, cs.w - 12, 62);
+            ctx.fillStyle = '#92400e';
+            ctx.fillRect(cs.x + 2, cs.y + 142, cs.w - 4, 12);
+
+            // Copper Kettle
+            ctx.fillStyle = '#d97706';
+            ctx.beginPath(); ctx.arc(cs.x + 62, cs.y + 132, 14, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#fbbf24';
+            ctx.fillRect(cs.x + 56, cs.y + 116, 12, 6);
+            // Glasses
+            ctx.fillStyle = '#fde68a';
+            ctx.fillRect(cs.x + 98, cs.y + 130, 8, 12);
+            ctx.fillRect(cs.x + 112, cs.y + 130, 8, 12);
+
+            // Cold Water Tap & Steel Bucket (Right Edge of Stall)
+            ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.moveTo(cs.x + 158, cs.y + 158); ctx.lineTo(cs.x + 178, cs.y + 158); ctx.lineTo(cs.x + 178, cs.y + 168); ctx.stroke();
+            const dripY = cs.y + 170 + ((t * 75) % 24);
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath(); ctx.arc(cs.x + 178, dripY, 2.6, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#64748b';
+            ctx.beginPath(); ctx.roundRect(cs.x + 162, cs.y + 188, 32, 24, 3); ctx.fill();
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillRect(cs.x + 166, cs.y + 191, 24, 5);
+
+            // Steam wisps above kettle
+            state.steamPuffs.forEach(p => {
+                ctx.fillStyle = `rgba(241, 245, 249, ${p.alpha})`;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+            });
+
+            // ---- TICKET COUNTER (CENTER-LEFT) ----
+            const tc = ZONES.counter;
+            ctx.fillStyle = '#1e293b';
+            ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.roundRect(tc.x, tc.y, tc.w, tc.h, 8); ctx.fill(); ctx.stroke();
+
+            // Overhead Sign
+            ctx.fillStyle = '#0c4a6e';
+            ctx.fillRect(tc.x + 14, tc.y + 12, tc.w - 28, 32);
+            ctx.fillStyle = '#e0f2fe';
+            ctx.font = '900 13px system-ui'; ctx.textAlign = 'center';
+            ctx.fillText(drowsy ? 'T?CKETS · K?LAIN ₹??' : 'TICKETS · KALAIN ₹50', tc.cx, tc.y + 33);
+
+            // Lit Counter Window + Clerk + Iron Grille
+            const winX = tc.x + 30, winY = tc.y + 62, winW = tc.w - 60, winH = 92;
+            ctx.fillStyle = '#3a2e1f';
+            ctx.fillRect(winX, winY, winW, winH);
+            const deskGlow = ctx.createRadialGradient(tc.cx, winY + 55, 6, tc.cx, winY + 55, 85);
+            deskGlow.addColorStop(0, 'rgba(251, 191, 36, 0.36)');
+            deskGlow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+            ctx.fillStyle = deskGlow;
+            ctx.fillRect(winX, winY, winW, winH);
+
+            // Clerk silhouette
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath(); ctx.roundRect(tc.cx - 22, winY + 46, 44, 46, 10); ctx.fill();
+            ctx.fillStyle = '#b9835c';
+            ctx.beginPath(); ctx.arc(tc.cx, winY + 33, 14, 0, Math.PI * 2); ctx.fill();
+            // Iron grille bars
+            ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+            for (let gx = winX + 18; gx < winX + winW; gx += 22) {
+                ctx.beginPath(); ctx.moveTo(gx, winY); ctx.lineTo(gx, winY + winH); ctx.stroke();
+            }
+            ctx.strokeRect(winX, winY, winW, winH);
+
+            // Fare plaque
+            ctx.fillStyle = state.hasTicket ? '#064e3b' : '#451a03';
+            ctx.beginPath(); ctx.roundRect(tc.x + 42, tc.y + 168, tc.w - 84, 28, 6); ctx.fill();
+            ctx.fillStyle = state.hasTicket ? '#6ee7b7' : '#fde68a';
+            ctx.font = 'bold 11.5px system-ui';
+            ctx.fillText(state.hasTicket ? '✓ TICKET ISSUED' : (drowsy ? 'FARE: ₹5?0?' : 'EXACT FARE: ₹50'), tc.cx, tc.y + 186);
+
+            // ---- WAITING BENCH & TRAVEL BACKPACK ----
+            const bn = ZONES.bench;
+            ctx.fillStyle = '#334155';
+            ctx.fillRect(bn.x + 14, bn.y + 52, 12, 36);
+            ctx.fillRect(bn.x + bn.w - 26, bn.y + 52, 12, 36);
+            ctx.fillStyle = '#7c2d12';
+            ctx.beginPath(); ctx.roundRect(bn.x, bn.y + 16, bn.w, 16, 4); ctx.fill();
+            ctx.fillStyle = '#9a3412';
+            ctx.beginPath(); ctx.roundRect(bn.x - 4, bn.y + 42, bn.w + 8, 14, 4); ctx.fill();
+
+            // Travel Backpack sitting on bench until picked up
+            if (!state.hasBag) {
+                const bx = ZONES.bag.x, by = ZONES.bag.y;
+                ctx.save();
+                ctx.translate(bx, by);
+                ctx.fillStyle = '#1e3a8a'; ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.roundRect(-20, -24, 40, 44, 9); ctx.fill(); ctx.stroke();
+                ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.moveTo(-10, -24); ctx.arc(0, -24, 10, Math.PI, 0); ctx.stroke();
+                ctx.fillStyle = '#172554';
+                ctx.beginPath(); ctx.roundRect(-13, -4, 26, 18, 4); ctx.fill();
+                ctx.fillStyle = '#38bdf8';
+                ctx.fillRect(19, -2, 6, 18); // water bottle side pocket
+                ctx.restore();
+            }
+        }
+
+        function drawBus(cfg, t) {
+            const { x, y, w, h, driveOffset, driveY = 0, bodyCol, stripeCol, roofCol, boardTitle, boardSub, isBay2, isBay3, glowReady, conductorText } = cfg;
+            const dx = x + driveOffset;
+            const dy = y + driveY;
+            const drowsy = isDrowsy();
+
+            ctx.save();
+            ctx.translate(dx, dy);
+
+            // Soft ground shadow
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+            ctx.beginPath(); ctx.ellipse(w / 2, h - 2, w * 0.48, 13, 0, 0, Math.PI * 2); ctx.fill();
+
+            // Subtle idling engine vibrate
+            const vib = Math.sin(t * 24 + (isBay2 ? 1.5 : 0)) * (state.phase === 'explore' ? 0.9 : 0);
+            ctx.translate(0, vib);
+
+            // Ready glow for Bay 2 when checklist ready
+            if (glowReady) {
+                ctx.save();
+                ctx.shadowColor = '#10b981'; ctx.shadowBlur = 20;
+                ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.roundRect(4, 4, w - 8, h - 22, 16); ctx.stroke();
+                ctx.restore();
+            }
+
+            // Main Bus Body
+            ctx.fillStyle = bodyCol;
+            ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.roundRect(6, 10, w - 12, h - 30, 14); ctx.fill(); ctx.stroke();
+
+            // Roof & luggage rack
+            ctx.fillStyle = roofCol;
+            ctx.beginPath(); ctx.roundRect(14, 2, w - 28, 14, 6); ctx.fill();
+
+            // Side Accent Stripe
+            ctx.fillStyle = stripeCol;
+            ctx.fillRect(8, h * 0.56, w - 16, 16);
+
+            // Destination LED / Painted Board
+            ctx.fillStyle = '#090f1f';
+            ctx.strokeStyle = isBay2 ? '#34d399' : isBay3 ? '#f59e0b' : '#f87171';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.roundRect(22, 20, w - 44, 30, 5); ctx.fill(); ctx.stroke();
+
+            ctx.fillStyle = isBay2 ? '#6ee7b7' : isBay3 ? '#fde68a' : '#fca5a5';
+            ctx.font = '900 10.5px system-ui'; ctx.textAlign = 'center';
+            ctx.fillText(boardTitle, w / 2, 39);
+
+            // Passenger Windows (warm lit interior)
+            const winCount = 3;
+            const winW = (w - 64) / winCount;
+            for (let i = 0; i < winCount; i++) {
+                ctx.fillStyle = 'rgba(253, 224, 71, 0.25)';
+                ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.roundRect(20 + i * (winW + 10), 58, winW, 42, 4); ctx.fill(); ctx.stroke();
+            }
+
+            // Boarding Door on left side of bus front
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(w - 34, 58, 22, h - 82);
+
+            // Tires
+            [50, w - 58].forEach(tx => {
+                ctx.fillStyle = '#020617';
+                ctx.beginPath(); ctx.arc(tx, h - 18, 19, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#94a3b8';
+                ctx.beginPath(); ctx.arc(tx, h - 18, 8, 0, Math.PI * 2); ctx.fill();
+            });
+
+            // Headlights or Reversing Beacons
+            if (isBay3) {
+                const blink = Math.sin(t * 10) > 0;
+                ctx.fillStyle = blink ? '#f59e0b' : '#78350f';
+                ctx.beginPath(); ctx.arc(16, h - 42, 7, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = blink ? '#ef4444' : '#450a0a';
+                ctx.beginPath(); ctx.arc(w - 16, h - 42, 7, 0, Math.PI * 2); ctx.fill();
+                if (blink) {
+                    const rev = ctx.createRadialGradient(16, h - 42, 6, -30, h - 20, 95);
+                    rev.addColorStop(0, 'rgba(251, 191, 36, 0.35)');
+                    rev.addColorStop(1, 'rgba(251, 191, 36, 0)');
+                    ctx.fillStyle = rev;
+                    ctx.beginPath(); ctx.arc(16, h - 42, 95, 0, Math.PI * 2); ctx.fill();
+                }
+            } else {
+                const beam = ctx.createLinearGradient(w - 8, h - 40, w + 85, h - 20);
+                beam.addColorStop(0, 'rgba(254, 249, 195, 0.48)');
+                beam.addColorStop(1, 'rgba(254, 249, 195, 0)');
+                ctx.fillStyle = beam;
+                ctx.beginPath(); ctx.moveTo(w - 8, h - 48); ctx.lineTo(w + 85, h - 72); ctx.lineTo(w + 85, h - 8); ctx.lineTo(w - 8, h - 32); ctx.closePath(); ctx.fill();
+                ctx.fillStyle = '#fef08a';
+                ctx.beginPath(); ctx.arc(w - 10, h - 42, 6, 0, Math.PI * 2); ctx.fill();
+            }
+
+            // Small Conductor Badge Sub-label below windshield
+            ctx.fillStyle = 'rgba(10, 14, 28, 0.85)';
+            ctx.beginPath(); ctx.roundRect(w / 2 - 58, h - 46, 116, 18, 5); ctx.fill();
+            ctx.fillStyle = isBay2 ? '#6ee7b7' : isBay3 ? '#fca5a5' : '#cbd5e1';
+            ctx.font = 'bold 9.5px system-ui'; ctx.textAlign = 'center';
+            ctx.fillText(drowsy && !isBay3 ? '???' : boardSub, w / 2, h - 33);
+
+            // Waving Conductor Silhouette beside Bay 1 / Bay 2 boarding door
+            if (conductorText && Math.abs(driveOffset) < 6) {
+                ctx.save();
+                ctx.translate(w - 10, h - 54);
+                ctx.fillStyle = isBay2 ? '#0284c7' : '#991b1b';
+                ctx.beginPath(); ctx.roundRect(-8, -14, 16, 28, 5); ctx.fill();
+                ctx.fillStyle = '#c48a64';
+                ctx.beginPath(); ctx.arc(0, -22, 7.5, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = '#c48a64'; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.moveTo(-7, -10); ctx.lineTo(-15, -24 + Math.sin(t * 7) * 5); ctx.stroke();
+                ctx.fillStyle = 'rgba(9, 13, 24, 0.9)';
+                ctx.strokeStyle = isBay2 ? '#34d399' : '#f87171'; ctx.lineWidth = 1.2;
+                ctx.beginPath(); ctx.roundRect(-34, -48, 68, 17, 5); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = isBay2 ? '#a7f3d0' : '#fecaca';
+                ctx.font = 'bold 8.5px system-ui'; ctx.textAlign = 'center';
+                ctx.fillText(conductorText, 0, -36.5);
+                ctx.restore();
+            }
+
+            ctx.restore();
+        }
+
+        function drawAbhik(t) {
+            if (state.abhik.hidden) return;
+            const a = state.abhik;
+            const drowsy = isDrowsy();
+            ctx.save();
+            ctx.translate(a.x, a.y);
+
+            const breathe = Math.sin(t * 2.8) * 1.5;
+            const walkSwing = (Math.abs(a.targetX - a.x) > 3 || Math.abs(a.targetY - a.y) > 3) ? Math.sin(t * 11) * 13 : 0;
+            const slouch = drowsy ? 5 : 0;
+
+            // Ground shadow
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+            ctx.beginPath(); ctx.ellipse(0, 48, 28, 8, 0, 0, Math.PI * 2); ctx.fill();
+
+            // Travel Backpack worn visually once secured!
+            if (state.hasBag) {
+                ctx.fillStyle = '#1e3a8a'; ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 1.6;
+                ctx.beginPath(); ctx.roundRect(-29, -42 + breathe + slouch, 18, 38, 6); ctx.fill(); ctx.stroke();
+            }
+
+            // Jeans & Sneakers
+            ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 11; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(-4, 6); ctx.lineTo(-6 - walkSwing, 42); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(6, 6); ctx.lineTo(8 + walkSwing, 42); ctx.stroke();
+            ctx.fillStyle = '#cbd5e1';
+            ctx.fillRect(-10 - walkSwing, 40, 16, 7);
+            ctx.fillRect(4 + walkSwing, 40, 16, 7);
+
+            // Dark Zip Jacket over Grey Tee
+            ctx.fillStyle = '#161d2f';
+            ctx.beginPath(); ctx.roundRect(-15, -48 + breathe + slouch, 30, 56, 8); ctx.fill();
+            ctx.fillStyle = '#64748b';
+            ctx.fillRect(-4, -46 + breathe + slouch, 10, 48);
+
+            // Head, Curly Hair, Mustache/Goatee
+            ctx.fillStyle = '#d89d76';
+            ctx.beginPath(); ctx.arc(2, -64 + breathe + slouch, 15, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#0d101b';
+            ctx.beginPath(); ctx.arc(1, -69 + breathe + slouch, 15.5, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
+
+            // Eye blinks heavier when drowsy
+            const eyeH = drowsy ? 1.5 : 2.3;
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(7, -65 + breathe + slouch, 4.5, eyeH);
+            ctx.fillStyle = '#141724';
+            ctx.fillRect(5, -58 + breathe + slouch, 8, 2.5);
+            ctx.fillRect(6, -53 + breathe + slouch, 6, 3);
+
+            // Arm (+ tiny steaming chai glow if refreshed)
+            ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 8.5;
+            ctx.beginPath(); ctx.moveTo(6, -38 + breathe + slouch);
+            ctx.lineTo(20, -18 + breathe + slouch); ctx.stroke();
+            if (state.drankChai) {
+                ctx.fillStyle = '#fef08a';
+                ctx.fillRect(19, -24 + breathe + slouch, 7, 10);
+            }
+
+            ctx.restore();
+        }
+
+        function drawHotspotsAndOverlays(t) {
+            const pulse = 0.5 + 0.5 * Math.sin(t * 4.2);
+
+            // Visual Hotspot Rings & Labels when Hints Enabled
+            if (AudioEngine.settings.hints && state.started && state.phase === 'explore') {
+                const ringList = [
+                    { x: ZONES.chai.cx, y: ZONES.chai.y + 4, label: isDrowsy() ? 'Chai / Water Tap!' : 'Chai Stall', col: isDrowsy() ? '#fde047' : '#94a3b8' },
+                    { x: ZONES.counter.cx, y: ZONES.counter.y - 4, label: !state.hasTicket ? 'Ticket Counter (₹50)' : 'Ticket Done ✓', col: !state.hasTicket ? '#38bdf8' : '#34d399' }
+                ];
+                if (!state.hasBag) {
+                    ringList.push({ x: ZONES.bag.x, y: ZONES.bag.y - 12, label: 'Pick Up Bag!', col: '#60a5fa' });
+                }
+                if (state.hasBag && state.hasTicket && !isDrowsy()) {
+                    ringList.push({ x: ZONES.bus2.cx, y: ZONES.bus2.y - 8, label: 'Board Kalain Bus →', col: '#34d399' });
+                }
+
+                ringList.forEach(h => {
+                    ctx.save();
+                    ctx.font = 'bold 11px system-ui';
+                    const tw = ctx.measureText(h.label).width + 16;
+                    ctx.fillStyle = 'rgba(8, 12, 24, 0.88)';
+                    ctx.strokeStyle = h.col;
+                    ctx.lineWidth = 1.6;
+                    ctx.beginPath(); ctx.roundRect(h.x - tw / 2, h.y - 12, tw, 20, 6); ctx.fill(); ctx.stroke();
+                    ctx.fillStyle = h.col; ctx.textAlign = 'center';
+                    ctx.fillText(h.label, h.x, h.y + 2);
+                    ctx.restore();
+                });
+
+                if (!state.hasBag) {
+                    ctx.save();
+                    ctx.strokeStyle = `rgba(96, 165, 250, ${0.4 + pulse * 0.5})`; ctx.lineWidth = 2.5;
+                    ctx.beginPath(); ctx.arc(ZONES.bag.x, ZONES.bag.y, 30 + pulse * 5, 0, Math.PI * 2); ctx.stroke();
+                    ctx.restore();
+                }
+            }
+
+            // Drop-zone highlight when dragging or item selected
+            if ((state.drag.isDragging || state.selectedItem) && state.phase === 'explore') {
+                const activeItem = state.drag.isDragging ? state.drag.itemId : state.selectedItem;
+                const targets = activeItem === 'coin10' ? ['chai']
+                    : (activeItem === 'note50' || activeItem === 'note500') ? ['counter']
+                        : activeItem === 'ticket' ? ['bus1', 'bus2']
+                            : ['chai', 'counter', 'bus2'];
+
+                targets.forEach(key => {
+                    const z = ZONES[key];
+                    ctx.save();
+                    ctx.strokeStyle = `rgba(251, 191, 36, ${0.48 + pulse * 0.45})`;
+                    ctx.fillStyle = 'rgba(251, 191, 36, 0.08)';
+                    ctx.lineWidth = 3; ctx.setLineDash([10, 7]);
+                    ctx.beginPath(); ctx.roundRect(z.x, z.y, z.w, z.h, 12); ctx.fill(); ctx.stroke();
+                    ctx.setLineDash([]);
+                    ctx.restore();
+                });
+            }
+
+            // Exhaust Smoke Puffs
+            state.smokePuffs.forEach(p => {
+                ctx.fillStyle = `rgba(148, 163, 184, ${p.alpha})`;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+            });
+
+            // Floating Callouts
+            state.callouts.forEach(c => {
+                const alpha = Math.min(1, c.life * 1.4);
+                const floatY = c.y - (c.maxLife - c.life) * 14;
+                ctx.save(); ctx.globalAlpha = alpha;
+                ctx.font = 'bold 13px system-ui';
+                const w = Math.max(125, ctx.measureText(c.title).width + 28);
+                const h = c.sub ? 38 : 26;
+                ctx.fillStyle = 'rgba(10, 14, 28, 0.94)';
+                ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.8;
+                ctx.beginPath(); ctx.roundRect(c.x - w / 2, floatY - h / 2, w, h, 9); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
+                ctx.fillText(c.title, c.x, floatY - (c.sub ? 2 : -4));
+                if (c.sub) {
+                    ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 10px system-ui';
+                    ctx.fillText(c.sub, c.x, floatY + 12);
+                }
+                ctx.restore();
+            });
+
+            // Drag Ghost (mini colored icon + label)
+            if (state.drag.active && state.drag.isDragging) {
+                const pt = clientToVirtual(state.drag.currX, state.drag.currY);
+                const id = state.drag.itemId;
+                const item = ITEMS[id];
+                const label = (isDrowsy() && id === 'note500') ? '₹50?' : id === 'note500' ? '₹500' : id === 'note50' ? '₹50' : id === 'coin10' ? '₹10' : id === 'ticket' ? 'TICKET' : 'BAG';
+                ctx.save(); ctx.translate(pt.x, pt.y);
+                ctx.fillStyle = 'rgba(15, 20, 38, 0.94)';
+                ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.arc(0, 0, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                if (id === 'note500' || id === 'note50') {
+                    ctx.fillStyle = id === 'note50' ? '#0ea5e9' : (isDrowsy() ? '#4f6b82' : '#64748b');
+                    ctx.beginPath(); ctx.roundRect(-20, -14, 40, 20, 3); ctx.fill();
+                } else if (id === 'coin10') {
+                    ctx.fillStyle = '#f59e0b';
+                    ctx.beginPath(); ctx.arc(0, -5, 11, 0, Math.PI * 2); ctx.fill();
+                } else if (id === 'ticket') {
+                    ctx.fillStyle = '#10b981';
+                    ctx.beginPath(); ctx.roundRect(-20, -13, 40, 18, 3); ctx.fill();
+                } else if (id === 'backpack') {
+                    ctx.fillStyle = '#1e3a8a';
+                    ctx.beginPath(); ctx.roundRect(-12, -16, 24, 24, 5); ctx.fill();
+                }
+                ctx.fillStyle = '#fde68a'; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center';
+                ctx.fillText(label, 0, 19);
+                ctx.restore();
+            }
+        }
+
+        function drawClinicCutscene(t) {
+            const wall = ctx.createLinearGradient(0, 0, 0, 520);
+            wall.addColorStop(0, '#0f2027'); wall.addColorStop(1, '#1a333b');
+            ctx.fillStyle = wall; ctx.fillRect(0, 0, VW, 520);
+            ctx.fillStyle = '#13242b'; ctx.fillRect(0, 520, VW, 200);
+            ctx.fillStyle = '#2c4c57'; ctx.fillRect(0, 514, VW, 8);
+            ctx.fillStyle = '#09111f'; ctx.fillRect(140, 120, 210, 190);
+            ctx.fillStyle = '#fef3c7'; ctx.beginPath(); ctx.arc(285, 175, 22, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#334e59'; ctx.lineWidth = 6; ctx.strokeRect(140, 120, 210, 190);
+            // Ceiling fan
+            ctx.save(); ctx.translate(640, 72);
+            ctx.fillStyle = '#475569'; ctx.fillRect(-4, -72, 8, 72);
+            const bladeW = Math.cos(t * 4.5) * 110;
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(-Math.abs(bladeW), -4, Math.abs(bladeW) * 2, 8);
+            ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+            // Live ECG monitor
+            ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.roundRect(700, 170, 190, 120, 10); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#05140e'; ctx.fillRect(712, 182, 166, 96);
+            ctx.save(); ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.5; ctx.shadowColor = '#10b981'; ctx.shadowBlur = 8;
+            ctx.beginPath();
+            for (let x = 0; x < 166; x += 3) {
+                const ph = ((x + t * 90) % 70) / 70;
+                const dy = (ph > 0.42 && ph < 0.48) ? -26 : (ph >= 0.48 && ph < 0.54) ? 14 : (ph >= 0.54 && ph < 0.6) ? -8 : 0;
+                if (x === 0) ctx.moveTo(712 + x, 234 + dy); else ctx.lineTo(712 + x, 234 + dy);
+            }
+            ctx.stroke(); ctx.restore();
+            ctx.fillStyle = state.clinic.ecgPulse > 0.3 ? '#34d399' : '#065f46';
+            ctx.font = 'bold 12px monospace'; ctx.textAlign = 'left'; ctx.fillText('HR 84 BPM', 722, 200);
+            // Clinic bed + bandaged ankle
+            ctx.fillStyle = '#334155'; ctx.fillRect(420, 420, 320, 140);
+            ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.roundRect(430, 410, 300, 62, 10); ctx.fill();
+            ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.roundRect(442, 370, 75, 45, 12); ctx.fill();
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(475, 385, 95, 55, 12); ctx.fill();
+            ctx.fillStyle = '#d89d76'; ctx.beginPath(); ctx.arc(500, 355, 22, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#0d101b'; ctx.beginPath(); ctx.arc(498, 349, 22, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
+            ctx.fillStyle = '#0284c7'; ctx.beginPath(); ctx.roundRect(535, 412, 160, 56, 8); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.roundRect(675, 405, 50, 24, 8); ctx.fill();
+            ctx.fillStyle = '#ef4444'; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center'; ctx.fillText('SPRAIN', 700, 421);
+            // Mashi visiting worried
+            ctx.save(); ctx.translate(state.clinic.visitorX, 475);
+            ctx.fillStyle = '#9333ea'; ctx.beginPath(); ctx.roundRect(-20, -45, 40, 98, 12); ctx.fill();
+            ctx.fillStyle = '#f3c6a5'; ctx.beginPath(); ctx.arc(0, -68, 18, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#1e1b2e'; ctx.beginPath(); ctx.arc(2, -72, 19, Math.PI * 0.85, Math.PI * 2.15); ctx.fill();
+            ctx.restore();
+        }
+
+        function drawRoadsideStrandedCutscene(t, signTitle, busColor) {
+            const sky = ctx.createLinearGradient(0, 0, 0, 460);
+            sky.addColorStop(0, '#02040a'); sky.addColorStop(1, '#10182b');
+            ctx.fillStyle = sky; ctx.fillRect(0, 0, VW, 460);
+            ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 460, VW, 260);
+            ctx.fillStyle = 'rgba(226,232,240,0.28)';
+            for (let x = 20; x < VW; x += 120) ctx.fillRect(x, 560, 62, 6);
+            // Highway sign
+            ctx.fillStyle = '#475569'; ctx.fillRect(230, 310, 8, 165);
+            ctx.fillStyle = '#0c1930'; ctx.strokeStyle = '#f87171'; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.roundRect(130, 250, 210, 64, 8); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#fca5a5'; ctx.font = '900 18px system-ui'; ctx.textAlign = 'center';
+            ctx.fillText(signTitle, 235, 288);
+            // Receding bus tail lights shrinking into fog
+            const d = Math.min(1, state.cutsceneClock * 0.35);
+            const bx = 660 + d * 420, by = 455 - d * 35, sc = 1 - d * 0.58;
+            ctx.save(); ctx.translate(bx, by); ctx.scale(sc, sc);
+            ctx.fillStyle = busColor; ctx.beginPath(); ctx.roundRect(-80, -85, 160, 85, 10); ctx.fill();
+            ctx.fillStyle = '#ef4444'; ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 16;
+            ctx.beginPath(); ctx.arc(-58, -22, 8, 0, Math.PI * 2); ctx.arc(58, -22, 8, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+            // Abhik stranded waving
+            ctx.save(); ctx.translate(420, 535);
+            ctx.fillStyle = '#161d2f'; ctx.beginPath(); ctx.roundRect(-18, -50, 36, 62, 8); ctx.fill();
+            ctx.fillStyle = '#1e293b'; ctx.fillRect(-14, 12, 10, 44); ctx.fillRect(4, 12, 10, 44);
+            ctx.fillStyle = '#d89d76'; ctx.beginPath(); ctx.arc(0, -68, 16, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#0d101b'; ctx.beginPath(); ctx.arc(0, -73, 16, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
+            ctx.strokeStyle = '#d89d76'; ctx.lineWidth = 6;
+            ctx.beginPath(); ctx.moveTo(16, -42); ctx.lineTo(36, -68 + Math.sin(t * 9) * 10); ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawLostBagCutscene(t) {
+            // Left: lonely backpack on Silchar bench
+            ctx.fillStyle = '#080c18'; ctx.fillRect(0, 0, VW / 2, VH);
+            ctx.fillStyle = '#1e293b'; ctx.fillRect(0, 465, VW / 2, 255);
+            const glow = ctx.createRadialGradient(320, 120, 10, 320, 360, 260);
+            glow.addColorStop(0, 'rgba(186, 230, 253, 0.25)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = glow; ctx.fillRect(0, 0, VW / 2, VH);
+            ctx.fillStyle = '#7c2d12'; ctx.beginPath(); ctx.roundRect(190, 468, 260, 24, 6); ctx.fill();
+            ctx.fillStyle = '#1e3a8a'; ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.roundRect(285, 398, 70, 78, 14); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 18px system-ui'; ctx.textAlign = 'center';
+            ctx.fillText('LEFT BEHIND AT SILCHAR', 320, 560);
+            // Right: Kalain bus speeding away
+            ctx.fillStyle = '#050814'; ctx.fillRect(VW / 2, 0, VW / 2, VH);
+            ctx.strokeStyle = '#334155'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(VW / 2, 0); ctx.lineTo(VW / 2, VH); ctx.stroke();
+            ctx.fillStyle = '#0c4a6e'; ctx.beginPath(); ctx.roundRect(750 + Math.sin(t * 20) * 1.5, 310, 340, 160, 16); ctx.fill();
+            ctx.fillStyle = '#fde68a'; ctx.fillRect(790, 340, 90, 55); ctx.fillRect(900, 340, 90, 55);
+            ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 18px system-ui'; ctx.fillText('5 KM OUT — NO BAG!', 960, 560);
+        }
+
+        function drawCounterLossCutscene(t) {
+            ctx.fillStyle = '#0a0e1b'; ctx.fillRect(0, 0, VW, VH);
+            ctx.fillStyle = '#1e293b'; ctx.fillRect(360, 170, 560, 320);
+            ctx.fillStyle = '#451a03'; ctx.fillRect(430, 230, 420, 180);
+            ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
+            for (let gx = 460; gx < 840; gx += 38) {
+                ctx.beginPath(); ctx.moveTo(gx, 230); ctx.lineTo(gx, 410); ctx.stroke();
+            }
+            // Crisp ₹500 note behind grille
+            ctx.save(); ctx.translate(640, 320 + Math.sin(t * 3) * 6); ctx.rotate(-0.12);
+            ctx.fillStyle = '#64748b'; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.roundRect(-80, -38, 160, 76, 8); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#0f172a'; ctx.font = '900 32px system-ui'; ctx.textAlign = 'center';
+            ctx.fillText('₹500', 0, 12); ctx.restore();
+            // Crowd silhouettes
+            ctx.fillStyle = '#03050a';
+            [[250, 480], [340, 460], [930, 465], [1030, 485]].forEach(([cx, cy]) => {
+                ctx.beginPath(); ctx.arc(cx, cy - 60, 34, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.roundRect(cx - 46, cy - 26, 92, 160, 20); ctx.fill();
+            });
+            ctx.fillStyle = '#fca5a5'; ctx.font = '900 22px system-ui'; ctx.textAlign = 'center';
+            ctx.fillText('₹450 LOST IN THE MIDNIGHT RUSH', 640, 585);
+        }
+
+        function drawNoddedOffCutscene(t) {
+            ctx.fillStyle = '#03050c'; ctx.fillRect(0, 0, VW, VH);
+            ctx.fillStyle = '#111827'; ctx.fillRect(0, 480, VW, 240);
+            ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.roundRect(490, 150, 300, 68, 10); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = Math.sin(t * 4) > 0 ? '#fca5a5' : '#7f1d1d';
+            ctx.font = '900 24px monospace'; ctx.textAlign = 'center';
+            ctx.fillText('12:45 AM · CLOSED', 640, 193);
+            // Empty bench with waking Abhik
+            ctx.fillStyle = '#7c2d12'; ctx.beginPath(); ctx.roundRect(440, 445, 400, 28, 8); ctx.fill();
+            ctx.save(); ctx.translate(640, 425);
+            ctx.fillStyle = '#161d2f'; ctx.beginPath(); ctx.roundRect(-24, -42, 48, 62, 10); ctx.fill();
+            ctx.fillStyle = '#d89d76'; ctx.beginPath(); ctx.arc(0, -64, 18, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#0d101b'; ctx.beginPath(); ctx.arc(0, -69, 18, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
+            ctx.restore();
+            ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 18px system-ui';
+            ctx.fillText('EMPTY BAY 2 · LAST KALAIN BUS GONE', 640, 580);
+        }
+
+        function drawKalainRideCutscene(t) {
+            // Cozy moving bus cabin looking out at moonlit Barak Valley
+            ctx.fillStyle = '#082f49'; ctx.fillRect(0, 0, VW, VH);
+            // Large panoramic bus window
+            ctx.save();
+            ctx.beginPath(); ctx.roundRect(120, 90, 1040, 380, 24); ctx.clip();
+            const sky = ctx.createLinearGradient(0, 90, 0, 470);
+            sky.addColorStop(0, '#07142b'); sky.addColorStop(1, '#1e3a5f');
+            ctx.fillStyle = sky; ctx.fillRect(120, 90, 1040, 380);
+            // Moon & stars
+            ctx.fillStyle = '#fef3c7'; ctx.beginPath(); ctx.arc(980, 175, 32, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#0d2240'; ctx.beginPath(); ctx.arc(992, 168, 29, 0, Math.PI * 2); ctx.fill();
+            // Scrolling trees & roadside hills
+            const scroll = (t * 220) % 260;
+            ctx.fillStyle = '#061a24'; ctx.fillRect(120, 355, 1040, 120);
+            for (let x = 120 - scroll; x < 1280; x += 130) {
+                ctx.fillStyle = '#0b2c33';
+                ctx.beginPath(); ctx.arc(x, 345, 58, 0, Math.PI * 2); ctx.fill();
+            }
+            // Passing green KALAIN 2 KM highway sign
+            const sx = 1260 - ((t * 140) % 1380);
+            ctx.fillStyle = '#065f46'; ctx.strokeStyle = '#a7f3d0'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.roundRect(sx, 285, 150, 52, 6); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#ecfdf5'; ctx.font = '900 16px system-ui'; ctx.textAlign = 'center';
+            ctx.fillText('KALAIN · 2 KM', sx + 75, 317);
+            ctx.restore();
+            ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 6;
+            ctx.beginPath(); ctx.roundRect(120, 90, 1040, 380, 24); ctx.stroke();
+            // Abhik relaxed in Seat 14 with backpack safely on lap!
+            ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect(450, 360, 160, 280, 20); ctx.fill();
+            ctx.save(); ctx.translate(560, 480 + Math.sin(t * 9) * 1.5);
+            ctx.fillStyle = '#161d2f'; ctx.beginPath(); ctx.roundRect(-24, -46, 52, 82, 14); ctx.fill();
+            ctx.fillStyle = '#d89d76'; ctx.beginPath(); ctx.arc(6, -68, 22, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#0d101b'; ctx.beginPath(); ctx.arc(4, -74, 22, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
+            ctx.strokeStyle = '#141724'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc(14, -62, 6, 0.15, Math.PI - 0.15); ctx.stroke(); // gentle smile!
+            // Travel Backpack safe on lap
+            ctx.fillStyle = '#1e3a8a'; ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.roundRect(8, 10, 62, 72, 10); ctx.fill(); ctx.stroke();
+            ctx.restore();
+            ctx.fillStyle = '#6ee7b7'; ctx.font = '900 24px system-ui'; ctx.textAlign = 'center';
+            ctx.fillText('SAFE RIDE HOME • SEAT 14 · ₹50 TICKET', 640, 635);
+        }
+
+        function drawDrowsyEyelids() {
+            if (!AudioEngine.settings.fx || state.phase === 'victory') return;
+            const baseDroop = state.sleepiness >= 45 ? ((state.sleepiness - 45) / 55) * 0.34 : 0;
+            const total = Math.min(0.49, baseDroop + state.eyelidBlink * 0.45);
+            if (total <= 0.01) return;
+
+            const lidH = VH * total;
+            const topG = ctx.createLinearGradient(0, 0, 0, lidH + 38);
+            topG.addColorStop(0, 'rgba(3, 5, 12, 0.98)');
+            topG.addColorStop(0.75, 'rgba(3, 5, 12, 0.85)');
+            topG.addColorStop(1, 'rgba(3, 5, 12, 0)');
+            ctx.fillStyle = topG;
+            ctx.fillRect(0, 0, VW, lidH + 38);
+
+            const botG = ctx.createLinearGradient(0, VH, 0, VH - lidH - 38);
+            botG.addColorStop(0, 'rgba(3, 5, 12, 0.98)');
+            botG.addColorStop(0.75, 'rgba(3, 5, 12, 0.85)');
+            botG.addColorStop(1, 'rgba(3, 5, 12, 0)');
+            ctx.fillStyle = botG;
+            ctx.fillRect(0, VH - lidH - 38, VW, lidH + 38);
+        }
+
+        /* =========================================================================
+           10. MAIN 60FPS GAME LOOP
+           ========================================================================= */
+        let lastTime = performance.now();
+
+        function updateAndRender(now) {
+            const dt = Math.min(0.05, (now - lastTime) / 1000);
+            lastTime = now;
+            const t = now / 1000;
+            const mode = AudioEngine.settings.mode;
+            const mc = getModeCfg();
+
+            // Lamp flicker & cutscene clocks
+            if (state.scene !== 'stand') {
+                state.cutsceneClock += dt;
+                if (state.scene === 'clinic') {
+                    const dxV = state.clinic.targetVisitorX - state.clinic.visitorX;
+                    if (Math.abs(dxV) > 2) state.clinic.visitorX += Math.sign(dxV) * Math.min(Math.abs(dxV), 140 * dt);
+                    if (state.clinic.ecgPulse > 0) state.clinic.ecgPulse = Math.max(0, state.clinic.ecgPulse - dt * 2.5);
+                }
+            }
+
+            if (AudioEngine.settings.fx) {
+                if (t > state.nextFlickerTime) {
+                    state.lampPower = mode === 'mild' ? 0.72 : mode === 'extreme' ? 0.14 : (Math.random() < 0.5 ? 0.25 : 0.65);
+                    state.nextFlickerTime = t + 0.08 + Math.random() * 0.12;
+                    if (Math.random() < 0.4) {
+                        state.lampPower = 1;
+                        state.nextFlickerTime = t + (mode === 'extreme' ? 2.1 : 3.6) + Math.random() * 3.5;
+                    }
+                }
+            } else {
+                state.lampPower = 1;
+            }
+
+            // Active Gameplay Timers
+            if (state.started && state.scene === 'stand' && state.phase === 'explore') {
+                setSleepiness(state.sleepiness + mc.sleepRate * state.chaiBoost * dt);
+                state.timeLeft = Math.max(0, state.timeLeft - dt);
+                updateTimerUI();
+
+                if (state.sleepiness >= 100) {
+                    triggerBadEnding(
+                        'injury',
+                        'Bad Ending • Nodded Off',
+                        'Fell Asleep at the Stand!',
+                        "Abhik's eyelids snapped shut on the waiting bench. He drifted off completely—and woke up an hour later shivering in the empty terminus, his backpack gone and the last Kalain bus long departed!",
+                        "Never ignore drowsiness at a late-night station. Splash cold water or buy ₹10 hot Ginger Chai to stay alert!",
+                        'Midnight Blackout',
+                        'Woke Up Too Late — Bus Gone',
+                        { scene: 'nodded_off', isInjury: false }
+                    );
+                } else if (state.timeLeft <= 0) {
+                    state.bus2Moving = true;
+                    triggerBadEnding(
+                        'injury',
+                        'Bad Ending • Missed Departure',
+                        'The Last Bus Left Without You!',
+                        "HONK-HONK! The clock struck past departure and the blue Silchar → Kalain bus roared out of Bay 2 in a cloud of diesel smoke, leaving Abhik stranded overnight!",
+                        "Keep an eye on the departure countdown in the top bar. Wake up fast, grab your bag, buy the ₹50 ticket, and board Bay 2!",
+                        '00:00 Departed',
+                        'Stranded Until 5:00 AM',
+                        { scene: 'nodded_off', isInjury: false }
+                    );
+                }
+
+                // Ambient horns & reverse beep
+                if (t > state.nextHornTime) {
+                    AudioEngine.playBusHorn(mode === 'extreme' && Math.random() < 0.4);
+                    state.nextHornTime = t + mc.hornMin + Math.random() * mc.hornSpread;
+                }
+                if (t > state.nextReverseBeep) {
+                    AudioEngine.playReverseBeep();
+                    state.nextReverseBeep = t + (mode === 'extreme' ? 1.4 : 2.3);
+                }
+
+                // Periodic micro-sleep eyelid blink when drowsy
+                if (AudioEngine.settings.fx && isDrowsy() && t > state.nextBlinkTime) {
+                    state.eyelidBlink = mode === 'extreme' ? 1.0 : 0.72;
+                    state.nextBlinkTime = t + Math.max(1.8, (mode === 'extreme' ? 3.2 : 5.2) - (state.sleepiness / 100) * 1.8);
+                }
+            }
+
+            if (state.eyelidBlink > 0) state.eyelidBlink = Math.max(0, state.eyelidBlink - dt * 1.65);
+
+            // Moving buses on departure
+            if (state.bus1Moving) state.bus1DriveOffset += 210 * dt;
+            if (state.bus2Moving) state.bus2DriveOffset += 240 * dt;
+
+            // Spawn idling exhaust & chai steam
+            if (t > state.nextPuffTime) {
+                state.nextPuffTime = t + 0.35;
+                state.smokePuffs.push({ x: ZONES.bus1.x + state.bus1DriveOffset + 12, y: ZONES.bus1.y + ZONES.bus1.h - 24, r: 6, alpha: 0.35 });
+                state.smokePuffs.push({ x: ZONES.bus2.x + state.bus2DriveOffset + 12, y: ZONES.bus2.y + ZONES.bus2.h - 24, r: 6, alpha: 0.35 });
+                state.steamPuffs.push({ x: ZONES.chai.x + 62 + (Math.random() - 0.5) * 6, y: ZONES.chai.y + 114, r: 4, alpha: 0.42 });
+            }
+            for (let i = state.smokePuffs.length - 1; i >= 0; i--) {
+                const p = state.smokePuffs[i];
+                p.x -= 28 * dt; p.y -= 18 * dt; p.r += 11 * dt; p.alpha -= 0.25 * dt;
+                if (p.alpha <= 0) state.smokePuffs.splice(i, 1);
+            }
+            for (let i = state.steamPuffs.length - 1; i >= 0; i--) {
+                const p = state.steamPuffs[i];
+                p.y -= 26 * dt; p.x += Math.sin(t * 4 + i) * 8 * dt; p.r += 4.5 * dt; p.alpha -= 0.35 * dt;
+                if (p.alpha <= 0) state.steamPuffs.splice(i, 1);
+            }
+
+            // Smooth Abhik walking
+            const dxA = state.abhik.targetX - state.abhik.x;
+            const dyA = state.abhik.targetY - state.abhik.y;
+            if (Math.abs(dxA) > 2) state.abhik.x += Math.sign(dxA) * Math.min(Math.abs(dxA), 230 * dt);
+            if (Math.abs(dyA) > 2) state.abhik.y += Math.sign(dyA) * Math.min(Math.abs(dyA), 160 * dt);
+
+            for (let i = state.callouts.length - 1; i >= 0; i--) {
+                state.callouts[i].life -= dt;
+                if (state.callouts[i].life <= 0) state.callouts.splice(i, 1);
+            }
+
+            if (state.shakeTime > 0) state.shakeTime = Math.max(0, state.shakeTime - dt);
+            if (state.redFlash > 0) state.redFlash = Math.max(0, state.redFlash - dt * 1.1);
+
+            // Gentle CSS drowsy blur (only on interactive stand scene)
+            if (AudioEngine.settings.fx && state.started && state.scene === 'stand' && state.phase === 'explore' && state.sleepiness >= 55) {
+                const blurPx = ((state.sleepiness - 55) / 45) * 1.8;
+                canvas.style.filter = `blur(${blurPx.toFixed(2)}px)`;
+            } else {
+                canvas.style.filter = 'none';
+            }
+
+            // ================= RENDER =================
+            ctx.save();
+            ctx.scale(viewTransform.dpr, viewTransform.dpr);
+            ctx.fillStyle = '#05070e';
+            ctx.fillRect(0, 0, viewTransform.width, viewTransform.height);
+
+            let shakeX = 0, shakeY = 0;
+            if (AudioEngine.settings.fx) {
+                if (state.shakeTime > 0) {
+                    shakeX = (Math.random() - 0.5) * 22 * state.shakeTime;
+                    shakeY = (Math.random() - 0.5) * 16 * state.shakeTime;
+                } else if (mode === 'extreme' && state.started && state.scene === 'stand' && state.phase === 'explore' && isDrowsy()) {
+                    shakeX = Math.sin(t * 1.9) * 5.5;
+                    shakeY = Math.cos(t * 1.4) * 3.0;
+                }
+            }
+
+            ctx.translate(viewTransform.offsetX + shakeX, viewTransform.offsetY + shakeY);
+            ctx.scale(viewTransform.scale, viewTransform.scale);
+            ctx.beginPath(); ctx.rect(0, 0, VW, VH); ctx.clip();
+
+            if (state.scene === 'stand') {
+                drawBusStandBackdrop(t);
+                drawChaiAndCounter(t);
+
+                const drowsy = isDrowsy();
+                const b1PullY = Math.min(48, state.bus1DriveOffset * 0.25);
+                const b2PullY = Math.min(48, state.bus2DriveOffset * 0.25);
+
+                // Bay 3: Hailakandi Night Coach (drawn behind departing buses)
+                const revSway = state.phase === 'explore' ? Math.sin(t * 1.4) * 5 : 0;
+                drawBus({
+                    x: ZONES.bus3.x, y: ZONES.bus3.y, w: ZONES.bus3.w, h: ZONES.bus3.h,
+                    driveOffset: revSway, driveY: 0,
+                    bodyCol: '#3f3f46', stripeCol: '#f59e0b', roofCol: '#18181b',
+                    boardTitle: drowsy ? '⚠ REV?RSING!' : 'HAILAKANDI NIGHT',
+                    boardSub: '⚠ REVERSING',
+                    isBay2: false, isBay3: true, glowReady: false
+                }, t);
+
+                // Bay 2: Silchar → Kalain Local (Correct Bus)
+                drawBus({
+                    x: ZONES.bus2.x, y: ZONES.bus2.y, w: ZONES.bus2.w, h: ZONES.bus2.h,
+                    driveOffset: state.bus2DriveOffset, driveY: b2PullY,
+                    bodyCol: '#0c4a6e', stripeCol: '#e0f2fe', roofCol: '#082f49',
+                    boardTitle: drowsy ? 'S...R → K...N?' : 'SILCHAR → KALAIN · ₹50',
+                    boardSub: 'KALAIN LOCAL',
+                    isBay2: true, isBay3: false,
+                    glowReady: state.phase === 'explore' && !drowsy && state.hasBag && state.hasTicket,
+                    conductorText: drowsy ? 'K..n ₹5?' : 'Kalain ₹50!'
+                }, t);
+
+                // Bay 1: Badarpur / Sribhumi Express (Decoy)
+                drawBus({
+                    x: ZONES.bus1.x, y: ZONES.bus1.y, w: ZONES.bus1.w, h: ZONES.bus1.h,
+                    driveOffset: state.bus1DriveOffset, driveY: b1PullY,
+                    bodyCol: '#7f1d1d', stripeCol: '#fef3c7', roofCol: '#450a0a',
+                    boardTitle: drowsy ? 'B??D... / S??B...' : 'BADARPUR / SRIBHUMI',
+                    boardSub: 'EXPRESS • DECOY',
+                    isBay2: false, isBay3: false, glowReady: false,
+                    conductorText: 'Cholo, cholo!'
+                }, t);
+
+                drawAbhik(t);
+                drawHotspotsAndOverlays(t);
+                drawDrowsyEyelids();
+
+                // Flicker darkness veil
+                if (state.lampPower < 0.95) {
+                    ctx.fillStyle = `rgba(3, 6, 15, ${(1 - state.lampPower) * (mode === 'extreme' ? 0.6 : 0.36)})`;
+                    ctx.fillRect(0, 0, VW, VH);
+                }
+            } else if (state.scene === 'clinic') {
+                drawClinicCutscene(t);
+            } else if (state.scene === 'badarpur') {
+                drawRoadsideStrandedCutscene(t, 'BADARPUR · 28 KM', '#7f1d1d');
+            } else if (state.scene === 'crossing') {
+                drawRoadsideStrandedCutscene(t, 'DARK CROSSING', '#0c4a6e');
+            } else if (state.scene === 'lostbag') {
+                drawLostBagCutscene(t);
+            } else if (state.scene === 'counter_loss') {
+                drawCounterLossCutscene(t);
+            } else if (state.scene === 'nodded_off') {
+                drawNoddedOffCutscene(t);
+            } else if (state.scene === 'kalain_ride') {
+                drawKalainRideCutscene(t);
+            }
+
+            // Danger red vignette flash
+            if (state.redFlash > 0) {
+                const vg = ctx.createRadialGradient(VW / 2, VH / 2, 180, VW / 2, VH / 2, 720);
+                vg.addColorStop(0, 'rgba(220, 38, 38, 0)');
+                vg.addColorStop(1, `rgba(220, 38, 38, ${state.redFlash * 0.78})`);
+                ctx.fillStyle = vg;
+                ctx.fillRect(0, 0, VW, VH);
+            }
+
+            ctx.restore();
+            requestAnimationFrame(updateAndRender);
+        }
+
+        /* =========================================================================
+           11. BUTTONS, SETTINGS, MODE SYNC & CROSS-CHAPTER NAVIGATION
+           ========================================================================= */
+        function syncAudioUI() {
+            const a = HMTE_CORE.getAudioSettings();
+            Object.assign(AudioEngine.settings, a);
+            const mapRange = (id, valId, v) => {
+                const el = document.getElementById(id), vEl = document.getElementById(valId);
+                const pct = Math.round(v * 100);
+                if (el) el.value = pct;
+                if (vEl) vEl.textContent = pct + '%';
+            };
+            mapRange('rng-master', 'val-master', a.master);
+            mapRange('rng-ambience', 'val-ambience', a.ambience);
+            mapRange('rng-sfx', 'val-sfx', a.sfx);
+            mapRange('rng-heartbeat', 'val-heartbeat', a.heartbeat);
+            const togMute = document.getElementById('tog-mute');
+            if (togMute) togMute.classList.toggle('danger-on', a.muted);
+            document.getElementById('tog-voice').classList.toggle('on', a.voice);
+            document.getElementById('tog-hints').classList.toggle('on', a.hints);
+            document.getElementById('tog-fx').classList.toggle('on', a.fx);
+            document.getElementById('btn-settings').classList.toggle('muted-dot', a.muted);
+            AudioEngine.applyModeAndVolumes();
+        }
+
+        function applyChapterMode(mode, previewAudio = false) {
+            const active = HMTE_CORE.setMode(mode);
+            AudioEngine.settings.mode = active;
+
+            document.querySelectorAll('#horror-mode-pills .mode-pill').forEach(b => {
+                b.classList.toggle('active', b.dataset.mode === active);
+            });
+
+            if (dom.introKicker) {
+                dom.introKicker.textContent = `Help me to escape! • Chapter 3 • ${getModeCfg().label}`;
+            }
+            if (dom.homeLink) {
+                dom.homeLink.href = HMTE_CORE.withModeUrl('index.html');
+            }
+
+            AudioEngine.applyModeAndVolumes();
+            if (previewAudio && !AudioEngine.settings.muted) AudioEngine.playModePreviewCue();
+
+            if (!state.started) {
+                state.timeLeft = getModeCfg().startTime;
+                state._lastShownSec = -1;
+                state._lastShownSleepPct = -1;
+                setSleepiness(getModeCfg().startSleep);
+                updateTimerUI();
+            }
+        }
+
+        document.getElementById('btn-begin').addEventListener('click', () => {
+            AudioEngine.init();
+            state.started = true;
+            dom.introCard.classList.add('hidden');
+            dom.checklistPill.classList.remove('hidden');
+            AudioEngine.playBusHorn(false);
+            updateChecklist();
+
+            queueDialogue([
+                {
+                    speaker: 'Abhik',
+                    text: "Okay... Mashi's clinic checkup is sorted, now I just need the last ₹50 bus from Silchar to Kalain. My eyes feel so heavy..."
+                },
+                {
+                    speaker: 'Chaiwala',
+                    text: "Oye brother! Don't sleep on that bench—grab hot adrak chai for ₹10 or splash cold water here before you buy your ticket!"
+                },
+                {
+                    speaker: 'Conductor',
+                    text: "Last night departures! Bay 2 for Kalain (₹50 exact ticket from the counter) — hurry before the timer runs out!"
+                }
+            ], true);
+        });
+
+        document.getElementById('btn-settings').addEventListener('click', () => {
+            AudioEngine.init();
+            syncAudioUI();
+            dom.modalSettings.classList.add('open');
+        });
+        document.getElementById('btn-close-settings').addEventListener('click', () => dom.modalSettings.classList.remove('open'));
+        dom.modalSettings.addEventListener('click', (e) => {
+            if (e.target === dom.modalSettings) dom.modalSettings.classList.remove('open');
+        });
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') dom.modalSettings.classList.remove('open');
+        });
+        document.getElementById('btn-test-horn').addEventListener('click', () => {
+            AudioEngine.init();
+            if (AudioEngine.settings.muted) {
+                showToast('Audio is muted — turn off Mute All Audio to preview');
+                return;
+            }
+            AudioEngine.playAirBrake();
+            setTimeout(() => AudioEngine.playBusHorn(AudioEngine.settings.mode === 'extreme'), 180);
+        });
+
+        document.getElementById('tog-mute').addEventListener('click', () => {
+            AudioEngine.init();
+            const nextMuted = !HMTE_CORE.getAudioSettings().muted;
+            if (nextMuted) try { window.speechSynthesis?.cancel(); } catch (e) { }
+            HMTE_CORE.setAudioSettings({ muted: nextMuted });
+            syncAudioUI();
+        });
+
+        document.getElementById('btn-restart').addEventListener('click', resetChapter);
+        document.getElementById('btn-retry-bad').addEventListener('click', resetChapter);
+        document.getElementById('btn-replay-good').addEventListener('click', resetChapter);
+        document.getElementById('btn-home-bad').addEventListener('click', () => {
+            window.location.href = HMTE_CORE.withModeUrl('index.html');
+        });
+        document.getElementById('btn-home-good').addEventListener('click', () => {
+            window.location.href = HMTE_CORE.withModeUrl('index.html');
+        });
+        document.getElementById('btn-next-ch4').addEventListener('click', () => {
+            HMTE_CORE.goToNextChapterOrHome((msg) => showToast(msg));
+        });
+
+        document.querySelectorAll('#horror-mode-pills .mode-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                AudioEngine.init();
+                applyChapterMode(btn.dataset.mode, true);
+            });
+        });
+
+        function bindSlider(id, valId, key) {
+            const el = document.getElementById(id), vEl = document.getElementById(valId);
+            el.addEventListener('input', () => {
+                const val = el.value / 100;
+                const patch = { [key]: val };
+                if (key === 'master' && val > 0 && AudioEngine.settings.muted) patch.muted = false;
+                const saved = HMTE_CORE.setAudioSettings(patch);
+                Object.assign(AudioEngine.settings, saved);
+                vEl.textContent = el.value + '%';
+                syncAudioUI();
+            });
+        }
+        bindSlider('rng-master', 'val-master', 'master');
+        bindSlider('rng-ambience', 'val-ambience', 'ambience');
+        bindSlider('rng-sfx', 'val-sfx', 'sfx');
+        bindSlider('rng-heartbeat', 'val-heartbeat', 'heartbeat');
+
+        document.getElementById('tog-voice').addEventListener('click', () => {
+            const next = !HMTE_CORE.getAudioSettings().voice;
+            if (!next) try { window.speechSynthesis?.cancel(); } catch (e) { }
+            HMTE_CORE.setAudioSettings({ voice: next });
+            syncAudioUI();
+        });
+        document.getElementById('tog-hints').addEventListener('click', () => {
+            HMTE_CORE.setAudioSettings({ hints: !HMTE_CORE.getAudioSettings().hints });
+            syncAudioUI();
+        });
+        document.getElementById('tog-fx').addEventListener('click', () => {
+            HMTE_CORE.setAudioSettings({ fx: !HMTE_CORE.getAudioSettings().fx });
+            syncAudioUI();
+        });
+
+        window.addEventListener('pageshow', () => {
+            syncAudioUI();
+            applyChapterMode(HMTE_CORE.getMode(), false);
+            refreshHintBadge();
+        });
+        window.addEventListener('storage', (e) => {
+            if (e.key === HMTE_CORE.SAVE_KEY) {
+                syncAudioUI();
+                applyChapterMode(HMTE_CORE.getMode(), false);
+            }
+            if (e.key === HMTE_CORE.HINTS_KEY) refreshHintBadge();
+        });
+
+        // Boot
+        syncAudioUI();
+        applyChapterMode(HMTE_CORE.getMode(), false);
+        setSleepiness(getModeCfg().startSleep);
+        updateTimerUI();
+        updateChecklist();
+        renderInventory();
+        renderEndingsChips();
+        refreshHintBadge();
+        setInterval(refreshHintBadge, 1000);
+        requestAnimationFrame(updateAndRender);
+    </script>
+</body>
+
+</html>

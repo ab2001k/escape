@@ -1,0 +1,3106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Help me to escape! — Chapter 1: Guddi's Lane</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & BASE RESET
+       ========================================================================= */
+    :root {
+      --bg-void: #05070e;
+      --glass-bg: rgba(10, 13, 24, 0.86);
+      --glass-card: rgba(17, 21, 38, 0.94);
+      --border-dim: rgba(255, 200, 120, 0.18);
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --danger: #ef4444;
+      --safe: #10b981;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+    }
+
+    /* =========================================================================
+       2. APP SHELL (100vw x 100dvh, Zero Clipping)
+       ========================================================================= */
+    #app {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100dvh;
+      background: var(--bg-void);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* =========================================================================
+       3. SLIM TOP HUD BAR
+       ========================================================================= */
+    #top-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 8px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-dim);
+      z-index: 25;
+      flex-shrink: 0;
+    }
+
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex-wrap: nowrap;
+      overflow: hidden;
+    }
+
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+
+    .home-btn:hover {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: var(--amber-bright);
+      color: var(--amber-bright);
+    }
+
+    .home-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .chapter-stack {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .chapter-badge {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(245, 158, 11, 0.06));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--amber-bright);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    .next-ch-sub {
+      display: none;
+      font-size: 0.58rem;
+      color: var(--text-muted);
+      padding-left: 4px;
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 680px) {
+      .next-ch-sub { display: block; }
+    }
+
+    .threat-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 4px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .threat-label {
+      display: none;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    @media (min-width: 480px) {
+      .threat-label { display: inline; }
+    }
+
+    .threat-track {
+      width: 44px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    @media (min-width: 560px) {
+      .threat-track { width: 76px; }
+    }
+
+    .threat-fill {
+      height: 100%;
+      width: 45%;
+      background: var(--amber);
+      border-radius: 999px;
+      transition: width 0.35s ease, background-color 0.35s ease;
+    }
+
+    .threat-status {
+      font-size: 0.64rem;
+      font-weight: 800;
+      min-width: 42px;
+      color: var(--amber-bright);
+      text-transform: uppercase;
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .hint-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 32px;
+      padding: 0 8px;
+      border-radius: 9px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .hint-btn:hover {
+      background: rgba(245, 158, 11, 0.3);
+      border-color: var(--amber-bright);
+    }
+
+    .hint-btn.empty {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .icon-btn:active { transform: scale(0.92); }
+
+    .icon-btn.muted-dot {
+      position: relative;
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .icon-btn.muted-dot::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--danger);
+      box-shadow: 0 0 6px var(--danger);
+    }
+
+    .icon-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* =========================================================================
+       4. FULL-VIEWPORT CANVAS STAGE
+       ========================================================================= */
+    #stage-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      background: #05070e;
+      overflow: hidden;
+    }
+
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    /* Compact Translucent Intro Card */
+    #intro-card {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      max-width: 325px;
+      background: rgba(8, 11, 22, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 14px;
+      padding: 12px 14px;
+      z-index: 20;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    #intro-card.hidden {
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+    }
+
+    .intro-kicker {
+      font-size: 0.63rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber-bright);
+      margin-bottom: 3px;
+    }
+
+    .intro-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+
+    .intro-desc {
+      font-size: 0.77rem;
+      line-height: 1.42;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+
+    /* Blackout Transition Card ("2 HOURS LATER — CITY CLINIC") */
+    #transition-overlay {
+      position: absolute;
+      inset: 0;
+      background: #03040a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.75s ease;
+      text-align: center;
+      padding: 20px;
+    }
+
+    #transition-overlay.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .trans-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: #ef4444;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .trans-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #f8fafc;
+      text-transform: uppercase;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      color: #090c16;
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.07);
+      color: #f1f5f9;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--amber-bright);
+    }
+
+    .modal-btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* =========================================================================
+       5. SLIM BOTTOM HUD DOCK (Click-Next Dialogue Strip + Inventory)
+       ========================================================================= */
+    #bottom-dock {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 7px 10px 9px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-dim);
+      z-index: 25;
+      flex-shrink: 0;
+    }
+
+    #dialogue-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 19, 34, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 11px;
+      padding: 7px 10px;
+      min-height: 52px;
+      cursor: pointer;
+    }
+
+    #speaker-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--amber-bright);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    #speaker-badge.speaker-abhik {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: rgba(96, 165, 250, 0.45);
+      color: #93c5fd;
+    }
+
+    #speaker-badge.speaker-guddi {
+      background: rgba(236, 72, 153, 0.2);
+      border-color: rgba(244, 114, 182, 0.45);
+      color: #f9a8d4;
+    }
+
+    #speaker-badge.speaker-hint {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+    }
+
+    #dialogue-text {
+      font-size: 0.8rem;
+      line-height: 1.35;
+      color: #e2e8f0;
+      flex: 1;
+      min-width: 0;
+    }
+
+    #btn-next {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    #btn-next.waiting {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      border-color: #fef3c7;
+      color: #090c16;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
+      animation: nextPulse 1.3s infinite ease-in-out;
+    }
+
+    @keyframes nextPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    #inventory-dock {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      min-height: 44px;
+    }
+
+    .inv-meta {
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      padding-right: 4px;
+    }
+
+    .inv-title {
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .inv-hint {
+      font-size: 0.6rem;
+      color: #64748b;
+    }
+
+    #inventory-cards {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .inv-card {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 5px 10px;
+      min-height: 40px;
+      cursor: grab;
+      touch-action: none;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .inv-card:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+
+    .inv-card.selected {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--amber-bright);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+    }
+
+    .inv-card svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .inv-card-name {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .inv-empty {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* =========================================================================
+       6. MODALS (Settings, Bad Ending, Good Ending)
+       ========================================================================= */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(4, 6, 14, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 430px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, #13182d 0%, #0b0e1c 100%);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.82);
+    }
+
+    .modal-box.danger {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: linear-gradient(160deg, #271016 0%, #0e0a12 100%);
+      text-align: center;
+    }
+
+    .modal-box.victory {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: linear-gradient(160deg, #0d2420 0%, #0b101f 100%);
+      text-align: center;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .modal-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .danger .modal-tag { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+    .victory .modal-tag { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+
+    .modal-body-text {
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    .logic-note {
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 3px solid var(--amber);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      color: #e2e8f0;
+      text-align: left;
+      margin-bottom: 14px;
+      line-height: 1.42;
+    }
+
+    .danger .logic-note { border-left-color: var(--danger); }
+    .victory .logic-note { border-left-color: var(--safe); }
+
+    .endings-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .ending-chip {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 7px;
+      font-size: 0.71rem;
+      color: var(--text-muted);
+    }
+
+    .ending-chip.unlocked {
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .ending-chip.unlocked-bad {
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .setting-group {
+      margin-bottom: 13px;
+    }
+
+    .setting-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .mode-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .mode-pill {
+      padding: 7px 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+      font-size: 0.71rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .mode-pill.active {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--amber-bright);
+      color: var(--amber-bright);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--amber);
+      cursor: pointer;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.79rem;
+      color: #e2e8f0;
+    }
+
+    .switch-btn {
+      width: 42px;
+      height: 22px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .switch-btn::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.2s ease;
+    }
+
+    .switch-btn.on { background: var(--amber); }
+    .switch-btn.on::after { transform: translateX(20px); }
+    .switch-btn.danger-on { background: var(--danger); }
+    .switch-btn.danger-on::after { transform: translateX(20px); }
+
+    .danger .btn-primary {
+      background: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
+      color: #ffffff;
+    }
+
+    .victory .btn-primary {
+      background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+      color: #022c22;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- ==================== SLIM TOP HUD BAR ==================== -->
+    <header id="top-hud">
+      <div class="hud-left">
+        <a class="home-btn" id="link-home" href="index.html" title="Go to Home Page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>Home</span>
+        </a>
+
+        <div class="chapter-stack">
+          <span class="chapter-badge">Ch. 1: Guddi's Lane</span>
+          <span class="next-ch-sub">Next: Ch. 2 — The Blackout Fork</span>
+        </div>
+
+        <div class="threat-pill" title="Pack Aggression / Threat Meter">
+          <span class="threat-label">Threat</span>
+          <div class="threat-track"><div class="threat-fill" id="threat-fill"></div></div>
+          <span class="threat-status" id="threat-status">Alert</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button class="hint-btn" id="btn-hint-quota" type="button" title="Use Contextual Hint (3 per hour across all chapters)">
+          <span>💡</span><span id="hint-count-text">3/3</span>
+        </button>
+
+        <button class="icon-btn" id="btn-settings" type="button" title="Audio &amp; Horror Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="btn-restart" type="button" title="Restart Chapter 1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== FULL-VIEWPORT CANVAS STAGE ==================== -->
+    <main id="stage-wrap">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Compact Translucent Intro Card -->
+      <div id="intro-card">
+        <div class="intro-kicker" id="intro-kicker">Help me to escape! • Chapter 1</div>
+        <h1 class="intro-title">Guddi's Lane</h1>
+        <p class="intro-desc">
+          Dusk has fallen. Three territorial street dogs wait under the flickering sodium lamp ahead. Touch objects to inspect them, drag items wisely, and survive the walk home.
+        </p>
+        <button class="btn-primary" id="btn-begin" type="button">Tap to Begin</button>
+      </div>
+
+      <!-- Blackout Transition Overlay for Hospital Cutscene -->
+      <div id="transition-overlay">
+        <div class="trans-kicker">Emergency Ward</div>
+        <div class="trans-title">2 Hours Later — City Clinic</div>
+      </div>
+    </main>
+
+    <!-- ==================== SLIM BOTTOM HUD DOCK ==================== -->
+    <section id="bottom-dock">
+      <div id="dialogue-strip" title="Tap to finish text or advance story">
+        <span id="speaker-badge">Narrator</span>
+        <div id="dialogue-text">The sodium lamp buzzes overhead as Guddi's iron gate creaks shut behind Abhik...</div>
+        <button id="btn-next" type="button">Explore</button>
+      </div>
+
+      <div id="inventory-dock">
+        <div class="inv-meta">
+          <span class="inv-title">Inventory</span>
+          <span class="inv-hint">Drag onto dogs/road</span>
+        </div>
+        <div id="inventory-cards">
+          <span class="inv-empty">Tap or drag items in the lane (Biscuits, Stick, Stone)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== AUDIO & HORROR SETTINGS MODAL ==================== -->
+    <div class="modal-backdrop" id="modal-settings">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 class="modal-title">Audio &amp; Horror Settings</h2>
+          <button class="icon-btn" id="btn-close-settings" type="button" title="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-label"><span>Horror Intensity Mode</span></div>
+          <div class="mode-pills" id="horror-mode-pills">
+            <button class="mode-pill" type="button" data-mode="mild">Mild Tension</button>
+            <button class="mode-pill active" type="button" data-mode="horror">Horror</button>
+            <button class="mode-pill" type="button" data-mode="extreme">Extreme</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <button class="btn-secondary" id="btn-test-bark" type="button">🔊 Test Dog Bark &amp; Mode Audio</button>
+        </div>
+
+        <div class="toggle-row" style="border-top:none; padding-top:0; margin-bottom:6px;">
+          <span>Mute All Audio (Synced)</span>
+          <button class="switch-btn" id="tog-mute" type="button" aria-label="Mute All Audio"></button>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-label"><span>Master Volume</span><span id="val-master">85%</span></div>
+          <input type="range" id="rng-master" min="0" max="100" value="85" />
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-label"><span>Horror Ambience &amp; Drone</span><span id="val-ambience">75%</span></div>
+          <input type="range" id="rng-ambience" min="0" max="100" value="75" />
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-label"><span>SFX (Barks, Growls, Flicker)</span><span id="val-sfx">90%</span></div>
+          <input type="range" id="rng-sfx" min="0" max="100" value="90" />
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-label"><span>Dynamic Heartbeat</span><span id="val-heartbeat">80%</span></div>
+          <input type="range" id="rng-heartbeat" min="0" max="100" value="80" />
+        </div>
+
+        <div class="toggle-row">
+          <span>Narrator Voice (Web Speech)</span>
+          <button class="switch-btn" id="tog-voice" type="button"></button>
+        </div>
+        <div class="toggle-row">
+          <span>Show Visual Hotspot Rings</span>
+          <button class="switch-btn on" id="tog-hints" type="button"></button>
+        </div>
+        <div class="toggle-row">
+          <span>Screen Flicker &amp; Shake Effects</span>
+          <button class="switch-btn on" id="tog-fx" type="button"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== BAD ENDING MODAL (AFTER HOSPITAL VISIT) ==================== -->
+    <div class="modal-backdrop" id="modal-bad">
+      <div class="modal-box danger">
+        <span class="modal-tag">Bad Ending • Hospitalized</span>
+        <h2 class="modal-title" style="margin-bottom:8px;">Bandaged at City Clinic</h2>
+        <p class="modal-body-text" id="bad-ending-desc">
+          Provoking the pack landed Abhik in the clinic with bandages and rabies shots—and a long lecture from Guddi!
+        </p>
+        <div class="logic-note">
+          <strong>Survival Logic:</strong> Territorial street dogs interpret raised sticks, stones, and sudden advances as threats. Calm posture and food de-escalate aggression.
+        </div>
+        <div class="endings-row">
+          <div class="ending-chip unlocked-bad" id="chip-bad-1">Bad Ending: Found</div>
+          <div class="ending-chip" id="chip-good-1">Good Ending: Locked</div>
+        </div>
+        <div class="modal-btn-stack">
+          <button class="btn-primary" id="btn-retry-bad" type="button">Retry Chapter 1</button>
+          <button class="btn-secondary" id="btn-home-bad" type="button">Go to Home</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== GOOD ENDING MODAL (LEADS TO CHAPTER 2) ==================== -->
+    <div class="modal-backdrop" id="modal-good">
+      <div class="modal-box victory">
+        <span class="modal-tag">Chapter 1 Survived • Good Ending</span>
+        <h2 class="modal-title" style="margin-bottom:8px;">Safe Passage Home</h2>
+        <p class="modal-body-text">
+          Abhik crouched calmly and tossed Guddi's glucose biscuits onto the asphalt. Tails wagging, the pack stepped aside as Abhik walked safely down the misty lane.
+        </p>
+        <div class="logic-note">
+          <strong>Next Chapter Unlocked:</strong> Chapter 2 — <em>The Blackout Fork</em> (a transformer blows at the NH-37 fork—find the right lane in the dark).
+        </div>
+        <div class="endings-row">
+          <div class="ending-chip" id="chip-bad-2">Bad Ending: Locked</div>
+          <div class="ending-chip unlocked" id="chip-good-2">Good Ending: Found</div>
+        </div>
+        <div class="modal-btn-stack">
+          <button class="btn-primary" id="btn-next-ch2" type="button">Continue to Chapter 2: The Blackout Fork →</button>
+          <div class="modal-btn-row">
+            <button class="btn-secondary" id="btn-replay-good" type="button">Replay Chapter 1</button>
+            <button class="btn-secondary" id="btn-home-good" type="button">Go to Home</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. SHARED HMTE_CORE (Synced with index.html, chaptertwo.html, chapterthree.html)
+       ========================================================================= */
+    const HMTE_CORE = {
+      SAVE_KEY: 'hmte_save_v1',
+      HINTS_KEY: 'hmte_hints_v1',
+      MAX_HINTS: 3,
+      HINT_WINDOW_MS: 3600000, // 60 minutes rolling window
+      VALID_MODES: ['mild', 'horror', 'extreme'],
+      MODE_LABELS: {
+        mild: 'Mild Tension',
+        horror: 'Horror',
+        extreme: 'Extreme'
+      },
+      DEFAULT_AUDIO: {
+        muted: false,
+        master: 0.85,
+        ambience: 0.75,
+        sfx: 0.90,
+        heartbeat: 0.80,
+        voice: false,
+        hints: true,
+        fx: true
+      },
+
+      _clamp01(val, fallback) {
+        const n = Number(val);
+        return Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : fallback;
+      },
+
+      getSave() {
+        const base = {
+          currentChapter: 'chapterone.html',
+          lastChapter: 'chapterone.html',
+          completedChapters: [],
+          audioMuted: false,
+          mode: 'horror',
+          audio: Object.assign({}, this.DEFAULT_AUDIO),
+          endings: { ch1: {}, ch2: {}, ch3: {} }
+        };
+        try {
+          const raw = localStorage.getItem(this.SAVE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              const merged = Object.assign(base, parsed);
+              merged.completedChapters = Array.isArray(parsed.completedChapters) ? parsed.completedChapters : [];
+              merged.audio = Object.assign({}, this.DEFAULT_AUDIO, parsed.audio || {});
+              if (typeof parsed.audioMuted === 'boolean' && !(parsed.audio && typeof parsed.audio.muted === 'boolean')) {
+                merged.audio.muted = parsed.audioMuted;
+              }
+              merged.audioMuted = Boolean(merged.audio.muted);
+              merged.endings = Object.assign({ ch1: {}, ch2: {}, ch3: {} }, parsed.endings || {});
+              return merged;
+            }
+          }
+        } catch (e) {}
+        return base;
+      },
+
+      setSave(patch) {
+        const current = this.getSave();
+        const next = Object.assign({}, current, patch);
+        if (patch && patch.audio) {
+          next.audio = Object.assign({}, current.audio, patch.audio);
+        }
+        if (patch && typeof patch.audioMuted === 'boolean' && !(patch.audio && typeof patch.audio.muted === 'boolean')) {
+          next.audio = Object.assign({}, next.audio, { muted: patch.audioMuted });
+        }
+        if (next.audio) next.audioMuted = Boolean(next.audio.muted);
+        if (patch && patch.endings) {
+          next.endings = {
+            ch1: Object.assign({}, current.endings.ch1, patch.endings.ch1 || {}),
+            ch2: Object.assign({}, current.endings.ch2, patch.endings.ch2 || {}),
+            ch3: Object.assign({}, current.endings.ch3, patch.endings.ch3 || {})
+          };
+        }
+        try { localStorage.setItem(this.SAVE_KEY, JSON.stringify(next)); } catch (e) {}
+        return next;
+      },
+
+      getAudioSettings() {
+        const s = this.getSave();
+        const a = s.audio || {};
+        return {
+          muted: Boolean(s.audioMuted || a.muted),
+          master: this._clamp01(a.master, this.DEFAULT_AUDIO.master),
+          ambience: this._clamp01(a.ambience, this.DEFAULT_AUDIO.ambience),
+          sfx: this._clamp01(a.sfx, this.DEFAULT_AUDIO.sfx),
+          heartbeat: this._clamp01(a.heartbeat, this.DEFAULT_AUDIO.heartbeat),
+          voice: typeof a.voice === 'boolean' ? a.voice : this.DEFAULT_AUDIO.voice,
+          hints: typeof a.hints === 'boolean' ? a.hints : this.DEFAULT_AUDIO.hints,
+          fx: typeof a.fx === 'boolean' ? a.fx : this.DEFAULT_AUDIO.fx
+        };
+      },
+
+      setAudioSettings(patch) {
+        const current = this.getAudioSettings();
+        const next = Object.assign({}, current, patch);
+        next.muted = Boolean(next.muted);
+        next.master = this._clamp01(next.master, current.master);
+        next.ambience = this._clamp01(next.ambience, current.ambience);
+        next.sfx = this._clamp01(next.sfx, current.sfx);
+        next.heartbeat = this._clamp01(next.heartbeat, current.heartbeat);
+        next.voice = Boolean(next.voice);
+        next.hints = Boolean(next.hints);
+        next.fx = Boolean(next.fx);
+        this.setSave({ audio: next, audioMuted: next.muted });
+        return next;
+      },
+
+      syncModeUrl(mode) {
+        try {
+          const url = new URL(window.location.href);
+          if (url.searchParams.has('mode')) {
+            url.searchParams.set('mode', mode);
+            history.replaceState(null, '', url);
+          }
+        } catch (e) {}
+      },
+
+      getMode() {
+        const fromUrl = new URLSearchParams(window.location.search).get('mode');
+        if (this.VALID_MODES.includes(fromUrl)) {
+          this.setSave({ mode: fromUrl });
+          return fromUrl;
+        }
+        const saved = this.getSave().mode;
+        return this.VALID_MODES.includes(saved) ? saved : 'horror';
+      },
+
+      setMode(mode) {
+        const clean = this.VALID_MODES.includes(mode) ? mode : 'horror';
+        this.setSave({ mode: clean });
+        this.syncModeUrl(clean);
+        return clean;
+      },
+
+      withModeUrl(file) {
+        const mode = this.getMode();
+        const sep = file.includes('?') ? '&' : '?';
+        return `${file}${sep}mode=${encodeURIComponent(mode)}`;
+      },
+
+      getChapterEndings(chKey) {
+        return Object.assign({}, this.getSave().endings[chKey] || {});
+      },
+
+      markEnding(chKey, endingKey) {
+        const patch = { endings: {} };
+        patch.endings[chKey] = { [endingKey]: true };
+        this.setSave(patch);
+      },
+
+      markCompleted(file) {
+        const save = this.getSave();
+        const done = Array.isArray(save.completedChapters) ? [...save.completedChapters] : [];
+        if (!done.includes(file)) done.push(file);
+        this.setSave({ completedChapters: done, currentChapter: 'chaptertwo.html', lastChapter: 'chaptertwo.html' });
+      },
+
+      getHintTimestamps() {
+        const now = Date.now();
+        let list = [];
+        try {
+          const raw = localStorage.getItem(this.HINTS_KEY);
+          if (raw) list = JSON.parse(raw);
+        } catch (e) {}
+        if (!Array.isArray(list)) list = [];
+        const valid = list.filter(ts => typeof ts === 'number' && (now - ts) < this.HINT_WINDOW_MS);
+        if (valid.length !== list.length) {
+          try { localStorage.setItem(this.HINTS_KEY, JSON.stringify(valid)); } catch (e) {}
+        }
+        return valid;
+      },
+
+      getHintStatus() {
+        const valid = this.getHintTimestamps();
+        const remaining = Math.max(0, this.MAX_HINTS - valid.length);
+        let nextRechargeMs = 0;
+        if (valid.length > 0) {
+          nextRechargeMs = Math.max(0, this.HINT_WINDOW_MS - (Date.now() - Math.min(...valid)));
+        }
+        return { remaining, max: this.MAX_HINTS, nextRechargeMs };
+      },
+
+      useHint() {
+        const st = this.getHintStatus();
+        if (st.remaining <= 0) return { ok: false, ...st };
+        const valid = this.getHintTimestamps();
+        valid.push(Date.now());
+        try { localStorage.setItem(this.HINTS_KEY, JSON.stringify(valid)); } catch (e) {}
+        return { ok: true, ...this.getHintStatus() };
+      },
+
+      formatMMSS(ms) {
+        const totalSec = Math.ceil(ms / 1000);
+        const m = Math.floor(totalSec / 60);
+        const s = totalSec % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+    };
+
+    // Record Chapter 1 as active chapter while preserving synced mode
+    HMTE_CORE.setSave({ currentChapter: 'chapterone.html', lastChapter: 'chapterone.html', mode: HMTE_CORE.getMode() });
+
+    /* =========================================================================
+       2. CHAPTER 1 DATA, ITEMS & MODE BALANCING
+       ========================================================================= */
+    const MODE_CONFIG = {
+      mild:    { label: 'Mild Tension', startThreat: 30, stickDelta: 10, stoneDelta: 20, provokeLimit: 4, barkMin: 10, barkSpread: 4.0 },
+      horror:  { label: 'Horror',       startThreat: 45, stickDelta: 15, stoneDelta: 30, provokeLimit: 3, barkMin: 6,  barkSpread: 3.5 },
+      extreme: { label: 'Extreme',      startThreat: 60, stickDelta: 25, stoneDelta: 35, provokeLimit: 2, barkMin: 4,  barkSpread: 2.5 }
+    };
+
+    const ITEMS = {
+      biscuit: {
+        id: 'biscuit',
+        name: 'Glucose Biscuits',
+        shortTag: 'Food • Safe',
+        x: 242, y: 404, r: 34,
+        label: 'Biscuits',
+        inspect: "Glucose Biscuits! Guddi left this packet on the gate pillar—street dogs love these.",
+        iconSvg: `<svg viewBox="0 0 36 36"><rect x="4" y="10" width="28" height="16" rx="3" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.8"/><rect x="9" y="14" width="18" height="8" rx="1.5" fill="#b45309"/></svg>`
+      },
+      stick: {
+        id: 'stick',
+        name: 'Wooden Stick',
+        shortTag: 'Weapon • Risky',
+        x: 425, y: 588, r: 36,
+        label: 'Stick',
+        inspect: "A heavy Wooden Stick by the curb. Holding it already made the dogs growl louder...",
+        iconSvg: `<svg viewBox="0 0 36 36"><path d="M6 30 L30 6" stroke="#b45309" stroke-width="5.5" stroke-linecap="round"/><path d="M20 16 L28 14" stroke="#78350f" stroke-width="3" stroke-linecap="round"/></svg>`
+      },
+      stone: {
+        id: 'stone',
+        name: 'Loose Stone',
+        shortTag: 'Noise • Risky',
+        x: 562, y: 616, r: 32,
+        label: 'Stone',
+        inspect: "A jagged Loose Stone near the storm drain. Throwing it will make a loud clatter—and likely anger them.",
+        iconSvg: `<svg viewBox="0 0 36 36"><path d="M8 24 L13 13 L25 12 L30 21 L23 27 L11 27 Z" fill="#64748b" stroke="#cbd5e1" stroke-width="1.6"/></svg>`
+      }
+    };
+
+    /* =========================================================================
+       3. UNMISTAKABLE DOG BARKING & 3-MODE PROCEDURAL WEB AUDIO ENGINE
+       ========================================================================= */
+    const AudioEngine = {
+      ctx: null,
+      masterGain: null,
+      ambienceGain: null,
+      sfxGain: null,
+      heartbeatGain: null,
+      droneOsc1: null,
+      droneOsc2: null,
+      windGain: null,
+      windFilter: null,
+      started: false,
+      heartbeatTimer: null,
+      cricketTimer: null,
+      ecgTimer: null,
+      shaperCurve: null,
+
+      settings: Object.assign({ mode: HMTE_CORE.getMode() }, HMTE_CORE.getAudioSettings()),
+
+      makeDistortionCurve(amount = 18) {
+        const n = 256, curve = new Float32Array(n);
+        for (let i = 0; i < n; i++) {
+          const x = (i * 2) / n - 1;
+          curve[i] = ((3 + amount) * x * 20 * (Math.PI / 180)) / (Math.PI + amount * Math.abs(x));
+        }
+        return curve;
+      },
+
+      init() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!this.ctx) {
+          this.ctx = new AudioCtx();
+          this.shaperCurve = this.makeDistortionCurve(22);
+
+          this.masterGain = this.ctx.createGain();
+          this.ambienceGain = this.ctx.createGain();
+          this.sfxGain = this.ctx.createGain();
+          this.heartbeatGain = this.ctx.createGain();
+
+          this.ambienceGain.connect(this.masterGain);
+          this.sfxGain.connect(this.masterGain);
+          this.heartbeatGain.connect(this.masterGain);
+          this.masterGain.connect(this.ctx.destination);
+
+          this.startAmbienceLayers();
+          this.startCrickets();
+          this.scheduleHeartbeat();
+          this.started = true;
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+        this.applyModeAndVolumes();
+      },
+
+      startAmbienceLayers() {
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        osc1.type = 'sawtooth';
+        osc2.type = 'triangle';
+        filter.type = 'lowpass';
+        filter.frequency.value = 135;
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(this.ambienceGain);
+        osc1.start();
+        osc2.start();
+        this.droneOsc1 = osc1;
+        this.droneOsc2 = osc2;
+
+        const bufLen = this.ctx.sampleRate * 2;
+        const buf = this.ctx.createBuffer(1, bufLen, this.ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufLen; i++) data[i] = Math.random() * 2 - 1;
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buf;
+        noise.loop = true;
+
+        this.windFilter = this.ctx.createBiquadFilter();
+        this.windFilter.type = 'bandpass';
+        this.windFilter.frequency.value = 340;
+        this.windFilter.Q.value = 3.2;
+
+        this.windGain = this.ctx.createGain();
+        this.windGain.gain.value = 0.08;
+
+        noise.connect(this.windFilter);
+        this.windFilter.connect(this.windGain);
+        this.windGain.connect(this.ambienceGain);
+        noise.start();
+      },
+
+      applyModeAndVolumes() {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const mode = this.settings.mode;
+        const modeMult = mode === 'mild' ? 0.55 : mode === 'extreme' ? 1.38 : 1.0;
+
+        this.masterGain.gain.setTargetAtTime(this.settings.muted ? 0 : this.settings.master, now, 0.05);
+        this.sfxGain.gain.setTargetAtTime(this.settings.sfx * (mode === 'mild' ? 0.78 : mode === 'extreme' ? 1.15 : 1.0), now, 0.05);
+        this.heartbeatGain.gain.setTargetAtTime(this.settings.heartbeat * modeMult, now, 0.08);
+
+        const ambActive = (state.scene === 'hospital') ? 0.02 : 1.0;
+        this.ambienceGain.gain.setTargetAtTime(this.settings.ambience * 0.28 * modeMult * ambActive, now, 0.12);
+
+        if (this.droneOsc1 && this.droneOsc2) {
+          if (mode === 'mild') {
+            this.droneOsc1.frequency.setTargetAtTime(65.4, now, 0.2);
+            this.droneOsc2.frequency.setTargetAtTime(98.0, now, 0.2);
+            this.windFilter.frequency.setTargetAtTime(260, now, 0.2);
+            this.windGain.gain.setTargetAtTime(0.05, now, 0.2);
+          } else if (mode === 'horror') {
+            this.droneOsc1.frequency.setTargetAtTime(46.0, now, 0.2);
+            this.droneOsc2.frequency.setTargetAtTime(48.3, now, 0.2);
+            this.windFilter.frequency.setTargetAtTime(360, now, 0.2);
+            this.windGain.gain.setTargetAtTime(0.09, now, 0.2);
+          } else {
+            this.droneOsc1.frequency.setTargetAtTime(36.7, now, 0.2);
+            this.droneOsc2.frequency.setTargetAtTime(51.9, now, 0.2);
+            this.windFilter.frequency.setTargetAtTime(520, now, 0.2);
+            this.windGain.gain.setTargetAtTime(0.18, now, 0.2);
+          }
+        }
+      },
+
+      playModePreviewCue() {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const mode = this.settings.mode;
+        if (mode === 'mild') {
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(523, now);
+          g.gain.setValueAtTime(0.1, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          o.connect(g); g.connect(this.sfxGain); o.start(now); o.stop(now + 0.36);
+        } else if (mode === 'horror') {
+          this.playMinorStinger();
+        } else {
+          this.playMetallicScrape();
+        }
+      },
+
+      startCrickets() {
+        if (this.cricketTimer) return;
+        this.cricketTimer = setInterval(() => {
+          if (!this.ctx || document.hidden || state.phase === 'attack' || state.scene === 'hospital') return;
+          const now = this.ctx.currentTime;
+          const vol = this.settings.mode === 'mild' ? 0.028 : 0.015;
+          for (let i = 0; i < 2; i++) {
+            const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(4150 + Math.random() * 240, now + i * 0.07);
+            g.gain.setValueAtTime(vol, now + i * 0.07);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.07 + 0.04);
+            o.connect(g); g.connect(this.sfxGain);
+            o.start(now + i * 0.07); o.stop(now + i * 0.07 + 0.045);
+          }
+        }, 3500);
+      },
+
+      scheduleHeartbeat() {
+        clearTimeout(this.heartbeatTimer);
+        if (!this.ctx) return;
+        const mode = this.settings.mode;
+        const minThreat = mode === 'mild' ? 65 : mode === 'horror' ? 25 : 5;
+        if (state.started && !document.hidden && !this.settings.muted && state.scene === 'lane' && state.threat >= minThreat && state.phase !== 'victory') {
+          const vol = (mode === 'extreme' ? 0.24 : 0.12) + (state.threat / 100) * 0.32;
+          this.playLubDub(vol);
+        }
+        const baseInt = mode === 'extreme' ? 920 : 1150;
+        const interval = Math.max(340, baseInt - state.threat * 7.2);
+        this.heartbeatTimer = setTimeout(() => this.scheduleHeartbeat(), interval);
+      },
+
+      playLubDub(vol) {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [0, 0.15].forEach((off, idx) => {
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(idx === 0 ? 66 : 52, now + off);
+          o.frequency.exponentialRampToValueAtTime(28, now + off + 0.13);
+          g.gain.setValueAtTime(vol * (idx === 0 ? 1 : 0.72), now + off);
+          g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.14);
+          o.connect(g); g.connect(this.heartbeatGain);
+          o.start(now + off); o.stop(now + off + 0.15);
+        });
+      },
+
+      playBark(dogIndex = 0, bursts = 2, aggressive = false) {
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const mode = this.settings.mode;
+        const pitchScale = dogIndex === 0 ? 0.78 : dogIndex === 1 ? 1.0 : 1.25;
+        const isExtreme = mode === 'extreme';
+        const actualBursts = isExtreme && aggressive ? bursts + 1 : bursts;
+
+        for (let i = 0; i < actualBursts; i++) {
+          const t = now + i * (aggressive ? 0.17 : 0.24) + (Math.random() * 0.02);
+
+          const oscSaw = this.ctx.createOscillator();
+          const oscTri = this.ctx.createOscillator();
+          oscSaw.type = 'sawtooth';
+          oscTri.type = 'triangle';
+
+          const fStart = 290 * pitchScale;
+          const fPeak = (aggressive ? 445 : 410) * pitchScale;
+          const fEnd = 135 * pitchScale;
+
+          [oscSaw, oscTri].forEach(o => {
+            o.frequency.setValueAtTime(fStart, t);
+            o.frequency.exponentialRampToValueAtTime(fPeak, t + 0.025);
+            o.frequency.exponentialRampToValueAtTime(fEnd, t + 0.175);
+          });
+
+          const fThroat = this.ctx.createBiquadFilter();
+          fThroat.type = 'bandpass'; fThroat.frequency.value = 480 * pitchScale; fThroat.Q.value = 2.0;
+
+          const fMouth = this.ctx.createBiquadFilter();
+          fMouth.type = 'bandpass'; fMouth.frequency.value = 1150 * pitchScale; fMouth.Q.value = 2.4;
+
+          const shaper = this.ctx.createWaveShaper();
+          shaper.curve = this.shaperCurve;
+
+          const barkEnv = this.ctx.createGain();
+          const peakGain = (aggressive ? 0.48 : 0.34) * (mode === 'mild' ? 0.72 : isExtreme ? 1.25 : 1.0);
+          barkEnv.gain.setValueAtTime(0.001, t);
+          barkEnv.gain.linearRampToValueAtTime(peakGain, t + 0.02);
+          barkEnv.gain.exponentialRampToValueAtTime(0.001, t + 0.19);
+
+          oscSaw.connect(fThroat); oscTri.connect(fThroat);
+          oscSaw.connect(fMouth);
+          fThroat.connect(shaper); fMouth.connect(shaper);
+          shaper.connect(barkEnv);
+
+          const nLen = Math.floor(this.ctx.sampleRate * 0.09);
+          const nBuf = this.ctx.createBuffer(1, nLen, this.ctx.sampleRate);
+          const nData = nBuf.getChannelData(0);
+          for (let j = 0; j < nLen; j++) nData[j] = (Math.random() * 2 - 1) * Math.exp(-j / (nLen * 0.35));
+          const nSrc = this.ctx.createBufferSource();
+          nSrc.buffer = nBuf;
+          const nFilter = this.ctx.createBiquadFilter();
+          nFilter.type = 'bandpass'; nFilter.frequency.value = 900 * pitchScale; nFilter.Q.value = 1.4;
+          const nGain = this.ctx.createGain();
+          nGain.gain.setValueAtTime(peakGain * 0.55, t);
+          nGain.gain.exponentialRampToValueAtTime(0.001, t + 0.085);
+          nSrc.connect(nFilter); nFilter.connect(nGain); nGain.connect(barkEnv);
+
+          barkEnv.connect(this.sfxGain);
+          const delay = this.ctx.createDelay(0.3);
+          delay.delayTime.value = 0.14;
+          const echoGain = this.ctx.createGain();
+          echoGain.gain.value = 0.28;
+          barkEnv.connect(delay); delay.connect(echoGain); echoGain.connect(this.sfxGain);
+
+          oscSaw.start(t); oscTri.start(t); nSrc.start(t);
+          oscSaw.stop(t + 0.21); oscTri.stop(t + 0.21); nSrc.stop(t + 0.1);
+        }
+        if (aggressive || isExtreme) this.playGrowl(0.55, aggressive ? 1.25 : 0.8);
+      },
+
+      playGrowl(duration = 0.65, intensity = 1) {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const lfo = this.ctx.createOscillator();
+        const lfoGain = this.ctx.createGain();
+        const filter = this.ctx.createBiquadFilter();
+        const g = this.ctx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(84, now);
+        osc.frequency.linearRampToValueAtTime(68, now + duration);
+
+        lfo.frequency.value = 26;
+        lfoGain.gain.value = 24;
+        lfo.connect(lfoGain); lfoGain.connect(osc.frequency);
+
+        filter.type = 'bandpass'; filter.frequency.value = 250; filter.Q.value = 2.0;
+
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.22 * intensity, now + 0.08);
+        g.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(filter); filter.connect(g); g.connect(this.sfxGain);
+        osc.start(now); lfo.start(now);
+        osc.stop(now + duration + 0.02); lfo.stop(now + duration + 0.02);
+      },
+
+      playFlickerBuzz() {
+        if (!this.ctx || state.scene !== 'lane') return;
+        const now = this.ctx.currentTime;
+        const isExt = this.settings.mode === 'extreme';
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(isExt ? 180 : 120, now);
+        g.gain.setValueAtTime(isExt ? 0.09 : 0.04, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + (isExt ? 0.14 : 0.09));
+        o.connect(g); g.connect(this.sfxGain);
+        o.start(now); o.stop(now + 0.15);
+      },
+
+      playMinorStinger() {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [220, 233.08].forEach(f => {
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = 'triangle'; o.frequency.setValueAtTime(f, now);
+          g.gain.setValueAtTime(0.09, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+          o.connect(g); g.connect(this.sfxGain); o.start(now); o.stop(now + 0.52);
+        });
+      },
+
+      playMetallicScrape() {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [680, 965, 1340].forEach(f => {
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = 'sawtooth';
+          o.frequency.setValueAtTime(f, now);
+          o.frequency.exponentialRampToValueAtTime(f * 0.72, now + 0.45);
+          g.gain.setValueAtTime(0.05, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+          o.connect(g); g.connect(this.sfxGain); o.start(now); o.stop(now + 0.5);
+        });
+      },
+
+      playPickup() {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(440, now);
+        o.frequency.exponentialRampToValueAtTime(740, now + 0.12);
+        g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        o.connect(g); g.connect(this.sfxGain); o.start(now); o.stop(now + 0.15);
+      },
+
+      playStoneClatter() {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [0, 0.08, 0.16].forEach((off, idx) => {
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(1100 - idx * 210, now + off);
+          o.frequency.exponentialRampToValueAtTime(340, now + off + 0.06);
+          g.gain.setValueAtTime(0.18 - idx * 0.04, now + off);
+          g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.07);
+          o.connect(g); g.connect(this.sfxGain); o.start(now + off); o.stop(now + off + 0.075);
+        });
+      },
+
+      playWrapperCrinkle() {
+        if (!this.ctx) return;
+        const len = Math.floor(this.ctx.sampleRate * 0.24);
+        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.5));
+        const src = this.ctx.createBufferSource(); src.buffer = buf;
+        const f = this.ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 2400;
+        const g = this.ctx.createGain(); g.gain.value = 0.2;
+        src.connect(f); f.connect(g); g.connect(this.sfxGain); src.start();
+      },
+
+      playCrunch() {
+        [0, 0.22, 0.48].forEach(off => setTimeout(() => this.playWrapperCrinkle(), off * 1000));
+      },
+
+      playJumpScare() {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const isExt = this.settings.mode === 'extreme';
+        const freqs = isExt ? [110, 116.5, 233, 311, 622, 1244] : [110, 116.5, 233, 311];
+        freqs.forEach(f => {
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = 'sawtooth';
+          o.frequency.setValueAtTime(f, now);
+          o.frequency.exponentialRampToValueAtTime(f * 0.82, now + 0.85);
+          g.gain.setValueAtTime(isExt ? 0.14 : 0.1, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+          o.connect(g); g.connect(this.sfxGain); o.start(now); o.stop(now + 0.92);
+        });
+        this.playBark(0, 3, true);
+        setTimeout(() => this.playBark(1, 2, true), 180);
+      },
+
+      playAmbulanceSiren() {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(660, now);
+        o.frequency.linearRampToValueAtTime(880, now + 0.45);
+        o.frequency.linearRampToValueAtTime(660, now + 0.9);
+        o.frequency.linearRampToValueAtTime(880, now + 1.35);
+        o.frequency.linearRampToValueAtTime(620, now + 1.9);
+        g.gain.setValueAtTime(0.11, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 2.0);
+        o.connect(g); g.connect(this.sfxGain);
+        o.start(now); o.stop(now + 2.05);
+      },
+
+      startHospitalECG() {
+        this.stopHospitalECG();
+        this.applyModeAndVolumes();
+        this.ecgTimer = setInterval(() => {
+          if (!this.ctx || document.hidden || this.settings.muted || state.scene !== 'hospital') return;
+          const now = this.ctx.currentTime;
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(880, now);
+          g.gain.setValueAtTime(0.075, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+          o.connect(g); g.connect(this.sfxGain);
+          o.start(now); o.stop(now + 0.09);
+          state.hospital.ecgPulse = 1.0;
+        }, 1050);
+      },
+
+      stopHospitalECG() {
+        clearInterval(this.ecgTimer);
+        this.ecgTimer = null;
+      },
+
+      playVictoryChime() {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(f, now + i * 0.13);
+          g.gain.setValueAtTime(0.13, now + i * 0.13);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.13 + 0.45);
+          o.connect(g); g.connect(this.sfxGain); o.start(now + i * 0.13); o.stop(now + i * 0.13 + 0.46);
+        });
+      },
+
+      speak(text, speaker) {
+        if (this.settings.muted || !this.settings.voice || !('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.rate = speaker === 'Narrator' ? 0.95 : 1.05;
+          u.pitch = speaker === 'Guddi' ? 1.25 : speaker === 'Abhik' ? 1.05 : 0.9;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+    };
+
+    const getModeCfg = () => MODE_CONFIG[AudioEngine.settings.mode] || MODE_CONFIG.horror;
+
+    /* =========================================================================
+       4. GAME STATE & VIRTUAL CANVAS (1280 x 720)
+       ========================================================================= */
+    const VW = 1280, VH = 720;
+    const canvas = document.getElementById('game-canvas');
+    const ctx = canvas.getContext('2d');
+    let viewTransform = { scale: 1, offsetX: 0, offsetY: 0, dpr: 1, width: 1280, height: 720 };
+
+    const state = {
+      started: false,
+      scene: 'lane',    // 'lane' | 'hospital'
+      phase: 'explore', // 'explore' | 'feeding' | 'walking_out' | 'attack' | 'hospital_visit' | 'victory'
+      threat: getModeCfg().startThreat,
+      inventory: [],
+      selectedItem: null,
+      holdingStick: false,
+      stoneThrows: 0,
+      dogProvokes: 0,
+      endings: Object.assign({ bad: false, good: false }, HMTE_CORE.getChapterEndings('ch1')),
+      guddiAlpha: 1,
+      lampPower: 1,
+      nextFlickerTime: 3.5,
+      nextAmbientBarkTime: 7.5,
+      shakeTime: 0,
+      redFlash: 0,
+      dialogueQueue: [],
+      isTyping: false,
+      typeTimer: null,
+      fullDialogue: '',
+      callouts: [],
+      drag: { active: false, itemId: null, fromInv: false, startX: 0, startY: 0, currX: 0, currY: 0, isDragging: false },
+      abhik: { x: 315, y: 545, targetX: 315, crouching: false, armAction: 'idle' },
+      projectiles: [],
+      particles: [],
+      dogs: [],
+      hospital: { guddiX: 1180, targetGuddiX: 830, ecgOffset: 0, ecgPulse: 0, badReason: '' }
+    };
+
+    function createInitialDogs() {
+      return [
+        {
+          id: 'alpha', name: 'Alpha Brindle', desc: 'Large territorial pack leader. Ears alert, watching every move.',
+          x: 800, y: 558, baseX: 800, baseY: 558, scale: 1.12,
+          coatMain: '#3b281c', coatDark: '#1c120c', coatLight: '#6b472e', snoutDark: '#120b07',
+          spotted: false, facing: -1, barkTimer: 0, mood: 'alert', phase: 0
+        },
+        {
+          id: 'tan', name: 'Tan Pariah', desc: 'Alert mid-sized stray backing up the alpha.',
+          x: 958, y: 526, baseX: 958, baseY: 526, scale: 0.96,
+          coatMain: '#b88346', coatDark: '#784e22', coatLight: '#d9a76a', snoutDark: '#2c1c10',
+          spotted: false, facing: -1, barkTimer: 0, mood: 'alert', phase: 1.7
+        },
+        {
+          id: 'spotted', name: 'Spotted Stray', desc: 'Nervous spotted dog ready to bark at the slightest provocation.',
+          x: 1095, y: 564, baseX: 1095, baseY: 564, scale: 1.0,
+          coatMain: '#d6d3ce', coatDark: '#262322', coatLight: '#f1efec', snoutDark: '#1c1917',
+          spotted: true, facing: -1, barkTimer: 0, mood: 'alert', phase: 3.1
+        }
+      ];
+    }
+    state.dogs = createInitialDogs();
+
+    /* =========================================================================
+       5. CLICK-NEXT DIALOGUE QUEUE & FLOATING WORLD CALLOUTS
+       ========================================================================= */
+    const dom = {
+      threatFill: document.getElementById('threat-fill'),
+      threatStatus: document.getElementById('threat-status'),
+      introCard: document.getElementById('intro-card'),
+      introKicker: document.getElementById('intro-kicker'),
+      homeLink: document.getElementById('link-home'),
+      transitionOverlay: document.getElementById('transition-overlay'),
+      speakerBadge: document.getElementById('speaker-badge'),
+      dialogueText: document.getElementById('dialogue-text'),
+      dialogueStrip: document.getElementById('dialogue-strip'),
+      btnNext: document.getElementById('btn-next'),
+      inventoryCards: document.getElementById('inventory-cards'),
+      hintBtn: document.getElementById('btn-hint-quota'),
+      hintCountText: document.getElementById('hint-count-text'),
+      modalSettings: document.getElementById('modal-settings'),
+      modalBad: document.getElementById('modal-bad'),
+      badEndingDesc: document.getElementById('bad-ending-desc'),
+      modalGood: document.getElementById('modal-good')
+    };
+
+    function spawnCallout(x, y, title, sub = '') {
+      state.callouts.push({
+        x: Math.max(110, Math.min(VW - 110, x)),
+        y: Math.max(80, y),
+        title, sub,
+        life: 2.4,
+        maxLife: 2.4
+      });
+    }
+
+    function updateNextButton() {
+      if (state.isTyping) {
+        dom.btnNext.textContent = 'Skip ⏭';
+        dom.btnNext.classList.add('waiting');
+      } else if (state.dialogueQueue.length > 0) {
+        dom.btnNext.textContent = 'Next ▶';
+        dom.btnNext.classList.add('waiting');
+      } else {
+        dom.btnNext.textContent = state.scene === 'hospital' ? 'Clinic' : 'Explore';
+        dom.btnNext.classList.remove('waiting');
+      }
+    }
+
+    function displayBeat(beat) {
+      clearInterval(state.typeTimer);
+      state.fullDialogue = beat.text;
+      state.isTyping = true;
+
+      dom.speakerBadge.textContent = beat.speaker;
+      dom.speakerBadge.className = '';
+      if (beat.speaker === 'Abhik') dom.speakerBadge.classList.add('speaker-abhik');
+      if (beat.speaker === 'Guddi') dom.speakerBadge.classList.add('speaker-guddi');
+      if (beat.speaker === 'Hint') dom.speakerBadge.classList.add('speaker-hint');
+      dom.dialogueText.textContent = '';
+
+      if (typeof beat.onShow === 'function') beat.onShow();
+      AudioEngine.speak(beat.text, beat.speaker);
+      updateNextButton();
+
+      let i = 0;
+      state.typeTimer = setInterval(() => {
+        dom.dialogueText.textContent += beat.text.charAt(i);
+        i++;
+        if (i >= beat.text.length) {
+          clearInterval(state.typeTimer);
+          state.isTyping = false;
+          updateNextButton();
+        }
+      }, 16);
+    }
+
+    function queueDialogue(beats, replace = true) {
+      if (replace) state.dialogueQueue = [];
+      state.dialogueQueue.push(...beats);
+      if (replace || !state.isTyping) {
+        const next = state.dialogueQueue.shift();
+        if (next) displayBeat(next);
+      }
+    }
+
+    function showDialogue(speaker, text) {
+      queueDialogue([{ speaker, text }], true);
+    }
+
+    function advanceDialogue() {
+      AudioEngine.init();
+      if (state.isTyping) {
+        clearInterval(state.typeTimer);
+        dom.dialogueText.textContent = state.fullDialogue;
+        state.isTyping = false;
+        updateNextButton();
+        return;
+      }
+      if (state.dialogueQueue.length > 0) {
+        const next = state.dialogueQueue.shift();
+        displayBeat(next);
+      }
+    }
+
+    dom.dialogueStrip.addEventListener('click', advanceDialogue);
+    dom.btnNext.addEventListener('click', (e) => {
+      e.stopPropagation();
+      advanceDialogue();
+    });
+
+    /* =========================================================================
+       6. THREAT METER, HINT QUOTA & INVENTORY UI
+       ========================================================================= */
+    function setThreat(val) {
+      state.threat = Math.max(0, Math.min(100, val));
+      dom.threatFill.style.width = state.threat + '%';
+
+      if (state.threat === 0) {
+        dom.threatFill.style.backgroundColor = '#10b981';
+        dom.threatStatus.textContent = 'Calm';
+        dom.threatStatus.style.color = '#6ee7b7';
+        state.dogs.forEach(d => d.mood = 'calm');
+      } else if (state.threat < 60) {
+        dom.threatFill.style.backgroundColor = '#f59e0b';
+        dom.threatStatus.textContent = 'Alert';
+        dom.threatStatus.style.color = '#fbbf24';
+        state.dogs.forEach(d => d.mood = 'alert');
+      } else if (state.threat < 95) {
+        dom.threatFill.style.backgroundColor = '#f97316';
+        dom.threatStatus.textContent = 'Hostile';
+        dom.threatStatus.style.color = '#fdba74';
+        state.dogs.forEach(d => d.mood = 'hostile');
+      } else {
+        dom.threatFill.style.backgroundColor = '#ef4444';
+        dom.threatStatus.textContent = 'Attack!';
+        dom.threatStatus.style.color = '#fca5a5';
+        state.dogs.forEach(d => d.mood = 'attack');
+      }
+    }
+
+    function refreshHintBadge() {
+      const st = HMTE_CORE.getHintStatus();
+      if (st.remaining > 0) {
+        dom.hintCountText.textContent = `${st.remaining}/${st.max}`;
+        dom.hintBtn.classList.remove('empty');
+      } else {
+        dom.hintCountText.textContent = `0/${st.max} (${HMTE_CORE.formatMMSS(st.nextRechargeMs)})`;
+        dom.hintBtn.classList.add('empty');
+      }
+    }
+
+    function getContextualHint() {
+      if (!state.inventory.includes('biscuit')) {
+        return "Look at the concrete gate pillar right next to Guddi's iron gate—she left a packet of Glucose Biscuits there!";
+      }
+      return "Select or drag the Glucose Biscuits from your inventory onto the street dogs (or the road in front of them) to calm the pack safely.";
+    }
+
+    dom.hintBtn.addEventListener('click', () => {
+      AudioEngine.init();
+      const res = HMTE_CORE.useHint();
+      refreshHintBadge();
+      if (res.ok) {
+        showDialogue('Hint', `${getContextualHint()} (${res.remaining}/${res.max} hints left this hour)`);
+      } else {
+        showDialogue('Hint', `All 3 hourly hints used! Your next hint will recharge in ${HMTE_CORE.formatMMSS(res.nextRechargeMs)}.`);
+      }
+    });
+
+    function renderInventory() {
+      dom.inventoryCards.innerHTML = '';
+      if (state.inventory.length === 0) {
+        dom.inventoryCards.innerHTML = `<span class="inv-empty">Tap or drag items in the lane (Biscuits, Stick, Stone)</span>`;
+        return;
+      }
+      state.inventory.forEach(id => {
+        const item = ITEMS[id];
+        const card = document.createElement('div');
+        card.className = 'inv-card' + (state.selectedItem === id ? ' selected' : '');
+        card.innerHTML = `${item.iconSvg}<span class="inv-card-name">${item.name}</span>`;
+
+        card.addEventListener('pointerdown', (e) => {
+          if (!state.started || state.phase !== 'explore') return;
+          e.preventDefault();
+          AudioEngine.init();
+          state.drag = {
+            active: true, itemId: id, fromInv: true,
+            startX: e.clientX, startY: e.clientY, currX: e.clientX, currY: e.clientY, isDragging: false
+          };
+        });
+        dom.inventoryCards.appendChild(card);
+      });
+    }
+
+    function updateEndingsChips() {
+      const b1 = document.getElementById('chip-bad-1'), g1 = document.getElementById('chip-good-1');
+      const b2 = document.getElementById('chip-bad-2'), g2 = document.getElementById('chip-good-2');
+      if (state.endings.bad) {
+        b1.textContent = 'Bad Ending: Found'; b1.className = 'ending-chip unlocked-bad';
+        b2.textContent = 'Bad Ending: Found'; b2.className = 'ending-chip unlocked-bad';
+      }
+      if (state.endings.good) {
+        g1.textContent = 'Good Ending: Found'; g1.className = 'ending-chip unlocked';
+        g2.textContent = 'Good Ending: Found'; g2.className = 'ending-chip unlocked';
+      }
+    }
+
+    /* =========================================================================
+       7. GAMEPLAY LOGIC, DOG BARKS, GOOD ENDING & HOSPITAL BAD ENDING
+       ========================================================================= */
+    function triggerDogBark(dogIndex = 0, aggressive = false) {
+      const d = state.dogs[dogIndex];
+      if (d) {
+        d.barkTimer = aggressive ? 0.9 : 0.6;
+        state.particles.push({
+          x: d.x - 58 * d.scale, y: d.y - 34 * d.scale,
+          vx: -35 - Math.random() * 20, vy: -12 - Math.random() * 10,
+          r: 8, alpha: 0.55
+        });
+      }
+      AudioEngine.playBark(dogIndex, aggressive ? 3 : 2, aggressive);
+      if (navigator.vibrate) try { navigator.vibrate(aggressive ? [60, 40, 80] : 30); } catch (e) {}
+    }
+
+    function collectItem(itemId) {
+      if (state.phase !== 'explore') return;
+      const item = ITEMS[itemId];
+      spawnCallout(item.x, item.y - 38, item.name, item.shortTag);
+
+      if (!state.inventory.includes(itemId)) {
+        state.inventory.push(itemId);
+        AudioEngine.playPickup();
+        renderInventory();
+
+        if (itemId === 'stick') {
+          state.holdingStick = true;
+          state.abhik.armAction = 'stick';
+          setThreat(state.threat + getModeCfg().stickDelta);
+          triggerDogBark(0, true);
+          if (AudioEngine.settings.mode !== 'mild') AudioEngine.playMinorStinger();
+          showDialogue('Abhik', "Picked up Wooden Stick! Whoa—the Alpha's ears pinned back and they're growling deeper!");
+          return;
+        }
+      }
+      showDialogue('Abhik', item.inspect);
+    }
+
+    function inspectDog(dogIdx) {
+      const d = state.dogs[dogIdx];
+      spawnCallout(d.x, d.y - 68, d.name, d.mood.toUpperCase());
+      state.dogProvokes++;
+      triggerDogBark(dogIdx, state.dogProvokes >= 2);
+
+      if (state.dogProvokes >= getModeCfg().provokeLimit) {
+        setThreat(100);
+        triggerPackAttack(`Abhik pushed his luck stepping too close to ${d.name}! The pack lunged in unison!`);
+      } else {
+        setThreat(state.threat + 15);
+        showDialogue('Abhik', `${d.name} — ${d.desc} I shouldn't walk straight into them without calming them first.`);
+      }
+    }
+
+    function useItemOnDogsOrRoad(itemId) {
+      if (state.phase !== 'explore') return;
+      state.selectedItem = null;
+      renderInventory();
+
+      // 1. STICK -> IMMEDIATE PACK ATTACK -> HOSPITAL CUTSCENE
+      if (itemId === 'stick') {
+        state.holdingStick = true;
+        state.abhik.armAction = 'stick';
+        triggerPackAttack("Abhik swung the Wooden Stick to scare them off—big mistake! The Alpha didn't flinch; all three dogs lunged!");
+        return;
+      }
+
+      // 2. STONE -> CLATTERS, ESCALATES THREAT
+      if (itemId === 'stone') {
+        state.stoneThrows++;
+        state.inventory = state.inventory.filter(i => i !== 'stone');
+        renderInventory();
+        state.abhik.armAction = 'toss';
+        setTimeout(() => { if (state.phase === 'explore') state.abhik.armAction = state.holdingStick ? 'stick' : 'idle'; }, 400);
+
+        state.projectiles.push({
+          type: 'stone', x: state.abhik.x + 25, y: state.abhik.y - 68,
+          vx: 380, vy: -220, landY: 605, landed: false
+        });
+
+        setTimeout(() => {
+          AudioEngine.playStoneClatter();
+          setThreat(state.threat + getModeCfg().stoneDelta);
+          triggerDogBark(1, true);
+          if (state.threat >= 100 || state.stoneThrows >= 2) {
+            triggerPackAttack("The stone clattered violently off the asphalt. Furious and cornered, the pack charged straight at Abhik!");
+          } else {
+            showDialogue('Narrator', "The Loose Stone clattered loudly! The dogs erupted into furious barking. Hostility is only making them angrier!");
+          }
+        }, 420);
+        return;
+      }
+
+      // 3. GLUCOSE BISCUITS -> GOOD ENDING (LEADS TO CHAPTER 2)
+      if (itemId === 'biscuit') {
+        state.phase = 'feeding';
+        state.inventory = state.inventory.filter(i => i !== 'biscuit');
+        renderInventory();
+        state.abhik.crouching = true;
+        state.abhik.armAction = 'crouch';
+        AudioEngine.playWrapperCrinkle();
+
+        const firstLine = state.holdingStick
+          ? "First, let me put this stick down so they know I'm not a threat... Here you go, buddies!"
+          : "Easy, buddies... I'm crouching down. Here, catch Guddi's glucose biscuits!";
+        state.holdingStick = false;
+
+        for (let i = 0; i < 4; i++) {
+          setTimeout(() => {
+            state.projectiles.push({
+              type: 'biscuit', x: state.abhik.x + 32, y: state.abhik.y - 44,
+              vx: 250 + i * 48 + Math.random() * 25, vy: -200 - Math.random() * 45,
+              landY: 595 + (i % 2) * 16, landed: false
+            });
+          }, i * 160);
+        }
+
+        queueDialogue([
+          { speaker: 'Abhik', text: firstLine },
+          {
+            speaker: 'Narrator',
+            text: "The pack cautiously sniffs the biscuits. Their ears relax, tails begin to wag, and they happily crunch the snack!",
+            onShow: () => {
+              setThreat(0);
+              AudioEngine.playCrunch();
+              state.dogs.forEach((d, idx) => {
+                d.mood = 'calm';
+                d.targetX = 635 + idx * 55;
+                d.targetY = 585 + (idx % 2) * 14;
+              });
+            }
+          },
+          {
+            speaker: 'Abhik',
+            text: "Good boys! Now I can walk safely down the lane toward the blackout fork...",
+            onShow: () => {
+              state.abhik.crouching = false;
+              state.abhik.armAction = 'idle';
+              state.phase = 'walking_out';
+              state.abhik.targetX = 1230;
+              state.dogs.forEach((d, idx) => { d.targetY = 535 + idx * 10; });
+              AudioEngine.playVictoryChime();
+              setTimeout(() => {
+                state.phase = 'victory';
+                state.endings.good = true;
+                HMTE_CORE.markEnding('ch1', 'good');
+                HMTE_CORE.markCompleted('chapterone.html');
+                updateEndingsChips();
+                dom.modalGood.classList.add('open');
+              }, 2400);
+            }
+          }
+        ], true);
+      }
+    }
+
+    function triggerPackAttack(reason) {
+      state.phase = 'attack';
+      state.hospital.badReason = reason;
+      setThreat(100);
+      if (AudioEngine.settings.fx) {
+        state.shakeTime = 0.9;
+        state.redFlash = 1.0;
+      }
+      AudioEngine.playJumpScare();
+      if (navigator.vibrate) try { navigator.vibrate([120, 40, 150, 40, 200]); } catch (e) {}
+
+      state.dogs.forEach((d, idx) => {
+        d.mood = 'attack';
+        d.barkTimer = 1.2;
+        d.targetX = state.abhik.x + 40 + idx * 35;
+        d.targetY = state.abhik.y + (idx - 1) * 16;
+      });
+
+      showDialogue('Narrator', reason);
+
+      setTimeout(() => {
+        dom.transitionOverlay.classList.add('visible');
+        AudioEngine.playAmbulanceSiren();
+      }, 1200);
+
+      setTimeout(() => {
+        state.scene = 'hospital';
+        state.phase = 'hospital_visit';
+        state.hospital.guddiX = 1180;
+        state.hospital.targetGuddiX = 835;
+        AudioEngine.startHospitalECG();
+        dom.transitionOverlay.classList.remove('visible');
+
+        queueDialogue([
+          {
+            speaker: 'Narrator',
+            text: "City Clinic, Ward 4. The ceiling fan hums softly as the heart monitor beeps beside Abhik's bandaged bed..."
+          },
+          {
+            speaker: 'Guddi',
+            text: "Abhik! You scared everyone half to death! The doctor had to give you rabies shots—why on earth did you try fighting three street dogs?!",
+            onShow: () => { state.hospital.targetGuddiX = 780; }
+          },
+          {
+            speaker: 'Abhik',
+            text: "Ow... sorry, Didi. I panicked and forgot about the biscuits you left on the gate pillar..."
+          },
+          {
+            speaker: 'Guddi',
+            text: "I brought you apples and warm soup. Rest up—next time, stay calm and feed them instead of provoking them!",
+            onShow: () => {}
+          },
+          {
+            speaker: 'Narrator',
+            text: "Tap Next to review your ending and retry Chapter 1.",
+            onShow: () => {
+              state.endings.bad = true;
+              HMTE_CORE.markEnding('ch1', 'bad');
+              updateEndingsChips();
+              dom.badEndingDesc.textContent = state.hospital.badReason;
+              dom.modalBad.classList.add('open');
+            }
+          }
+        ], true);
+      }, 3300);
+    }
+
+    function resetChapter() {
+      AudioEngine.stopHospitalECG();
+      state.scene = 'lane';
+      state.phase = 'explore';
+      state.inventory = [];
+      state.selectedItem = null;
+      state.holdingStick = false;
+      state.stoneThrows = 0;
+      state.dogProvokes = 0;
+      state.projectiles = [];
+      state.particles = [];
+      state.callouts = [];
+      state.shakeTime = 0;
+      state.redFlash = 0;
+      state.abhik = { x: 315, y: 545, targetX: 315, crouching: false, armAction: 'idle' };
+      state.dogs = createInitialDogs();
+
+      AudioEngine.applyModeAndVolumes();
+      setThreat(getModeCfg().startThreat);
+      renderInventory();
+      dom.transitionOverlay.classList.remove('visible');
+      dom.modalBad.classList.remove('open');
+      dom.modalGood.classList.remove('open');
+      showDialogue('Abhik', "Okay, deep breath. Tap objects in the lane to inspect them—how do I get past the pack safely?");
+    }
+
+    /* =========================================================================
+       8. CANVAS POINTER INPUT (GENEROUS ANDROID HITBOXES + OBJECT CALLOUTS)
+       ========================================================================= */
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      const scale = Math.min(rect.width / VW, rect.height / VH);
+      viewTransform = {
+        scale,
+        offsetX: (rect.width - VW * scale) / 2,
+        offsetY: (rect.height - VH * scale) / 2,
+        dpr, width: rect.width, height: rect.height
+      };
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function clientToVirtual(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: (clientX - rect.left - viewTransform.offsetX) / viewTransform.scale,
+        y: (clientY - rect.top - viewTransform.offsetY) / viewTransform.scale
+      };
+    }
+
+    function isOverDogTargetZone(vx, vy) {
+      return vx >= 620 && vx <= 1220 && vy >= 430 && vy <= 670;
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      AudioEngine.init();
+      if (!state.started || state.scene !== 'lane' || state.phase !== 'explore') return;
+      const pt = clientToVirtual(e.clientX, e.clientY);
+
+      for (const id of Object.keys(ITEMS)) {
+        if (state.inventory.includes(id)) continue;
+        const it = ITEMS[id];
+        if (Math.hypot(pt.x - it.x, pt.y - it.y) <= it.r + 28) {
+          state.drag = {
+            active: true, itemId: id, fromInv: false,
+            startX: e.clientX, startY: e.clientY, currX: e.clientX, currY: e.clientY, isDragging: false
+          };
+          return;
+        }
+      }
+
+      if (state.selectedItem && isOverDogTargetZone(pt.x, pt.y)) {
+        useItemOnDogsOrRoad(state.selectedItem);
+        return;
+      }
+
+      for (let i = 0; i < state.dogs.length; i++) {
+        const d = state.dogs[i];
+        if (Math.hypot(pt.x - d.x, pt.y - d.y) <= 72 * d.scale) {
+          inspectDog(i);
+          return;
+        }
+      }
+
+      if (Math.hypot(pt.x - state.abhik.x, pt.y - (state.abhik.y - 25)) <= 58) {
+        spawnCallout(state.abhik.x, state.abhik.y - 96, 'Abhik (25)', 'Protagonist');
+        showDialogue('Abhik', "That's me. I just want to get home without getting bitten tonight.");
+        return;
+      }
+      if (pt.x >= 105 && pt.x <= 215 && pt.y >= 150 && pt.y <= 255) {
+        spawnCallout(158, 145, "Guddi's Balcony", 'Upstairs');
+        showDialogue('Abhik', "Guddi's upstairs balcony. She already went inside after reminding me about the biscuits.");
+        return;
+      }
+      if (pt.x >= 35 && pt.x <= 225 && pt.y >= 340 && pt.y <= 535) {
+        spawnCallout(160, 345, "Guddi's Iron Gate", 'Latched');
+        showDialogue('Abhik', "Guddi's iron gate is latched shut behind me. Check the concrete gate pillar beside it!");
+        return;
+      }
+      if (pt.x >= 800 && pt.x <= 910 && pt.y >= 95 && pt.y <= 490) {
+        spawnCallout(845, 130, 'Sodium Street Lamp', 'Flickering');
+        showDialogue('Narrator', "An old sodium-vapor street lamp buzzing and flickering over the pack of dogs.");
+        return;
+      }
+      if (pt.x >= 505 && pt.x <= 610 && pt.y >= 605 && pt.y <= 665) {
+        spawnCallout(555, 595, 'Storm Drain Grate', 'Roadside');
+        showDialogue('Abhik', "An iron storm drain grate along the curb. Damp and dark.");
+        return;
+      }
+      if (pt.x >= 1095 && pt.x <= 1200 && pt.y >= 410 && pt.y <= 505) {
+        spawnCallout(1145, 415, 'Parked Scooter', 'Locked');
+        showDialogue('Abhik', "A neighbor's scooter parked in the shadows. Locked tight.");
+        return;
+      }
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!state.drag.active) return;
+      state.drag.currX = e.clientX;
+      state.drag.currY = e.clientY;
+      if (!state.drag.isDragging && Math.hypot(e.clientX - state.drag.startX, e.clientY - state.drag.startY) > 10) {
+        state.drag.isDragging = true;
+      }
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      if (!state.drag.active) return;
+      const d = state.drag;
+      state.drag.active = false;
+      const pt = clientToVirtual(e.clientX, e.clientY);
+
+      if (d.isDragging) {
+        if (isOverDogTargetZone(pt.x, pt.y)) {
+          if (!state.inventory.includes(d.itemId)) state.inventory.push(d.itemId);
+          useItemOnDogsOrRoad(d.itemId);
+        } else if (!d.fromInv) {
+          collectItem(d.itemId);
+        }
+      } else {
+        if (!d.fromInv) {
+          collectItem(d.itemId);
+        } else {
+          state.selectedItem = (state.selectedItem === d.itemId) ? null : d.itemId;
+          renderInventory();
+          if (state.selectedItem) {
+            showDialogue('Abhik', `Selected ${ITEMS[d.itemId].name}. Drag it onto the dogs/road or tap the dogs to use!`);
+          }
+        }
+      }
+    });
+
+    /* =========================================================================
+       9. CANVAS RENDERERS (LANE SCENE, ABHIK 25, REALISTIC DOGS, HOSPITAL WARD)
+       ========================================================================= */
+    function drawBackgroundLane(t) {
+      const mode = AudioEngine.settings.mode;
+      const sky = ctx.createLinearGradient(0, 0, 0, 440);
+      if (mode === 'mild') {
+        sky.addColorStop(0, '#0f172a'); sky.addColorStop(0.55, '#1e293b'); sky.addColorStop(1, '#3b2b4a');
+      } else if (mode === 'extreme') {
+        sky.addColorStop(0, '#020308'); sky.addColorStop(0.55, '#090a16'); sky.addColorStop(1, '#1a0f1e');
+      } else {
+        sky.addColorStop(0, '#050814'); sky.addColorStop(0.55, '#13162b'); sky.addColorStop(1, '#261c34');
+      }
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, VW, 440);
+
+      // Crescent Moon
+      ctx.save();
+      ctx.fillStyle = '#fef3c7';
+      ctx.beginPath(); ctx.arc(1090, 95, 28, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = mode === 'mild' ? '#121b30' : '#060914';
+      ctx.beginPath(); ctx.arc(1102, 88, 25, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Neighborhood Rooftops
+      ctx.fillStyle = '#0c0f1e';
+      ctx.fillRect(310, 185, 190, 255);
+      ctx.fillRect(500, 145, 215, 295);
+      ctx.fillRect(715, 195, 185, 245);
+      ctx.fillRect(900, 160, 220, 280);
+      ctx.fillRect(1120, 210, 160, 230);
+
+      // Grilled Windows
+      [[345, 220, 34, 46, 0.7], [420, 220, 34, 46, 0.18], [540, 185, 40, 52, 0.85], [625, 185, 40, 52, 0.3], [945, 200, 38, 48, 0.65]]
+        .forEach(([wx, wy, ww, wh, a]) => {
+          ctx.fillStyle = `rgba(251, 191, 36, ${a * (0.85 + 0.15 * state.lampPower)})`;
+          ctx.fillRect(wx, wy, ww, wh);
+          ctx.strokeStyle = '#111524'; ctx.lineWidth = 2; ctx.strokeRect(wx, wy, ww, wh);
+        });
+
+      // Power Lines
+      ctx.strokeStyle = '#070911'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, 150); ctx.quadraticCurveTo(420, 205, 860, 165); ctx.quadraticCurveTo(1080, 190, 1280, 160);
+      ctx.moveTo(0, 168); ctx.quadraticCurveTo(420, 224, 860, 182); ctx.quadraticCurveTo(1080, 208, 1280, 178);
+      ctx.stroke();
+
+      // Parked Scooter
+      ctx.fillStyle = '#0a0c17';
+      ctx.beginPath(); ctx.ellipse(1150, 470, 32, 16, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillRect(1122, 430, 10, 38); ctx.fillRect(1115, 428, 22, 6);
+
+      // Sidewalk & Damp Asphalt
+      ctx.fillStyle = '#1d2133'; ctx.fillRect(0, 440, VW, 58);
+      ctx.fillStyle = '#333a54'; ctx.fillRect(0, 494, VW, 8);
+      const road = ctx.createLinearGradient(0, 502, 0, VH);
+      road.addColorStop(0, '#141724'); road.addColorStop(1, '#090b14');
+      ctx.fillStyle = road; ctx.fillRect(0, 502, VW, VH - 502);
+
+      // Storm Drain Grate
+      ctx.fillStyle = '#070910'; ctx.fillRect(520, 622, 74, 24);
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+      for (let gx = 528; gx < 590; gx += 10) {
+        ctx.beginPath(); ctx.moveTo(gx, 622); ctx.lineTo(gx, 646); ctx.stroke();
+      }
+
+      // Guddi's House & Balcony
+      ctx.fillStyle = '#252030'; ctx.fillRect(0, 70, 235, 425);
+      ctx.fillStyle = 'rgba(254, 240, 138, 0.78)'; ctx.fillRect(115, 160, 86, 84);
+      if (state.guddiAlpha > 0.02) {
+        ctx.save(); ctx.globalAlpha = state.guddiAlpha;
+        ctx.fillStyle = '#f3c6a5'; ctx.beginPath(); ctx.arc(158, 195, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#1e1b2e'; ctx.beginPath(); ctx.arc(158, 191, 11, Math.PI, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#db2777'; ctx.fillRect(146, 207, 24, 34);
+        ctx.strokeStyle = '#f3c6a5'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(170, 212); ctx.lineTo(186, 196 + Math.sin(t * 9) * 5); ctx.stroke();
+        ctx.restore();
+      }
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3; ctx.strokeRect(110, 215, 96, 30);
+
+      // Compound Wall, Iron Gate & Concrete Pillar
+      ctx.fillStyle = '#362d42'; ctx.fillRect(0, 355, 115, 165);
+      ctx.fillStyle = '#0c0f1a'; ctx.fillRect(115, 358, 108, 162);
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 3; ctx.strokeRect(115, 358, 108, 162);
+      for (let gx = 133; gx < 220; gx += 18) {
+        ctx.beginPath(); ctx.moveTo(gx, 358); ctx.lineTo(gx, 520); ctx.stroke();
+      }
+      ctx.fillStyle = '#4c4259'; ctx.fillRect(222, 342, 42, 180);
+      ctx.fillStyle = '#645875'; ctx.fillRect(216, 336, 54, 12);
+
+      // Sodium Street Lamp
+      ctx.fillStyle = '#273043'; ctx.fillRect(880, 105, 12, 395);
+      ctx.fillRect(822, 110, 64, 12);
+
+      if (state.lampPower > 0.08) {
+        ctx.save();
+        const cone = ctx.createLinearGradient(835, 122, 835, 650);
+        cone.addColorStop(0, `rgba(251, 191, 36, ${0.46 * state.lampPower})`);
+        cone.addColorStop(0.55, `rgba(245, 158, 11, ${0.15 * state.lampPower})`);
+        cone.addColorStop(1, 'rgba(245, 158, 11, 0)');
+        ctx.fillStyle = cone;
+        ctx.beginPath();
+        ctx.moveTo(822, 122); ctx.lineTo(848, 122); ctx.lineTo(1160, 665); ctx.lineTo(540, 665);
+        ctx.closePath(); ctx.fill();
+        ctx.fillStyle = `rgba(254, 240, 138, ${state.lampPower})`;
+        ctx.beginPath(); ctx.ellipse(835, 122, 14, 5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function drawRealisticDog(dog, t, eyesOnly = false) {
+      ctx.save();
+      ctx.translate(dog.x, dog.y);
+      ctx.scale(dog.scale * (dog.facing === -1 ? 1 : -1), dog.scale);
+
+      const isHostile = dog.mood === 'hostile' || dog.mood === 'attack';
+      const isCalm = dog.mood === 'calm';
+      const isBarking = dog.barkTimer > 0;
+      const breathe = Math.sin(t * (isHostile ? 7 : 3) + dog.phase) * 1.8;
+      const crouch = isHostile ? 4 : 0;
+      const headDip = isCalm ? 10 : isHostile ? 3 : 0;
+
+      if (!eyesOnly) {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+        ctx.beginPath(); ctx.ellipse(2, 46, 56, 11, 0, 0, Math.PI * 2); ctx.fill();
+
+        ctx.save();
+        ctx.translate(44, -8 + crouch);
+        const wagAngle = isCalm ? Math.sin(t * 14 + dog.phase) * 0.45 : isHostile ? -0.15 : Math.sin(t * 2 + dog.phase) * 0.08;
+        ctx.rotate(wagAngle);
+        ctx.strokeStyle = dog.coatMain; ctx.lineWidth = 7; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(22, -16, 18, -32); ctx.stroke();
+        ctx.restore();
+
+        ctx.strokeStyle = dog.coatDark; ctx.lineWidth = 8.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        const stride = dog.mood === 'attack' ? Math.sin(t * 18 + dog.phase) * 14 : 0;
+        ctx.beginPath(); ctx.moveTo(34, 4 + crouch); ctx.lineTo(44 + stride * 0.5, 24); ctx.lineTo(38 + stride, 44); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-24, 6 + crouch); ctx.lineTo(-22 - stride * 0.5, 26); ctx.lineTo(-26 - stride, 44); ctx.stroke();
+
+        const bodyGrad = ctx.createLinearGradient(0, -24, 0, 18);
+        bodyGrad.addColorStop(0, dog.coatLight); bodyGrad.addColorStop(0.5, dog.coatMain); bodyGrad.addColorStop(1, dog.coatDark);
+        ctx.fillStyle = bodyGrad;
+        ctx.beginPath();
+        ctx.moveTo(-36, -12 + crouch + breathe);
+        ctx.quadraticCurveTo(0, -22 + crouch + breathe, 42, -10 + crouch);
+        ctx.quadraticCurveTo(52, 2 + crouch, 38, 12 + crouch);
+        ctx.quadraticCurveTo(10, 4 + crouch, -14, 15 + crouch + breathe);
+        ctx.quadraticCurveTo(-40, 14 + crouch + breathe, -36, -12 + crouch + breathe);
+        ctx.closePath(); ctx.fill();
+
+        if (isHostile) {
+          ctx.fillStyle = dog.coatDark;
+          ctx.beginPath();
+          ctx.moveTo(-34, -14 + crouch); ctx.lineTo(-26, -24 + crouch); ctx.lineTo(-18, -17 + crouch);
+          ctx.lineTo(-10, -23 + crouch); ctx.lineTo(-2, -16 + crouch); ctx.closePath(); ctx.fill();
+        }
+        if (dog.spotted) {
+          ctx.fillStyle = dog.coatDark;
+          ctx.beginPath();
+          ctx.ellipse(6, -6 + crouch, 14, 9, 0.2, 0, Math.PI * 2);
+          ctx.ellipse(32, -4 + crouch, 9, 7, -0.3, 0, Math.PI * 2); ctx.fill();
+        }
+
+        ctx.strokeStyle = dog.coatMain; ctx.lineWidth = 9;
+        ctx.beginPath(); ctx.moveTo(28, 4 + crouch); ctx.lineTo(38 - stride * 0.5, 25); ctx.lineTo(31 - stride, 45); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-30, 6 + crouch); ctx.lineTo(-32 + stride * 0.5, 26); ctx.lineTo(-35 + stride, 45); ctx.stroke();
+      }
+
+      ctx.save();
+      ctx.translate(-34, -14 + crouch + breathe + headDip);
+
+      if (!eyesOnly) {
+        ctx.fillStyle = dog.coatMain;
+        ctx.beginPath(); ctx.moveTo(8, 12); ctx.lineTo(-10, -14); ctx.lineTo(-22, -4); ctx.lineTo(-4, 18); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.arc(-16, -14, 13, 0, Math.PI * 2); ctx.fill();
+
+        const jawOpen = isBarking ? (0.35 + Math.sin(t * 28) * 0.12) : isHostile ? 0.14 : 0;
+        ctx.save();
+        ctx.translate(-22, -10); ctx.rotate(-jawOpen);
+        ctx.fillStyle = dog.snoutDark;
+        ctx.beginPath(); ctx.roundRect(-18, 0, 18, 6, 3); ctx.fill();
+        if (jawOpen > 0.08) {
+          ctx.fillStyle = '#f43f5e'; ctx.fillRect(-13, -1, 9, 3);
+          ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(-14, 0); ctx.lineTo(-12, -5); ctx.lineTo(-10, 0); ctx.fill();
+        }
+        ctx.restore();
+
+        ctx.fillStyle = dog.snoutDark;
+        ctx.beginPath(); ctx.moveTo(-22, -19); ctx.lineTo(-42, -14); ctx.lineTo(-40, -7); ctx.lineTo(-20, -8); ctx.closePath(); ctx.fill();
+        if (jawOpen > 0.08) {
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.moveTo(-34, -8); ctx.lineTo(-32, -3); ctx.lineTo(-30, -8);
+          ctx.moveTo(-27, -8); ctx.lineTo(-25, -4); ctx.lineTo(-23, -8); ctx.fill();
+        }
+        ctx.fillStyle = '#050505'; ctx.beginPath(); ctx.arc(-41, -13, 3.2, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = dog.coatDark;
+        ctx.beginPath();
+        if (isHostile) { ctx.moveTo(-14, -22); ctx.lineTo(2, -26); ctx.lineTo(-6, -15); }
+        else { ctx.moveTo(-15, -24); ctx.lineTo(-12, -39); ctx.lineTo(-4, -22); }
+        ctx.closePath(); ctx.fill();
+      }
+
+      const eyeColor = (dog.mood === 'attack' || AudioEngine.settings.mode === 'extreme') ? '#ef4444' : isCalm ? '#34d399' : '#fbbf24';
+      ctx.save();
+      ctx.shadowColor = eyeColor;
+      ctx.shadowBlur = eyesOnly ? 14 : 6;
+      ctx.fillStyle = eyeColor;
+      ctx.beginPath(); ctx.arc(-22, -17, eyesOnly ? 3.2 : 2.5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      ctx.restore();
+      ctx.restore();
+    }
+
+    function drawAbhik25(t) {
+      const a = state.abhik;
+      ctx.save();
+      ctx.translate(a.x, a.y);
+
+      const crouchY = a.crouching ? 26 : 0;
+      const breathe = Math.sin(t * 2.8) * 1.5;
+      const walkSwing = Math.abs(a.targetX - a.x) > 3 ? Math.sin(t * 11) * 14 : 0;
+
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+      ctx.beginPath(); ctx.ellipse(0, 48, 28, 8, 0, 0, Math.PI * 2); ctx.fill();
+
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 11; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-4, 6 + crouchY); ctx.lineTo(-6 - walkSwing, 42); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(6, 6 + crouchY); ctx.lineTo(8 + walkSwing, 42); ctx.stroke();
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(-10 - walkSwing, 40, 16, 7);
+      ctx.fillRect(4 + walkSwing, 40, 16, 7);
+
+      ctx.fillStyle = '#161d2f';
+      ctx.beginPath(); ctx.roundRect(-15, -48 + crouchY + breathe, 30, 56, 8); ctx.fill();
+      ctx.fillStyle = '#64748b';
+      ctx.fillRect(-4, -46 + crouchY + breathe, 10, 48);
+
+      ctx.fillStyle = '#d89d76';
+      ctx.beginPath(); ctx.arc(2, -64 + crouchY + breathe, 15, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0d101b';
+      ctx.beginPath(); ctx.arc(1, -69 + crouchY + breathe, 15.5, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(9, -64 + crouchY + breathe, 2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#141724';
+      ctx.fillRect(5, -58 + crouchY + breathe, 8, 2.5);
+      ctx.fillRect(6, -53 + crouchY + breathe, 6, 3);
+
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 8.5;
+      ctx.beginPath(); ctx.moveTo(6, -38 + crouchY + breathe);
+      if (a.armAction === 'stick') {
+        ctx.lineTo(28, -46 + crouchY + breathe); ctx.stroke();
+        ctx.strokeStyle = '#92400e'; ctx.lineWidth = 5.5;
+        ctx.beginPath(); ctx.moveTo(26, -36 + crouchY + breathe); ctx.lineTo(54, -86 + crouchY + breathe); ctx.stroke();
+      } else if (a.armAction === 'crouch' || a.armAction === 'toss') {
+        ctx.lineTo(30, -24 + crouchY + breathe); ctx.stroke();
+      } else {
+        ctx.lineTo(18, -16 + crouchY + breathe); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawSceneItemsAndCallouts(t) {
+      const pulse = 0.5 + 0.5 * Math.sin(t * 4.2);
+
+      Object.values(ITEMS).forEach(it => {
+        if (state.inventory.includes(it.id)) return;
+        ctx.save();
+        ctx.translate(it.x, it.y);
+
+        if (it.id === 'biscuit') {
+          ctx.fillStyle = '#f59e0b'; ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(-18, -10, 36, 20, 4); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#b45309'; ctx.fillRect(-12, -5, 24, 10);
+        } else if (it.id === 'stick') {
+          ctx.strokeStyle = '#92400e'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(-26, 12); ctx.lineTo(26, -12); ctx.stroke();
+          ctx.strokeStyle = '#b45309'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(-24, 11); ctx.lineTo(24, -11); ctx.stroke();
+        } else if (it.id === 'stone') {
+          ctx.fillStyle = '#64748b'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(-13, 6); ctx.lineTo(-8, -8); ctx.lineTo(8, -9); ctx.lineTo(14, 3); ctx.lineTo(4, 10);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
+
+        if (AudioEngine.settings.hints && state.phase === 'explore') {
+          ctx.strokeStyle = `rgba(251, 191, 36, ${0.35 + pulse * 0.55})`;
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(0, 0, 24 + pulse * 6, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = 'rgba(10, 13, 24, 0.84)';
+          ctx.beginPath(); ctx.roundRect(-36, -44, 72, 19, 6); ctx.fill();
+          ctx.fillStyle = '#fde68a'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText(it.label, 0, -31);
+        }
+        ctx.restore();
+      });
+
+      if ((state.drag.isDragging || state.selectedItem) && state.phase === 'explore') {
+        const pt = state.drag.isDragging ? clientToVirtual(state.drag.currX, state.drag.currY) : null;
+        const hovered = pt && isOverDogTargetZone(pt.x, pt.y);
+        ctx.save();
+        ctx.strokeStyle = hovered ? '#10b981' : `rgba(251, 191, 36, ${0.5 + pulse * 0.45})`;
+        ctx.fillStyle = hovered ? 'rgba(16, 185, 129, 0.14)' : 'rgba(251, 191, 36, 0.06)';
+        ctx.lineWidth = 3; ctx.setLineDash([12, 8]);
+        ctx.beginPath(); ctx.ellipse(915, 560, 245, 92, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = hovered ? '#6ee7b7' : '#fde68a';
+        ctx.font = 'bold 15px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText(hovered ? 'Release to Use Here!' : 'Drop onto Dogs or Road', 915, 455);
+        ctx.restore();
+      }
+
+      state.projectiles.forEach(p => {
+        ctx.save(); ctx.translate(p.x, p.y);
+        if (p.type === 'biscuit') {
+          ctx.fillStyle = '#f59e0b'; ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.roundRect(-8, -5, 16, 10, 2); ctx.fill(); ctx.stroke();
+        } else {
+          ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      });
+
+      state.particles.forEach(pt => {
+        ctx.save();
+        ctx.fillStyle = `rgba(226, 232, 240, ${pt.alpha})`;
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+
+      state.callouts.forEach(c => {
+        const alpha = Math.min(1, c.life * 1.4);
+        const floatY = c.y - (c.maxLife - c.life) * 14;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.font = 'bold 13px system-ui';
+        const w = Math.max(115, ctx.measureText(c.title).width + 28);
+        const h = c.sub ? 38 : 26;
+        ctx.fillStyle = 'rgba(10, 14, 28, 0.92)';
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.roundRect(c.x - w / 2, floatY - h / 2, w, h, 9); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
+        ctx.fillText(c.title, c.x, floatY - (c.sub ? 2 : -4));
+        if (c.sub) {
+          ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 10px system-ui';
+          ctx.fillText(c.sub, c.x, floatY + 12);
+        }
+        ctx.restore();
+      });
+
+      if (state.drag.active && state.drag.isDragging) {
+        const pt = clientToVirtual(state.drag.currX, state.drag.currY);
+        ctx.save(); ctx.translate(pt.x, pt.y);
+        ctx.fillStyle = 'rgba(15, 20, 38, 0.92)'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(0, 0, 32, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fde68a'; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText(ITEMS[state.drag.itemId].label, 0, 4);
+        ctx.restore();
+      }
+    }
+
+    function drawHospitalWard(t) {
+      const wall = ctx.createLinearGradient(0, 0, 0, 520);
+      wall.addColorStop(0, '#0f2027'); wall.addColorStop(1, '#1a333b');
+      ctx.fillStyle = wall; ctx.fillRect(0, 0, VW, 520);
+      ctx.fillStyle = '#13242b'; ctx.fillRect(0, 520, VW, 200);
+      ctx.fillStyle = '#2c4c57'; ctx.fillRect(0, 514, VW, 8);
+
+      ctx.fillStyle = '#09111f'; ctx.fillRect(140, 120, 210, 190);
+      ctx.fillStyle = '#fef3c7'; ctx.beginPath(); ctx.arc(285, 175, 22, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#334e59'; ctx.lineWidth = 6; ctx.strokeRect(140, 120, 210, 190);
+      ctx.beginPath(); ctx.moveTo(245, 120); ctx.lineTo(245, 310); ctx.moveTo(140, 215); ctx.lineTo(350, 215); ctx.stroke();
+
+      ctx.save();
+      ctx.translate(640, 72);
+      ctx.fillStyle = '#475569'; ctx.fillRect(-4, -72, 8, 72);
+      const bladeW = Math.cos(t * 4.5) * 110;
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(-Math.abs(bladeW), -4, Math.abs(bladeW) * 2, 8);
+      ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.roundRect(700, 170, 190, 120, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#05140e'; ctx.fillRect(712, 182, 166, 96);
+
+      ctx.save();
+      ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.5;
+      ctx.shadowColor = '#10b981'; ctx.shadowBlur = 8;
+      ctx.beginPath();
+      for (let x = 0; x < 166; x += 3) {
+        const phase = ((x + t * 90) % 70) / 70;
+        let dy = 0;
+        if (phase > 0.42 && phase < 0.48) dy = -26;
+        else if (phase >= 0.48 && phase < 0.54) dy = 14;
+        else if (phase >= 0.54 && phase < 0.6) dy = -8;
+        const px = 712 + x, py = 234 + dy;
+        if (x === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = state.hospital.ecgPulse > 0.3 ? '#34d399' : '#065f46';
+      ctx.font = 'bold 12px monospace';
+      ctx.fillText('HR 76 BPM', 722, 200);
+
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(410, 180); ctx.lineTo(410, 560); ctx.stroke();
+      ctx.fillStyle = 'rgba(186, 230, 253, 0.75)';
+      ctx.beginPath(); ctx.roundRect(394, 195, 32, 54, 8); ctx.fill();
+      const dropY = 255 + ((t * 55) % 45);
+      ctx.fillStyle = '#bae6fd'; ctx.beginPath(); ctx.arc(410, dropY, 3, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#334155'; ctx.fillRect(420, 420, 320, 140);
+      ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.roundRect(430, 410, 300, 62, 10); ctx.fill();
+      ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.roundRect(442, 370, 75, 45, 12); ctx.fill();
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath(); ctx.roundRect(475, 385, 95, 55, 12); ctx.fill();
+      ctx.fillStyle = '#d89d76'; ctx.beginPath(); ctx.arc(500, 355, 22, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0d101b'; ctx.beginPath(); ctx.arc(498, 349, 22, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(482, 336, 34, 8);
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(509, 354, 2.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#141724'; ctx.fillRect(504, 363, 10, 3);
+
+      ctx.fillStyle = '#0284c7'; ctx.beginPath(); ctx.roundRect(535, 412, 190, 56, 8); ctx.fill();
+      ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.roundRect(530, 398, 52, 18, 6); ctx.fill();
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.strokeRect(530, 398, 52, 18);
+
+      const gx = state.hospital.guddiX;
+      ctx.save();
+      ctx.translate(gx, 475);
+      ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(0, 95, 30, 9, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#db2777'; ctx.beginPath(); ctx.roundRect(-20, -45, 40, 98, 12); ctx.fill();
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(-14, 52, 10, 42); ctx.fillRect(4, 52, 10, 42);
+      ctx.fillStyle = '#f3c6a5'; ctx.beginPath(); ctx.arc(0, -68, 18, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#1e1b2e'; ctx.beginPath(); ctx.arc(2, -72, 19, Math.PI * 0.85, Math.PI * 2.15); ctx.fill();
+      ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.roundRect(-48, -6, 36, 22, 6); ctx.fill();
+      ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(-36, -8, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(-24, -8, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    /* =========================================================================
+       10. MAIN 60FPS ANIMATION LOOP
+       ========================================================================= */
+    let lastTime = performance.now();
+
+    function updateAndRender(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      const t = now / 1000;
+      const mode = AudioEngine.settings.mode;
+
+      if (state.scene === 'lane') {
+        if (AudioEngine.settings.fx) {
+          if (t > state.nextFlickerTime) {
+            state.lampPower = mode === 'mild' ? 0.65 : mode === 'extreme' ? 0.02 : (Math.random() < 0.5 ? 0.15 : 0.45);
+            AudioEngine.playFlickerBuzz();
+            state.nextFlickerTime = t + 0.08 + Math.random() * 0.12;
+            if (Math.random() < 0.36) {
+              state.lampPower = 1.0;
+              state.nextFlickerTime = t + (mode === 'extreme' ? 2.4 : 4.0) + Math.random() * 3.8;
+            }
+          }
+        } else {
+          state.lampPower = 1.0;
+        }
+
+        if (state.started && state.phase === 'explore' && state.threat > 0 && t > state.nextAmbientBarkTime) {
+          const idx = Math.floor(Math.random() * state.dogs.length);
+          triggerDogBark(idx, state.threat >= 70);
+          const mc = getModeCfg();
+          state.nextAmbientBarkTime = t + mc.barkMin + Math.random() * mc.barkSpread;
+        }
+
+        const dxA = state.abhik.targetX - state.abhik.x;
+        if (Math.abs(dxA) > 2) state.abhik.x += Math.sign(dxA) * Math.min(Math.abs(dxA), 190 * dt);
+
+        state.dogs.forEach(d => {
+          if (d.barkTimer > 0) d.barkTimer = Math.max(0, d.barkTimer - dt);
+          if (d.targetX !== undefined) {
+            const dx = d.targetX - d.x;
+            const spd = d.mood === 'attack' ? 560 : 120;
+            if (Math.abs(dx) > 2) d.x += Math.sign(dx) * Math.min(Math.abs(dx), spd * dt);
+          }
+          if (d.targetY !== undefined) {
+            const dy = d.targetY - d.y;
+            if (Math.abs(dy) > 2) d.y += Math.sign(dy) * Math.min(Math.abs(dy), 120 * dt);
+          }
+        });
+
+        state.projectiles.forEach(p => {
+          if (!p.landed) {
+            p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 760 * dt;
+            if (p.y >= p.landY) { p.y = p.landY; p.landed = true; }
+          }
+        });
+        for (let i = state.particles.length - 1; i >= 0; i--) {
+          const pt = state.particles[i];
+          pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.r += 14 * dt; pt.alpha -= 0.75 * dt;
+          if (pt.alpha <= 0) state.particles.splice(i, 1);
+        }
+        for (let i = state.callouts.length - 1; i >= 0; i--) {
+          state.callouts[i].life -= dt;
+          if (state.callouts[i].life <= 0) state.callouts.splice(i, 1);
+        }
+      } else {
+        const dxG = state.hospital.targetGuddiX - state.hospital.guddiX;
+        if (Math.abs(dxG) > 2) state.hospital.guddiX += Math.sign(dxG) * Math.min(Math.abs(dxG), 140 * dt);
+        if (state.hospital.ecgPulse > 0) state.hospital.ecgPulse = Math.max(0, state.hospital.ecgPulse - dt * 2.5);
+      }
+
+      if (state.shakeTime > 0) state.shakeTime = Math.max(0, state.shakeTime - dt);
+      if (state.redFlash > 0) state.redFlash = Math.max(0, state.redFlash - dt * 1.1);
+
+      ctx.save();
+      ctx.scale(viewTransform.dpr, viewTransform.dpr);
+      ctx.fillStyle = '#05070e';
+      ctx.fillRect(0, 0, viewTransform.width, viewTransform.height);
+
+      let shakeX = 0, shakeY = 0;
+      if (AudioEngine.settings.fx) {
+        if (state.shakeTime > 0) {
+          shakeX = (Math.random() - 0.5) * 22 * state.shakeTime;
+          shakeY = (Math.random() - 0.5) * 16 * state.shakeTime;
+        } else if (mode === 'extreme' && state.scene === 'lane' && state.threat >= 65) {
+          shakeX = (Math.random() - 0.5) * 3.5;
+          shakeY = (Math.random() - 0.5) * 2.5;
+        }
+      }
+
+      ctx.translate(viewTransform.offsetX + shakeX, viewTransform.offsetY + shakeY);
+      ctx.scale(viewTransform.scale, viewTransform.scale);
+      ctx.beginPath(); ctx.rect(0, 0, VW, VH); ctx.clip();
+
+      if (state.scene === 'lane') {
+        drawBackgroundLane(t);
+        drawSceneItemsAndCallouts(t);
+        drawAbhik25(t);
+        const sortedDogs = [...state.dogs].sort((a, b) => a.y - b.y);
+        sortedDogs.forEach(d => drawRealisticDog(d, t, false));
+
+        if (state.lampPower < 0.95) {
+          const darkAlpha = mode === 'extreme' ? (1 - state.lampPower) * 0.92 : (1 - state.lampPower) * 0.52;
+          ctx.fillStyle = `rgba(2, 4, 12, ${darkAlpha})`;
+          ctx.fillRect(0, 0, VW, VH);
+          if (mode === 'extreme' && state.lampPower < 0.2) {
+            sortedDogs.forEach(d => drawRealisticDog(d, t, true));
+          }
+        }
+
+        if (state.redFlash > 0) {
+          const vg = ctx.createRadialGradient(VW / 2, VH / 2, 180, VW / 2, VH / 2, 720);
+          vg.addColorStop(0, 'rgba(220, 38, 38, 0)');
+          vg.addColorStop(1, `rgba(220, 38, 38, ${state.redFlash * 0.78})`);
+          ctx.fillStyle = vg; ctx.fillRect(0, 0, VW, VH);
+        }
+      } else {
+        drawHospitalWard(t);
+      }
+
+      ctx.restore();
+      requestAnimationFrame(updateAndRender);
+    }
+
+    /* =========================================================================
+       11. BUTTONS, SETTINGS, MODE SYNC & MULTI-CHAPTER NAVIGATION
+       ========================================================================= */
+    function syncAudioUI() {
+      const a = HMTE_CORE.getAudioSettings();
+      Object.assign(AudioEngine.settings, a);
+      const mapRange = (id, valId, v) => {
+        const el = document.getElementById(id), vEl = document.getElementById(valId);
+        const pct = Math.round(v * 100);
+        if (el) el.value = pct;
+        if (vEl) vEl.textContent = pct + '%';
+      };
+      mapRange('rng-master', 'val-master', a.master);
+      mapRange('rng-ambience', 'val-ambience', a.ambience);
+      mapRange('rng-sfx', 'val-sfx', a.sfx);
+      mapRange('rng-heartbeat', 'val-heartbeat', a.heartbeat);
+      const togMute = document.getElementById('tog-mute');
+      if (togMute) togMute.classList.toggle('danger-on', a.muted);
+      document.getElementById('tog-voice').classList.toggle('on', a.voice);
+      document.getElementById('tog-hints').classList.toggle('on', a.hints);
+      document.getElementById('tog-fx').classList.toggle('on', a.fx);
+      document.getElementById('btn-settings').classList.toggle('muted-dot', a.muted);
+      AudioEngine.applyModeAndVolumes();
+    }
+
+    function applyChapterMode(mode, previewAudio = false) {
+      const active = HMTE_CORE.setMode(mode);
+      AudioEngine.settings.mode = active;
+
+      document.querySelectorAll('#horror-mode-pills .mode-pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === active);
+      });
+
+      if (dom.introKicker) {
+        dom.introKicker.textContent = `Help me to escape! • Chapter 1 • ${getModeCfg().label}`;
+      }
+      if (dom.homeLink) {
+        dom.homeLink.href = HMTE_CORE.withModeUrl('index.html');
+      }
+
+      AudioEngine.applyModeAndVolumes();
+      if (previewAudio && !AudioEngine.settings.muted) AudioEngine.playModePreviewCue();
+
+      if (!state.started) {
+        setThreat(getModeCfg().startThreat);
+      }
+    }
+
+    document.getElementById('btn-begin').addEventListener('click', () => {
+      AudioEngine.init();
+      state.started = true;
+      dom.introCard.classList.add('hidden');
+      triggerDogBark(0, false);
+
+      queueDialogue([
+        {
+          speaker: 'Guddi',
+          text: "Reach home safely, Abhik! Don't forget the Glucose Biscuits I left on the gate pillar!"
+        },
+        {
+          speaker: 'Narrator',
+          text: "Guddi waves and steps inside. The iron gate latches shut—under the flickering street lamp ahead, three street dogs lock eyes with Abhik!",
+          onShow: () => {
+            const fadeGuddi = setInterval(() => {
+              state.guddiAlpha = Math.max(0, state.guddiAlpha - 0.1);
+              if (state.guddiAlpha <= 0) clearInterval(fadeGuddi);
+            }, 45);
+            triggerDogBark(1, false);
+          }
+        },
+        {
+          speaker: 'Abhik',
+          text: "Tap any object or dog in the lane to inspect it, or drag items from the lane onto the dogs!"
+        }
+      ], true);
+    });
+
+    document.getElementById('btn-settings').addEventListener('click', () => {
+      AudioEngine.init();
+      syncAudioUI();
+      dom.modalSettings.classList.add('open');
+    });
+    document.getElementById('btn-close-settings').addEventListener('click', () => dom.modalSettings.classList.remove('open'));
+    dom.modalSettings.addEventListener('click', (e) => {
+      if (e.target === dom.modalSettings) dom.modalSettings.classList.remove('open');
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') dom.modalSettings.classList.remove('open');
+    });
+    document.getElementById('btn-test-bark').addEventListener('click', () => {
+      AudioEngine.init();
+      if (AudioEngine.settings.muted) return;
+      triggerDogBark(0, AudioEngine.settings.mode === 'extreme');
+    });
+
+    document.getElementById('tog-mute').addEventListener('click', () => {
+      AudioEngine.init();
+      const nextMuted = !HMTE_CORE.getAudioSettings().muted;
+      if (nextMuted) try { window.speechSynthesis?.cancel(); } catch (e) {}
+      HMTE_CORE.setAudioSettings({ muted: nextMuted });
+      syncAudioUI();
+    });
+
+    document.getElementById('btn-restart').addEventListener('click', resetChapter);
+    document.getElementById('btn-retry-bad').addEventListener('click', resetChapter);
+    document.getElementById('btn-replay-good').addEventListener('click', resetChapter);
+    document.getElementById('btn-home-bad').addEventListener('click', () => {
+      window.location.href = HMTE_CORE.withModeUrl('index.html');
+    });
+    document.getElementById('btn-home-good').addEventListener('click', () => {
+      window.location.href = HMTE_CORE.withModeUrl('index.html');
+    });
+    document.getElementById('btn-next-ch2').addEventListener('click', () => {
+      window.location.href = HMTE_CORE.withModeUrl('chaptertwo.html');
+    });
+
+    document.querySelectorAll('#horror-mode-pills .mode-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        AudioEngine.init();
+        applyChapterMode(btn.dataset.mode, true);
+      });
+    });
+
+    function bindSlider(id, valId, key) {
+      const el = document.getElementById(id), vEl = document.getElementById(valId);
+      el.addEventListener('input', () => {
+        const val = el.value / 100;
+        const patch = { [key]: val };
+        if (key === 'master' && val > 0 && AudioEngine.settings.muted) patch.muted = false;
+        const saved = HMTE_CORE.setAudioSettings(patch);
+        Object.assign(AudioEngine.settings, saved);
+        vEl.textContent = el.value + '%';
+        syncAudioUI();
+      });
+    }
+    bindSlider('rng-master', 'val-master', 'master');
+    bindSlider('rng-ambience', 'val-ambience', 'ambience');
+    bindSlider('rng-sfx', 'val-sfx', 'sfx');
+    bindSlider('rng-heartbeat', 'val-heartbeat', 'heartbeat');
+
+    document.getElementById('tog-voice').addEventListener('click', () => {
+      const next = !HMTE_CORE.getAudioSettings().voice;
+      if (!next) try { window.speechSynthesis?.cancel(); } catch (e) {}
+      HMTE_CORE.setAudioSettings({ voice: next });
+      syncAudioUI();
+    });
+    document.getElementById('tog-hints').addEventListener('click', () => {
+      HMTE_CORE.setAudioSettings({ hints: !HMTE_CORE.getAudioSettings().hints });
+      syncAudioUI();
+    });
+    document.getElementById('tog-fx').addEventListener('click', () => {
+      HMTE_CORE.setAudioSettings({ fx: !HMTE_CORE.getAudioSettings().fx });
+      syncAudioUI();
+    });
+
+    window.addEventListener('pageshow', () => {
+      syncAudioUI();
+      applyChapterMode(HMTE_CORE.getMode(), false);
+      refreshHintBadge();
+    });
+    window.addEventListener('storage', (e) => {
+      if (e.key === HMTE_CORE.SAVE_KEY) {
+        syncAudioUI();
+        applyChapterMode(HMTE_CORE.getMode(), false);
+      }
+      if (e.key === HMTE_CORE.HINTS_KEY) refreshHintBadge();
+    });
+
+    // Boot
+    syncAudioUI();
+    applyChapterMode(HMTE_CORE.getMode(), false);
+    setThreat(getModeCfg().startThreat);
+    updateEndingsChips();
+    refreshHintBadge();
+    setInterval(refreshHintBadge, 1000);
+    requestAnimationFrame(updateAndRender);
+  </script>
+</body>
+</html>
