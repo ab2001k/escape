@@ -1,8 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#05060c" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'><defs><radialGradient%20id='g'%20cx='50%'%20cy='32%'%20r='65%'><stop%20offset='0%'%20stop-color='%23fbbf24'%20stop-opacity='0.48'/><stop%20offset='100%'%20stop-color='%230b1021'%20stop-opacity='0'/></radialGradient></defs><rect%20width='64'%20height='64'%20rx='16'%20fill='%230b1021'/><rect%20width='64'%20height='64'%20rx='16'%20fill='url(%23g)'/><rect%20x='2.5'%20y='2.5'%20width='59'%20height='59'%20rx='14'%20fill='none'%20stroke='%23f59e0b'%20stroke-width='2.5'/><circle%20cx='51'%20cy='14'%20r='6'%20fill='%23fde047'%20opacity='0.35'/><circle%20cx='51'%20cy='14'%20r='3.2'%20fill='%23fef08a'/><path%20d='M13%2060%20C15%2047%2022%2043%2032%2043%20C42%2043%2049%2047%2051%2060%20Z'%20fill='%231e293b'/><path%20d='M27%2044%20L32%2053%20L37%2044%20Z'%20fill='%2364748b'/><circle%20cx='32'%20cy='31'%20r='16'%20fill='%23e5ab83'/><path%20d='M15%2030%20C13%2015%2025%2010%2034%2011%20C43%2010%2051%2017%2049%2030%20C45%2022%2039%2021%2032%2023%20C25%2020%2019%2023%2015%2030%20Z'%20fill='%23111827'/><circle%20cx='24'%20cy='15'%20r='5'%20fill='%23111827'/><circle%20cx='34'%20cy='13'%20r='5.5'%20fill='%23111827'/><circle%20cx='42'%20cy='16'%20r='4.5'%20fill='%23111827'/><ellipse%20cx='21.5'%20cy='36.5'%20rx='3.2'%20ry='2'%20fill='%23fb7185'%20opacity='0.55'/><ellipse%20cx='42.5'%20cy='36.5'%20rx='3.2'%20ry='2'%20fill='%23fb7185'%20opacity='0.55'/><circle%20cx='25.5'%20cy='32'%20r='4'%20fill='%230f172a'/><circle%20cx='38.5'%20cy='32'%20r='4'%20fill='%230f172a'/><circle%20cx='26.8'%20cy='30.6'%20r='1.5'%20fill='%23ffffff'/><circle%20cx='39.8'%20cy='30.6'%20r='1.5'%20fill='%23ffffff'/><ellipse%20cx='32'%20cy='38.5'%20rx='2.6'%20ry='2.1'%20fill='%237c2d12'/><path%20d='M47%2022%20Q50.5%2027%2047%2029.5%20Q43.5%2027%2047%2022%20Z'%20fill='%2338bdf8'/></svg>" />
+  <link rel="apple-touch-icon"
+    href="data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'><defs><radialGradient%20id='g'%20cx='50%'%20cy='32%'%20r='65%'><stop%20offset='0%'%20stop-color='%23fbbf24'%20stop-opacity='0.48'/><stop%20offset='100%'%20stop-color='%230b1021'%20stop-opacity='0'/></radialGradient></defs><rect%20width='64'%20height='64'%20rx='16'%20fill='%230b1021'/><rect%20width='64'%20height='64'%20rx='16'%20fill='url(%23g)'/><rect%20x='2.5'%20y='2.5'%20width='59'%20height='59'%20rx='14'%20fill='none'%20stroke='%23f59e0b'%20stroke-width='2.5'/><circle%20cx='51'%20cy='14'%20r='6'%20fill='%23fde047'%20opacity='0.35'/><circle%20cx='51'%20cy='14'%20r='3.2'%20fill='%23fef08a'/><path%20d='M13%2060%20C15%2047%2022%2043%2032%2043%20C42%2043%2049%2047%2051%2060%20Z'%20fill='%231e293b'/><path%20d='M27%2044%20L32%2053%20L37%2044%20Z'%20fill='%2364748b'/><circle%20cx='32'%20cy='31'%20r='16'%20fill='%23e5ab83'/><path%20d='M15%2030%20C13%2015%2025%2010%2034%2011%20C43%2010%2051%2017%2049%2030%20C45%2022%2039%2021%2032%2023%20C25%2020%2019%2023%2015%2030%20Z'%20fill='%23111827'/><circle%20cx='24'%20cy='15'%20r='5'%20fill='%23111827'/><circle%20cx='34'%20cy='13'%20r='5.5'%20fill='%23111827'/><circle%20cx='42'%20cy='16'%20r='4.5'%20fill='%23111827'/><ellipse%20cx='21.5'%20cy='36.5'%20rx='3.2'%20ry='2'%20fill='%23fb7185'%20opacity='0.55'/><ellipse%20cx='42.5'%20cy='36.5'%20rx='3.2'%20ry='2'%20fill='%23fb7185'%20opacity='0.55'/><circle%20cx='25.5'%20cy='32'%20r='4'%20fill='%230f172a'/><circle%20cx='38.5'%20cy='32'%20r='4'%20fill='%230f172a'/><circle%20cx='26.8'%20cy='30.6'%20r='1.5'%20fill='%23ffffff'/><circle%20cx='39.8'%20cy='30.6'%20r='1.5'%20fill='%23ffffff'/><ellipse%20cx='32'%20cy='38.5'%20rx='2.6'%20ry='2.1'%20fill='%237c2d12'/><path%20d='M47%2022%20Q50.5%2027%2047%2029.5%20Q43.5%2027%2047%2022%20Z'%20fill='%2338bdf8'/></svg>" />
   <title>Help me to escape! — Home</title>
   <style>
     /* =========================================================================
@@ -30,7 +36,8 @@
       -webkit-user-select: none;
     }
 
-    html, body {
+    html,
+    body {
       width: 100%;
       height: 100%;
       overflow: hidden;
@@ -110,8 +117,17 @@
     }
 
     @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.75); }
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.45;
+        transform: scale(0.75);
+      }
     }
 
     .top-controls {
@@ -167,7 +183,10 @@
     }
 
     /* Settings Controls (Synced with Chapters 1–3) */
-    .setting-group { margin-bottom: 13px; }
+    .setting-group {
+      margin-bottom: 13px;
+    }
+
     .setting-label {
       display: flex;
       justify-content: space-between;
@@ -176,16 +195,19 @@
       color: #cbd5e1;
       margin-bottom: 6px;
     }
+
     .settings-mode-pills {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
     }
+
     .settings-mode-pills .mode-pill {
       padding: 8px 6px;
       border-radius: 9px;
       font-size: 0.72rem;
     }
+
     .settings-test-btn {
       width: 100%;
       padding: 9px 12px;
@@ -198,15 +220,18 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
+
     .settings-test-btn:hover {
       background: rgba(255, 255, 255, 0.13);
       border-color: var(--amber-bright);
     }
+
     input[type="range"] {
       width: 100%;
       accent-color: var(--amber);
       cursor: pointer;
     }
+
     .toggle-row {
       display: flex;
       align-items: center;
@@ -216,6 +241,7 @@
       font-size: 0.8rem;
       color: #e2e8f0;
     }
+
     .switch-btn {
       width: 42px;
       height: 22px;
@@ -226,6 +252,7 @@
       cursor: pointer;
       transition: background 0.2s ease;
     }
+
     .switch-btn::after {
       content: '';
       position: absolute;
@@ -237,10 +264,22 @@
       background: #ffffff;
       transition: transform 0.2s ease;
     }
-    .switch-btn.on { background: var(--amber); }
-    .switch-btn.on::after { transform: translateX(20px); }
-    .switch-btn.danger-on { background: var(--crimson); }
-    .switch-btn.danger-on::after { transform: translateX(20px); }
+
+    .switch-btn.on {
+      background: var(--amber);
+    }
+
+    .switch-btn.on::after {
+      transform: translateX(20px);
+    }
+
+    .switch-btn.danger-on {
+      background: var(--crimson);
+    }
+
+    .switch-btn.danger-on::after {
+      transform: translateX(20px);
+    }
 
     /* =========================================================================
        4. HERO SPLIT LAYOUT (Protagonist + Callout | Title + Menu)
@@ -313,10 +352,27 @@
     }
 
     @keyframes lampPulse {
-      0%, 100% { opacity: 0.9; transform: scale(1); }
-      48% { opacity: 0.72; transform: scale(0.97); }
-      50% { opacity: 0.35; transform: scale(0.95); }
-      52% { opacity: 0.95; transform: scale(1.02); }
+
+      0%,
+      100% {
+        opacity: 0.9;
+        transform: scale(1);
+      }
+
+      48% {
+        opacity: 0.72;
+        transform: scale(0.97);
+      }
+
+      50% {
+        opacity: 0.35;
+        transform: scale(0.95);
+      }
+
+      52% {
+        opacity: 0.95;
+        transform: scale(1.02);
+      }
     }
 
     .protagonist-frame {
@@ -393,14 +449,29 @@
     }
 
     @media (min-width: 820px) {
-      .callout-text { font-size: 1.25rem; }
+      .callout-text {
+        font-size: 1.25rem;
+      }
     }
 
     @keyframes calloutPop {
-      0%, 100% { transform: scale(1) rotate(-2deg); }
-      45% { transform: scale(1.06) rotate(1.5deg); }
-      50% { transform: scale(1.08) rotate(-1.5deg) translateX(2px); }
-      55% { transform: scale(1.05) rotate(1deg) translateX(-2px); }
+
+      0%,
+      100% {
+        transform: scale(1) rotate(-2deg);
+      }
+
+      45% {
+        transform: scale(1.06) rotate(1.5deg);
+      }
+
+      50% {
+        transform: scale(1.08) rotate(-1.5deg) translateX(2px);
+      }
+
+      55% {
+        transform: scale(1.05) rotate(1deg) translateX(-2px);
+      }
     }
 
     .callout-bubble.pop-burst {
@@ -408,10 +479,21 @@
     }
 
     @keyframes burstShake {
-      0% { transform: scale(0.75) rotate(-6deg); }
-      35% { transform: scale(1.22) rotate(4deg); }
-      65% { transform: scale(0.95) rotate(-3deg); }
-      100% { transform: scale(1) rotate(-2deg); }
+      0% {
+        transform: scale(0.75) rotate(-6deg);
+      }
+
+      35% {
+        transform: scale(1.22) rotate(4deg);
+      }
+
+      65% {
+        transform: scale(0.95) rotate(-3deg);
+      }
+
+      100% {
+        transform: scale(1) rotate(-2deg);
+      }
     }
 
     /* ---------- TITLE & NAVIGATION MENU ---------- */
@@ -447,11 +529,29 @@
     }
 
     @keyframes titleFlicker {
-      0%, 93%, 96%, 100% { opacity: 1; }
-      94% { opacity: 0.65; }
-      95% { opacity: 0.92; }
-      97% { opacity: 0.55; }
-      98% { opacity: 1; }
+
+      0%,
+      93%,
+      96%,
+      100% {
+        opacity: 1;
+      }
+
+      94% {
+        opacity: 0.65;
+      }
+
+      95% {
+        opacity: 0.92;
+      }
+
+      97% {
+        opacity: 0.55;
+      }
+
+      98% {
+        opacity: 1;
+      }
     }
 
     .game-subtitle {
@@ -762,10 +862,29 @@
       flex-shrink: 0;
     }
 
-    .badge-ready { background: rgba(245, 158, 11, 0.2); color: var(--amber-bright); border: 1px solid rgba(245, 158, 11, 0.4); }
-    .badge-progress { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.4); }
-    .badge-done { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
-    .badge-soon { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
+    .badge-ready {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--amber-bright);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .badge-progress {
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      border: 1px solid rgba(96, 165, 250, 0.4);
+    }
+
+    .badge-done {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .badge-soon {
+      background: rgba(148, 163, 184, 0.15);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
 
     .help-grid {
       display: flex;
@@ -888,6 +1007,7 @@
     }
   </style>
 </head>
+
 <body>
   <!-- Full-Viewport Animated Dusk Street Canvas -->
   <canvas id="bg-canvas"></canvas>
@@ -903,20 +1023,26 @@
 
       <div class="top-controls">
         <button class="audio-btn" id="btn-audio" title="Toggle Dusk Soundscape" aria-label="Toggle Soundscape">
-          <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
           </svg>
-          <svg id="icon-sound-off" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-            <line x1="23" y1="9" x2="17" y2="15"/>
-            <line x1="17" y1="9" x2="23" y2="15"/>
+          <svg id="icon-sound-off" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
           </svg>
         </button>
-        <button class="audio-btn" id="btn-settings" title="Audio &amp; Horror Settings (Synced Across Chapters)" aria-label="Audio and Horror Settings">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        <button class="audio-btn" id="btn-settings" title="Audio &amp; Horror Settings (Synced Across Chapters)"
+          aria-label="Audio and Horror Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
           </svg>
         </button>
       </div>
@@ -933,70 +1059,78 @@
           </div>
 
           <div class="protagonist-frame">
-            <img
-              id="protagonist-img"
-              src="./protagonist.png"
-              alt="Abhik (25) — Protagonist"
-              onerror="this.style.display='none'; document.getElementById('protagonist-fallback').style.display='block';"
-            />
+            <img id="protagonist-img" src="./protagonist.png" alt="Abhik (25) — Protagonist"
+              onerror="this.style.display='none'; document.getElementById('protagonist-fallback').style.display='block';" />
 
             <svg id="protagonist-fallback" viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="rimLight" x1="1" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.9"/>
-                  <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.2"/>
-                  <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+                  <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.9" />
+                  <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.2" />
+                  <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
                 </linearGradient>
                 <linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="0.4">
-                  <stop offset="0%" stop-color="#b9805b"/>
-                  <stop offset="68%" stop-color="#d89d76"/>
-                  <stop offset="100%" stop-color="#f6c48f"/>
+                  <stop offset="0%" stop-color="#b9805b" />
+                  <stop offset="68%" stop-color="#d89d76" />
+                  <stop offset="100%" stop-color="#f6c48f" />
                 </linearGradient>
                 <linearGradient id="jacketGrad" x1="0" y1="0" x2="1" y2="0.3">
-                  <stop offset="0%" stop-color="#0f1422"/>
-                  <stop offset="75%" stop-color="#1e263b"/>
-                  <stop offset="100%" stop-color="#473523"/>
+                  <stop offset="0%" stop-color="#0f1422" />
+                  <stop offset="75%" stop-color="#1e263b" />
+                  <stop offset="100%" stop-color="#473523" />
                 </linearGradient>
               </defs>
 
-              <circle cx="235" cy="88" r="105" fill="url(#rimLight)" opacity="0.55"/>
-              <path d="M35 340 C42 268, 76 232, 118 222 L182 222 C226 232, 260 268, 268 340 Z" fill="url(#jacketGrad)"/>
-              <path d="M122 224 L150 288 L178 224 Z" fill="#64748b"/>
-              <path d="M128 224 L150 272 L172 224 Z" fill="#94a3b8"/>
-              <path d="M114 218 L138 272 L124 340" stroke="#090c14" stroke-width="5" fill="none"/>
-              <path d="M186 218 L162 272 L176 340" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="3" fill="none"/>
-              <line x1="150" y1="286" x2="150" y2="340" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 3"/>
+              <circle cx="235" cy="88" r="105" fill="url(#rimLight)" opacity="0.55" />
+              <path d="M35 340 C42 268, 76 232, 118 222 L182 222 C226 232, 260 268, 268 340 Z"
+                fill="url(#jacketGrad)" />
+              <path d="M122 224 L150 288 L178 224 Z" fill="#64748b" />
+              <path d="M128 224 L150 272 L172 224 Z" fill="#94a3b8" />
+              <path d="M114 218 L138 272 L124 340" stroke="#090c14" stroke-width="5" fill="none" />
+              <path d="M186 218 L162 272 L176 340" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="3"
+                fill="none" />
+              <line x1="150" y1="286" x2="150" y2="340" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 3" />
 
-              <rect x="131" y="188" width="38" height="44" rx="14" fill="#b47b56"/>
-              <path d="M131 198 Q150 218 169 198 L169 216 Q150 232 131 216 Z" fill="#7c4e32" opacity="0.45"/>
+              <rect x="131" y="188" width="38" height="44" rx="14" fill="#b47b56" />
+              <path d="M131 198 Q150 218 169 198 L169 216 Q150 232 131 216 Z" fill="#7c4e32" opacity="0.45" />
 
-              <ellipse cx="101" cy="146" rx="9" ry="15" fill="#b9805b"/>
-              <ellipse cx="199" cy="146" rx="9" ry="15" fill="#e5ad82"/>
+              <ellipse cx="101" cy="146" rx="9" ry="15" fill="#b9805b" />
+              <ellipse cx="199" cy="146" rx="9" ry="15" fill="#e5ad82" />
 
-              <path d="M104 128 C104 82, 196 82, 196 128 C196 168, 178 205, 150 207 C122 205, 104 168, 104 128 Z" fill="url(#skinGrad)"/>
-              <path d="M98 134 C92 92, 114 58, 152 58 C186 58, 208 86, 202 132 C196 112, 186 102, 172 98 C156 106, 134 102, 118 106 C108 112, 104 122, 98 134 Z" fill="#0d101b"/>
-              <path d="M112 72 Q128 52 146 66 Q165 48 182 68 Q202 74 198 102" fill="#131726"/>
-              <path d="M174 64 Q198 76 200 116" stroke="#fbbf24" stroke-width="2.5" stroke-opacity="0.65" fill="none" stroke-linecap="round"/>
+              <path d="M104 128 C104 82, 196 82, 196 128 C196 168, 178 205, 150 207 C122 205, 104 168, 104 128 Z"
+                fill="url(#skinGrad)" />
+              <path
+                d="M98 134 C92 92, 114 58, 152 58 C186 58, 208 86, 202 132 C196 112, 186 102, 172 98 C156 106, 134 102, 118 106 C108 112, 104 122, 98 134 Z"
+                fill="#0d101b" />
+              <path d="M112 72 Q128 52 146 66 Q165 48 182 68 Q202 74 198 102" fill="#131726" />
+              <path d="M174 64 Q198 76 200 116" stroke="#fbbf24" stroke-width="2.5" stroke-opacity="0.65" fill="none"
+                stroke-linecap="round" />
 
-              <path d="M119 128 Q131 122 143 128" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round"/>
-              <path d="M157 128 Q169 121 182 126" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M119 128 Q131 122 143 128" stroke="#0f172a" stroke-width="4" fill="none"
+                stroke-linecap="round" />
+              <path d="M157 128 Q169 121 182 126" stroke="#0f172a" stroke-width="4" fill="none"
+                stroke-linecap="round" />
 
-              <ellipse cx="131" cy="140" rx="10" ry="5.5" fill="#f8fafc"/>
-              <circle cx="135" cy="140" r="3.8" fill="#111827"/>
-              <circle cx="136.5" cy="138.8" r="1.2" fill="#ffffff"/>
+              <ellipse cx="131" cy="140" rx="10" ry="5.5" fill="#f8fafc" />
+              <circle cx="135" cy="140" r="3.8" fill="#111827" />
+              <circle cx="136.5" cy="138.8" r="1.2" fill="#ffffff" />
 
-              <ellipse cx="169" cy="140" rx="10" ry="5.5" fill="#f8fafc"/>
-              <circle cx="173" cy="140" r="3.8" fill="#111827"/>
-              <circle cx="174.5" cy="138.8" r="1.2" fill="#ffffff"/>
+              <ellipse cx="169" cy="140" rx="10" ry="5.5" fill="#f8fafc" />
+              <circle cx="173" cy="140" r="3.8" fill="#111827" />
+              <circle cx="174.5" cy="138.8" r="1.2" fill="#ffffff" />
 
-              <path d="M150 138 L146 161 Q150 165 156 161" stroke="#8c5838" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <path d="M150 138 L146 161 Q150 165 156 161" stroke="#8c5838" stroke-width="2.4" fill="none"
+                stroke-linecap="round" />
 
-              <path d="M135 173 Q150 167 165 173 Q150 176 135 173 Z" fill="#141724"/>
-              <path d="M138 190 Q150 207 162 190 Q150 198 138 190 Z" fill="#141724" opacity="0.9"/>
-              <path d="M142 181 Q150 178 158 181" stroke="#7c3a2d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M135 173 Q150 167 165 173 Q150 176 135 173 Z" fill="#141724" />
+              <path d="M138 190 Q150 207 162 190 Q150 198 138 190 Z" fill="#141724" opacity="0.9" />
+              <path d="M142 181 Q150 178 158 181" stroke="#7c3a2d" stroke-width="2.5" fill="none"
+                stroke-linecap="round" />
 
-              <path d="M195 130 C195 162, 180 194, 158 204" stroke="#fbbf24" stroke-width="2.2" stroke-opacity="0.55" fill="none"/>
-              <path d="M190 226 C228 238, 256 272, 264 336" stroke="#fbbf24" stroke-width="2.5" stroke-opacity="0.4" fill="none"/>
+              <path d="M195 130 C195 162, 180 194, 158 204" stroke="#fbbf24" stroke-width="2.2" stroke-opacity="0.55"
+                fill="none" />
+              <path d="M190 226 C228 238, 256 272, 264 336" stroke="#fbbf24" stroke-width="2.5" stroke-opacity="0.4"
+                fill="none" />
             </svg>
           </div>
         </div>
@@ -1010,46 +1144,61 @@
         <nav class="menu-stack" aria-label="Main Game Menu">
           <button class="menu-btn primary" id="btn-start" type="button">
             <span class="menu-btn-left">
-              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="6 4 20 12 6 20 6 4" />
+              </svg>
               <span class="menu-btn-meta">
                 <span>Start New Escape</span>
                 <span class="menu-btn-sub">Begin at Chapter 1: Guddi's Lane</span>
               </span>
             </span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
           </button>
 
           <button class="menu-btn" id="btn-resume" type="button">
             <span class="menu-btn-left">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
               </svg>
               <span class="menu-btn-meta">
                 <span id="resume-label">Resume</span>
                 <span class="menu-btn-sub" id="resume-sub">No saved progress yet</span>
               </span>
             </span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
           </button>
 
           <div class="menu-grid">
             <button class="menu-tile" id="btn-chapters" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
               </svg>
               <span>Chapters</span>
             </button>
 
             <button class="menu-tile" id="btn-help" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
               </svg>
               <span>Help</span>
             </button>
 
             <button class="menu-tile" id="btn-developer" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
               </svg>
               <span>Developer</span>
             </button>
@@ -1072,7 +1221,13 @@
         <h2 class="modal-title">Select Chapter</h2>
         <button class="close-btn" type="button" data-close="modal-chapters" aria-label="Close">✕</button>
       </div>
+      <div id="progress-summary"
+        style="font-size:0.74rem; color:#fde68a; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.3); border-radius:10px; padding:8px 11px; margin-bottom:12px; display:flex; justify-content:space-between; gap:8px; font-weight:700;">
+      </div>
       <div class="chapter-list" id="chapter-list"></div>
+      <button class="settings-test-btn" id="btn-reset-progress" type="button"
+        style="margin-top:12px; color:#fca5a5; border-color:rgba(239,68,68,0.35);">Reset Chapter Progress &amp;
+        Endings</button>
     </div>
   </div>
 
@@ -1086,15 +1241,20 @@
       <div class="help-grid">
         <div class="help-box">
           <h4>Controls (Android &amp; Desktop)</h4>
-          <p><strong>Tap</strong> objects in the scene to inspect or pick them up. <strong>Drag &amp; Drop</strong> items from your inventory directly onto threats, doors, or switches (or tap an item, then tap the target).</p>
+          <p><strong>Tap</strong> objects in the scene to inspect or pick them up. <strong>Drag &amp; Drop</strong>
+            items from your inventory directly onto threats, doors, or switches (or tap an item, then tap the target).
+          </p>
         </div>
         <div class="help-box">
           <h4>Survival Logic</h4>
-          <p>Watch the <strong>Threat Meter</strong>. Every action has logical consequences—grabbing a weapon or making sudden noise escalates danger. Observe the environment to find smart, calm ways out.</p>
+          <p>Watch the <strong>Threat Meter</strong>. Every action has logical consequences—grabbing a weapon or making
+            sudden noise escalates danger. Observe the environment to find smart, calm ways out.</p>
         </div>
         <div class="help-box">
           <h4>Audio &amp; Horror Modes</h4>
-          <p>Use headphones for the best dusk thriller atmosphere. Choose your <strong>Game Mode</strong> on the Home page: <strong>Mild Tension</strong>, <strong>Horror</strong>, or <strong>Extreme</strong>. It automatically syncs across all chapters.</p>
+          <p>Use headphones for the best dusk thriller atmosphere. Choose your <strong>Game Mode</strong> on the Home
+            page: <strong>Mild Tension</strong>, <strong>Horror</strong>, or <strong>Extreme</strong>. It automatically
+            syncs across all chapters.</p>
         </div>
       </div>
     </div>
@@ -1112,18 +1272,15 @@
         <div class="dev-name">Abhik Dutta</div>
         <div class="dev-role">Game Creator &amp; Developer</div>
         <p class="dev-bio">
-          Creator of <strong>Help me to escape!</strong> — an Android-first interactive survival puzzle story set in atmospheric Indian neighborhoods at dusk.
+          Creator of <strong>Help me to escape!</strong> — an Android-first interactive survival puzzle story set in
+          atmospheric Indian neighborhoods at dusk.
         </p>
-        <a
-          class="dev-link-btn"
-          href="https://ab2001k.github.io/visit"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a class="dev-link-btn" href="https://ab2001k.github.io/visit" target="_blank" rel="noopener noreferrer">
           <span>Visit Developer Portfolio</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-            <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            <polyline points="15 3 21 3 21 9" />
+            <line x1="10" y1="14" x2="21" y2="3" />
           </svg>
         </a>
       </div>
@@ -1139,7 +1296,8 @@
       </div>
 
       <div class="setting-group">
-        <div class="setting-label"><span>Horror Intensity Mode</span><span id="val-mode-label" style="color:var(--amber-bright);">Horror</span></div>
+        <div class="setting-label"><span>Horror Intensity Mode</span><span id="val-mode-label"
+            style="color:var(--amber-bright);">Horror</span></div>
         <div class="settings-mode-pills" id="settings-mode-pills">
           <button class="mode-pill" type="button" data-mode="mild">Mild Tension</button>
           <button class="mode-pill active" type="button" data-mode="horror">Horror</button>
@@ -1201,7 +1359,10 @@
       <div class="help-box" style="margin-bottom:14px;">
         <h4>Target File: <span id="sandbox-target-file" style="color:#fff;">chapterone.html</span></h4>
         <p style="margin-top:6px;">
-          Your save state (<code>hmte_save_v1</code>) has been updated to <strong id="sandbox-target-name">Chapter 1</strong>! Because you are currently viewing <code>index.html</code> inside a single-file preview sandbox, place <code>index.html</code>, <code>chapterone.html</code>, <code>chaptertwo.html</code>, and <code>chapterthree.html</code> in the same folder to navigate seamlessly between chapters.
+          Your save state (<code>hmte_save_v1</code>) has been updated to <strong id="sandbox-target-name">Chapter
+            1</strong>! Because you are currently viewing <code>index.html</code> inside a single-file preview sandbox,
+          place <code>index.html</code>, <code>chapterone.html</code>, <code>chaptertwo.html</code>, and
+          <code>chapterthree.html</code> in the same folder to navigate seamlessly between chapters.
         </p>
       </div>
       <button class="menu-btn primary" type="button" data-close="modal-sandbox" style="justify-content:center;">
@@ -1242,6 +1403,8 @@
       CHAPTER_CATALOG: [
         {
           id: 1,
+          chKey: 'ch1',
+          endingCount: 2,
           file: 'chapterone.html',
           shortTitle: "CH. 1: GUDDI'S LANE",
           title: "Chapter 1: Guddi's Lane",
@@ -1250,6 +1413,8 @@
         },
         {
           id: 2,
+          chKey: 'ch2',
+          endingCount: 3,
           file: 'chaptertwo.html',
           shortTitle: 'CH. 2: THE BLACKOUT FORK',
           title: 'Chapter 2: The Blackout Fork',
@@ -1258,6 +1423,8 @@
         },
         {
           id: 3,
+          chKey: 'ch3',
+          endingCount: 6,
           file: 'chapterthree.html',
           shortTitle: 'CH. 3: MIDNIGHT BUS STAND',
           title: 'Chapter 3: Midnight Bus Stand',
@@ -1279,7 +1446,8 @@
           audioMuted: false,
           mode: 'horror',
           audio: Object.assign({}, this.DEFAULT_AUDIO),
-          endings: { ch1: {}, ch2: {}, ch3: {} }
+          endings: { ch1: {}, ch2: {}, ch3: {} },
+          storyFlags: {}
         };
         try {
           const raw = localStorage.getItem(this.SAVE_KEY);
@@ -1294,10 +1462,11 @@
               }
               merged.audioMuted = Boolean(merged.audio.muted);
               merged.endings = Object.assign({ ch1: {}, ch2: {}, ch3: {} }, parsed.endings || {});
+              merged.storyFlags = Object.assign({}, parsed.storyFlags || {});
               return merged;
             }
           }
-        } catch (e) {}
+        } catch (e) { }
         return base;
       },
 
@@ -1320,10 +1489,21 @@
             ch3: Object.assign({}, current.endings.ch3, patch.endings.ch3 || {})
           };
         }
+        if (patch && patch.storyFlags) {
+          next.storyFlags = Object.assign({}, current.storyFlags, patch.storyFlags);
+        }
         try {
           localStorage.setItem(this.SAVE_KEY, JSON.stringify(next));
-        } catch (e) {}
+        } catch (e) { }
         return next;
+      },
+
+      getStoryFlags() {
+        return Object.assign({}, this.getSave().storyFlags || {});
+      },
+
+      setStoryFlags(patch) {
+        return this.setSave({ storyFlags: patch }).storyFlags;
       },
 
       getAudioSettings() {
@@ -1371,7 +1551,7 @@
             url.searchParams.set('mode', mode);
             history.replaceState(null, '', url);
           }
-        } catch (e) {}
+        } catch (e) { }
       },
 
       getMode() {
@@ -1413,11 +1593,11 @@
         try {
           const raw = localStorage.getItem(this.HINTS_KEY);
           if (raw) list = JSON.parse(raw);
-        } catch (e) {}
+        } catch (e) { }
         if (!Array.isArray(list)) list = [];
         const valid = list.filter(ts => typeof ts === 'number' && (now - ts) < this.HINT_WINDOW_MS);
         if (valid.length !== list.length) {
-          try { localStorage.setItem(this.HINTS_KEY, JSON.stringify(valid)); } catch (e) {}
+          try { localStorage.setItem(this.HINTS_KEY, JSON.stringify(valid)); } catch (e) { }
         }
         return valid;
       },
@@ -1438,7 +1618,7 @@
         if (status.remaining <= 0) return { ok: false, ...status };
         const valid = this.getHintTimestamps();
         valid.push(Date.now());
-        try { localStorage.setItem(this.HINTS_KEY, JSON.stringify(valid)); } catch (e) {}
+        try { localStorage.setItem(this.HINTS_KEY, JSON.stringify(valid)); } catch (e) { }
         return { ok: true, ...this.getHintStatus() };
       },
 
@@ -1566,7 +1746,7 @@
         this.muted = this.settings.muted;
         if (this.muted) {
           if (this.clip) this.clip.pause();
-          try { window.speechSynthesis?.cancel(); } catch (e) {}
+          try { window.speechSynthesis?.cancel(); } catch (e) { }
         }
         this.applyVolumes();
         syncAudioUI();
@@ -1983,14 +2163,28 @@
 
       const listEl = document.getElementById('chapter-list');
       listEl.innerHTML = '';
-      HMTE_CORE.CHAPTER_CATALOG.forEach(ch => {
+      let totalFound = 0, totalPossible = 0, clearedCount = 0;
+
+      HMTE_CORE.CHAPTER_CATALOG.forEach((ch, idx) => {
         const isDone = Array.isArray(save.completedChapters) && save.completedChapters.includes(ch.file);
         const isCurrent = save.currentChapter === ch.file;
+        const chEndings = save.endings && save.endings[ch.chKey] ? save.endings[ch.chKey] : {};
+        const foundCount = Object.values(chEndings).filter(Boolean).length;
+        totalFound += foundCount;
+        totalPossible += ch.endingCount;
+        if (isDone) clearedCount++;
+
+        const prevCh = idx > 0 ? HMTE_CORE.CHAPTER_CATALOG[idx - 1] : null;
+        const prevCleared = !prevCh || (Array.isArray(save.completedChapters) && save.completedChapters.includes(prevCh.file));
 
         let badgeClass = 'badge-ready', badgeText = 'Ready';
         if (!ch.playable) { badgeClass = 'badge-soon'; badgeText = 'Coming Soon'; }
         else if (isDone) { badgeClass = 'badge-done'; badgeText = 'Completed'; }
         else if (isCurrent) { badgeClass = 'badge-progress'; badgeText = 'In Progress'; }
+
+        const recLine = (!prevCleared && ch.playable && !isDone)
+          ? `<span style="display:block; margin-top:4px; font-size:0.64rem; color:#fbbf24;">Tip: Clear Ch. ${prevCh.id} first for carry-over bonuses</span>`
+          : '';
 
         const item = document.createElement('div');
         item.className = 'chapter-item' + (ch.playable ? '' : ' locked');
@@ -1998,6 +2192,8 @@
           <div class="ch-info">
             <h3>${ch.title}</h3>
             <p>${ch.desc}</p>
+            <span style="display:inline-block; margin-top:5px; font-size:0.64rem; font-weight:700; color:#93c5fd;">Endings: ${foundCount}/${ch.endingCount}</span>
+            ${recLine}
           </div>
           <span class="ch-badge ${badgeClass}">${badgeText}</span>
         `;
@@ -2007,6 +2203,12 @@
         });
         listEl.appendChild(item);
       });
+
+      const summaryEl = document.getElementById('progress-summary');
+      if (summaryEl) {
+        const torchBadge = save.storyFlags && save.storyFlags.ch2Torch ? ' · 🔦 Torch Saved' : '';
+        summaryEl.innerHTML = `<span>Cleared: ${clearedCount}/${HMTE_CORE.CHAPTER_CATALOG.length}${torchBadge}</span><span>Endings: ${totalFound}/${totalPossible}</span>`;
+      }
     }
 
     function updateAudioIcon() {
@@ -2105,7 +2307,7 @@
       bubble.classList.remove('pop-burst');
       void bubble.offsetWidth;
       bubble.classList.add('pop-burst');
-      if (navigator.vibrate) try { navigator.vibrate([40, 30, 60]); } catch (e) {}
+      if (navigator.vibrate) try { navigator.vibrate([40, 30, 60]); } catch (e) { }
     });
 
     document.querySelectorAll('.mode-pill[data-mode]').forEach(btn => {
@@ -2116,9 +2318,33 @@
       });
     });
 
+    document.getElementById('btn-reset-progress').addEventListener('click', () => {
+      if (!confirm('Reset all chapter progress, endings, and carry-over bonuses? (Your audio & mode settings will be kept.)')) return;
+      const keepAudio = HMTE_CORE.getAudioSettings();
+      const keepMode = HMTE_CORE.getMode();
+      try {
+        localStorage.setItem(HMTE_CORE.SAVE_KEY, JSON.stringify({
+          currentChapter: null,
+          lastChapter: null,
+          completedChapters: [],
+          audioMuted: keepAudio.muted,
+          mode: keepMode,
+          audio: keepAudio,
+          endings: { ch1: {}, ch2: {}, ch3: {} },
+          storyFlags: {}
+        }));
+      } catch (e) { }
+      refreshResumeAndChapters();
+      showToast('Chapter progress reset — ready for a fresh escape!');
+    });
+
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+      } else if (e.key.toLowerCase() === 'm' && !e.ctrlKey && !e.metaKey) {
+        SoundEngine.init();
+        SoundEngine.setMuted(!SoundEngine.muted);
+        showToast(SoundEngine.muted ? 'Soundscape muted across all chapters' : 'Dusk soundscape enabled across all chapters');
       }
     });
 
@@ -2144,4 +2370,5 @@
     refreshResumeAndChapters();
   </script>
 </body>
+
 </html>

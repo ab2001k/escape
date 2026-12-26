@@ -1,8 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#05070e" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'><defs><radialGradient%20id='g'%20cx='50%'%20cy='32%'%20r='65%'><stop%20offset='0%'%20stop-color='%23fbbf24'%20stop-opacity='0.48'/><stop%20offset='100%'%20stop-color='%230b1021'%20stop-opacity='0'/></radialGradient></defs><rect%20width='64'%20height='64'%20rx='16'%20fill='%230b1021'/><rect%20width='64'%20height='64'%20rx='16'%20fill='url(%23g)'/><rect%20x='2.5'%20y='2.5'%20width='59'%20height='59'%20rx='14'%20fill='none'%20stroke='%23f59e0b'%20stroke-width='2.5'/><circle%20cx='51'%20cy='14'%20r='6'%20fill='%23fde047'%20opacity='0.35'/><circle%20cx='51'%20cy='14'%20r='3.2'%20fill='%23fef08a'/><path%20d='M13%2060%20C15%2047%2022%2043%2032%2043%20C42%2043%2049%2047%2051%2060%20Z'%20fill='%231e293b'/><path%20d='M27%2044%20L32%2053%20L37%2044%20Z'%20fill='%2364748b'/><circle%20cx='32'%20cy='31'%20r='16'%20fill='%23e5ab83'/><path%20d='M15%2030%20C13%2015%2025%2010%2034%2011%20C43%2010%2051%2017%2049%2030%20C45%2022%2039%2021%2032%2023%20C25%2020%2019%2023%2015%2030%20Z'%20fill='%23111827'/><circle%20cx='24'%20cy='15'%20r='5'%20fill='%23111827'/><circle%20cx='34'%20cy='13'%20r='5.5'%20fill='%23111827'/><circle%20cx='42'%20cy='16'%20r='4.5'%20fill='%23111827'/><ellipse%20cx='21.5'%20cy='36.5'%20rx='3.2'%20ry='2'%20fill='%23fb7185'%20opacity='0.55'/><ellipse%20cx='42.5'%20cy='36.5'%20rx='3.2'%20ry='2'%20fill='%23fb7185'%20opacity='0.55'/><circle%20cx='25.5'%20cy='32'%20r='4'%20fill='%230f172a'/><circle%20cx='38.5'%20cy='32'%20r='4'%20fill='%230f172a'/><circle%20cx='26.8'%20cy='30.6'%20r='1.5'%20fill='%23ffffff'/><circle%20cx='39.8'%20cy='30.6'%20r='1.5'%20fill='%23ffffff'/><ellipse%20cx='32'%20cy='38.5'%20rx='2.6'%20ry='2.1'%20fill='%237c2d12'/><path%20d='M47%2022%20Q50.5%2027%2047%2029.5%20Q43.5%2027%2047%2022%20Z'%20fill='%2338bdf8'/></svg>" />
+  <link rel="apple-touch-icon"
+    href="data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'><defs><radialGradient%20id='g'%20cx='50%'%20cy='32%'%20r='65%'><stop%20offset='0%'%20stop-color='%23fbbf24'%20stop-opacity='0.48'/><stop%20offset='100%'%20stop-color='%230b1021'%20stop-opacity='0'/></radialGradient></defs><rect%20width='64'%20height='64'%20rx='16'%20fill='%230b1021'/><rect%20width='64'%20height='64'%20rx='16'%20fill='url(%23g)'/><rect%20x='2.5'%20y='2.5'%20width='59'%20height='59'%20rx='14'%20fill='none'%20stroke='%23f59e0b'%20stroke-width='2.5'/><circle%20cx='51'%20cy='14'%20r='6'%20fill='%23fde047'%20opacity='0.35'/><circle%20cx='51'%20cy='14'%20r='3.2'%20fill='%23fef08a'/><path%20d='M13%2060%20C15%2047%2022%2043%2032%2043%20C42%2043%2049%2047%2051%2060%20Z'%20fill='%231e293b'/><path%20d='M27%2044%20L32%2053%20L37%2044%20Z'%20fill='%2364748b'/><circle%20cx='32'%20cy='31'%20r='16'%20fill='%23e5ab83'/><path%20d='M15%2030%20C13%2015%2025%2010%2034%2011%20C43%2010%2051%2017%2049%2030%20C45%2022%2039%2021%2032%2023%20C25%2020%2019%2023%2015%2030%20Z'%20fill='%23111827'/><circle%20cx='24'%20cy='15'%20r='5'%20fill='%23111827'/><circle%20cx='34'%20cy='13'%20r='5.5'%20fill='%23111827'/><circle%20cx='42'%20cy='16'%20r='4.5'%20fill='%23111827'/><ellipse%20cx='21.5'%20cy='36.5'%20rx='3.2'%20ry='2'%20fill='%23fb7185'%20opacity='0.55'/><ellipse%20cx='42.5'%20cy='36.5'%20rx='3.2'%20ry='2'%20fill='%23fb7185'%20opacity='0.55'/><circle%20cx='25.5'%20cy='32'%20r='4'%20fill='%230f172a'/><circle%20cx='38.5'%20cy='32'%20r='4'%20fill='%230f172a'/><circle%20cx='26.8'%20cy='30.6'%20r='1.5'%20fill='%23ffffff'/><circle%20cx='39.8'%20cy='30.6'%20r='1.5'%20fill='%23ffffff'/><ellipse%20cx='32'%20cy='38.5'%20rx='2.6'%20ry='2.1'%20fill='%237c2d12'/><path%20d='M47%2022%20Q50.5%2027%2047%2029.5%20Q43.5%2027%2047%2022%20Z'%20fill='%2338bdf8'/></svg>" />
   <title>Help me to escape! — Chapter 1: Guddi's Lane</title>
   <style>
     /* =========================================================================
@@ -31,7 +37,8 @@
       -webkit-user-select: none;
     }
 
-    html, body {
+    html,
+    body {
       width: 100%;
       height: 100%;
       overflow: hidden;
@@ -137,7 +144,9 @@
     }
 
     @media (min-width: 680px) {
-      .next-ch-sub { display: block; }
+      .next-ch-sub {
+        display: block;
+      }
     }
 
     .threat-pill {
@@ -160,7 +169,9 @@
     }
 
     @media (min-width: 480px) {
-      .threat-label { display: inline; }
+      .threat-label {
+        display: inline;
+      }
     }
 
     .threat-track {
@@ -172,7 +183,9 @@
     }
 
     @media (min-width: 560px) {
-      .threat-track { width: 76px; }
+      .threat-track {
+        width: 76px;
+      }
     }
 
     .threat-fill {
@@ -245,7 +258,9 @@
       border-color: rgba(251, 191, 36, 0.45);
     }
 
-    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
 
     .icon-btn.muted-dot {
       position: relative;
@@ -389,8 +404,13 @@
       transition: transform 0.14s ease, filter 0.14s ease;
     }
 
-    .btn-primary:hover { filter: brightness(1.08); }
-    .btn-primary:active { transform: scale(0.97); }
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
 
     .btn-secondary {
       width: 100%;
@@ -518,8 +538,15 @@
     }
 
     @keyframes nextPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.06);
+      }
     }
 
     #inventory-dock {
@@ -673,8 +700,15 @@
       margin-bottom: 8px;
     }
 
-    .danger .modal-tag { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
-    .victory .modal-tag { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+    .danger .modal-tag {
+      background: rgba(239, 68, 68, 0.22);
+      color: #fca5a5;
+    }
+
+    .victory .modal-tag {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+    }
 
     .modal-body-text {
       font-size: 0.84rem;
@@ -695,8 +729,13 @@
       line-height: 1.42;
     }
 
-    .danger .logic-note { border-left-color: var(--danger); }
-    .victory .logic-note { border-left-color: var(--safe); }
+    .danger .logic-note {
+      border-left-color: var(--danger);
+    }
+
+    .victory .logic-note {
+      border-left-color: var(--safe);
+    }
 
     .endings-row {
       display: flex;
@@ -803,10 +842,21 @@
       transition: transform 0.2s ease;
     }
 
-    .switch-btn.on { background: var(--amber); }
-    .switch-btn.on::after { transform: translateX(20px); }
-    .switch-btn.danger-on { background: var(--danger); }
-    .switch-btn.danger-on::after { transform: translateX(20px); }
+    .switch-btn.on {
+      background: var(--amber);
+    }
+
+    .switch-btn.on::after {
+      transform: translateX(20px);
+    }
+
+    .switch-btn.danger-on {
+      background: var(--danger);
+    }
+
+    .switch-btn.danger-on::after {
+      transform: translateX(20px);
+    }
 
     .danger .btn-primary {
       background: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
@@ -817,16 +867,45 @@
       background: linear-gradient(135deg, #34d399 0%, #059669 100%);
       color: #022c22;
     }
+
+    #toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 20, 36, 0.96);
+      border: 1px solid var(--amber);
+      color: #fef3c7;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      z-index: 95;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
+
 <body>
   <div id="app">
     <!-- ==================== SLIM TOP HUD BAR ==================== -->
     <header id="top-hud">
       <div class="hud-left">
         <a class="home-btn" id="link-home" href="index.html" title="Go to Home Page">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
           </svg>
           <span>Home</span>
         </a>
@@ -838,25 +917,33 @@
 
         <div class="threat-pill" title="Pack Aggression / Threat Meter">
           <span class="threat-label">Threat</span>
-          <div class="threat-track"><div class="threat-fill" id="threat-fill"></div></div>
+          <div class="threat-track">
+            <div class="threat-fill" id="threat-fill"></div>
+          </div>
           <span class="threat-status" id="threat-status">Alert</span>
         </div>
       </div>
 
       <div class="hud-actions">
-        <button class="hint-btn" id="btn-hint-quota" type="button" title="Use Contextual Hint (3 per hour across all chapters)">
+        <button class="hint-btn" id="btn-hint-quota" type="button"
+          title="Use Contextual Hint (3 per hour across all chapters)">
           <span>💡</span><span id="hint-count-text">3/3</span>
         </button>
 
         <button class="icon-btn" id="btn-settings" type="button" title="Audio &amp; Horror Settings">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
           </svg>
         </button>
 
         <button class="icon-btn" id="btn-restart" type="button" title="Restart Chapter 1">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10" />
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
           </svg>
         </button>
       </div>
@@ -871,7 +958,8 @@
         <div class="intro-kicker" id="intro-kicker">Help me to escape! • Chapter 1</div>
         <h1 class="intro-title">Guddi's Lane</h1>
         <p class="intro-desc">
-          Dusk has fallen. Three territorial street dogs wait under the flickering sodium lamp ahead. Touch objects to inspect them, drag items wisely, and survive the walk home.
+          Dusk has fallen. Three territorial street dogs wait under the flickering sodium lamp ahead. Touch objects to
+          inspect them, drag items wisely, and survive the walk home.
         </p>
         <button class="btn-primary" id="btn-begin" type="button">Tap to Begin</button>
       </div>
@@ -908,7 +996,10 @@
         <div class="modal-header">
           <h2 class="modal-title">Audio &amp; Horror Settings</h2>
           <button class="icon-btn" id="btn-close-settings" type="button" title="Close">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
           </button>
         </div>
 
@@ -974,7 +1065,8 @@
           Provoking the pack landed Abhik in the clinic with bandages and rabies shots—and a long lecture from Guddi!
         </p>
         <div class="logic-note">
-          <strong>Survival Logic:</strong> Territorial street dogs interpret raised sticks, stones, and sudden advances as threats. Calm posture and food de-escalate aggression.
+          <strong>Survival Logic:</strong> Territorial street dogs interpret raised sticks, stones, and sudden advances
+          as threats. Calm posture and food de-escalate aggression.
         </div>
         <div class="endings-row">
           <div class="ending-chip unlocked-bad" id="chip-bad-1">Bad Ending: Found</div>
@@ -993,17 +1085,20 @@
         <span class="modal-tag">Chapter 1 Survived • Good Ending</span>
         <h2 class="modal-title" style="margin-bottom:8px;">Safe Passage Home</h2>
         <p class="modal-body-text">
-          Abhik crouched calmly and tossed Guddi's glucose biscuits onto the asphalt. Tails wagging, the pack stepped aside as Abhik walked safely down the misty lane.
+          Abhik crouched calmly and tossed Guddi's glucose biscuits onto the asphalt. Tails wagging, the pack stepped
+          aside as Abhik walked safely down the misty lane.
         </p>
         <div class="logic-note">
-          <strong>Next Chapter Unlocked:</strong> Chapter 2 — <em>The Blackout Fork</em> (a transformer blows at the NH-37 fork—find the right lane in the dark).
+          <strong>Next Chapter Unlocked:</strong> Chapter 2 — <em>The Blackout Fork</em> (a transformer blows at the
+          NH-37 fork—find the right lane in the dark).
         </div>
         <div class="endings-row">
           <div class="ending-chip" id="chip-bad-2">Bad Ending: Locked</div>
           <div class="ending-chip unlocked" id="chip-good-2">Good Ending: Found</div>
         </div>
         <div class="modal-btn-stack">
-          <button class="btn-primary" id="btn-next-ch2" type="button">Continue to Chapter 2: The Blackout Fork →</button>
+          <button class="btn-primary" id="btn-next-ch2" type="button">Continue to Chapter 2: The Blackout Fork
+            →</button>
           <div class="modal-btn-row">
             <button class="btn-secondary" id="btn-replay-good" type="button">Replay Chapter 1</button>
             <button class="btn-secondary" id="btn-home-good" type="button">Go to Home</button>
@@ -1012,6 +1107,8 @@
       </div>
     </div>
   </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
 
   <script>
     /* =========================================================================
@@ -1052,7 +1149,8 @@
           audioMuted: false,
           mode: 'horror',
           audio: Object.assign({}, this.DEFAULT_AUDIO),
-          endings: { ch1: {}, ch2: {}, ch3: {} }
+          endings: { ch1: {}, ch2: {}, ch3: {} },
+          storyFlags: {}
         };
         try {
           const raw = localStorage.getItem(this.SAVE_KEY);
@@ -1067,10 +1165,11 @@
               }
               merged.audioMuted = Boolean(merged.audio.muted);
               merged.endings = Object.assign({ ch1: {}, ch2: {}, ch3: {} }, parsed.endings || {});
+              merged.storyFlags = Object.assign({}, parsed.storyFlags || {});
               return merged;
             }
           }
-        } catch (e) {}
+        } catch (e) { }
         return base;
       },
 
@@ -1091,8 +1190,19 @@
             ch3: Object.assign({}, current.endings.ch3, patch.endings.ch3 || {})
           };
         }
-        try { localStorage.setItem(this.SAVE_KEY, JSON.stringify(next)); } catch (e) {}
+        if (patch && patch.storyFlags) {
+          next.storyFlags = Object.assign({}, current.storyFlags, patch.storyFlags);
+        }
+        try { localStorage.setItem(this.SAVE_KEY, JSON.stringify(next)); } catch (e) { }
         return next;
+      },
+
+      getStoryFlags() {
+        return Object.assign({}, this.getSave().storyFlags || {});
+      },
+
+      setStoryFlags(patch) {
+        return this.setSave({ storyFlags: patch }).storyFlags;
       },
 
       getAudioSettings() {
@@ -1132,7 +1242,7 @@
             url.searchParams.set('mode', mode);
             history.replaceState(null, '', url);
           }
-        } catch (e) {}
+        } catch (e) { }
       },
 
       getMode() {
@@ -1181,11 +1291,11 @@
         try {
           const raw = localStorage.getItem(this.HINTS_KEY);
           if (raw) list = JSON.parse(raw);
-        } catch (e) {}
+        } catch (e) { }
         if (!Array.isArray(list)) list = [];
         const valid = list.filter(ts => typeof ts === 'number' && (now - ts) < this.HINT_WINDOW_MS);
         if (valid.length !== list.length) {
-          try { localStorage.setItem(this.HINTS_KEY, JSON.stringify(valid)); } catch (e) {}
+          try { localStorage.setItem(this.HINTS_KEY, JSON.stringify(valid)); } catch (e) { }
         }
         return valid;
       },
@@ -1205,7 +1315,7 @@
         if (st.remaining <= 0) return { ok: false, ...st };
         const valid = this.getHintTimestamps();
         valid.push(Date.now());
-        try { localStorage.setItem(this.HINTS_KEY, JSON.stringify(valid)); } catch (e) {}
+        try { localStorage.setItem(this.HINTS_KEY, JSON.stringify(valid)); } catch (e) { }
         return { ok: true, ...this.getHintStatus() };
       },
 
@@ -1224,9 +1334,9 @@
        2. CHAPTER 1 DATA, ITEMS & MODE BALANCING
        ========================================================================= */
     const MODE_CONFIG = {
-      mild:    { label: 'Mild Tension', startThreat: 30, stickDelta: 10, stoneDelta: 20, provokeLimit: 4, barkMin: 10, barkSpread: 4.0 },
-      horror:  { label: 'Horror',       startThreat: 45, stickDelta: 15, stoneDelta: 30, provokeLimit: 3, barkMin: 6,  barkSpread: 3.5 },
-      extreme: { label: 'Extreme',      startThreat: 60, stickDelta: 25, stoneDelta: 35, provokeLimit: 2, barkMin: 4,  barkSpread: 2.5 }
+      mild: { label: 'Mild Tension', startThreat: 30, stickDelta: 10, stoneDelta: 20, provokeLimit: 4, barkMin: 10, barkSpread: 4.0 },
+      horror: { label: 'Horror', startThreat: 45, stickDelta: 15, stoneDelta: 30, provokeLimit: 3, barkMin: 6, barkSpread: 3.5 },
+      extreme: { label: 'Extreme', startThreat: 60, stickDelta: 25, stoneDelta: 35, provokeLimit: 2, barkMin: 4, barkSpread: 2.5 }
     };
 
     const ITEMS = {
@@ -1706,7 +1816,7 @@
           u.rate = speaker === 'Narrator' ? 0.95 : 1.05;
           u.pitch = speaker === 'Guddi' ? 1.25 : speaker === 'Abhik' ? 1.05 : 0.9;
           window.speechSynthesis.speak(u);
-        } catch (e) {}
+        } catch (e) { }
       }
     };
 
@@ -1993,7 +2103,7 @@
         });
       }
       AudioEngine.playBark(dogIndex, aggressive ? 3 : 2, aggressive);
-      if (navigator.vibrate) try { navigator.vibrate(aggressive ? [60, 40, 80] : 30); } catch (e) {}
+      if (navigator.vibrate) try { navigator.vibrate(aggressive ? [60, 40, 80] : 30); } catch (e) { }
     }
 
     function collectItem(itemId) {
@@ -2126,6 +2236,9 @@
                 state.phase = 'victory';
                 state.endings.good = true;
                 HMTE_CORE.markEnding('ch1', 'good');
+                if (!state.holdingStick && state.stoneThrows === 0) {
+                  HMTE_CORE.setStoryFlags({ ch1CleanRun: true });
+                }
                 HMTE_CORE.markCompleted('chapterone.html');
                 updateEndingsChips();
                 dom.modalGood.classList.add('open');
@@ -2145,7 +2258,7 @@
         state.redFlash = 1.0;
       }
       AudioEngine.playJumpScare();
-      if (navigator.vibrate) try { navigator.vibrate([120, 40, 150, 40, 200]); } catch (e) {}
+      if (navigator.vibrate) try { navigator.vibrate([120, 40, 150, 40, 200]); } catch (e) { }
 
       state.dogs.forEach((d, idx) => {
         d.mood = 'attack';
@@ -2186,7 +2299,7 @@
           {
             speaker: 'Guddi',
             text: "I brought you apples and warm soup. Rest up—next time, stay calm and feed them instead of provoking them!",
-            onShow: () => {}
+            onShow: () => { }
           },
           {
             speaker: 'Narrator',
@@ -3011,8 +3124,35 @@
     dom.modalSettings.addEventListener('click', (e) => {
       if (e.target === dom.modalSettings) dom.modalSettings.classList.remove('open');
     });
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') dom.modalSettings.classList.remove('open');
+      if (e.key === 'Escape') {
+        dom.modalSettings.classList.remove('open');
+        return;
+      }
+      const anyModal = dom.modalSettings.classList.contains('open') || dom.modalBad.classList.contains('open') || dom.modalGood.classList.contains('open');
+      if (e.key.toLowerCase() === 'm' && !e.ctrlKey && !e.metaKey) {
+        AudioEngine.init();
+        const nextMuted = !HMTE_CORE.getAudioSettings().muted;
+        if (nextMuted) try { window.speechSynthesis?.cancel(); } catch (err) { }
+        HMTE_CORE.setAudioSettings({ muted: nextMuted });
+        syncAudioUI();
+        showToast(nextMuted ? 'Audio muted across all chapters' : 'Audio unmuted');
+      } else if (!anyModal && state.started && (e.key === 'Enter' || e.key === ' ')) {
+        if (state.isTyping || state.dialogueQueue.length > 0) {
+          e.preventDefault();
+          advanceDialogue();
+        }
+      }
     });
     document.getElementById('btn-test-bark').addEventListener('click', () => {
       AudioEngine.init();
@@ -3023,9 +3163,10 @@
     document.getElementById('tog-mute').addEventListener('click', () => {
       AudioEngine.init();
       const nextMuted = !HMTE_CORE.getAudioSettings().muted;
-      if (nextMuted) try { window.speechSynthesis?.cancel(); } catch (e) {}
+      if (nextMuted) try { window.speechSynthesis?.cancel(); } catch (e) { }
       HMTE_CORE.setAudioSettings({ muted: nextMuted });
       syncAudioUI();
+      showToast(nextMuted ? 'Audio muted across all chapters' : 'Audio unmuted');
     });
 
     document.getElementById('btn-restart').addEventListener('click', resetChapter);
@@ -3045,6 +3186,7 @@
       btn.addEventListener('click', () => {
         AudioEngine.init();
         applyChapterMode(btn.dataset.mode, true);
+        showToast(`Game Mode: ${getModeCfg().label} (synced across chapters)`);
       });
     });
 
@@ -3067,7 +3209,7 @@
 
     document.getElementById('tog-voice').addEventListener('click', () => {
       const next = !HMTE_CORE.getAudioSettings().voice;
-      if (!next) try { window.speechSynthesis?.cancel(); } catch (e) {}
+      if (!next) try { window.speechSynthesis?.cancel(); } catch (e) { }
       HMTE_CORE.setAudioSettings({ voice: next });
       syncAudioUI();
     });
@@ -3103,4 +3245,5 @@
     requestAnimationFrame(updateAndRender);
   </script>
 </body>
+
 </html>
