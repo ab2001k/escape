@@ -1,0 +1,2995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#04060d" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'><defs><radialGradient%20id='g'%20cx='50%'%20cy='32%'%20r='65%'><stop%20offset='0%'%20stop-color='%23fbbf24'%20stop-opacity='0.48'/><stop%20offset='100%'%20stop-color='%230b1021'%20stop-opacity='0'/></radialGradient></defs><rect%20width='64'%20height='64'%20rx='16'%20fill='%230b1021'/><rect%20width='64'%20height='64'%20rx='16'%20fill='url(%23g)'/><rect%20x='2.5'%20y='2.5'%20width='59'%20height='59'%20rx='14'%20fill='none'%20stroke='%23f59e0b'%20stroke-width='2.5'/><circle%20cx='51'%20cy='14'%20r='6'%20fill='%23fde047'%20opacity='0.35'/><circle%20cx='51'%20cy='14'%20r='3.2'%20fill='%23fef08a'/><path%20d='M13%2060%20C15%2047%2022%2043%2032%2043%20C42%2043%2049%2047%2051%2060%20Z'%20fill='%231e293b'/><path%20d='M27%2044%20L32%2053%20L37%2044%20Z'%20fill='%2364748b'/><circle%20cx='32'%20cy='31'%20r='16'%20fill='%23e5ab83'/><path%20d='M15%2030%20C13%2015%2025%2010%2034%2011%20C43%2010%2051%2017%2049%2030%20C45%2022%2039%2021%2032%2023%20C25%2020%2019%2023%2015%2030%20Z'%20fill='%23111827'/><circle%20cx='24'%20cy='15'%20r='5'%20fill='%23111827'/><circle%20cx='34'%20cy='13'%20r='5.5'%20fill='%23111827'/><circle%20cx='42'%20cy='16'%20r='4.5'%20fill='%23111827'/><ellipse%20cx='21.5'%20cy='36.5'%20rx='3.2'%20ry='2'%20fill='%23fb7185'%20opacity='0.55'/><ellipse%20cx='42.5'%20cy='36.5'%20rx='3.2'%20ry='2'%20fill='%23fb7185'%20opacity='0.55'/><circle%20cx='25.5'%20cy='32'%20r='4'%20fill='%230f172a'/><circle%20cx='38.5'%20cy='32'%20r='4'%20fill='%230f172a'/><circle%20cx='26.8'%20cy='30.6'%20r='1.5'%20fill='%23ffffff'/><circle%20cx='39.8'%20cy='30.6'%20r='1.5'%20fill='%23ffffff'/><ellipse%20cx='32'%20cy='38.5'%20rx='2.6'%20ry='2.1'%20fill='%237c2d12'/><path%20d='M47%2022%20Q50.5%2027%2047%2029.5%20Q43.5%2027%2047%2022%20Z'%20fill='%2338bdf8'/></svg>" />
+  <title>Help me to escape! — Chapter 4: Light in the Window</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #04060d;
+      --glass-bg: rgba(10, 13, 24, 0.88);
+      --border-dim: rgba(255, 200, 120, 0.18);
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --cyan: #38bdf8;
+      --danger: #ef4444;
+      --safe: #10b981;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --font-ui: 'Inter', 'Noto Serif Bengali', 'Hind Siliguri', 'Nirmala UI', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-bn-story: 'Noto Serif Bengali', 'Hind Siliguri', 'Nirmala UI', serif;
+    }
+
+    html[lang="bn"] #dialogue-text,
+    html[lang="bn"] .intro-desc,
+    html[lang="bn"] .modal-body-text,
+    html[lang="bn"] .logic-note,
+    html[lang="bn"] .letter-paper {
+      font-family: var(--font-bn-story);
+      line-height: 1.58;
+      letter-spacing: 0.01em;
+    }
+    html[lang="bn"] #dialogue-text { font-size: 0.92rem; }
+    html[lang="bn"] .intro-title,
+    html[lang="bn"] .modal-title,
+    html[lang="bn"] .chapter-badge,
+    html[lang="bn"] .home-btn,
+    html[lang="bn"] #speaker-badge {
+      font-family: 'Noto Serif Bengali', 'Hind Siliguri', 'Nirmala UI', serif;
+    }
+    .fs-btn { display: inline-flex; }
+    .fs-btn.fs-active {
+      border-color: #fbbf24;
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.18);
+    }
+    .switch-btn.danger-on { background: var(--danger); }
+    .switch-btn.danger-on::after { transform: translateX(20px); }
+    .icon-btn.muted-dot { border-color: rgba(239, 68, 68, 0.65); }
+    @media (orientation: landscape) and (max-height: 540px) {
+      .fs-btn { display: inline-flex; }
+      #top-hud { padding: 3px 8px; }
+      .home-btn, .hint-btn { height: 24px; font-size: 0.58rem; padding: 0 6px; }
+      .icon-btn { width: 24px; height: 24px; }
+      #bottom-dock { flex-direction: row; align-items: center; gap: 6px; padding: 3px 8px; }
+      #dialogue-strip { flex: 1 1 54%; min-height: 32px; max-height: 38px; padding: 3px 6px; }
+      #dialogue-text { font-size: 0.66rem; overflow-y: auto; max-height: 30px; }
+      html[lang="bn"] #dialogue-text { font-size: 0.72rem; line-height: 1.32; }
+      #inventory-dock { flex: 0 1 46%; min-height: 32px; }
+      .inv-meta { display: none; }
+      .inv-card { min-height: 28px; padding: 2px 6px; }
+      #intro-card { top: 6px; left: 50%; transform: translateX(-50%); width: min(460px, 92%); max-width: 92%; max-height: calc(100% - 12px); overflow-y: auto; padding: 8px 12px; }
+      #intro-card.hidden { transform: translateX(-50%) translateY(-10px); }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+    }
+
+    #app {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100dvh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ================= TOP HUD ================= */
+    #top-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 8px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-dim);
+      z-index: 25;
+      flex-shrink: 0;
+    }
+
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .home-btn:hover { border-color: var(--amber-bright); color: var(--amber-bright); }
+    .home-btn svg { width: 15px; height: 15px; }
+
+    .chapter-badge {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(239, 68, 68, 0.12));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--amber-bright);
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    .stage-pill {
+      display: none;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #bae6fd;
+      font-size: 0.64rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    @media (min-width: 620px) { .stage-pill { display: inline-flex; } }
+
+    .noise-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(0, 0, 0, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 4px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .noise-label {
+      display: none;
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    @media (min-width: 480px) { .noise-label { display: inline; } }
+
+    .noise-track {
+      width: 46px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    @media (min-width: 560px) { .noise-track { width: 72px; } }
+
+    .noise-fill {
+      height: 100%;
+      width: 10%;
+      background: var(--safe);
+      border-radius: 999px;
+      transition: width 0.3s ease, background-color 0.3s ease;
+    }
+
+    .noise-status {
+      font-size: 0.62rem;
+      font-weight: 800;
+      min-width: 42px;
+      color: #6ee7b7;
+      text-transform: uppercase;
+    }
+
+    .hud-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+    .hint-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 32px;
+      padding: 0 8px;
+      border-radius: 9px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .hint-btn.empty { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .icon-btn:hover { border-color: var(--amber-bright); background: rgba(255, 255, 255, 0.14); }
+    .icon-btn svg { width: 16px; height: 16px; }
+
+    /* ================= STAGE ================= */
+    #stage-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      background: #04060d;
+      overflow: hidden;
+    }
+
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    #stage-bar {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      gap: 5px;
+      background: rgba(7, 10, 20, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 5px 9px;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    .st-step {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: #64748b;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+    .st-step.active { color: #fef08a; background: rgba(245, 158, 11, 0.25); }
+    .st-step.done { color: #6ee7b7; background: rgba(16, 185, 129, 0.2); }
+
+    #intro-card {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      max-width: 345px;
+      background: rgba(8, 11, 22, 0.9);
+      backdrop-filter: blur(9px);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 14px;
+      padding: 13px 15px;
+      z-index: 20;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    #intro-card.hidden { opacity: 0; transform: translateY(-10px); pointer-events: none; }
+
+    .intro-kicker {
+      font-size: 0.63rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber-bright);
+      margin-bottom: 3px;
+    }
+    .intro-title { font-size: 1.08rem; font-weight: 900; color: #fff; margin-bottom: 5px; }
+    .intro-desc { font-size: 0.77rem; line-height: 1.44; color: #cbd5e1; margin-bottom: 10px; }
+
+    #transition-overlay {
+      position: absolute;
+      inset: 0;
+      background: #020308;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+      text-align: center;
+      padding: 20px;
+    }
+    #transition-overlay.visible { opacity: 1; pointer-events: auto; }
+    .trans-kicker { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.18em; color: var(--amber-bright); text-transform: uppercase; margin-bottom: 8px; }
+    .trans-title { font-size: 1.45rem; font-weight: 900; color: #f8fafc; text-transform: uppercase; }
+
+    /* ================= BOTTOM DOCK ================= */
+    #bottom-dock {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 7px 10px 9px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-dim);
+      z-index: 25;
+      flex-shrink: 0;
+    }
+
+    #dialogue-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 19, 34, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 11px;
+      padding: 7px 10px;
+      min-height: 52px;
+      cursor: pointer;
+    }
+
+    #speaker-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--amber-bright);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    #speaker-badge.speaker-abhik { background: rgba(59, 130, 246, 0.2); border-color: rgba(96, 165, 250, 0.45); color: #93c5fd; }
+    #speaker-badge.speaker-para { background: rgba(239, 68, 68, 0.22); border-color: rgba(248, 113, 113, 0.5); color: #fca5a5; }
+    #speaker-badge.speaker-hint { background: rgba(16, 185, 129, 0.2); border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+    #speaker-badge.speaker-letter { background: rgba(168, 85, 247, 0.22); border-color: rgba(192, 132, 252, 0.5); color: #e9d5ff; }
+
+    #dialogue-text { font-size: 0.8rem; line-height: 1.35; color: #e2e8f0; flex: 1; min-width: 0; }
+
+    #btn-next {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    #btn-next.waiting {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      border-color: #fef3c7;
+      color: #090c16;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
+    }
+
+    #inventory-dock { display: flex; align-items: center; gap: 8px; overflow-x: auto; min-height: 52px; padding: 6px 4px; }
+    .inv-meta { display: flex; flex-direction: column; flex-shrink: 0; padding-right: 4px; }
+    .inv-title { font-size: 0.65rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
+    .inv-hint { font-size: 0.59rem; color: #64748b; }
+    #inventory-cards { display: flex; align-items: center; gap: 7px; flex: 1; padding: 0 4px; }
+
+    .inv-card {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 5px 9px;
+      min-height: 40px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .inv-card:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(251, 191, 36, 0.55); }
+    @keyframes selectedItemGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.78), 0 0 14px rgba(251, 191, 36, 0.7), 0 0 26px rgba(245, 158, 11, 0.42), inset 0 0 10px rgba(254, 240, 138, 0.22);
+      }
+      50% {
+        box-shadow: 0 0 0 2px rgba(254, 240, 138, 0.98), 0 0 22px rgba(251, 191, 36, 0.95), 0 0 36px rgba(245, 158, 11, 0.65), inset 0 0 14px rgba(254, 240, 138, 0.36);
+      }
+    }
+    .inv-card.selected {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.34), rgba(245, 158, 11, 0.16));
+      border-color: #fef08a;
+      transform: translateY(-1px) scale(1.03);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.8), 0 0 18px rgba(251, 191, 36, 0.8), inset 0 0 10px rgba(254, 240, 138, 0.24);
+      animation: selectedItemGlow 1.5s ease-in-out infinite;
+    }
+    .inv-card.selected svg { filter: drop-shadow(0 0 5px rgba(254, 240, 138, 0.9)); }
+    .inv-card.selected .inv-card-name { color: #fef9c3; text-shadow: 0 0 8px rgba(251, 191, 36, 0.55); }
+    @media (prefers-reduced-motion: reduce) { .inv-card.selected { animation: none; } }
+    .inv-card svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .inv-card-name { font-size: 0.72rem; font-weight: 700; color: #f8fafc; }
+
+    /* ================= MODALS & PUZZLE OVERLAYS ================= */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(4, 6, 14, 0.86);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, #13182d 0%, #0b0e1c 100%);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+    .modal-box.danger { border-color: rgba(239, 68, 68, 0.55); background: linear-gradient(160deg, #271016 0%, #0e0a12 100%); text-align: center; }
+    .modal-box.victory { border-color: rgba(16, 185, 129, 0.55); background: linear-gradient(160deg, #0d2420 0%, #0b101f 100%); text-align: center; }
+
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .modal-title { font-size: 1.12rem; font-weight: 800; color: #fff; }
+    .modal-tag { display: inline-block; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+    .danger .modal-tag { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+    .victory .modal-tag { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+    .modal-body-text { font-size: 0.83rem; line-height: 1.5; color: #cbd5e1; margin-bottom: 12px; }
+
+    .logic-note {
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 3px solid var(--amber);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      color: #e2e8f0;
+      text-align: left;
+      margin-bottom: 12px;
+      line-height: 1.44;
+    }
+    .danger .logic-note { border-left-color: var(--danger); }
+    .victory .logic-note { border-left-color: var(--safe); }
+
+    .btn-primary {
+      width: 100%;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: #090c16;
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    }
+    .danger .btn-primary { background: linear-gradient(135deg, #f87171 0%, #dc2626 100%); color: #fff; }
+    .victory .btn-primary { background: linear-gradient(135deg, #34d399 0%, #059669 100%); color: #022c22; }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.07);
+      color: #f1f5f9;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--amber-bright); background: rgba(255, 255, 255, 0.14); }
+    .modal-btn-stack { display: flex; flex-direction: column; gap: 8px; }
+    .modal-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* Puzzle Sub-Panels */
+    .key-target-box {
+      background: rgba(5, 8, 18, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .key-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .key-choice {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .key-choice:hover { border-color: var(--amber-bright); background: rgba(245, 158, 11, 0.14); }
+
+    .fuse-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+    .fuse-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 14px 6px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .fuse-btn.on { border-color: #10b981; background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+    .fuse-led { width: 10px; height: 10px; border-radius: 50%; background: #475569; }
+    .fuse-btn.on .fuse-led { background: #10b981; box-shadow: 0 0 10px #10b981; }
+
+    .ticket-card {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      color: #1e293b;
+      border-radius: 12px;
+      padding: 14px;
+      border: 2px dashed #b45309;
+      margin-bottom: 12px;
+      font-family: 'Courier New', monospace;
+    }
+
+    .dial-row { display: flex; justify-content: center; gap: 14px; margin: 14px 0; }
+    .dial-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .dial-btn {
+      width: 58px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .dial-num {
+      width: 58px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      font-weight: 900;
+      background: #060914;
+      border: 2px solid var(--amber);
+      border-radius: 10px;
+      color: #fef08a;
+    }
+
+    .letter-paper {
+      background: linear-gradient(160deg, #f7eed6 0%, #e7d7b1 100%);
+      color: #1c1917;
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: left;
+      font-family: Georgia, serif;
+      border: 1px solid #b45309;
+      box-shadow: inset 0 0 24px rgba(120, 53, 15, 0.2);
+      margin-bottom: 14px;
+      line-height: 1.5;
+      font-size: 0.84rem;
+    }
+    .letter-date { text-align: right; font-weight: 800; color: #991b1b; font-size: 0.78rem; margin-bottom: 6px; }
+
+    .endings-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 12px; }
+    .ending-chip { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 9px; padding: 6px; font-size: 0.67rem; color: var(--text-muted); }
+    .ending-chip.unlocked { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; background: rgba(16, 185, 129, 0.12); }
+    .ending-chip.unlocked-bad { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; background: rgba(239, 68, 68, 0.12); }
+
+    .setting-group { margin-bottom: 12px; }
+    .setting-label { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 700; color: #cbd5e1; margin-bottom: 5px; }
+    .mode-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .mode-pill { padding: 7px 6px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.05); color: #cbd5e1; font-size: 0.71rem; font-weight: 700; cursor: pointer; }
+    .mode-pill.active { background: rgba(245, 158, 11, 0.22); border-color: var(--amber-bright); color: var(--amber-bright); }
+    input[type="range"] { width: 100%; accent-color: var(--amber); }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, 0.07); font-size: 0.79rem; color: #e2e8f0; }
+    .switch-btn { width: 42px; height: 22px; border-radius: 999px; border: none; background: rgba(255, 255, 255, 0.16); position: relative; cursor: pointer; }
+    .switch-btn::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform 0.2s ease; }
+    .switch-btn.on { background: var(--amber); }
+    .switch-btn.on::after { transform: translateX(20px); }
+
+    #toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 20, 36, 0.96);
+      border: 1px solid var(--amber);
+      color: #fef3c7;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      z-index: 95;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- ==================== TOP HUD ==================== -->
+    <header id="top-hud">
+      <div class="hud-left">
+        <a class="home-btn" id="link-home" href="index.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Home</span>
+        </a>
+        <span class="chapter-badge">Ch. 4: Light in the Window</span>
+        <span class="stage-pill" id="stage-label">Stage 1/5 · Pond Path</span>
+        <div class="noise-pill" title="Para Noise Meter — too much noise wakes the neighbors!">
+          <span class="noise-label">Para Noise</span>
+          <div class="noise-track"><div class="noise-fill" id="noise-fill"></div></div>
+          <span class="noise-status" id="noise-status">Quiet</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button class="hint-btn" id="btn-hint-quota" type="button"><span>💡</span><span id="hint-count-text">3/3</span></button>
+        <button class="icon-btn fs-btn" id="btn-fullscreen" type="button" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-settings" type="button" title="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-restart" type="button" title="Restart Chapter 4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== CANVAS STAGE ==================== -->
+    <main id="stage-wrap">
+      <canvas id="game-canvas"></canvas>
+
+      <div id="stage-bar" aria-label="Chapter 4 Progress">
+        <span class="st-step active" data-st="0">1. Path</span>
+        <span class="st-step" data-st="1">2. Gate</span>
+        <span class="st-step" data-st="2">3. Door</span>
+        <span class="st-step" data-st="3">4. Fuses</span>
+        <span class="st-step" data-st="4">5. Room</span>
+      </div>
+
+      <div id="intro-card">
+        <div class="intro-kicker" id="intro-kicker">Help me to escape! • Chapter 4 • Kalain</div>
+        <h1 class="intro-title">Light in the Window</h1>
+        <p class="intro-desc">
+          1:00 AM. Abhik walks the last 2 km home through the dark Kalain village path. Everyone is away—the house should be pitch black. Yet one upstairs window is glowing amber...
+        </p>
+        <button class="btn-primary" id="btn-begin" type="button">Tap to Begin</button>
+      </div>
+
+      <div id="transition-overlay">
+        <div class="trans-kicker" id="trans-kicker">1:08 AM · Kalain</div>
+        <div class="trans-title" id="trans-title">Stepping Inside...</div>
+      </div>
+    </main>
+
+    <!-- ==================== BOTTOM DOCK ==================== -->
+    <section id="bottom-dock">
+      <div id="dialogue-strip">
+        <span id="speaker-badge">Narrator</span>
+        <div id="dialogue-text">Frogs croak beside the village pond as a lone amber light flickers in Abhik's window...</div>
+        <button id="btn-next" type="button">Explore</button>
+      </div>
+
+      <div id="inventory-dock">
+        <div class="inv-meta">
+          <span class="inv-title">Carried Gear</span>
+          <span class="inv-hint">Tap to equip / inspect</span>
+        </div>
+        <div id="inventory-cards"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PUZZLE MODAL: FRONT DOOR KEY MATCH ==================== -->
+    <div class="modal-backdrop" id="modal-keys">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 class="modal-title">Match Mashi's Key Shape</h2>
+          <button class="icon-btn" data-close="modal-keys" type="button">✕</button>
+        </div>
+        <p class="modal-body-text" style="margin-bottom:10px;">Compare the keyhole notch pattern below and pick the exact key from Mashi's keyring. Wrong keys scrape loudly!</p>
+        <div class="key-target-box">
+          <div style="font-size:0.68rem;font-weight:800;color:#fbbf24;text-transform:uppercase;margin-bottom:6px;">Door Lock Notch Profile (Tall · Low · Tall · Mid)</div>
+          <svg viewBox="0 0 220 56" width="210" height="52">
+            <rect x="6" y="8" width="208" height="40" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+            <path d="M26 38 L54 38 L66 16 L84 16 L94 32 L114 32 L124 14 L144 14 L154 24 L176 24 L194 38 Z" fill="#04060d" stroke="#fbbf24" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="key-grid" id="key-grid"></div>
+      </div>
+    </div>
+
+    <!-- ==================== PUZZLE MODAL: FUSE BOX ==================== -->
+    <div class="modal-backdrop" id="modal-fuses">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 class="modal-title">Main Fuse Breaker Box</h2>
+          <button class="icon-btn" data-close="modal-fuses" type="button">✕</button>
+        </div>
+        <p class="modal-body-text" style="margin-bottom:6px;">Flip the 4 switches in the exact order scribbled on the back of your <strong>Kalain Bus Ticket</strong>. One wrong switch will short-circuit the board!</p>
+        <div id="fuse-progress" style="font-size:0.74rem;font-weight:800;color:#38bdf8;margin-bottom:6px;">Sequence entered: None</div>
+        <div class="fuse-grid" id="fuse-grid"></div>
+        <button class="btn-secondary" id="btn-peek-ticket" type="button">🎫 Flip Ch. 3 Kalain Ticket</button>
+      </div>
+    </div>
+
+    <!-- ==================== INSPECT MODAL: TICKET / BACKPACK CLUE ==================== -->
+    <div class="modal-backdrop" id="modal-clue">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 class="modal-title" id="clue-title">Item Note</h2>
+          <button class="icon-btn" data-close="modal-clue" type="button">✕</button>
+        </div>
+        <div class="ticket-card" id="clue-body"></div>
+        <button class="btn-primary" data-close="modal-clue" type="button">Got It</button>
+      </div>
+    </div>
+
+    <!-- ==================== PUZZLE MODAL: LOCKED TRUNK ==================== -->
+    <div class="modal-backdrop" id="modal-trunk">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 class="modal-title">Locked Brass Trunk</h2>
+          <button class="icon-btn" data-close="modal-trunk" type="button">✕</button>
+        </div>
+        <p class="modal-body-text" style="margin-bottom:6px;">Enter the 3-digit padlock code from your <strong>Backpack Tag Clue</strong> to open the trunk.</p>
+        <div class="dial-row" id="dial-row"></div>
+        <div class="modal-btn-stack">
+          <button class="btn-primary" id="btn-try-trunk" type="button">Unlock Brass Trunk</button>
+          <button class="btn-secondary" id="btn-peek-bag" type="button">🎒 Check Backpack Tag Clue</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SETTINGS MODAL ==================== -->
+    <div class="modal-backdrop" id="modal-settings">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 class="modal-title">Audio &amp; Horror Settings</h2>
+          <button class="icon-btn" data-close="modal-settings" type="button">✕</button>
+        </div>
+        <div class="setting-group">
+          <div class="setting-label"><span>Language / ভাষা</span></div>
+          <div class="mode-pills" id="lang-pills" style="grid-template-columns:1fr 1fr;">
+            <button class="mode-pill active" type="button" data-lang="en">English</button>
+            <button class="mode-pill" type="button" data-lang="bn">বাংলা (Bengali)</button>
+          </div>
+        </div>
+        <div class="setting-group">
+          <div class="setting-label"><span>Horror Intensity Mode</span></div>
+          <div class="mode-pills" id="horror-mode-pills">
+            <button class="mode-pill" type="button" data-mode="mild">Mild Tension</button>
+            <button class="mode-pill active" type="button" data-mode="horror">Horror</button>
+            <button class="mode-pill" type="button" data-mode="extreme">Extreme</button>
+          </div>
+        </div>
+        <div class="toggle-row" style="border-top:none; padding-top:0; margin-bottom:6px;">
+          <span>Mute All Audio (Synced)</span>
+          <button class="switch-btn" id="tog-mute" type="button" aria-label="Mute All Audio"></button>
+        </div>
+        <div class="setting-group">
+          <div class="setting-label"><span>Master Volume</span><span id="val-master">85%</span></div>
+          <input type="range" id="rng-master" min="0" max="100" value="85" />
+        </div>
+        <div class="setting-group">
+          <div class="setting-label"><span>Night Ambience</span><span id="val-ambience">75%</span></div>
+          <input type="range" id="rng-ambience" min="0" max="100" value="75" />
+        </div>
+        <div class="setting-group">
+          <div class="setting-label"><span>SFX (Cat, Sparks, Clangs)</span><span id="val-sfx">90%</span></div>
+          <input type="range" id="rng-sfx" min="0" max="100" value="90" />
+        </div>
+        <div class="setting-group">
+          <div class="setting-label"><span>Dynamic Heartbeat</span><span id="val-heartbeat">80%</span></div>
+          <input type="range" id="rng-heartbeat" min="0" max="100" value="80" />
+        </div>
+        <div class="toggle-row">
+          <span>Narrator Voice (TTS)</span>
+          <button class="switch-btn" id="tog-voice" type="button"></button>
+        </div>
+        <div class="setting-group" id="voice-engine-panel" style="margin-top:4px; padding:8px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08);">
+          <div class="setting-label" style="margin-bottom:5px;">
+            <span>Voice Engine</span>
+            <span id="voice-status" style="color:#94a3b8; font-weight:600; font-size:0.65rem;">Static MP3</span>
+          </div>
+          <div class="mode-pills" id="voice-engine-pills" style="grid-template-columns:1fr 1fr;">
+            <button class="mode-pill active" type="button" data-engine="static">Static MP3</button>
+            <button class="mode-pill" type="button" data-engine="browser">Browser</button>
+          </div>
+          <button class="btn-secondary" id="btn-test-voice" type="button" style="margin-top:6px; padding:6px 10px; font-size:0.72rem;">🎙️ Test Voice</button>
+          <div class="mode-pills" id="voice-cast-test" style="grid-template-columns:1fr 1fr; margin-top:5px;">
+            <button class="mode-pill" id="btn-test-male" type="button" style="font-size:0.66rem; padding:5px 4px;">♂ Male Voice</button>
+            <button class="mode-pill" id="btn-test-female" type="button" style="font-size:0.66rem; padding:5px 4px;">♀ Female Voice</button>
+          </div>
+        </div>
+        <div class="toggle-row">
+          <span>Show Visual Hotspot Rings</span>
+          <button class="switch-btn on" id="tog-hints" type="button"></button>
+        </div>
+        <div class="toggle-row">
+          <span>Flicker &amp; Jump-Scare FX</span>
+          <button class="switch-btn on" id="tog-fx" type="button"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== BAD ENDING MODAL ==================== -->
+    <div class="modal-backdrop" id="modal-bad">
+      <div class="modal-box danger">
+        <span class="modal-tag" id="bad-tag">Bad Ending</span>
+        <h2 class="modal-title" id="bad-title" style="margin-bottom:8px;">Trouble at 1 AM</h2>
+        <p class="modal-body-text" id="bad-desc"></p>
+        <div class="logic-note" id="bad-logic"></div>
+        <div class="endings-grid" id="endings-grid-bad"></div>
+        <div class="modal-btn-stack">
+          <button class="btn-primary" id="btn-retry-bad" type="button">Retry Chapter 4</button>
+          <button class="btn-secondary" id="btn-home-bad" type="button">Go to Home</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== GOOD ENDING & CHAPTER 5 LETTER HOOK ==================== -->
+    <div class="modal-backdrop" id="modal-good">
+      <div class="modal-box victory">
+        <span class="modal-tag">Chapter 4 Survived • Safe at Home ✅</span>
+        <h2 class="modal-title" style="margin-bottom:8px;">The Letter Dated Tomorrow</h2>
+        <p class="modal-body-text" style="margin-bottom:10px;">
+          The "ghost" was only an auto-switching <strong>emergency lamp</strong> knocked over by a stray cat 🐈. Safe inside his Kalain home, Abhik opened the trunk—and found a sealed envelope on the table beneath...
+        </p>
+        <div class="letter-paper">
+          <div class="letter-date" id="tomorrow-date-label">Kalain — Tomorrow's Date</div>
+          <p><strong>Dear Abhik,</strong></p>
+          <p style="margin-top:4px;">If you are reading this tonight, do <em>not</em> take the 6:00 AM road back out of Kalain tomorrow. The blackout at the fork was no accident—and the person who left the window glowing isn't done yet.</p>
+          <p style="margin-top:6px;text-align:right;"><em>— Check the back gate at dawn.</em></p>
+        </div>
+        <div class="logic-note" id="wallet-ending-note" style="margin-top:10px;margin-bottom:10px;display:none;"></div>
+        <div class="endings-grid" id="endings-grid-good"></div>
+        <div class="modal-btn-stack">
+          <button class="btn-primary" id="btn-next-ch5" type="button">Continue to Chapter 5 →</button>
+          <div class="modal-btn-row">
+            <button class="btn-secondary" id="btn-replay-good" type="button">Replay Chapter 4</button>
+            <button class="btn-secondary" id="btn-home-good" type="button">Go to Home</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="audio/manifest.js"></script>
+  <script>
+    /* =========================================================================
+       1. SHARED HMTE_CORE (Synced Cookies + localStorage across Home + Ch 1–4)
+       ========================================================================= */
+    const HMTE_CORE = {
+      SAVE_KEY: 'hmte_save_v1',
+      COOKIE_KEY: 'hmte_save_c1',
+      HINTS_KEY: 'hmte_hints_v1',
+      MAX_HINTS: 3,
+      HINT_WINDOW_MS: 3600000,
+      VALID_MODES: ['mild', 'horror', 'extreme'],
+      VALID_LANGS: ['en', 'bn'],
+      MODE_LABELS: { mild: 'Mild Tension', horror: 'Horror', extreme: 'Extreme' },
+      MODE_LABELS_BN: { mild: 'হালকা উত্তেজনা', horror: 'ভৌতিক', extreme: 'চরম ভয়' },
+      DEFAULT_AUDIO: {
+        muted: false,
+        master: 0.85,
+        ambience: 0.75,
+        sfx: 0.90,
+        heartbeat: 0.80,
+        voice: false,
+        voiceEngine: 'static',
+        piperVoice: 'en_US-hfc_female-medium',
+        piperServerUrl: 'http://localhost:8000',
+        piperMaleSid: 9,
+        piperFemaleSid: 12,
+        hints: true,
+        fx: true
+      },
+      CURRENT_CHAPTER: 'chapterfour.html',
+      NEXT_CHAPTER_FILE: 'chapterfive.html',
+
+      _clamp01(val, fallback) {
+        const n = Number(val);
+        return Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : fallback;
+      },
+      _readCookie(name) {
+        try {
+          const hit = document.cookie.split('; ').find(r => r.startsWith(name + '='));
+          return hit ? decodeURIComponent(hit.slice(name.length + 1)) : null;
+        } catch (e) { return null; }
+      },
+      _writeCookie(name, obj) {
+        try {
+          const val = encodeURIComponent(JSON.stringify(obj));
+          if (val.length <= 3800) document.cookie = `${name}=${val}; path=/; max-age=31536000; SameSite=Lax`;
+        } catch (e) { }
+      },
+      getSave() {
+        const base = {
+          currentChapter: this.CURRENT_CHAPTER,
+          lastChapter: this.CURRENT_CHAPTER,
+          completedChapters: [],
+          playedChapters: [],
+          lastPlayedAt: null,
+          audioMuted: false,
+          mode: 'horror',
+          lang: 'en',
+          audio: Object.assign({}, this.DEFAULT_AUDIO),
+          endings: { ch1: {}, ch2: {}, ch3: {}, ch4: {}, ch5: {}, ch6: {} },
+          storyFlags: {}
+        };
+        let parsed = null;
+        try { const raw = localStorage.getItem(this.SAVE_KEY); if (raw) parsed = JSON.parse(raw); } catch (e) {}
+        if (!parsed || typeof parsed !== 'object') {
+          try { const craw = this._readCookie(this.COOKIE_KEY); if (craw) parsed = JSON.parse(craw); } catch (e) {}
+        }
+        if (parsed && typeof parsed === 'object') {
+          const merged = Object.assign(base, parsed);
+          merged.completedChapters = Array.isArray(parsed.completedChapters) ? parsed.completedChapters : [];
+          merged.playedChapters = Array.isArray(parsed.playedChapters) ? parsed.playedChapters : [...merged.completedChapters];
+          merged.audio = Object.assign({}, this.DEFAULT_AUDIO, parsed.audio || {});
+          if (typeof parsed.audioMuted === 'boolean' && !(parsed.audio && typeof parsed.audio.muted === 'boolean')) merged.audio.muted = parsed.audioMuted;
+          merged.audioMuted = Boolean(merged.audio.muted);
+          merged.endings = Object.assign({ ch1: {}, ch2: {}, ch3: {}, ch4: {}, ch5: {}, ch6: {} }, parsed.endings || {});
+          merged.storyFlags = Object.assign({}, parsed.storyFlags || {});
+          return merged;
+        }
+        return base;
+      },
+      setSave(patch) {
+        const current = this.getSave();
+        const next = Object.assign({}, current, patch);
+        next.completedChapters = Array.isArray(next.completedChapters) ? next.completedChapters : [];
+        next.playedChapters = Array.isArray(next.playedChapters) ? [...next.playedChapters] : [...next.completedChapters];
+        if (patch && patch.currentChapter && !next.playedChapters.includes(patch.currentChapter)) next.playedChapters.push(patch.currentChapter);
+        next.lastPlayedAt = Date.now();
+        if (patch && patch.audio) next.audio = Object.assign({}, current.audio, patch.audio);
+        if (patch && typeof patch.audioMuted === 'boolean' && !(patch.audio && typeof patch.audio.muted === 'boolean')) next.audio = Object.assign({}, next.audio, { muted: patch.audioMuted });
+        if (next.audio) next.audioMuted = Boolean(next.audio.muted);
+        if (patch && patch.endings) {
+          next.endings = {
+            ch1: Object.assign({}, current.endings.ch1, patch.endings.ch1 || {}),
+            ch2: Object.assign({}, current.endings.ch2, patch.endings.ch2 || {}),
+            ch3: Object.assign({}, current.endings.ch3, patch.endings.ch3 || {}),
+            ch4: Object.assign({}, current.endings.ch4, patch.endings.ch4 || {}),
+            ch5: Object.assign({}, current.endings.ch5, patch.endings.ch5 || {}),
+            ch6: Object.assign({}, current.endings.ch6, patch.endings.ch6 || {})
+          };
+        }
+        if (patch && patch.storyFlags) next.storyFlags = Object.assign({}, current.storyFlags, patch.storyFlags);
+        try { localStorage.setItem(this.SAVE_KEY, JSON.stringify(next)); } catch (e) {}
+        this._writeCookie(this.COOKIE_KEY, next);
+        return next;
+      },
+      getStoryFlags() { return Object.assign({}, this.getSave().storyFlags || {}); },
+      setStoryFlags(patch) { return this.setSave({ storyFlags: patch }).storyFlags; },
+      getAudioSettings() {
+        const s = this.getSave(), a = s.audio || {};
+        return {
+          muted: Boolean(s.audioMuted || a.muted),
+          master: this._clamp01(a.master, this.DEFAULT_AUDIO.master),
+          ambience: this._clamp01(a.ambience, this.DEFAULT_AUDIO.ambience),
+          sfx: this._clamp01(a.sfx, this.DEFAULT_AUDIO.sfx),
+          heartbeat: this._clamp01(a.heartbeat, this.DEFAULT_AUDIO.heartbeat),
+          voice: typeof a.voice === 'boolean' ? a.voice : this.DEFAULT_AUDIO.voice,
+          voiceEngine: a.voiceEngine === 'browser' ? 'browser' : 'static',
+          piperVoice: typeof a.piperVoice === 'string' && a.piperVoice ? a.piperVoice : this.DEFAULT_AUDIO.piperVoice,
+          piperServerUrl: typeof a.piperServerUrl === 'string' && /^https?:\/\//i.test(a.piperServerUrl) ? a.piperServerUrl.replace(/\/+$/, '') : this.DEFAULT_AUDIO.piperServerUrl,
+          piperMaleSid: Number.isInteger(Number(a.piperMaleSid)) ? Math.max(0, Math.min(15, Number(a.piperMaleSid))) : this.DEFAULT_AUDIO.piperMaleSid,
+          piperFemaleSid: Number.isInteger(Number(a.piperFemaleSid)) ? Math.max(0, Math.min(15, Number(a.piperFemaleSid))) : this.DEFAULT_AUDIO.piperFemaleSid,
+          hints: typeof a.hints === 'boolean' ? a.hints : this.DEFAULT_AUDIO.hints,
+          fx: typeof a.fx === 'boolean' ? a.fx : this.DEFAULT_AUDIO.fx
+        };
+      },
+      setAudioSettings(patch) {
+        const current = this.getAudioSettings();
+        const next = Object.assign({}, current, patch);
+        next.muted = Boolean(next.muted);
+        next.master = this._clamp01(next.master, current.master);
+        next.ambience = this._clamp01(next.ambience, current.ambience);
+        next.sfx = this._clamp01(next.sfx, current.sfx);
+        next.heartbeat = this._clamp01(next.heartbeat, current.heartbeat);
+        next.voice = Boolean(next.voice);
+        next.voiceEngine = next.voiceEngine === 'browser' ? 'browser' : 'static';
+        next.piperVoice = typeof next.piperVoice === 'string' && next.piperVoice ? next.piperVoice : this.DEFAULT_AUDIO.piperVoice;
+        next.piperServerUrl = typeof next.piperServerUrl === 'string' && /^https?:\/\//i.test(next.piperServerUrl) ? next.piperServerUrl.replace(/\/+$/, '') : current.piperServerUrl;
+        next.piperMaleSid = Number.isInteger(Number(next.piperMaleSid)) ? Math.max(0, Math.min(15, Number(next.piperMaleSid))) : current.piperMaleSid;
+        next.piperFemaleSid = Number.isInteger(Number(next.piperFemaleSid)) ? Math.max(0, Math.min(15, Number(next.piperFemaleSid))) : current.piperFemaleSid;
+        next.hints = Boolean(next.hints);
+        next.fx = Boolean(next.fx);
+        this.setSave({ audio: next, audioMuted: next.muted });
+        return next;
+      },
+      syncModeUrl(mode) {
+        try {
+          const url = new URL(window.location.href);
+          if (url.searchParams.has('mode') || url.searchParams.has('lang')) {
+            url.searchParams.set('mode', mode);
+            url.searchParams.set('lang', this.getLang());
+            history.replaceState(null, '', url);
+          }
+        } catch (e) {}
+      },
+      getLang() {
+        const fromUrl = new URLSearchParams(window.location.search).get('lang');
+        if (this.VALID_LANGS.includes(fromUrl)) { this.setSave({ lang: fromUrl }); return fromUrl; }
+        const saved = this.getSave().lang;
+        return this.VALID_LANGS.includes(saved) ? saved : 'en';
+      },
+      setLang(lang) {
+        const clean = this.VALID_LANGS.includes(lang) ? lang : 'en';
+        this.setSave({ lang: clean });
+        try {
+          const url = new URL(window.location.href);
+          if (url.searchParams.has('lang') || url.searchParams.has('mode')) {
+            url.searchParams.set('lang', clean);
+            url.searchParams.set('mode', this.getMode());
+            history.replaceState(null, '', url);
+          }
+        } catch (e) {}
+        return clean;
+      },
+      getMode() {
+        const fromUrl = new URLSearchParams(window.location.search).get('mode');
+        if (this.VALID_MODES.includes(fromUrl)) { this.setSave({ mode: fromUrl }); return fromUrl; }
+        const saved = this.getSave().mode;
+        return this.VALID_MODES.includes(saved) ? saved : 'horror';
+      },
+      setMode(mode) {
+        const clean = this.VALID_MODES.includes(mode) ? mode : 'horror';
+        this.setSave({ mode: clean });
+        this.syncModeUrl(clean);
+        return clean;
+      },
+      withModeUrl(file) {
+        return `${file}${file.includes('?') ? '&' : '?'}mode=${encodeURIComponent(this.getMode())}&lang=${encodeURIComponent(this.getLang())}`;
+      },
+      getChapterEndings(chKey) { return Object.assign({}, this.getSave().endings[chKey] || {}); },
+      markEnding(chKey, endingKey) {
+        const patch = { endings: {} };
+        patch.endings[chKey] = { [endingKey]: true };
+        this.setSave(patch);
+      },
+      markCompleted(file) {
+        const save = this.getSave();
+        const done = Array.isArray(save.completedChapters) ? [...save.completedChapters] : [];
+        if (!done.includes(file)) done.push(file);
+        this.setSave({ completedChapters: done, currentChapter: file, lastChapter: file });
+      },
+      getHintTimestamps() {
+        const now = Date.now();
+        let list = [];
+        try { const raw = localStorage.getItem(this.HINTS_KEY); if (raw) list = JSON.parse(raw); } catch (e) {}
+        if (!Array.isArray(list)) list = [];
+        const valid = list.filter(ts => typeof ts === 'number' && (now - ts) < this.HINT_WINDOW_MS);
+        if (valid.length !== list.length) try { localStorage.setItem(this.HINTS_KEY, JSON.stringify(valid)); } catch (e) {}
+        return valid;
+      },
+      getHintStatus() {
+        const valid = this.getHintTimestamps();
+        const remaining = Math.max(0, this.MAX_HINTS - valid.length);
+        const nextRechargeMs = valid.length > 0 ? Math.max(0, this.HINT_WINDOW_MS - (Date.now() - Math.min(...valid))) : 0;
+        return { remaining, max: this.MAX_HINTS, nextRechargeMs };
+      },
+      useHint() {
+        const st = this.getHintStatus();
+        if (st.remaining <= 0) return { ok: false, ...st };
+        const valid = this.getHintTimestamps();
+        valid.push(Date.now());
+        try { localStorage.setItem(this.HINTS_KEY, JSON.stringify(valid)); } catch (e) {}
+        return { ok: true, ...this.getHintStatus() };
+      },
+      formatMMSS(ms) {
+        const totalSec = Math.ceil(ms / 1000);
+        return `${String(Math.floor(totalSec / 60)).padStart(2, '0')}:${String(totalSec % 60).padStart(2, '0')}`;
+      },
+      // Direct next-chapter transition (Chapter 4 -> Chapter 5)
+      goToNextChapterOrHome() {
+        const nextFile = this.NEXT_CHAPTER_FILE;
+        this.setSave({ currentChapter: nextFile, lastChapter: nextFile });
+        let shellParent = null;
+        try { if (window.parent && window.parent !== window && window.parent.__HMTE_SHELL) shellParent = window.parent.__HMTE_SHELL; } catch (e) {}
+        const targetUrl = this.withModeUrl(nextFile);
+        if (shellParent) {
+          shellParent.navigate(targetUrl);
+          return;
+        }
+        if (Boolean(document.fullscreenElement || document.webkitFullscreenElement)) this.setSave({ wantFullscreen: true });
+        window.location.href = targetUrl;
+      }
+    };
+
+    HMTE_CORE.setSave({ currentChapter: HMTE_CORE.CURRENT_CHAPTER, lastChapter: HMTE_CORE.CURRENT_CHAPTER, mode: HMTE_CORE.getMode() });
+
+    /* =========================================================================
+       2. MODE CONFIG, CARRIED ITEMS & PUZZLE SECRETS
+       ========================================================================= */
+    const MODE_CONFIG = {
+      mild:    { label: 'Mild Tension', beamR: 200, gateNoise: 25, keyNoise: 20, darkAlpha: 0.78 },
+      horror:  { label: 'Horror',       beamR: 155, gateNoise: 40, keyNoise: 28, darkAlpha: 0.90 },
+      extreme: { label: 'Extreme',      beamR: 118, gateNoise: 55, keyNoise: 40, darkAlpha: 0.96 }
+    };
+
+    const FUSE_ORDER = [2, 4, 1, 3];
+    const TRUNK_CODE = [7, 4, 2];
+    const STAGE_NAMES = [
+      'Stage 1/5 · Pond Path',
+      'Stage 2/5 · Jammed Gate',
+      'Stage 3/5 · Front Door',
+      'Stage 4/5 · Fuse Box',
+      'Stage 5/5 · Final Room'
+    ];
+
+    const ITEMS = {
+      torch: {
+        id: 'torch', name: 'Torch (Ch. 2)',
+        iconSvg: `<svg viewBox="0 0 36 36"><rect x="6" y="14" width="17" height="8" rx="2" fill="#64748b" stroke="#e2e8f0" stroke-width="1.4"/><polygon points="23,12 31,9 31,27 23,24" fill="#fbbf24"/></svg>`
+      },
+      wrench: {
+        id: 'wrench', name: 'Wrench (Ch. 2)',
+        iconSvg: `<svg viewBox="0 0 36 36"><path d="M8 28 L22 14" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/><circle cx="25" cy="11" r="6" fill="none" stroke="#cbd5e1" stroke-width="3.2"/><rect x="24" y="5" width="7" height="5" fill="#0b0e1c" transform="rotate(-45 25 11)"/></svg>`
+      },
+      mashiKey: {
+        id: 'mashiKey', name: "Mashi's Keys",
+        iconSvg: `<svg viewBox="0 0 36 36"><circle cx="11" cy="18" r="6" fill="none" stroke="#fbbf24" stroke-width="2.6"/><path d="M17 18 H31 M24 18 V23 M29 18 V22" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round"/></svg>`
+      },
+      ticket: {
+        id: 'ticket', name: 'Kalain Ticket (Ch. 3)',
+        iconSvg: `<svg viewBox="0 0 36 36"><rect x="4" y="10" width="28" height="16" rx="2.5" fill="#10b981" stroke="#d1fae5" stroke-width="1.5"/><line x1="12" y1="10" x2="12" y2="26" stroke="#064e3b" stroke-dasharray="2 2"/><text x="22" y="20" text-anchor="middle" font-size="7.5" font-weight="900" fill="#022c22">₹50</text></svg>`
+      },
+      backpack: {
+        id: 'backpack', name: 'Backpack (Ch. 3)',
+        iconSvg: `<svg viewBox="0 0 36 36"><rect x="8" y="10" width="20" height="21" rx="5" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.6"/><path d="M13 10 V7 A5 5 0 0 1 23 7 V10" fill="none" stroke="#93c5fd" stroke-width="2"/></svg>`
+      },
+      // Persistent wallet objects carried from Chapter 3 until spent/lost
+      note500: {
+        id: 'note500', name: '₹500 Note (Ch. 3)',
+        iconSvg: `<svg viewBox="0 0 36 36"><rect x="3" y="9" width="30" height="18" rx="3" fill="#64748b" stroke="#e2e8f0" stroke-width="1.6"/><circle cx="18" cy="18" r="5" fill="#94a3b8"/><text x="18" y="21" text-anchor="middle" font-size="8.5" font-weight="900" fill="#0f172a">500</text></svg>`
+      },
+      coin10: {
+        id: 'coin10', name: '₹10 Coin (Ch. 3)',
+        iconSvg: `<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="12" fill="#f59e0b" stroke="#fef3c7" stroke-width="2"/><circle cx="18" cy="18" r="8" fill="#cbd5e1"/><text x="18" y="21" text-anchor="middle" font-size="9" font-weight="900" fill="#0f172a">10</text></svg>`
+      }
+    };
+
+    /* =========================================================================
+       3. PROCEDURAL NIGHT VILLAGE WEB AUDIO ENGINE
+       ========================================================================= */
+    const AudioEngine = {
+      ctx: null, masterGain: null, ambienceGain: null, sfxGain: null,
+      osc1: null, osc2: null, started: false, frogTimer: null,
+      settings: Object.assign({ mode: HMTE_CORE.getMode() }, HMTE_CORE.getAudioSettings()),
+
+      init() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!this.ctx) {
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.ambienceGain = this.ctx.createGain();
+          this.sfxGain = this.ctx.createGain();
+          this.ambienceGain.connect(this.masterGain);
+          this.sfxGain.connect(this.masterGain);
+          this.masterGain.connect(this.ctx.destination);
+
+          const o1 = this.ctx.createOscillator(), o2 = this.ctx.createOscillator(), lp = this.ctx.createBiquadFilter();
+          o1.type = 'sawtooth'; o2.type = 'triangle';
+          lp.type = 'lowpass'; lp.frequency.value = 120;
+          o1.connect(lp); o2.connect(lp); lp.connect(this.ambienceGain);
+          o1.start(); o2.start();
+          this.osc1 = o1; this.osc2 = o2;
+
+          // Village night frogs & crickets
+          this.frogTimer = setInterval(() => {
+            if (!this.ctx || this.settings.muted || document.hidden || state.stage >= 3) return;
+            const now = this.ctx.currentTime;
+            const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(220, now);
+            o.frequency.exponentialRampToValueAtTime(140, now + 0.14);
+            g.gain.setValueAtTime(0.025, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+            o.connect(g); g.connect(this.sfxGain);
+            o.start(now); o.stop(now + 0.17);
+          }, 3400);
+
+          this.started = true;
+        }
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+        this.applyVolumes();
+      },
+
+      applyVolumes() {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const m = this.settings.mode;
+        const mult = m === 'mild' ? 0.55 : m === 'extreme' ? 1.35 : 1.0;
+        const effMaster = this.settings.muted ? 0 : this.settings.master;
+        this.masterGain.gain.setTargetAtTime(effMaster, now, 0.05);
+        this.ambienceGain.gain.setTargetAtTime(this.settings.ambience * 0.22 * mult, now, 0.1);
+        this.sfxGain.gain.setTargetAtTime(this.settings.sfx, now, 0.05);
+        if (this.osc1 && this.osc2) {
+          this.osc1.frequency.setTargetAtTime(m === 'mild' ? 65 : m === 'extreme' ? 37 : 46, now, 0.2);
+          this.osc2.frequency.setTargetAtTime(m === 'mild' ? 98 : m === 'extreme' ? 52.3 : 48.2, now, 0.2);
+        }
+      },
+
+      playTone(freq, endFreq, dur, type = 'triangle', vol = 0.14) {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(freq, now);
+        o.frequency.exponentialRampToValueAtTime(endFreq, now + dur);
+        g.gain.setValueAtTime(vol, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        o.connect(g); g.connect(this.sfxGain);
+        o.start(now); o.stop(now + dur + 0.02);
+      },
+
+      playStep() { this.playTone(170, 90, 0.09, 'sine', 0.14); },
+      playClang() { this.playTone(420, 140, 0.42, 'sawtooth', 0.22); this.playTone(690, 220, 0.35, 'square', 0.12); },
+      playRatchet() { [0, 0.11, 0.22].forEach(d => setTimeout(() => this.playTone(540, 320, 0.06, 'triangle', 0.14), d * 1000)); },
+      playUnlock() { [523, 659, 784].forEach((f, i) => setTimeout(() => this.playTone(f, f * 1.02, 0.2, 'sine', 0.13), i * 95)); },
+      playSplash() {
+        if (!this.ctx) return;
+        const len = Math.floor(this.ctx.sampleRate * 0.55);
+        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.4));
+        const src = this.ctx.createBufferSource(); src.buffer = buf;
+        const f = this.ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 620;
+        const g = this.ctx.createGain(); g.gain.value = 0.28;
+        src.connect(f); f.connect(g); g.connect(this.sfxGain); src.start();
+      },
+      playSpark() {
+        this.playTone(1400, 180, 0.38, 'sawtooth', 0.25);
+        this.playTone(980, 120, 0.42, 'square', 0.18);
+      },
+      playCatScare() {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(520, now);
+        o.frequency.exponentialRampToValueAtTime(1040, now + 0.14);
+        o.frequency.exponentialRampToValueAtTime(460, now + 0.55);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.24, now + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+        o.connect(g); g.connect(this.sfxGain);
+        o.start(now); o.stop(now + 0.6);
+      },
+      playParaAlarm() {
+        [0, 0.26, 0.52].forEach(d => setTimeout(() => this.playTone(1480, 1220, 0.18, 'sine', 0.18), d * 1000));
+      },
+      speak(text, speaker = 'Narrator') {
+        PiperTTS.speak(text, speaker, this.settings);
+      }
+    };
+
+    const PiperTTS = {
+      mod: null, loading: false, ready: false, activeVoice: null, activeVoices: {}, readyVoices: {}, availKeys: null, audioEl: null, audioUrl: null, reqId: 0,
+      SPEAKER_PROFILES: {
+        Narrator: { gender: 'female', rate: 0.94, pitch: 0.96, bnSid: 12, bnPlayback: 1.00 },
+        Hint:     { gender: 'female', rate: 1.00, pitch: 1.04, bnSid: 12, bnPlayback: 1.01 },
+        Letter:   { gender: 'female', rate: 0.93, pitch: 0.98, bnSid: 12, bnPlayback: 0.98 },
+        Mashi:    { gender: 'female', rate: 0.97, pitch: 1.12, bnSid: 12, bnPlayback: 1.00 },
+        Guddi:    { gender: 'female', rate: 1.04, pitch: 1.22, bnSid: 12, bnPlayback: 1.02 },
+        Abhik:    { gender: 'male',   rate: 1.02, pitch: 0.96, bnSid: 9,  bnPlayback: 1.00 },
+        Para:     { gender: 'male',   rate: 1.08, pitch: 0.84, bnSid: 0,  bnPlayback: 0.97 }
+      },
+      getProfile(speaker) { return this.SPEAKER_PROFILES[speaker] || { gender: 'female', rate: 0.98, pitch: 1.00, bnSid: 12, bnPlayback: 1.00 }; },
+      roleKey(lang, speaker) { return lang === 'bn' ? 'bn' : (this.getProfile(speaker).gender === 'male' ? 'en_male' : 'en_female'); },
+      targetVoiceForLang(lang, preferred, speaker = 'Narrator') {
+        if (lang === 'bn') return 'bn_BD-google-medium';
+        return this.getProfile(speaker).gender === 'male' ? 'en_US-hfc_male-medium' : (preferred || 'en_US-hfc_female-medium');
+      },
+      pickBestManifestVoice(keys, lang, gender) {
+        if (!Array.isArray(keys) || !keys.length) return null;
+        if (lang === 'bn') return keys.includes('bn_BD-google-medium') ? 'bn_BD-google-medium' : (keys.find(k => /^bn/i.test(k)) || null);
+        const prefs = gender === 'male'
+          ? ['en_US-hfc_male-medium', 'en_US-ryan-medium', 'en_GB-alan-medium', 'en_US-joe-medium', 'en_US-lessac-medium']
+          : ['en_US-hfc_female-medium', 'en_GB-alba-medium', 'en_US-amy-medium', 'en_US-lessac-medium'];
+        for (const p of prefs) if (keys.includes(p)) return p;
+        return keys.find(k => k.startsWith('en_IN')) || keys.find(k => k.startsWith('en_')) || keys[0];
+      },
+      getReadySummary(lang = HMTE_CORE.getLang()) {
+        if (lang === 'bn') return this.readyVoices[this.activeVoices.bn] ? `Piper বাংলা প্রস্তুত (${this.activeVoices.bn})` : null;
+        const hasF = Boolean(this.activeVoices.en_female && this.readyVoices[this.activeVoices.en_female]);
+        const hasM = Boolean(this.activeVoices.en_male && this.readyVoices[this.activeVoices.en_male]);
+        return hasF && hasM ? 'Piper HD Ready (♀+♂)' : hasF ? 'Piper HD Ready (♀ only)' : hasM ? 'Piper HD Ready (♂ only)' : null;
+      },
+      cleanText(text, lang = HMTE_CORE.getLang()) {
+        const bn = lang === 'bn';
+        return String(text || '').replace(/₹\s*(\d+)/g, bn ? '$1 টাকা' : '$1 rupees').replace(/→/g, bn ? ' থেকে ' : ' to ').replace(/\*[^*]*\*/g, ' ').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF✓⚠]/gu, ' ').replace(/\s+/g, ' ').trim();
+      },
+      setStatus(msg) { const el = document.getElementById('voice-status'); if (el) el.textContent = msg; },
+      stop() {
+        this.reqId++;
+        if (this.audioEl) { try { this.audioEl.pause(); } catch (e) {} this.audioEl = null; }
+        if (this.audioUrl) { try { URL.revokeObjectURL(this.audioUrl); } catch (e) {} this.audioUrl = null; }
+        try { window.speechSynthesis?.cancel(); } catch (e) {}
+      },
+      getStaticUrl(cleaned, speaker, lang = HMTE_CORE.getLang()) {
+        const m = window.HMTE_AUDIO_MANIFEST;
+        if (!m || typeof m !== 'object') return null;
+        const g = this.getProfile(speaker).gender;
+        const role = (speaker === 'Narrator' || speaker === 'Hint' || speaker === 'Letter') ? 'narrator' : (speaker === 'Abhik') ? 'abhik' : (speaker === 'Guddi') ? 'guddi' : (speaker === 'Mashi' || speaker === 'Mashi (Call)') ? 'mashi' : (speaker === 'Baba' || speaker === 'Haridas' || speaker === 'Nitai Da') ? 'elder' : (speaker === 'Caller') ? 'caller' : 'staff';
+        const rBase = `${lang}|${role}|`;
+        const base = `${lang}|${g}|`;
+        if (m[rBase + cleaned]) return m[rBase + cleaned];
+        if (m[base + cleaned]) return m[base + cleaned];
+        const stripped = cleaned.replace(/\s*\((?:\d+\/\d+\s+hints left this hour|এই ঘণ্টায়\s*[\d০-৯]+\/[\d০-৯]+টি ইঙ্গিত বাকি)\)\s*$/i, '').trim();
+        if (stripped !== cleaned && (m[rBase + stripped] || m[base + stripped])) return m[rBase + stripped] || m[base + stripped];
+        if (/^All 3 hourly hints used!/i.test(cleaned)) return m[rBase + 'All 3 hourly hints used! Please wait for the next recharge.'] || m[base + 'All 3 hourly hints used! Please wait for the next recharge.'] || null;
+        if (/^এই ঘণ্টার ৩টি ইঙ্গিত/.test(cleaned)) return m[rBase + 'এই ঘণ্টার ৩টি ইঙ্গিতই শেষ! পরের ইঙ্গিতের জন্য একটু অপেক্ষা করো।'] || m[base + 'এই ঘণ্টার ৩টি ইঙ্গিতই শেষ! পরের ইঙ্গিতের জন্য একটু অপেক্ষা করো।'] || null;
+        if (/^Dated .+—that's TOMORROW!/i.test(cleaned)) return m[base + "Dated tomorrow! Who wrote this, and how did it get inside a locked room?!"] || null;
+        if (/^তারিখ .+—এটা তো আগামীকাল!/.test(cleaned)) return m[base + 'তারিখ তো আগামীকাল! এই চিঠি কে লিখলো, আর তালাবন্ধ ঘরে ঢুকলো কী করে?!'] || null;
+        return null;
+      },
+      getStaticCount() {
+        const m = window.HMTE_AUDIO_MANIFEST;
+        return (m && typeof m === 'object') ? Object.keys(m).length : 0;
+      },
+      async ensureLoaded(voiceId, lang = HMTE_CORE.getLang(), speaker = 'Narrator') {
+        const prof = this.getProfile(speaker), role = this.roleKey(lang, speaker), desired = this.targetVoiceForLang(lang, voiceId, speaker);
+        if (this.activeVoices[role] && this.readyVoices[this.activeVoices[role]]) {
+          this.activeVoice = this.activeVoices[role]; this.ready = true;
+          this.setStatus(this.getReadySummary(lang) || `Piper HD Ready (${this.activeVoice})`);
+          return true;
+        }
+        if (this.loading) return false;
+        if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') { this.setStatus(lang === 'bn' ? 'HTTP/HTTPS দরকার — ব্রাউজার ভয়েস' : 'Needs HTTP/HTTPS — Browser fallback'); return false; }
+        this.loading = true;
+        try {
+          if (!this.mod) this.mod = await import('https://cdn.jsdelivr.net/npm/@diffusionstudio/vits-web/+esm');
+          let target = desired;
+          if (typeof this.mod.voices === 'function') {
+            if (!this.availKeys) { const avail = await this.mod.voices(); this.availKeys = Array.isArray(avail) ? avail.map(v => v.key || v) : Object.keys(avail || {}); }
+            if (this.availKeys.length) {
+              const best = this.pickBestManifestVoice(this.availKeys, lang, prof.gender);
+              if (!best && lang === 'bn') { this.setStatus('বাংলা Piper মডেল ম্যানিফেস্টে নেই — Browser চালু'); return false; }
+              if (best) target = best;
+            }
+          }
+          const stored = typeof this.mod.stored === 'function' ? await this.mod.stored() : [];
+          if (!Array.isArray(stored) || !stored.includes(target)) {
+            await this.mod.download(target, (p) => { const pct = p && p.total ? Math.min(100, Math.round((p.loaded / p.total) * 100)) : 0; this.setStatus(lang === 'bn' ? `Piper ডাউনলোড: ${pct}%` : `Downloading Piper: ${pct}%`); });
+          }
+          this.readyVoices[target] = true; this.activeVoices[role] = target; this.activeVoice = target; this.ready = true;
+          this.setStatus(this.getReadySummary(lang) || `Piper HD Ready (${target})`);
+          return true;
+        } catch (e) { this.setStatus(lang === 'bn' ? 'Piper চালু হয়নি — ব্রাউজার ভয়েস' : 'Piper unavailable — Browser fallback'); return false; }
+        finally { this.loading = false; }
+      },
+      async checkLocalServer(baseUrl = 'http://localhost:8000') {
+        try {
+          const clean = String(baseUrl || 'http://localhost:8000').replace(/\/+$/, '');
+          const res = await fetch(`${clean}/health`, { cache: 'no-store' });
+          if (!res.ok) return { ok: false };
+          const data = await res.json();
+          return { ok: Boolean(data && data.ok && data.bn_loaded), data };
+        } catch (e) { return { ok: false }; }
+      },
+      pickBrowserVoice(speaker, lang = HMTE_CORE.getLang()) {
+        try {
+          const list = window.speechSynthesis?.getVoices?.() || [];
+          if (!list.length) return null;
+          const isFem = this.getProfile(speaker).gender === 'female';
+          const femRe = /female|tanisha|nabanita|priya|aditi|ritu|swara|neerja|heera|kalpana|veena|kavya|samantha|zira|aria|jenny|sonia|libby|ava|emma/i;
+          const maleRe = /male|bashkar|pradeep|amit|suman|arjun|prabhat|ravi|madhur|hemant|rishi|ryan|daniel|david|guy|mark|george|christopher|andrew|brian/i;
+          const score = v => (lang === 'bn' ? (/bn[-_]IN/i.test(v.lang) ? 100 : /bn[-_]BD/i.test(v.lang) ? 90 : /^bn/i.test(v.lang) ? 75 : /hi[-_]IN/i.test(v.lang) ? 15 : 0) : (/en[-_]IN/i.test(v.lang) ? 100 : /en[-_]GB/i.test(v.lang) ? 55 : /en[-_]US/i.test(v.lang) ? 45 : /^en/i.test(v.lang) ? 35 : 0))
+            + (/natural|neural|google|enhanced|online/i.test(v.name) ? 20 : 0)
+            + (isFem ? (femRe.test(v.name) ? 40 : maleRe.test(v.name) ? -30 : 0) : (maleRe.test(v.name) ? 40 : femRe.test(v.name) ? -30 : 0));
+          return list.slice().sort((a, b) => score(b) - score(a))[0];
+        } catch (e) { return null; }
+      },
+      speakBrowser(text, speaker, volume, lang = HMTE_CORE.getLang()) {
+        if (!('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const prof = this.getProfile(speaker);
+          const u = new SpeechSynthesisUtterance(this.cleanText(text, lang));
+          const chosen = this.pickBrowserVoice(speaker, lang);
+          if (chosen) { u.voice = chosen; u.lang = chosen.lang; } else u.lang = lang === 'bn' ? 'bn-IN' : 'en-IN';
+          u.volume = Math.max(0, Math.min(1, volume));
+          u.rate = prof.rate; u.pitch = prof.pitch;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      },
+      async speak(text, speaker, settings) {
+        if (!settings || settings.muted || !settings.voice) return;
+        this.stop();
+        const lang = HMTE_CORE.getLang(), myReq = this.reqId, cleaned = this.cleanText(text, lang);
+        if (!cleaned) return;
+        if (settings.voiceEngine === 'static') {
+          const staticUrl = this.getStaticUrl(cleaned, speaker, lang);
+          if (staticUrl) {
+            try {
+              const audio = new Audio(staticUrl);
+              audio.volume = Math.max(0, Math.min(1, settings.master));
+              this.audioEl = audio; this.audioUrl = null;
+              const done = () => { if (this.audioEl === audio) this.audioEl = null; };
+              audio.addEventListener('ended', done); audio.addEventListener('error', done);
+              await audio.play();
+              return;
+            } catch (e) { if (myReq !== this.reqId) return; }
+          }
+          this.speakBrowser(cleaned, speaker, settings.master, lang);
+          return;
+        }
+        const prof = this.getProfile(speaker);
+        if (settings.voiceEngine === 'local') {
+          try {
+            const baseUrl = String(settings.piperServerUrl || 'http://localhost:8000').replace(/\/+$/, '');
+            const sid = prof.gender === 'male' ? (settings.piperMaleSid ?? 9) : (settings.piperFemaleSid ?? 12);
+            const res = await fetch(`${baseUrl}/speak`, {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ text: cleaned, speaker_id: sid, lang, gender: prof.gender })
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const wavBlob = await res.blob();
+            if (myReq !== this.reqId || settings.muted || !settings.voice) return;
+            const url = URL.createObjectURL(wavBlob);
+            const audio = new Audio(url);
+            audio.volume = Math.max(0, Math.min(1, settings.master));
+            this.audioEl = audio; this.audioUrl = url;
+            const done = () => { if (this.audioUrl === url) { URL.revokeObjectURL(url); this.audioUrl = null; this.audioEl = null; } };
+            audio.addEventListener('ended', done); audio.addEventListener('error', done);
+            await audio.play();
+            return;
+          } catch (e) { if (myReq !== this.reqId) return; }
+        }
+        const role = this.roleKey(lang, speaker), voiceId = this.activeVoices[role];
+        if (settings.voiceEngine === 'piper' && voiceId && this.readyVoices[voiceId] && this.mod) {
+          try {
+            let wav;
+            if (lang === 'bn') {
+              try { wav = await this.mod.predict({ text: cleaned, voiceId, speakerId: prof.bnSid }); }
+              catch (e1) { wav = await this.mod.predict({ text: cleaned, voiceId }); }
+            } else wav = await this.mod.predict({ text: cleaned, voiceId });
+            if (myReq !== this.reqId || settings.muted || !settings.voice) return;
+            const url = URL.createObjectURL(wav);
+            const audio = new Audio(url);
+            audio.volume = Math.max(0, Math.min(1, settings.master));
+            this.audioEl = audio; this.audioUrl = url;
+            const done = () => { if (this.audioUrl === url) { URL.revokeObjectURL(url); this.audioUrl = null; this.audioEl = null; } };
+            audio.addEventListener('ended', done); audio.addEventListener('error', done);
+            await audio.play();
+            return;
+          } catch (e) { if (myReq !== this.reqId) return; }
+        }
+        this.speakBrowser(cleaned, speaker, settings.master, lang);
+      }
+    };
+    try { window.speechSynthesis?.getVoices?.(); if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = () => { try { window.speechSynthesis.getVoices(); } catch (e) {} }; } catch (e) {}
+
+    const BN_SPEAKERS = { Narrator: 'কথক', Abhik: 'অভিক', Para: 'পাড়াপড়শি', Hint: 'ইঙ্গিত', Letter: 'চিঠি', Mashi: 'মাসি', Guddi: 'গুড্ডি' };
+    const BN_MAP = {
+      "Torch (Ch. 2)": "টর্চ (অধ্যায় ২)",
+      "Wrench (Ch. 2)": "রেঞ্চ (অধ্যায় ২)",
+      "Mashi's Keys": "মাসির চাবি",
+      "Kalain Ticket (Ch. 3)": "কালাইন টিকিট (অধ্যায় ৩)",
+      "Backpack (Ch. 3)": "ব্যাগ (অধ্যায় ৩)",
+      "Stage 1/5 · Pond Path": "ধাপ ১/৫ · পুকুরের পাড়",
+      "Stage 2/5 · Jammed Gate": "ধাপ ২/৫ · আটকে যাওয়া গেট",
+      "Stage 3/5 · Front Door": "ধাপ ৩/৫ · সামনের দরজা",
+      "Stage 4/5 · Fuse Box": "ধাপ ৪/৫ · ফিউজ বক্স",
+      "Stage 5/5 · Final Room": "ধাপ ৫/৫ · শেষ ঘর",
+      "Cycle Lock Key": "সাইকেল তালা চাবি",
+      "Mashi's Spare Key": "মাসির অতিরিক্ত চাবি",
+      "Old Padlock Key": "পুরনো তালার চাবি",
+      "Almirah Key": "আলমারির চাবি",
+      "Safe at Home ✅": "নিরাপদে বাড়িতে",
+      "Slipped in Pond": "পুকুরে পড়ে যাওয়া",
+      "Para \"Thief\" 😂": "পাড়ার চোর বিভ্রাট",
+      "Short Circuit ⚡": "শর্ট সার্কিট",
+      "1:00 AM in Kalain... Everyone's away, so why is my bedroom window glowing amber?!": "রাত একটা, কালাইন... বাড়িতে কেউ নেই, তাহলে আমার ঘরের জানালায় আলো জ্বলছে কেন?!",
+      "First I need to cross this dark pond path without slipping. Good thing I kept my Torch from Chapter 2—sweep the light and tap Stones 1, 2, and 3!": "আগে না পিছলে অন্ধকার পুকুরের পাড়টা পেরোতে হবে। ভালো হয়েছে অধ্যায় দুইয়ের টর্চটা রেখে দিয়েছি—আলো ফেলে এক, দুই ও তিন নম্বর পাথরে ট্যাপ করো!",
+      "Fresh battery from the Kalain bus stand got my Ch. 2 Torch glowing again! Sweep the light and tap Stones 1, 2, and 3 to cross safely!": "কালাইন স্ট্যান্ড থেকে নেওয়া নতুন ব্যাটারিতে টর্চটা আবার জ্বলে উঠেছে! আলো ফেলে এক, দুই ও তিন নম্বর পাথরে ট্যাপ করো!",
+      "Caught that last ₹50 Silchar–Kalain bus just in time—still carrying my key, ticket, backpack, torch, and wrench! Now cross carefully past the pond!": "কোনোমতে শেষ পঞ্চাশ টাকার শিলচর-কালাইন বাসটা ধরলাম—চাবি, টিকিট, ব্যাগ, টর্চ আর রেঞ্চ সবই সাথে আছে! এবার সাবধানে পুকুরের পাড়টা পেরোই!",
+      "It's pitch dark by the pond! Tap the Torch (Ch. 2) in your gear dock first so you don't slip in!": "পুকুরের পাড়ে ঘুটঘুটে অন্ধকার! পা পিছলে পড়ার আগে নিচ থেকে টর্চটা হাতে নাও!",
+      "Made it past the pond! Look at that upstairs window—it's still glowing amber... And the iron gate latch is rusted solid.": "পুকুরের পাড় পেরিয়ে এলাম! ওপরতলার জানালাটায় এখনো আলো জ্বলছে... আর লোহার গেটের ছিটকিনি মরিচা ধরে আটকে গেছে।",
+      "Good footing on Stone 1! Shine the torch ahead for Stone 2.": "এক নম্বর পাথরে ভালো পা পড়েছে! এবার টর্চ ফেলে দুই নম্বর পাথরটা দেখো।",
+      "Good footing on Stone 2! Shine the torch ahead for Stone 3.": "দুই নম্বর পাথরে ভালো পা পড়েছে! এবার টর্চ ফেলে তিন নম্বর পাথরটা দেখো।",
+      "One careless step off the narrow embankment sent Abhik sliding straight down the mossy mud into the freezing Kalain pond—soaking his shoes, phone, and backpack!": "সরু পাড় থেকে একটু বেখেয়ালি পা পড়তেই অভিক শ্যাওলা-ভরা কাদায় পিছলে ঠান্ডা পুকুরে পড়ে গেলো—জুতো, ফোন আর ব্যাগ সব ভিজে একাকার!",
+      "Always follow the dry stepping stones (1 → 2 → 3) illuminated by your Torch beam and stay away from the dark muddy bank.": "সবসময় টর্চের আলোয় শুকনো পাথর (১ → ২ → ৩) দেখে পা ফেলো, আর অন্ধকার কাদার পাড় থেকে দূরে থাকো।",
+      "The wrench loosened that rusty bolt without a squeak! Now for the front door—Mashi gave me a whole bunch of keys.": "রেঞ্চ দিয়ে একটুও শব্দ না করে মরিচা ধরা ছিটকিনিটা খুলে ফেললাম! এবার সামনের দরজা—মাসির দেওয়া চাবির গোছা আছে।",
+      "Ouch—yanking the rusty gate made a loud CLANG! A neighbor's dog barked! Use the Wrench (Ch. 2) on the latch instead.": "উহ্—হাত দিয়ে টানতেই গেটটা ঝনঝন করে উঠলো! পাশের বাড়ির কুকুর ডেকে উঠেছে! ওর বদলে রেঞ্চটা ব্যবহার করো।",
+      "That upstairs window is glowing steady amber... Who on earth is inside at 1 AM?": "ওপরতলার জানালাটায় এখনো হলুদ আলো জ্বলছে... রাত একটায় ভেতরে কে আছে?!",
+      "Tap the rusty iron gate latch in the center—and remember to equip the Wrench (Ch. 2) first!": "মাঝখানের মরিচা ধরা লোহার ছিটকিনিতে ট্যাপ করো—আগে রেঞ্চটা হাতে নিতে ভুলো না!",
+      "The wooden front door is deadbolted. Equip Mashi's Keys in your gear dock and tap the door lock!": "কাঠের সামনের দরজাটা তালাবন্ধ। নিচ থেকে মাসির চাবি হাতে নিয়ে তালায় ট্যাপ করো!",
+      "Equip Mashi's Keys and tap the front door to match the right key shape.": "মাসির চাবি হাতে নিয়ে সামনের দরজায় ট্যাপ করে সঠিক চাবিটা মেলাও।",
+      "The door clicked open silently! The hallway is dead dark except for that eerie amber glow under the far room door... Let's restore the main fuses first!": "দরজাটা নিঃশব্দে খুলে গেলো! ঘুটঘুটে অন্ধকার বারান্দা, শুধু দূরের ঘরের নিচ দিয়ে হলুদ আলো আসছে... আগে মেইন ফিউজটা ঠিক করি!",
+      "Light is spilling under that door—and something just scratched inside! Better restore the main Fuse Box on the left wall first.": "ওই দরজার নিচ দিয়ে আলো আসছে—আর ভেতরে যেন কিছু একটা আঁচড় কাটলো! আগে বাম দেয়ালের ফিউজ বক্সটা ঠিক করা যাক।",
+      "Check the Fuse Box on the left wall. Remember to flip your Ch. 3 Kalain Ticket for the safe breaker order!": "বাম দেয়ালের ফিউজ বক্সটা দেখো। নিরাপদ ক্রমটা জানতে কালাইন টিকিটটা উল্টে দেখো!",
+      "WHOA!! Something just bolted out of the bedroom—wait... THAT'S A STRAY CAT!! 🐈": "ওরে বাবা! ঘর থেকে কিছু একটা ছুটে বেরিয়ে গেলো—দাঁড়াও... ওটা তো একটা বিড়াল!",
+      "The house lights hum back to life. The creepy amber glow from the final room wasn't a ghost at all... Let's step inside and inspect the room!": "বাড়ির বাতিগুলো আবার জ্বলে উঠলো। শেষ ঘরের ভৌতিক আলোটা মোটেও ভূত ছিল না... চলো ভেতরে গিয়ে দেখি!",
+      "Ha! The 'ghost light' was just our rechargeable emergency lamp knocked over by the cat! Wait—there's something strange beside the locked brass trunk...": "হা! ভূতের আলো বলে যা ভাবছিলাম, ওটা তো বিড়ালের ধাক্কায় পড়ে যাওয়া আমাদের চার্জার লাইট! দাঁড়াও—পিতলের ট্রাংকের পাশে ওটা কী...",
+      "Mystery solved! It was just our battery emergency lamp that switched on automatically during the power cut—knocked over by that stray cat!": "রহস্যের সমাধান! লোডশেডিংয়ে চার্জার লাইটটা নিজে থেকেই জ্বলে উঠেছিল—আর বিড়ালটা ওটা উল্টে ফেলেছিল!",
+      "Look at this rascal sitting innocently by the window now! Nearly gave me a heart attack.": "দেখো, এই দুষ্টুটা এখন কী শান্ত হয়ে জানালায় বসে আছে! প্রায় আমার হার্ট অ্যাটাক হয়ে যাচ্ছিল।",
+      "Tap the Locked Brass Trunk on the left—check your Backpack (Ch. 3) in the dock if you need the 3-digit padlock code!": "বাম দিকের পিতলের ট্রাংকে ট্যাপ করো—তিন সংখ্যার কোডটা লাগলে ব্যাগের ট্যাগটা দেখে নাও!",
+      "Neighbors' porch lights snapped on one by one! Within seconds, half the para rushed out with bamboo sticks shouting 'CHOR! CHOR!' before realizing it was just Abhik trying to enter his own house at 1 AM!": "পাশের বাড়িগুলোর বারান্দার আলো একে একে জ্বলে উঠলো! কয়েক সেকেন্ডেই পাড়ার লোক লাঠি নিয়ে চোর-চোর বলে ছুটে এল—পরে বুঝলো রাত একটায় অভিক নিজের বাড়িতেই ঢুকছিল!",
+      "Keep noise low at 1 AM—use the Wrench quietly on the rusty gate and match Mashi's exact key shape instead of forcing locks.": "রাত একটায় একদম শব্দ কোরো না—মরিচা ধরা গেটে রেঞ্চ লাগাও আর জোর করে তালা না নেড়ে সঠিক চাবি মেলাও।",
+      "Never guess electrical fuse sequences in the dark—flip the Ch. 3 Kalain Bus Ticket in your gear dock to read the exact order (2 → 4 → 1 → 3).": "অন্ধকারে আন্দাজে ফিউজ সুইচ দিও না—নিচের কালাইন বাস টিকিটটা উল্টে সঠিক ক্রমটা দেখে নাও (২ → ৪ → ১ → ৩)।",
+      "The brass trunk clicked open... Wait—what's this weathered envelope addressed to me?": "পিতলের ট্রাংকটা খুলে গেলো... দাঁড়াও—আমার নামে লেখা এই পুরনো খামটা কার?",
+      "Sweep the Torch across the dark village path and tap each safe stone (1 → 2 → 3) to cross past the pond!": "অন্ধকার রাস্তায় টর্চ ফেলে শুকনো পাথরগুলো (১ → ২ → ৩) ধরে পুকুরের পাড় পেরিয়ে এসো!",
+      "Equip your Torch (Ch. 2) and sweep it across the path to spot Stone 1, Stone 2, and Stone 3. Tap each dry stone in order—avoid the dark pond!": "টর্চটা হাতে নিয়ে রাস্তায় আলো ফেলো আর ১, ২, ৩ নম্বর শুকনো পাথরে ট্যাপ করে পুকুরটা পেরোও!",
+      "Don't rattle the rusty gate bare-handed or you'll wake the para! Equip the Wrench (Ch. 2) and tap the rusty latch.": "খালি হাতে গেট ঝাঁকালে পাড়ার লোক জেগে যাবে! রেঞ্চটা নিয়ে মরিচা ধরা ছিটকিনিতে ট্যাপ করো।",
+      "Equip Mashi's Keys and tap the front door lock, then pick the key whose notches match: Tall · Low · Tall · Mid.": "মাসির চাবি নিয়ে সামনের দরজায় ট্যাপ করো, তারপর খাঁজ মিলিয়ে সঠিক চাবিটা বাছো: উঁচু, নিচু, উঁচু, মাঝারি।",
+      "Tap the Kalain Ticket (Ch. 3) in your gear dock to flip it over and read the fuse order (2 → 4 → 1 → 3), then tap the Fuse Box.": "নিচের কালাইন টিকিটে ট্যাপ করে উল্টো দিকের ফিউজ ক্রমটা (২ → ৪ → ১ → ৩) দেখো, তারপর ফিউজ বক্সে ট্যাপ করো।",
+      "Check your Backpack (Ch. 3) in the dock for the 3-digit trunk code (7-4-2), then tap the Brass Trunk to unlock the mystery!": "ব্যাগের ট্যাগে থাকা তিন সংখ্যার কোড (৭-৪-২) দেখে পিতলের ট্রাংকটা খোলো!",
+      "Bad Ending • Pond Splash 🌊": "খারাপ সমাপ্তি • পুকুরে পড়া",
+      "Slipped into the Village Pond!": "গ্রামের পুকুরে পিছলে পড়া!",
+      "SPLASH!!": "ঝপাং!",
+      "Soaked in the Muddy Pond": "কাদার পুকুরে ভিজে একাকার",
+      "Bad Ending • Comedy Disaster 😂": "খারাপ সমাপ্তি • চোর বিভ্রাট",
+      "Woke the Whole Para as a \"Thief\"!": "চোর ভেবে পাড়ার লোক জেগে গেলো!",
+      "1:12 AM · Whole Para Awake": "রাত ১:১২ · পুরো পাড়া সজাগ",
+      "\"CHOR! CHOR!\" — Caught by Neighbors!": "চোর! চোর! — পাড়ার লোক ধরে ফেললো!",
+      "Bad Ending • Short Circuit ⚡": "খারাপ সমাপ্তি • শর্ট সার্কিট",
+      "Fuse Box Short-Circuited!": "ফিউজ বক্সে শর্ট সার্কিট!",
+      "Electrical Arc": "বৈদ্যুতিক শর্ট",
+      "SHORT CIRCUIT — Power Dead!": "শর্ট সার্কিট — বিদ্যুৎ বন্ধ!",
+      "Outside Home · 1:04 AM": "বাড়ির বাইরে · রাত ১:০৪",
+      "The Jammed Gate": "আটকে যাওয়া গেট",
+      "Courtyard · 1:07 AM": "উঠান · রাত ১:০৭",
+      "The Front Door": "সামনের দরজা",
+      "Inside the House · 1:10 AM": "বাড়ির ভেতর · রাত ১:১০",
+      "Power Out — Hallway": "লোডশেডিং — বারান্দা",
+      "Final Room · 1:14 AM": "শেষ ঘর · রাত ১:১৪",
+      "The Glowing Window": "আলো জ্বলা জানালা",
+      "₹500 Note (Ch. 3)": "৫০০ টাকার নোট (অধ্যায় ৩)",
+      "₹10 Coin (Ch. 3)": "১০ টাকার কয়েন (অধ্যায় ৩)",
+      "Smart Saver 💰": "সাশ্রয়ী সমাপ্তি 💰",
+      "Kept my ₹500 note safe all the way from Silchar! Better hold onto it for an emergency.": "শিলচর থেকে পুরো রাস্তায় ৫০০ টাকার নোটটা নিরাপদে রেখেছি! বিপদের জন্য এটা ধরে রাখাই ভালো।",
+      "My saved ₹10 coin from the bus stand! That thin coin edge could turn a tiny screw—or roll to distract someone.": "বাস স্ট্যান্ড থেকে বাঁচানো ১০ টাকার কয়েন! এই পাতলা ধার দিয়ে ছোট স্ক্রু ঘোরানো যাবে—বা গড়িয়ে কাউকে ভোলানো যাবে।",
+      "Clink! The rolling ₹10 coin sent the stray cat darting aside—revealing a torn note tucked behind the windowsill: 'Check the ₹500 watermark before dawn!'": "টুং! গড়ানো ১০ টাকার কয়েন দেখে বিড়ালটা সরে গেলো—আর জানালার কোণায় ছেঁড়া একটা চিরকুট বের হলো: 'ভোরের আগে ৫০০ টাকার নোটের জলছাপটা দেখো!'",
+      "Click! The flat ₹10 coin turned the hidden brass screw under the trunk! Inside sits a secret slip: 'You skipped the chai—now open the main dial 7-4-2!'": "ক্লিক! চ্যাপ্টা ১০ টাকার কয়েনটা ট্রাংকের নিচের লুকানো পিতলের স্ক্রু ঘুরিয়ে দিলো! ভেতরে গোপন চিরকুট: 'তুমি চা না খেয়ে বাঁচিয়েছো—এবার ৭-৪-২ ডায়াল খোলো!'",
+      "Good thing I recovered from that ₹500 counter blunder back in Silchar—not losing another rupee tonight.": "ভালো হয়েছে শিলচরের কাউন্টারে ৫০০ টাকার ভুলটার পর সামলে নিয়েছি—আজ রাতে আর একটা টাকাও হারাবো না।",
+      "Glad I skipped that ₹10 ginger chai! Both my ₹500 note and ₹10 coin are still in my pocket.": "ভালোই হয়েছে ১০ টাকার আদা চা খাইনি! ৫০০ টাকার নোট আর ১০ টাকার কয়েন দুটোই পকেটে আছে।",
+      "That ₹10 ginger chai saved me at the bus stand—at least my ₹500 note is still safe.": "বাস স্ট্যান্ডে ১০ টাকার আদা চা আমাকে বাঁচিয়ে দিয়েছিলো—অন্তত ৫০০ টাকার নোটটা এখনো নিরাপদ আছে।"
+    };
+    function spTr(sp) { return HMTE_CORE.getLang() === 'bn' ? (BN_SPEAKERS[sp] || sp) : sp; }
+    function tr(txt) {
+      if (HMTE_CORE.getLang() !== 'bn' || !txt) return txt;
+      if (BN_MAP[txt]) return BN_MAP[txt];
+      const hm = txt.match(/^(.*) \((\d+)\/(\d+) hints left this hour\)$/);
+      if (hm) return `${tr(hm[1])} (এই ঘণ্টায় ${hm[2]}/${hm[3]}টি ইঙ্গিত বাকি)`;
+      const hEmpty = txt.match(/^All 3 hourly hints used! Next hint recharges in (\d+) min\.$/);
+      if (hEmpty) return `এই ঘণ্টার ৩টি ইঙ্গিত শেষ! পরের ইঙ্গিত আসবে ${hEmpty[1].replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d])} মিনিটে।`;
+      const eq = txt.match(/^Equipped (.+?)\. Tap the highlighted target in the scene to use it\.$/);
+      if (eq) return `${tr(eq[1])} হাতে নেওয়া হয়েছে। ব্যবহার করতে চিহ্নিত জায়গায় ট্যাপ করো।`;
+      const sp = txt.match(/^Sweep the torch light carefully to locate Stone (\d+) along the path\.$/);
+      if (sp) return `রাস্তায় সাবধানে টর্চের আলো ফেলে ${'০১২৩৪৫৬৭৮৯'[sp[1]]} নম্বর পাথরটা খুঁজে নাও।`;
+      const fm = txt.match(/^Abhik flipped Fuse #(\d+) out of order! /);
+      if (fm) return `অভিক ভুল ক্রমে ${'০১২৩৪৫৬৭৮৯'[fm[1]]} নম্বর ফিউজ দিয়ে ফেললো! নীল আগুনের ফুলকি ছিটকে পুরো গলির লাইন বন্ধ হয়ে গেলো।`;
+      const lm = txt.match(/^Dated (.+)—that's TOMORROW!/);
+      if (lm) return `তারিখ ${lm[1]}—এটা তো আগামীকাল! এই চিঠি কে লিখলো, আর তালাবন্ধ ঘরে ঢুকলো কী করে?!`;
+      return txt;
+    }
+
+    const getModeCfg = () => MODE_CONFIG[AudioEngine.settings.mode] || MODE_CONFIG.horror;
+
+    /* =========================================================================
+       4. GAME STATE & STAGE DEFINITIONS
+       ========================================================================= */
+    const VW = 1280, VH = 720;
+    const canvas = document.getElementById('game-canvas');
+    const ctx = canvas.getContext('2d');
+    let viewTransform = { scale: 1, offsetX: 0, offsetY: 0, dpr: 1, width: 1280, height: 720 };
+
+    const STONES = [
+      { id: 0, x: 430, y: 545, r: 44, label: 'Stone 1' },
+      { id: 1, x: 645, y: 470, r: 44, label: 'Stone 2' },
+      { id: 2, x: 875, y: 415, r: 46, label: 'Stone 3 (Dry Bank)' }
+    ];
+
+    const state = {
+      started: false,
+      phase: 'explore', // 'explore' | 'ending' | 'victory'
+      stage: 0,         // 0: Pond Path, 1: Gate, 2: Front Door, 3: Fuses, 4: Final Room
+      noise: 0,
+      selectedItem: 'torch',
+      torchX: 430, torchY: 500,
+      stoneProgress: 0,
+      gateForceCount: 0,
+      fuseSeq: [],
+      powerOn: false,
+      catAnim: 0,       // 0 idle, >0 running cat jump-scare
+      trunkDigits: [0, 0, 0],
+      coinUsedNow: false,
+      shakeTime: 0,
+      redFlash: 0,
+      lampPower: 1,
+      nextFlicker: 3.2,
+      endings: Object.assign({ home: false, thrifty: false, pond: false, para: false, shock: false }, HMTE_CORE.getChapterEndings('ch4')),
+      dialogueQueue: [],
+      pendingEndAction: null,
+      pendingEndLabel: null,
+      isTyping: false,
+      typeTimer: null,
+      fullDialogue: '',
+      callouts: []
+    };
+
+    /* =========================================================================
+       5. DOM HELPERS & DIALOGUE QUEUE
+       ========================================================================= */
+    const dom = {
+      stageLabel: document.getElementById('stage-label'),
+      noiseFill: document.getElementById('noise-fill'),
+      noiseStatus: document.getElementById('noise-status'),
+      introCard: document.getElementById('intro-card'),
+      introKicker: document.getElementById('intro-kicker'),
+      homeLink: document.getElementById('link-home'),
+      transitionOverlay: document.getElementById('transition-overlay'),
+      transKicker: document.getElementById('trans-kicker'),
+      transTitle: document.getElementById('trans-title'),
+      speakerBadge: document.getElementById('speaker-badge'),
+      dialogueText: document.getElementById('dialogue-text'),
+      dialogueStrip: document.getElementById('dialogue-strip'),
+      btnNext: document.getElementById('btn-next'),
+      inventoryCards: document.getElementById('inventory-cards'),
+      hintBtn: document.getElementById('btn-hint-quota'),
+      hintCountText: document.getElementById('hint-count-text'),
+      toast: document.getElementById('toast')
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      dom.toast.textContent = msg;
+      dom.toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => dom.toast.classList.remove('show'), 3200);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+
+    function spawnCallout(x, y, title, sub = '') {
+      state.callouts.push({ x: Math.max(120, Math.min(VW - 120, x)), y: Math.max(85, y), title, sub, life: 2.3, maxLife: 2.3 });
+    }
+
+    function updateNextButton() {
+      const bn = HMTE_CORE.getLang() === 'bn';
+      if (state.isTyping) { dom.btnNext.textContent = bn ? 'স্কিপ ⏭' : 'Skip ⏭'; dom.btnNext.classList.add('waiting'); }
+      else if (state.dialogueQueue.length > 0) { dom.btnNext.textContent = bn ? 'পরেরটি ▶' : 'Next ▶'; dom.btnNext.classList.add('waiting'); }
+      else if (state.pendingEndAction) { dom.btnNext.textContent = state.pendingEndLabel || (bn ? 'সমাপ্তি দেখো ▶' : 'View Ending ▶'); dom.btnNext.classList.add('waiting'); }
+      else { dom.btnNext.textContent = bn ? 'খোঁজো' : 'Explore'; dom.btnNext.classList.remove('waiting'); }
+    }
+
+    function displayBeat(beat) {
+      clearInterval(state.typeTimer);
+      const dispText = tr(beat.text);
+      state.fullDialogue = dispText;
+      state.isTyping = true;
+      dom.speakerBadge.textContent = spTr(beat.speaker);
+      dom.speakerBadge.className = '';
+      if (beat.speaker === 'Abhik') dom.speakerBadge.classList.add('speaker-abhik');
+      if (beat.speaker === 'Para') dom.speakerBadge.classList.add('speaker-para');
+      if (beat.speaker === 'Hint') dom.speakerBadge.classList.add('speaker-hint');
+      if (beat.speaker === 'Letter') dom.speakerBadge.classList.add('speaker-letter');
+      dom.dialogueText.textContent = '';
+      if (typeof beat.onShow === 'function') beat.onShow();
+      AudioEngine.speak(dispText, beat.speaker);
+      updateNextButton();
+      let i = 0;
+      state.typeTimer = setInterval(() => {
+        dom.dialogueText.textContent += dispText.charAt(i++);
+        if (i >= dispText.length) { clearInterval(state.typeTimer); state.isTyping = false; updateNextButton(); }
+      }, 15);
+    }
+
+    function queueDialogue(beats, replace = true) {
+      if (replace) state.dialogueQueue = [];
+      state.dialogueQueue.push(...beats);
+      if (replace || !state.isTyping) { const next = state.dialogueQueue.shift(); if (next) displayBeat(next); }
+    }
+    function showDialogue(speaker, text) { queueDialogue([{ speaker, text }], true); }
+
+    function advanceDialogue() {
+      AudioEngine.init();
+      if (state.isTyping) {
+        clearInterval(state.typeTimer);
+        dom.dialogueText.textContent = state.fullDialogue;
+        state.isTyping = false;
+        updateNextButton();
+        return;
+      }
+      if (state.dialogueQueue.length > 0) { displayBeat(state.dialogueQueue.shift()); return; }
+      if (state.pendingEndAction) {
+        const fn = state.pendingEndAction;
+        state.pendingEndAction = null; state.pendingEndLabel = null;
+        updateNextButton(); fn();
+      }
+    }
+    dom.dialogueStrip.addEventListener('click', advanceDialogue);
+    dom.btnNext.addEventListener('click', (e) => { e.stopPropagation(); advanceDialogue(); });
+
+    /* =========================================================================
+       6. HUD, NOISE METER, STAGE TRANSITIONS & INVENTORY
+       ========================================================================= */
+    function updateStageUI() {
+      const bn = HMTE_CORE.getLang() === 'bn';
+      dom.stageLabel.textContent = tr(STAGE_NAMES[state.stage] || 'Kalain Home');
+      const shortBn = ['১. পথ', '২. গেট', '৩. দরজা', '৪. ফিউজ', '৫. ঘর'];
+      const shortEn = ['1. Path', '2. Gate', '3. Door', '4. Fuses', '5. Room'];
+      document.querySelectorAll('#stage-bar .st-step').forEach(el => {
+        const s = Number(el.dataset.st);
+        el.textContent = bn ? shortBn[s] : shortEn[s];
+        el.classList.toggle('done', s < state.stage);
+        el.classList.toggle('active', s === state.stage);
+      });
+    }
+
+    function addNoise(delta) {
+      const bn = HMTE_CORE.getLang() === 'bn';
+      state.noise = Math.max(0, Math.min(100, state.noise + delta));
+      dom.noiseFill.style.width = Math.max(8, state.noise) + '%';
+      if (state.noise < 35) {
+        dom.noiseFill.style.backgroundColor = '#10b981'; dom.noiseStatus.textContent = bn ? 'শান্ত' : 'Quiet'; dom.noiseStatus.style.color = '#6ee7b7';
+      } else if (state.noise < 75) {
+        dom.noiseFill.style.backgroundColor = '#f59e0b'; dom.noiseStatus.textContent = bn ? 'জোরে' : 'Loud'; dom.noiseStatus.style.color = '#fbbf24';
+      } else {
+        dom.noiseFill.style.backgroundColor = '#ef4444'; dom.noiseStatus.textContent = bn ? 'জেগেছে!' : 'Awake!'; dom.noiseStatus.style.color = '#fca5a5';
+      }
+
+      if (state.noise >= 100 && state.phase === 'explore') {
+        AudioEngine.playParaAlarm();
+        triggerBadEnding(
+          'para',
+          'Bad Ending • Comedy Disaster 😂',
+          'Woke the Whole Para as a "Thief"!',
+          "Neighbors' porch lights snapped on one by one! Within seconds, half the para rushed out with bamboo sticks shouting 'CHOR! CHOR!' before realizing it was just Abhik trying to enter his own house at 1 AM!",
+          "Keep noise low at 1 AM—use the Wrench quietly on the rusty gate and match Mashi's exact key shape instead of forcing locks.",
+          '1:12 AM · Whole Para Awake',
+          '"CHOR! CHOR!" — Caught by Neighbors!'
+        );
+      }
+    }
+
+    function setStage(nextStage, kicker, title, openingSpeaker, openingText) {
+      dom.transKicker.textContent = tr(kicker);
+      dom.transTitle.textContent = tr(title);
+      dom.transitionOverlay.classList.add('visible');
+      setTimeout(() => {
+        state.stage = nextStage;
+        updateStageUI();
+        dom.transitionOverlay.classList.remove('visible');
+        showDialogue(openingSpeaker, openingText);
+      }, 950);
+    }
+
+    function showClueModal(type) {
+      const bn = HMTE_CORE.getLang() === 'bn';
+      const titleEl = document.getElementById('clue-title');
+      const bodyEl = document.getElementById('clue-body');
+      if (type === 'ticket') {
+        titleEl.textContent = bn ? 'কালাইন বাস টিকিটের উল্টো দিক' : 'Back of Ch. 3 Kalain Bus Ticket';
+        bodyEl.innerHTML = bn
+          ? `<div style="font-size:0.72rem;font-weight:800;border-bottom:1px dashed #b45309;padding-bottom:4px;margin-bottom:8px;">শিলচর → কালাইন · ₹৫০ (উল্টো দিক)</div><p style="font-size:0.86rem;line-height:1.55;"><em>শিলচর–কালাইন বাসে বাবার ফোন কল শুনে টিকিটের উল্টো দিকে লেখা:</em><br>"পাওয়ার চলে গেলে শর্ট সার্কিট এড়াতে ফিউজগুলো এই ঠিক ক্রমেই দেবে:<br><strong style="font-size:1.1rem;color:#991b1b;">২ → ৪ → ১ → ৩</strong>"</p>`
+          : `<div style="font-size:0.72rem;font-weight:800;border-bottom:1px dashed #b45309;padding-bottom:4px;margin-bottom:8px;">SILCHAR → KALAIN · ₹50 (BACK SIDE)</div><p style="font-size:0.84rem;line-height:1.5;"><em>Jotted down from Baba's phone call on the Silchar–Kalain bus:</em><br>"If main power trips, flip the breakers in exact order so it doesn't short out:<br><strong style="font-size:1.05rem;color:#991b1b;">2 → 4 → 1 → 3</strong>"</p>`;
+      } else {
+        titleEl.textContent = bn ? 'ব্যাগের ভেতরের ট্যাগ সংকেত' : 'Travel Backpack — Inner Tag Clue';
+        bodyEl.innerHTML = bn
+          ? `<div style="font-size:0.72rem;font-weight:800;border-bottom:1px dashed #b45309;padding-bottom:4px;margin-bottom:8px;">অভিকের ব্যাগ · চেইন পকেট</div><p style="font-size:0.86rem;line-height:1.55;"><em>মাসির ভাঁজ করা ট্যাগ:</em><br>"আমরা বাইরে থাকার সময় পিতলের ট্রাংকটা তালাবদ্ধ রেখো। আমাদের কালাইন ট্রাংকের কোড:<br><strong style="font-size:1.12rem;color:#991b1b;">৭ - ৪ - ২</strong>"</p>`
+          : `<div style="font-size:0.72rem;font-weight:800;border-bottom:1px dashed #b45309;padding-bottom:4px;margin-bottom:8px;">ABHIK'S BACKPACK · ZIPPER POCKET</div><p style="font-size:0.84rem;line-height:1.5;"><em>Folded luggage tag from Mashi:</em><br>"Keep the brass trunk locked while we're away. Remember our lucky Kalain trunk code:<br><strong style="font-size:1.1rem;color:#991b1b;">7 - 4 - 2</strong>"</p>`;
+      }
+      openModal('modal-clue');
+    }
+
+    function getActiveItems() {
+      const flags = HMTE_CORE.getStoryFlags();
+      // Core puzzle items always remain available so Chapter 4 can never soft-lock.
+      const list = [ITEMS.torch, ITEMS.wrench, ITEMS.mashiKey, ITEMS.ticket, ITEMS.backpack];
+      if (flags.hasNote500 !== false) list.push(ITEMS.note500);
+      const canCarryCoin = !state.coinUsedNow && !flags.ch4CoinUsed && (
+        flags.hasCoin10 === true ||
+        (!flags.ch3Cleared && !flags.ch3DrankChai && !flags.ch3SpentCoinOnChai)
+      );
+      if (canCarryCoin) list.push(ITEMS.coin10);
+      return list;
+    }
+
+    function saveSelectedPick(id) {
+      HMTE_CORE.setStoryFlags({ ch4Pick: id || '' });
+    }
+
+    function restoreSelectedPick(fallback = 'torch') {
+      const pick = HMTE_CORE.getStoryFlags().ch4Pick;
+      const activeIds = new Set(getActiveItems().map(it => it.id));
+      state.selectedItem = (pick && activeIds.has(pick)) ? pick : fallback;
+    }
+
+    function renderInventory() {
+      const activeItems = getActiveItems();
+      const activeIds = new Set(activeItems.map(it => it.id));
+      if (!activeIds.has(state.selectedItem)) state.selectedItem = 'torch';
+      dom.inventoryCards.innerHTML = '';
+      activeItems.forEach(it => {
+        const card = document.createElement('div');
+        card.className = 'inv-card' + (state.selectedItem === it.id ? ' selected' : '');
+        card.innerHTML = `${it.iconSvg}<span class="inv-card-name">${tr(it.name)}</span>`;
+        card.addEventListener('click', () => {
+          if (!state.started || state.phase !== 'explore') return;
+          AudioEngine.init();
+          state.selectedItem = it.id;
+          saveSelectedPick(it.id);
+          renderInventory();
+          if (it.id === 'ticket') {
+            showClueModal('ticket');
+          } else if (it.id === 'backpack') {
+            showClueModal('backpack');
+          } else if (it.id === 'note500') {
+            showDialogue('Abhik', "Kept my ₹500 note safe all the way from Silchar! Better hold onto it for an emergency.");
+          } else if (it.id === 'coin10') {
+            showDialogue('Abhik', "My saved ₹10 coin from the bus stand! That thin coin edge could turn a tiny screw—or roll to distract someone.");
+          } else {
+            showDialogue('Abhik', `Equipped ${it.name}. Tap the highlighted target in the scene to use it.`);
+          }
+        });
+        dom.inventoryCards.appendChild(card);
+      });
+    }
+
+    function refreshHintBadge() {
+      const st = HMTE_CORE.getHintStatus();
+      if (st.remaining > 0) { dom.hintCountText.textContent = `${st.remaining}/${st.max}`; dom.hintBtn.classList.remove('empty'); }
+      else { dom.hintCountText.textContent = `0/${st.max} (${HMTE_CORE.formatMMSS(st.nextRechargeMs)})`; dom.hintBtn.classList.add('empty'); }
+    }
+
+    function getContextualHint() {
+      if (state.stage === 0) return "Equip your Torch (Ch. 2) and sweep it across the path to spot Stone 1, Stone 2, and Stone 3. Tap each dry stone in order—avoid the dark pond!";
+      if (state.stage === 1) return "Don't rattle the rusty gate bare-handed or you'll wake the para! Equip the Wrench (Ch. 2) and tap the rusty latch.";
+      if (state.stage === 2) return "Equip Mashi's Keys and tap the front door lock, then pick the key whose notches match: Tall · Low · Tall · Mid.";
+      if (state.stage === 3) return "Tap the Kalain Ticket (Ch. 3) in your gear dock to flip it over and read the fuse order (2 → 4 → 1 → 3), then tap the Fuse Box.";
+      return "Check your Backpack (Ch. 3) in the dock for the 3-digit trunk code (7-4-2), then tap the Brass Trunk to unlock the mystery!";
+    }
+
+    dom.hintBtn.addEventListener('click', () => {
+      AudioEngine.init();
+      const res = HMTE_CORE.useHint();
+      refreshHintBadge();
+      if (res.ok) showDialogue('Hint', `${getContextualHint()} (${res.remaining}/${res.max} hints left this hour)`);
+      else showDialogue('Hint', `All 3 hourly hints used! Next hint recharges in ${Math.max(1, Math.ceil(res.nextRechargeMs / 60000))} min.`);
+    });
+
+    /* =========================================================================
+       7. PUZZLE UIs (KEYS, FUSES, TRUNK) & ENDINGS
+       ========================================================================= */
+    function buildKeyModal() {
+      const keys = [
+        { id: 'cycle',  name: 'Cycle Lock Key',    path: 'M14 26 L36 26 L44 18 L60 18 L68 26 L90 26 L98 16 L114 16 L124 26 Z', correct: false },
+        { id: 'mashi',  name: "Mashi's Spare Key", path: 'M14 26 L30 26 L38 10 L52 10 L60 22 L76 22 L84 8 L100 8 L108 16 L122 16 L132 26 Z', correct: true },
+        { id: 'pad',    name: 'Old Padlock Key',   path: 'M14 26 L34 26 L42 12 L72 12 L80 24 L106 24 L114 14 L132 26 Z', correct: false },
+        { id: 'almirah',name: 'Almirah Key',       path: 'M14 26 L46 26 L54 14 L64 14 L72 26 L98 26 L108 10 L124 10 L132 26 Z', correct: false }
+      ];
+      const grid = document.getElementById('key-grid');
+      grid.innerHTML = '';
+      keys.forEach(k => {
+        const bn = HMTE_CORE.getLang() === 'bn';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'key-choice';
+        btn.innerHTML = `
+          <svg viewBox="0 0 144 36" width="128" height="32">
+            <path d="${k.path}" fill="#fbbf24" stroke="#fef3c7" stroke-width="1.6"/>
+          </svg>
+          <span>${tr(k.name)}</span>`;
+        btn.addEventListener('click', () => {
+          AudioEngine.init();
+          if (k.correct) {
+            closeModal('modal-keys');
+            AudioEngine.playUnlock();
+            setStage(3, 'Inside the House · 1:10 AM', 'Power Out — Hallway', 'Abhik',
+              "The door clicked open silently! The hallway is dead dark except for that eerie amber glow under the far room door... Let's restore the main fuses first!");
+          } else {
+            AudioEngine.playClang();
+            if (AudioEngine.settings.fx) state.shakeTime = 0.3;
+            addNoise(getModeCfg().keyNoise);
+            showToast(bn ? `${tr(k.name)} শব্দ করে আটকে গেলো! খাঁজগুলো ভালো করে মেলাও।` : `${k.name} jammed loudly! Compare the notches carefully.`);
+          }
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderFuseModal() {
+      const bn = HMTE_CORE.getLang() === 'bn';
+      const toBnDigits = s => String(s).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+      const grid = document.getElementById('fuse-grid');
+      const prog = document.getElementById('fuse-progress');
+      prog.textContent = state.fuseSeq.length
+        ? (bn ? `দেওয়া ক্রম: ${state.fuseSeq.map(toBnDigits).join(' → ')}` : `Sequence entered: ${state.fuseSeq.join(' → ')}`)
+        : (bn ? 'দেওয়া ক্রম: এখনো কিছু নয়' : 'Sequence entered: None');
+      grid.innerHTML = '';
+      [1, 2, 3, 4].forEach(num => {
+        const isOn = state.fuseSeq.includes(num);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'fuse-btn' + (isOn ? ' on' : '');
+        btn.innerHTML = `<span class="fuse-led"></span><span>#${bn ? toBnDigits(num) : num}</span><span style="font-size:0.65rem;color:#94a3b8;">${isOn ? (bn ? 'চালু' : 'ON') : (bn ? 'বন্ধ' : 'OFF')}</span>`;
+        btn.disabled = isOn;
+        btn.addEventListener('click', () => {
+          AudioEngine.init();
+          const expected = FUSE_ORDER[state.fuseSeq.length];
+          if (num === expected) {
+            state.fuseSeq.push(num);
+            AudioEngine.playUnlock();
+            renderFuseModal();
+            if (state.fuseSeq.length === FUSE_ORDER.length) {
+              closeModal('modal-fuses');
+              state.powerOn = true;
+              state.catAnim = 1.0; // Cat darts across!
+              AudioEngine.playCatScare();
+              if (AudioEngine.settings.fx) { state.shakeTime = 0.55; state.redFlash = 0.4; }
+              queueDialogue([
+                { speaker: 'Abhik', text: "WHOA!! Something just bolted out of the bedroom—wait... THAT'S A STRAY CAT!! 🐈" },
+                {
+                  speaker: 'Narrator',
+                  text: "The house lights hum back to life. The creepy amber glow from the final room wasn't a ghost at all... Let's step inside and inspect the room!",
+                  onShow: () => {
+                    setTimeout(() => {
+                      setStage(4, 'Final Room · 1:14 AM', 'The Glowing Window', 'Abhik',
+                        "Ha! The 'ghost light' was just our rechargeable emergency lamp knocked over by the cat! Wait—there's something strange beside the locked brass trunk...");
+                    }, 1500);
+                  }
+                }
+              ], true);
+            }
+          } else {
+            closeModal('modal-fuses');
+            AudioEngine.playSpark();
+            triggerBadEnding(
+              'shock',
+              'Bad Ending • Short Circuit ⚡',
+              'Fuse Box Short-Circuited!',
+              `Abhik flipped Fuse #${num} out of order! A blinding blue arc exploded from the breaker panel, knocking out the entire lane's transformer and jolting him back onto the floor.`,
+              "Never guess electrical fuse sequences in the dark—flip the Ch. 3 Kalain Bus Ticket in your gear dock to read the exact order (2 → 4 → 1 → 3).",
+              'Electrical Arc',
+              'SHORT CIRCUIT — Power Dead!'
+            );
+          }
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderTrunkDials() {
+      const row = document.getElementById('dial-row');
+      row.innerHTML = '';
+      state.trunkDigits.forEach((val, idx) => {
+        const col = document.createElement('div');
+        col.className = 'dial-col';
+        col.innerHTML = `
+          <button class="dial-btn" data-d="${idx}" data-dir="1" type="button">▲</button>
+          <div class="dial-num">${val}</div>
+          <button class="dial-btn" data-d="${idx}" data-dir="-1" type="button">▼</button>`;
+        row.appendChild(col);
+      });
+      row.querySelectorAll('.dial-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          AudioEngine.init();
+          const i = Number(b.dataset.d), dir = Number(b.dataset.dir);
+          state.trunkDigits[i] = (state.trunkDigits[i] + dir + 10) % 10;
+          AudioEngine.playStep();
+          renderTrunkDials();
+        });
+      });
+    }
+
+    document.getElementById('btn-try-trunk').addEventListener('click', () => {
+      AudioEngine.init();
+      const match = state.trunkDigits.every((d, i) => d === TRUNK_CODE[i]);
+      if (match) {
+        closeModal('modal-trunk');
+        AudioEngine.playUnlock();
+        triggerGoodEnding();
+      } else {
+        AudioEngine.playClang();
+        showToast(HMTE_CORE.getLang() === 'bn' ? 'ভুল কোড! ৩ সংখ্যার পিন জানতে "ব্যাগের ট্যাগ সংকেত দেখো" চাপো।' : 'Wrong code! Tap "Check Backpack Tag Clue" for the 3-digit PIN.');
+      }
+    });
+
+    document.getElementById('btn-peek-ticket').addEventListener('click', () => showClueModal('ticket'));
+    document.getElementById('btn-peek-bag').addEventListener('click', () => showClueModal('backpack'));
+
+    function renderEndingsChips() {
+      const list = [
+        { key: 'home',    label: 'Safe at Home ✅', good: true },
+        { key: 'thrifty', label: 'Smart Saver 💰',  good: true },
+        { key: 'pond',    label: 'Slipped in Pond', good: false },
+        { key: 'para',    label: 'Para "Thief" 😂', good: false },
+        { key: 'shock',   label: 'Short Circuit ⚡', good: false }
+      ];
+      const bn = HMTE_CORE.getLang() === 'bn';
+      const html = list.map(e => {
+        const ok = state.endings[e.key];
+        const cls = ok ? (e.good ? 'ending-chip unlocked' : 'ending-chip unlocked-bad') : 'ending-chip';
+        return `<div class="${cls}">${tr(e.label)}: ${ok ? (bn ? 'পাওয়া গেছে' : 'Found') : (bn ? 'বন্ধ' : 'Locked')}</div>`;
+      }).join('');
+      document.getElementById('endings-grid-bad').innerHTML = html;
+      document.getElementById('endings-grid-good').innerHTML = html;
+    }
+
+    function refreshGoodModalCopy() {
+      const bn = HMTE_CORE.getLang() === 'bn';
+      const flags = HMTE_CORE.getStoryFlags();
+      const noteEl = document.getElementById('wallet-ending-note');
+      const tagEl = document.querySelector('#modal-good .modal-tag');
+      const titleEl = document.querySelector('#modal-good .modal-title');
+      const thriftyActive = state.phase === 'victory' && Boolean(state.endings.thrifty) && (flags.hasNote500 !== false && (flags.hasCoin10 === true || Boolean(flags.ch4CoinUsed) || state.coinUsedNow));
+      if (tagEl) {
+        tagEl.textContent = thriftyActive
+          ? (bn ? 'অধ্যায় ৪ • সাশ্রয়ী সমাপ্তি 💰' : 'Chapter 4 Survived • Smart Saver Ending 💰')
+          : (bn ? 'অধ্যায় ৪ শেষ • নিরাপদে বাড়িতে' : 'Chapter 4 Survived • Safe at Home ✅');
+      }
+      if (titleEl) {
+        titleEl.textContent = thriftyActive
+          ? (bn ? 'আগামীকালের চিঠি + গোপন সঞ্চয়!' : 'Tomorrow\'s Letter + Smart Saver!')
+          : (bn ? 'আগামীকালের তারিখের চিঠি' : 'The Letter Dated Tomorrow');
+      }
+      if (noteEl) {
+        noteEl.style.display = 'block';
+        if (thriftyActive) {
+          const how = flags.ch4CoinUsed === 'trunk_secret'
+            ? (bn ? 'লুকানো পিতলের স্ক্রু খুলে গোপন চিরকুট পেয়েছো!' : 'used your ₹10 coin on the hidden trunk latch!')
+            : flags.ch4CoinUsed === 'cat_clue'
+              ? (bn ? 'বিড়ালটাকে সরিয়ে ছেঁড়া চিরকুট পেয়েছো!' : 'used your ₹10 coin to uncover the windowsill note!')
+              : (bn ? '৫০০ টাকার নোট আর ১০ টাকার কয়েন দুটোই অক্ষত!' : 'kept both your ₹500 note and ₹10 coin untouched!');
+          noteEl.innerHTML = bn
+            ? `<strong>💰 সাশ্রয়ী সমাপ্তি আনলক!</strong> তুমি ${how} ভবিষ্যতের এই ঘটনাটা অধ্যায় ৩-এ ফিরে গেলেও অভিক মনে রাখবে!`
+            : `<strong>💰 Smart Saver Unlocked!</strong> You ${how} Revisiting Chapter 3 will now remember this future event!`;
+        } else {
+          noteEl.innerHTML = bn
+            ? `<strong>টিপস (সাশ্রয়ী সমাপ্তি):</strong> অধ্যায় ৩-এ ১০ টাকার আদা চা না খেয়ে ঠান্ডা জল দিয়ে ঘুম কাটাও—তাহলে কয়েনটা কালাইনে কাজে লাগাতে পারবে!`
+            : `<strong>Smart Saver Tip:</strong> Skip the ₹10 ginger chai in Chapter 3 (use free cold water!) to bring your ₹10 coin into Kalain and unlock the 5th ending!`;
+        }
+      }
+    }
+
+    function triggerBadEnding(key, tag, title, desc, logic, tKick, tTitle) {
+      if (state.phase !== 'explore') return;
+      state.phase = 'ending';
+      state.endings[key] = true;
+      HMTE_CORE.markEnding('ch4', key);
+      if (AudioEngine.settings.fx) { state.shakeTime = 0.85; state.redFlash = 0.85; }
+      if (navigator.vibrate) try { navigator.vibrate([100, 40, 140]); } catch (e) {}
+
+      const bnInit = HMTE_CORE.getLang() === 'bn';
+      state.pendingEndLabel = bnInit ? 'পরেরটি ▶' : 'Next ▶';
+      showDialogue(key === 'para' ? 'Para' : 'Narrator', desc);
+
+      state.pendingEndAction = () => {
+        dom.transKicker.textContent = tr(tKick);
+        dom.transTitle.textContent = tr(tTitle);
+        dom.transitionOverlay.classList.add('visible');
+
+        setTimeout(() => {
+          dom.transitionOverlay.classList.remove('visible');
+          const bn = HMTE_CORE.getLang() === 'bn';
+          state.pendingEndLabel = null;
+          showDialogue('Hint', bn ? `বেঁচে থাকার শিক্ষা: ${tr(logic)}` : `Survival Lesson: ${logic}`);
+          state.pendingEndAction = () => {
+            const bnNow = HMTE_CORE.getLang() === 'bn';
+            document.getElementById('bad-tag').textContent = tr(tag);
+            document.getElementById('bad-title').textContent = tr(title);
+            document.getElementById('bad-desc').textContent = tr(desc);
+            document.getElementById('bad-logic').innerHTML = `<strong>${bnNow ? 'বেঁচে থাকার শিক্ষা:' : 'Survival Lesson:'}</strong> ${tr(logic)}`;
+            renderEndingsChips();
+            openModal('modal-bad');
+          };
+          updateNextButton();
+        }, 1150);
+      };
+      updateNextButton();
+    }
+
+    function triggerGoodEnding() {
+      if (state.phase !== 'explore') return;
+      state.phase = 'victory';
+      state.endings.home = true;
+      HMTE_CORE.markEnding('ch4', 'home');
+      const flags = HMTE_CORE.getStoryFlags();
+      const keptNote500 = flags.hasNote500 !== false;
+      const savedOrUsedCoin = flags.hasCoin10 === true || Boolean(flags.ch4CoinUsed) || state.coinUsedNow;
+      const isThrifty = keptNote500 && savedOrUsedCoin;
+      if (isThrifty) {
+        state.endings.thrifty = true;
+        HMTE_CORE.markEnding('ch4', 'thrifty');
+        HMTE_CORE.setStoryFlags({ ch4Cleared: true, ch4LetterFound: true, ch4ThriftyEnding: true, ch4PastAltered: true });
+      } else {
+        HMTE_CORE.setStoryFlags({ ch4Cleared: true, ch4LetterFound: true });
+      }
+      HMTE_CORE.markCompleted(HMTE_CORE.CURRENT_CHAPTER);
+      refreshGoodModalCopy();
+
+      const bn = HMTE_CORE.getLang() === 'bn';
+      const tom = new Date(Date.now() + 86400000);
+      const dateStr = tom.toLocaleDateString(bn ? 'bn-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('tomorrow-date-label').textContent = bn ? `কালাইন · ${dateStr} (আগামীকাল!)` : `Kalain · ${dateStr} (Tomorrow!)`;
+
+      queueDialogue([
+        { speaker: 'Abhik', text: "The brass trunk clicked open... Wait—what's this weathered envelope addressed to me?" },
+        {
+          speaker: 'Letter',
+          text: `Dated ${dateStr}—that's TOMORROW! Who wrote this, and how did it get inside a locked room?!`,
+          onShow: () => {
+            renderEndingsChips();
+            state.pendingEndLabel = null;
+            state.pendingEndAction = () => openModal('modal-good');
+          }
+        }
+      ], true);
+    }
+
+    function resetChapter() {
+      state.pendingEndAction = null; state.pendingEndLabel = null;
+      state.phase = 'explore';
+      state.stage = 0;
+      state.noise = 0;
+      restoreSelectedPick('torch');
+      state.stoneProgress = 0;
+      state.gateForceCount = 0;
+      state.fuseSeq = [];
+      state.powerOn = false;
+      state.catAnim = 0;
+      state.trunkDigits = [0, 0, 0];
+      state.callouts = [];
+      ['modal-keys', 'modal-fuses', 'modal-clue', 'modal-trunk', 'modal-bad', 'modal-good'].forEach(closeModal);
+      dom.transitionOverlay.classList.remove('visible');
+      addNoise(-100);
+      updateStageUI();
+      renderInventory();
+      showDialogue('Abhik', "Sweep the Torch across the dark village path and tap each safe stone (1 → 2 → 3) to cross past the pond!");
+    }
+
+    /* =========================================================================
+       8. CANVAS INTERACTION (ALL 5 STAGES)
+       ========================================================================= */
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width < 2 || rect.height < 2) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      const scale = Math.min(rect.width / VW, rect.height / VH);
+      viewTransform = { scale, offsetX: (rect.width - VW * scale) / 2, offsetY: (rect.height - VH * scale) / 2, dpr, width: rect.width, height: rect.height };
+    }
+    window.addEventListener('resize', resizeCanvas);
+    if (window.ResizeObserver) new ResizeObserver(resizeCanvas).observe(canvas.parentElement);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', resizeCanvas);
+    window.addEventListener('orientationchange', () => { setTimeout(resizeCanvas, 120); setTimeout(resizeCanvas, 350); });
+    document.addEventListener('fullscreenchange', () => { setTimeout(resizeCanvas, 80); setTimeout(resizeCanvas, 250); });
+    resizeCanvas();
+
+    function clientToVirtual(cx, cy) {
+      const r = canvas.getBoundingClientRect();
+      return { x: (cx - r.left - viewTransform.offsetX) / viewTransform.scale, y: (cy - r.top - viewTransform.offsetY) / viewTransform.scale };
+    }
+
+    canvas.addEventListener('pointermove', (e) => {
+      const pt = clientToVirtual(e.clientX, e.clientY);
+      state.torchX = pt.x;
+      state.torchY = pt.y;
+    });
+
+    canvas.addEventListener('pointerdown', (e) => {
+      AudioEngine.init();
+      if (!state.started || state.phase !== 'explore') return;
+      const pt = clientToVirtual(e.clientX, e.clientY);
+      state.torchX = pt.x;
+      state.torchY = pt.y;
+
+      // ---- STAGE 0: DARK VILLAGE PATH PAST THE POND ----
+      if (state.stage === 0) {
+        if (state.selectedItem !== 'torch') {
+          showDialogue('Abhik', "It's pitch dark by the pond! Tap the Torch (Ch. 2) in your gear dock first so you don't slip in!");
+          return;
+        }
+        const nextStone = STONES[state.stoneProgress];
+        if (nextStone && Math.hypot(pt.x - nextStone.x, pt.y - nextStone.y) <= nextStone.r + 24) {
+          AudioEngine.playStep();
+          spawnCallout(nextStone.x, nextStone.y - 46, nextStone.label, 'SAFE STEP');
+          state.stoneProgress++;
+          if (state.stoneProgress >= STONES.length) {
+            setStage(1, 'Outside Home · 1:04 AM', 'The Jammed Gate', 'Abhik',
+              "Made it past the pond! Look at that upstairs window—it's still glowing amber... And the iron gate latch is rusted solid.");
+          } else {
+            showDialogue('Abhik', `Good footing on ${nextStone.label}! Shine the torch ahead for Stone ${state.stoneProgress + 1}.`);
+          }
+          return;
+        }
+        // Pond water zone (bottom right / left mud) -> Slip into pond!
+        if (pt.y > 395 && (pt.x > 690 || pt.x < 330 || pt.y > 590)) {
+          AudioEngine.playSplash();
+          triggerBadEnding(
+            'pond',
+            'Bad Ending • Pond Splash 🌊',
+            'Slipped into the Village Pond!',
+            "One careless step off the narrow embankment sent Abhik sliding straight down the mossy mud into the freezing Kalain pond—soaking his shoes, phone, and backpack!",
+            "Always follow the dry stepping stones (1 → 2 → 3) illuminated by your Torch beam and stay away from the dark muddy bank.",
+            'SPLASH!!',
+            'Soaked in the Muddy Pond'
+          );
+          return;
+        }
+        showDialogue('Abhik', `Sweep the torch light carefully to locate Stone ${state.stoneProgress + 1} along the path.`);
+        return;
+      }
+
+      // ---- STAGE 1: JAMMED IRON GATE ----
+      if (state.stage === 1) {
+        // Rusty latch hotspot (center of gate)
+        if (Math.hypot(pt.x - 640, pt.y - 455) <= 85) {
+          if (state.selectedItem === 'wrench') {
+            AudioEngine.playRatchet();
+            spawnCallout(640, 400, 'Rusty Latch Loosened!', 'SILENT ENTRY');
+            setStage(2, 'Courtyard · 1:07 AM', 'The Front Door', 'Abhik',
+              "The wrench loosened that rusty bolt without a squeak! Now for the front door—Mashi gave me a whole bunch of keys.");
+          } else {
+            AudioEngine.playClang();
+            if (AudioEngine.settings.fx) state.shakeTime = 0.35;
+            addNoise(getModeCfg().gateNoise);
+            spawnCallout(640, 395, 'LOUD CLANG!', '+NOISE');
+            if (state.phase === 'explore') {
+              showDialogue('Abhik', "Ouch—yanking the rusty gate made a loud CLANG! A neighbor's dog barked! Use the Wrench (Ch. 2) on the latch instead.");
+            }
+          }
+          return;
+        }
+        if (pt.x >= 760 && pt.x <= 910 && pt.y >= 170 && pt.y <= 290) {
+          spawnCallout(835, 165, 'Glowing Window', 'AMBER LIGHT');
+          showDialogue('Abhik', "That upstairs window is glowing steady amber... Who on earth is inside at 1 AM?");
+          return;
+        }
+        showDialogue('Abhik', "Tap the rusty iron gate latch in the center—and remember to equip the Wrench (Ch. 2) first!");
+        return;
+      }
+
+      // ---- STAGE 2: FRONT DOOR (MASHI'S KEY) ----
+      if (state.stage === 2) {
+        if (pt.x >= 500 && pt.x <= 780 && pt.y >= 210 && pt.y <= 630) {
+          if (state.selectedItem === 'mashiKey') {
+            buildKeyModal();
+            openModal('modal-keys');
+          } else {
+            AudioEngine.playClang();
+            addNoise(18);
+            spawnCallout(640, 360, 'Locked Tight!', "EQUIP MASHI'S KEYS");
+            showDialogue('Abhik', "The wooden front door is deadbolted. Equip Mashi's Keys in your gear dock and tap the door lock!");
+          }
+          return;
+        }
+        showDialogue('Abhik', "Equip Mashi's Keys and tap the front door to match the right key shape.");
+        return;
+      }
+
+      // ---- STAGE 3: INSIDE — FUSE BOX ----
+      if (state.stage === 3) {
+        if (pt.x >= 260 && pt.x <= 460 && pt.y >= 240 && pt.y <= 460) {
+          renderFuseModal();
+          openModal('modal-fuses');
+          return;
+        }
+        if (pt.x >= 790 && pt.x <= 1040 && pt.y >= 180 && pt.y <= 620) {
+          spawnCallout(915, 220, 'Final Room Door', 'AMBER GLOW');
+          showDialogue('Abhik', "Light is spilling under that door—and something just scratched inside! Better restore the main Fuse Box on the left wall first.");
+          return;
+        }
+        showDialogue('Abhik', "Check the Fuse Box on the left wall. Remember to flip your Ch. 3 Kalain Ticket for the safe breaker order!");
+        return;
+      }
+
+      // ---- STAGE 4: FINAL ROOM — EMERGENCY LAMP, CAT & LOCKED TRUNK ----
+      if (state.stage === 4) {
+        // Emergency Lamp hotspot
+        if (pt.x >= 870 && pt.x <= 1040 && pt.y >= 310 && pt.y <= 460) {
+          spawnCallout(955, 315, 'Emergency Lamp', 'AUTO-ON TWIST');
+          showDialogue('Abhik', "Mystery solved! It was just our battery emergency lamp that switched on automatically during the power cut—knocked over by that stray cat!");
+          return;
+        }
+        // Cat on windowsill hotspot
+        if (pt.x >= 680 && pt.x <= 840 && pt.y >= 170 && pt.y <= 320) {
+          if (state.selectedItem === 'coin10') {
+            state.coinUsedNow = true;
+            state.selectedItem = 'torch';
+            saveSelectedPick('torch');
+            HMTE_CORE.setStoryFlags({ hasCoin10: false, ch4CoinUsed: 'cat_clue', ch4PastAltered: true, ch4ThriftyEnding: true });
+            state.endings.thrifty = true;
+            HMTE_CORE.markEnding('ch4', 'thrifty');
+            AudioEngine.playUnlock();
+            AudioEngine.playCatScare();
+            spawnCallout(760, 185, '₹10 Coin Secret!', 'TIMELINE SHIFTED');
+            renderInventory();
+            renderEndingsChips();
+            showDialogue('Abhik', "Clink! The rolling ₹10 coin sent the stray cat darting aside—revealing a torn note tucked behind the windowsill: 'Check the ₹500 watermark before dawn!'");
+            return;
+          }
+          AudioEngine.playCatScare();
+          spawnCallout(760, 185, 'Para Cat 🐈', 'PURRING');
+          showDialogue('Abhik', "Look at this rascal sitting innocently by the window now! Nearly gave me a heart attack.");
+          return;
+        }
+        // Locked Brass Trunk hotspot
+        if (pt.x >= 290 && pt.x <= 565 && pt.y >= 420 && pt.y <= 620) {
+          if (state.selectedItem === 'coin10') {
+            state.coinUsedNow = true;
+            state.selectedItem = 'torch';
+            saveSelectedPick('torch');
+            HMTE_CORE.setStoryFlags({ hasCoin10: false, ch4CoinUsed: 'trunk_secret', ch4PastAltered: true, ch4ThriftyEnding: true });
+            state.endings.thrifty = true;
+            HMTE_CORE.markEnding('ch4', 'thrifty');
+            AudioEngine.playUnlock();
+            spawnCallout(427, 405, 'Coin Latch Open!', 'HIDDEN COMPARTMENT');
+            renderInventory();
+            renderEndingsChips();
+            state.pendingEndLabel = HMTE_CORE.getLang() === 'bn' ? 'ট্রাংক খোলো ▶' : 'Open Trunk ▶';
+            showDialogue('Abhik', "Click! The flat ₹10 coin turned the hidden brass screw under the trunk! Inside sits a secret slip: 'You skipped the chai—now open the main dial 7-4-2!'");
+            state.pendingEndAction = () => {
+              state.pendingEndLabel = null;
+              renderTrunkDials();
+              openModal('modal-trunk');
+            };
+            updateNextButton();
+            return;
+          }
+          renderTrunkDials();
+          openModal('modal-trunk');
+          return;
+        }
+        showDialogue('Abhik', "Tap the Locked Brass Trunk on the left—check your Backpack (Ch. 3) in the dock if you need the 3-digit padlock code!");
+      }
+    });
+
+    /* =========================================================================
+       9. CANVAS RENDERERS (5 ATMOSPHERIC STAGES)
+       ========================================================================= */
+    function drawGlowingHouseSilhouette(cx, baseY, scale = 1, t = 0) {
+      ctx.save();
+      ctx.translate(cx, baseY);
+      ctx.scale(scale, scale);
+      ctx.fillStyle = '#0d1222';
+      ctx.fillRect(-130, -170, 260, 170);
+      ctx.beginPath(); ctx.moveTo(-148, -170); ctx.lineTo(0, -240); ctx.lineTo(148, -170); ctx.closePath(); ctx.fill();
+      // Dark window
+      ctx.fillStyle = '#060812'; ctx.fillRect(-90, -135, 55, 58);
+      // Glowing Amber Window!
+      const glow = 0.78 + Math.sin(t * 5) * 0.14 * state.lampPower;
+      ctx.save();
+      ctx.shadowColor = '#f59e0b'; ctx.shadowBlur = 32;
+      ctx.fillStyle = `rgba(251, 191, 36, ${glow})`;
+      ctx.fillRect(35, -135, 58, 62);
+      ctx.restore();
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 4;
+      ctx.strokeRect(35, -135, 58, 62);
+      ctx.beginPath(); ctx.moveTo(64, -135); ctx.lineTo(64, -73); ctx.moveTo(35, -104); ctx.lineTo(93, -104); ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawStage0Path(t) {
+      // Night village sky
+      const sky = ctx.createLinearGradient(0, 0, 0, 360);
+      sky.addColorStop(0, '#03050c'); sky.addColorStop(1, '#12182b');
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, VW, 360);
+
+      // Distant house with glowing window
+      drawGlowingHouseSilhouette(960, 355, 0.78, t);
+
+      // Muddy village bank & pond
+      ctx.fillStyle = '#111a16'; ctx.fillRect(0, 350, VW, 370);
+      const pond = ctx.createLinearGradient(700, 420, 1280, 720);
+      pond.addColorStop(0, '#071b24'); pond.addColorStop(1, '#040d14');
+      ctx.fillStyle = pond;
+      ctx.beginPath(); ctx.ellipse(1040, 585, 360, 160, -0.1, 0, Math.PI * 2); ctx.fill();
+      // Pond ripples
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.18)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(1010, 560, 90 + Math.sin(t * 2) * 14, 24, 0, 0, Math.PI * 2); ctx.stroke();
+
+      // Narrow path & stepping stones
+      ctx.fillStyle = '#241f1c';
+      ctx.beginPath(); ctx.moveTo(260, 720); ctx.lineTo(840, 360); ctx.lineTo(970, 360); ctx.lineTo(540, 720); ctx.closePath(); ctx.fill();
+
+      STONES.forEach((st, idx) => {
+        const done = idx < state.stoneProgress;
+        const isNext = idx === state.stoneProgress;
+        ctx.fillStyle = done ? '#10b981' : '#94a3b8';
+        ctx.strokeStyle = isNext ? '#fbbf24' : '#cbd5e1';
+        ctx.lineWidth = isNext ? 3 : 2;
+        ctx.beginPath(); ctx.ellipse(st.x, st.y, st.r, st.r * 0.56, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = '900 13px system-ui'; ctx.textAlign = 'center';
+        ctx.fillText(done ? '✓' : `STONE ${idx + 1}`, st.x, st.y + 4);
+      });
+
+      // Darkness mask with dynamic Torch beam cutout!
+      const mc = getModeCfg();
+      const beamR = state.selectedItem === 'torch' ? mc.beamR : 70;
+      const mask = ctx.createRadialGradient(state.torchX, state.torchY, beamR * 0.2, state.torchX, state.torchY, beamR * 1.45);
+      mask.addColorStop(0, 'rgba(4, 6, 13, 0.05)');
+      mask.addColorStop(0.65, `rgba(4, 6, 13, ${mc.darkAlpha * 0.72})`);
+      mask.addColorStop(1, `rgba(2, 4, 10, ${mc.darkAlpha})`);
+      ctx.fillStyle = mask;
+      ctx.fillRect(0, 0, VW, VH);
+    }
+
+    function drawStage1Gate(t) {
+      const sky = ctx.createLinearGradient(0, 0, 0, 420);
+      sky.addColorStop(0, '#04060f'); sky.addColorStop(1, '#171c30');
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, VW, 420);
+      drawGlowingHouseSilhouette(760, 430, 1.18, t);
+
+      // Compound Wall & Rusty Iron Gate
+      ctx.fillStyle = '#292434'; ctx.fillRect(0, 320, 410, 400); ctx.fillRect(870, 320, 410, 400);
+      ctx.fillStyle = '#0b0e18'; ctx.fillRect(410, 290, 460, 430);
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 8; ctx.strokeRect(414, 294, 452, 420);
+      for (let x = 450; x < 860; x += 38) {
+        ctx.beginPath(); ctx.moveTo(x, 294); ctx.lineTo(x, 710); ctx.stroke();
+      }
+      // Rusty Latch Hotspot
+      ctx.fillStyle = '#92400e'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.roundRect(590, 432, 100, 44, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText('RUSTY LATCH', 640, 458);
+      drawHotspotRing(640, 454, 58, t);
+    }
+
+    function drawStage2Door(t) {
+      ctx.fillStyle = '#181422'; ctx.fillRect(0, 0, VW, VH);
+      // Veranda warm shadow & wooden door
+      ctx.fillStyle = '#3f2818'; ctx.strokeStyle = '#1c120c'; ctx.lineWidth = 10;
+      ctx.fillRect(470, 140, 340, 520); ctx.strokeRect(470, 140, 340, 520);
+      ctx.strokeStyle = '#5c3c24'; ctx.lineWidth = 4;
+      ctx.strokeRect(505, 185, 270, 185); ctx.strokeRect(505, 405, 270, 210);
+      // Glowing light seeping under the door!
+      const glow = ctx.createRadialGradient(640, 660, 20, 640, 660, 210);
+      glow.addColorStop(0, 'rgba(251, 191, 36, 0.55)'); glow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      ctx.fillStyle = glow; ctx.fillRect(420, 600, 440, 120);
+      // Brass Lockplate
+      ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.roundRect(725, 395, 36, 78, 8); ctx.fill();
+      ctx.fillStyle = '#090c14'; ctx.beginPath(); ctx.arc(743, 424, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillRect(739, 426, 8, 22);
+      drawHotspotRing(743, 434, 46, t);
+    }
+
+    function drawStage3Hallway(t) {
+      ctx.fillStyle = state.powerOn ? '#1e293b' : '#080b14';
+      ctx.fillRect(0, 0, VW, VH);
+      ctx.fillStyle = state.powerOn ? '#334155' : '#0f1322';
+      ctx.fillRect(0, 550, VW, 170);
+
+      // Fuse Box on left wall
+      ctx.fillStyle = '#334155'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.roundRect(275, 255, 165, 190, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(295, 275, 125, 150);
+      ctx.fillStyle = '#fbbf24'; ctx.font = '900 14px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText('⚡ FUSE BOX', 358, 345);
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 11px system-ui';
+      ctx.fillText(state.powerOn ? 'RESTORED' : 'TAP TO OPEN', 358, 372);
+      if (!state.powerOn) drawHotspotRing(358, 350, 74, t);
+
+      // Far Room Door with glowing amber seam
+      ctx.fillStyle = '#291d16'; ctx.fillRect(810, 185, 220, 365);
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 4; ctx.strokeRect(810, 185, 220, 365);
+      const seam = ctx.createRadialGradient(920, 550, 10, 920, 560, 180);
+      seam.addColorStop(0, 'rgba(251, 191, 36, 0.72)'); seam.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      ctx.fillStyle = seam; ctx.fillRect(720, 480, 400, 140);
+
+      // Cat darting animation when power comes on!
+      if (state.catAnim > 0) {
+        const cx = 860 - (1 - state.catAnim) * 760;
+        ctx.save(); ctx.translate(cx, 545);
+        ctx.fillStyle = '#111827';
+        ctx.beginPath(); ctx.ellipse(0, 0, 34, 18, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(-30, -14, 15, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath(); ctx.arc(-36, -16, 3.2, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function drawStage4FinalRoom(t) {
+      // Cozy warmly lit Kalain bedroom
+      const wall = ctx.createLinearGradient(0, 0, 0, 520);
+      wall.addColorStop(0, '#1e2638'); wall.addColorStop(1, '#2a2232');
+      ctx.fillStyle = wall; ctx.fillRect(0, 0, VW, 520);
+      ctx.fillStyle = '#3b1f1e'; ctx.fillRect(0, 520, VW, 200); // Classic red-oxide floor!
+
+      // Window + Cat sitting peacefully
+      ctx.fillStyle = '#070c18'; ctx.fillRect(670, 150, 190, 175);
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 6; ctx.strokeRect(670, 150, 190, 175);
+      // Sitting cat silhouette
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath(); ctx.ellipse(760, 292, 22, 26, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(760, 256, 15, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(748, 246); ctx.lineTo(752, 232); ctx.lineTo(758, 244); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(772, 246); ctx.lineTo(768, 232); ctx.lineTo(762, 244); ctx.fill();
+      ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(755, 255, 2.6, 0, Math.PI * 2); ctx.arc(765, 255, 2.6, 0, Math.PI * 2); ctx.fill();
+
+      // Table + Tilted Emergency Lamp (The Twist!) + Envelope
+      ctx.fillStyle = '#4a2e1b'; ctx.fillRect(830, 420, 260, 22);
+      ctx.fillRect(855, 442, 16, 125); ctx.fillRect(1050, 442, 16, 125);
+
+      ctx.save();
+      ctx.translate(960, 398); ctx.rotate(0.28);
+      ctx.shadowColor = '#fbbf24'; ctx.shadowBlur = 36;
+      ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.roundRect(-18, -32, 36, 48, 8); ctx.fill();
+      ctx.fillStyle = '#dc2626'; ctx.fillRect(-20, 8, 40, 14);
+      ctx.restore();
+
+      // Weathered Letter on Table
+      ctx.fillStyle = '#f7eed6'; ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2;
+      ctx.fillRect(865, 402, 54, 18); ctx.strokeRect(865, 402, 54, 18);
+
+      // Locked Brass Trunk on left
+      ctx.fillStyle = '#451a03'; ctx.strokeStyle = '#d97706'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.roundRect(300, 445, 250, 155, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fbbf24'; ctx.fillRect(410, 495, 30, 38);
+      ctx.fillStyle = '#fef3c7'; ctx.font = '900 13px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText('LOCKED TRUNK', 425, 568);
+      drawHotspotRing(425, 515, 76, t);
+    }
+
+    function drawHotspotRing(x, y, r, t) {
+      if (!AudioEngine.settings.hints || state.phase !== 'explore') return;
+      const p = 0.5 + 0.5 * Math.sin(t * 4.5);
+      ctx.save();
+      ctx.strokeStyle = `rgba(251, 191, 36, ${0.35 + p * 0.55})`;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(x, y, r + p * 7, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+
+    /* =========================================================================
+       10. MAIN LOOP
+       ========================================================================= */
+    let lastTime = performance.now();
+    function updateAndRender(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      const t = now / 1000;
+
+      if (AudioEngine.settings.fx && t > state.nextFlicker) {
+        state.lampPower = Math.random() < 0.5 ? 0.35 : 0.7;
+        state.nextFlicker = t + 0.12;
+        if (Math.random() < 0.45) { state.lampPower = 1; state.nextFlicker = t + 3.0 + Math.random() * 3; }
+      }
+      if (state.catAnim > 0) state.catAnim = Math.max(0, state.catAnim - dt * 1.15);
+      if (state.shakeTime > 0) state.shakeTime = Math.max(0, state.shakeTime - dt);
+      if (state.redFlash > 0) state.redFlash = Math.max(0, state.redFlash - dt * 1.2);
+      for (let i = state.callouts.length - 1; i >= 0; i--) {
+        state.callouts[i].life -= dt;
+        if (state.callouts[i].life <= 0) state.callouts.splice(i, 1);
+      }
+
+      ctx.save();
+      ctx.scale(viewTransform.dpr, viewTransform.dpr);
+      ctx.fillStyle = '#04060d';
+      ctx.fillRect(0, 0, viewTransform.width, viewTransform.height);
+
+      const sx = (AudioEngine.settings.fx && state.shakeTime > 0) ? (Math.random() - 0.5) * 20 * state.shakeTime : 0;
+      const sy = (AudioEngine.settings.fx && state.shakeTime > 0) ? (Math.random() - 0.5) * 14 * state.shakeTime : 0;
+      ctx.translate(viewTransform.offsetX + sx, viewTransform.offsetY + sy);
+      ctx.scale(viewTransform.scale, viewTransform.scale);
+      ctx.beginPath(); ctx.rect(0, 0, VW, VH); ctx.clip();
+
+      if (state.stage === 0) drawStage0Path(t);
+      else if (state.stage === 1) drawStage1Gate(t);
+      else if (state.stage === 2) drawStage2Door(t);
+      else if (state.stage === 3) drawStage3Hallway(t);
+      else drawStage4FinalRoom(t);
+
+      // Callout pills
+      state.callouts.forEach(c => {
+        const a = Math.min(1, c.life * 1.4);
+        const fy = c.y - (c.maxLife - c.life) * 14;
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.font = 'bold 13px system-ui';
+        const w = Math.max(120, ctx.measureText(c.title).width + 26);
+        ctx.fillStyle = 'rgba(10, 14, 28, 0.92)';
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.roundRect(c.x - w / 2, fy - 19, w, 38, 9); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(c.title, c.x, fy - 2);
+        if (c.sub) { ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 10px system-ui'; ctx.fillText(c.sub, c.x, fy + 12); }
+        ctx.restore();
+      });
+
+      if (state.redFlash > 0) {
+        const vg = ctx.createRadialGradient(VW / 2, VH / 2, 180, VW / 2, VH / 2, 720);
+        vg.addColorStop(0, 'rgba(220, 38, 38, 0)');
+        vg.addColorStop(1, `rgba(220, 38, 38, ${state.redFlash * 0.72})`);
+        ctx.fillStyle = vg; ctx.fillRect(0, 0, VW, VH);
+      }
+      ctx.restore();
+      requestAnimationFrame(updateAndRender);
+    }
+
+    /* =========================================================================
+       11. MODE SYNC, SETTINGS & NAVIGATION
+       ========================================================================= */
+    function syncAudioUI() {
+      const a = HMTE_CORE.getAudioSettings();
+      Object.assign(AudioEngine.settings, a);
+      const mapR = (id, vId, v) => { const el = document.getElementById(id), vEl = document.getElementById(vId); const p = Math.round(v * 100); if (el) el.value = p; if (vEl) vEl.textContent = p + '%'; };
+      mapR('rng-master', 'val-master', a.master);
+      mapR('rng-ambience', 'val-ambience', a.ambience);
+      mapR('rng-sfx', 'val-sfx', a.sfx);
+      mapR('rng-heartbeat', 'val-heartbeat', a.heartbeat);
+      document.getElementById('tog-mute').classList.toggle('danger-on', a.muted);
+      document.getElementById('tog-voice').classList.toggle('on', a.voice);
+      document.getElementById('tog-hints').classList.toggle('on', a.hints);
+      document.getElementById('tog-fx').classList.toggle('on', a.fx);
+      document.getElementById('btn-settings').classList.toggle('muted-dot', a.muted);
+      document.querySelectorAll('#voice-engine-pills .mode-pill').forEach(b => b.classList.toggle('active', b.dataset.engine === a.voiceEngine));
+      const bn = HMTE_CORE.getLang() === 'bn';
+      const staticCount = PiperTTS.getStaticCount();
+      if (a.voiceEngine === 'browser') PiperTTS.setStatus(bn ? 'ব্রাউজার (পুরুষ/নারী অটো)' : 'Browser (Male/Female Auto)');
+      else PiperTTS.setStatus(staticCount > 0 ? (bn ? `স্ট্যাটিক MP3 প্রস্তুত (${staticCount})` : `Static MP3 Ready (${staticCount})`) : (bn ? 'MP3 নেই — ব্রাউজার ভয়েস চালু' : 'No MP3 yet — Browser fallback'));
+      if (a.muted) PiperTTS.stop();
+      AudioEngine.applyVolumes();
+    }
+
+    function applyChapterMode(mode) {
+      const active = HMTE_CORE.setMode(mode);
+      AudioEngine.settings.mode = active;
+      document.querySelectorAll('#horror-mode-pills .mode-pill').forEach(b => b.classList.toggle('active', b.dataset.mode === active));
+      const bn = HMTE_CORE.getLang() === 'bn';
+      dom.introKicker.textContent = bn ? `বাঁচাও! • অধ্যায় ৪ • ${HMTE_CORE.MODE_LABELS_BN[active]}` : `Help me to escape! • Chapter 4 • ${getModeCfg().label}`;
+      dom.homeLink.href = HMTE_CORE.withModeUrl('index.html');
+      AudioEngine.applyVolumes();
+    }
+
+    function applyChapterLangUI() {
+      const bn = HMTE_CORE.getLang() === 'bn';
+      document.documentElement.lang = bn ? 'bn' : 'en';
+      document.title = bn ? 'বাঁচাও! — অধ্যায় ৪: জানালার আলো' : 'Help me to escape! — Chapter 4: Light in the Window';
+      document.querySelectorAll('#lang-pills .mode-pill').forEach(b => b.classList.toggle('active', b.dataset.lang === (bn ? 'bn' : 'en')));
+      const st = (sel, txt) => { const el = document.querySelector(sel); if (el) el.textContent = txt; };
+      st('#link-home span', bn ? 'হোম' : 'Home');
+      st('.chapter-badge', bn ? 'অধ্যায় ৪: জানালার আলো' : 'Ch. 4: Light in the Window');
+      st('.noise-label', bn ? 'পাড়ার শব্দ' : 'Para Noise');
+      st('.intro-title', bn ? 'জানালার আলো' : 'Light in the Window');
+      st('.intro-desc', bn
+        ? 'রাত ১টা। অভিক কালাইনের অন্ধকার পথ দিয়ে শেষ ২ কিলোমিটার হেঁটে বাড়ি ফিরছে। বাড়িতে কেউ নেই—ঘর অন্ধকার থাকার কথা। তবুও ওপরতলার একটা জানালায় হলুদ আলো জ্বলছে...'
+        : '1:00 AM. Abhik walks the last 2 km home through the dark Kalain village path. Everyone is away—the house should be pitch black. Yet one upstairs window is glowing amber...');
+      st('#btn-begin', bn ? 'শুরু করতে ট্যাপ করো' : 'Tap to Begin');
+      st('.inv-title', bn ? 'সাথের জিনিস' : 'Carried Gear');
+      st('.inv-hint', bn ? 'ট্যাপ করে হাতে নাও / দেখো' : 'Tap to equip / inspect');
+      st('#modal-keys .modal-title', bn ? 'মাসির চাবির খাঁজ মেলাও' : "Match Mashi's Key Shape");
+      const kBody = document.querySelector('#modal-keys .modal-body-text');
+      if (kBody) kBody.textContent = bn ? 'নিচের তালার খাঁজের নকশা দেখে মাসির গোছা থেকে ঠিক চাবিটা বেছে নাও। ভুল চাবি দিলে বিকট শব্দ হবে!' : "Compare the keyhole notch pattern below and pick the exact key from Mashi's keyring. Wrong keys scrape loudly!";
+      st('.key-target-box > div', bn ? 'দরজার তালার খাঁজ (উঁচু · নিচু · উঁচু · মাঝারি)' : 'Door Lock Notch Profile (Tall · Low · Tall · Mid)');
+      st('#modal-fuses .modal-title', bn ? 'মেইন ফিউজ ব্রেকার বক্স' : 'Main Fuse Breaker Box');
+      const fBody = document.querySelector('#modal-fuses .modal-body-text');
+      if (fBody) fBody.innerHTML = bn ? 'তোমার <strong>কালাইন বাস টিকিটের</strong> উল্টো দিকে লেখা ক্রম অনুযায়ী ৪টি সুইচ দাও। ভুল সুইচ দিলে শর্ট সার্কিট হবে!' : 'Flip the 4 switches in the exact order scribbled on the back of your <strong>Kalain Bus Ticket</strong>. One wrong switch will short-circuit the board!';
+      st('#btn-peek-ticket', bn ? '🎫 কালাইন টিকিটের উল্টো দিক দেখো' : '🎫 Flip Ch. 3 Kalain Ticket');
+      st('#modal-clue .btn-primary', bn ? 'বুঝেছি' : 'Got It');
+      st('#modal-trunk .modal-title', bn ? 'তালাবদ্ধ পিতলের ট্রাংক' : 'Locked Brass Trunk');
+      const tBody = document.querySelector('#modal-trunk .modal-body-text');
+      if (tBody) tBody.innerHTML = bn ? 'ট্রাংকটি খুলতে তোমার <strong>ব্যাগের ট্যাগ সংকেত</strong> থেকে ৩ সংখ্যার কোডটি বসাও।' : 'Enter the 3-digit padlock code from your <strong>Backpack Tag Clue</strong> to open the trunk.';
+      st('#btn-try-trunk', bn ? 'পিতলের ট্রাংক খোলো' : 'Unlock Brass Trunk');
+      st('#btn-peek-bag', bn ? '🎒 ব্যাগের ট্যাগ সংকেত দেখো' : '🎒 Check Backpack Tag Clue');
+      st('#modal-settings .modal-title', bn ? 'অডিও ও হরর সেটিংস' : 'Audio & Horror Settings');
+      st('#horror-mode-pills .mode-pill[data-mode="mild"]', bn ? 'হালকা উত্তেজনা' : 'Mild Tension');
+      st('#horror-mode-pills .mode-pill[data-mode="horror"]', bn ? 'ভৌতিক' : 'Horror');
+      st('#horror-mode-pills .mode-pill[data-mode="extreme"]', bn ? 'চরম ভয়' : 'Extreme');
+      const setLabels = document.querySelectorAll('#modal-settings .setting-label > span:first-child');
+      if (setLabels[0]) setLabels[0].textContent = bn ? 'ভাষা / Language' : 'Language / ভাষা';
+      if (setLabels[1]) setLabels[1].textContent = bn ? 'ভয়ের মাত্রা' : 'Horror Intensity Mode';
+      if (setLabels[2]) setLabels[2].textContent = bn ? 'মূল শব্দ (Master)' : 'Master Volume';
+      if (setLabels[3]) setLabels[3].textContent = bn ? 'রাতের পরিবেশের শব্দ' : 'Night Ambience';
+      if (setLabels[4]) setLabels[4].textContent = bn ? 'আওয়াজ (বিড়াল, শর্ট, ঝনঝন)' : 'SFX (Cat, Sparks, Clangs)';
+      if (setLabels[5]) setLabels[5].textContent = bn ? 'হৃৎস্পন্দনের শব্দ' : 'Dynamic Heartbeat';
+      if (setLabels[6]) setLabels[6].textContent = bn ? 'ভয়েস ইঞ্জিন' : 'Voice Engine';
+      const setTogs = document.querySelectorAll('#modal-settings .toggle-row > span');
+      if (setTogs[0]) setTogs[0].textContent = bn ? 'সব শব্দ বন্ধ (সব অধ্যায়ে)' : 'Mute All Audio (Synced)';
+      if (setTogs[1]) setTogs[1].textContent = bn ? 'কথকের কণ্ঠ (TTS)' : 'Narrator Voice (TTS)';
+      if (setTogs[2]) setTogs[2].textContent = bn ? 'জায়গা চেনার গোল দাগ দেখাও' : 'Show Visual Hotspot Rings';
+      if (setTogs[3]) setTogs[3].textContent = bn ? 'আলো কাঁপা ও ভয়ের এফেক্ট' : 'Flicker & Jump-Scare FX';
+      st('#btn-test-voice', bn ? '🎙️ ভয়েস পরীক্ষা করো' : '🎙️ Test Voice');
+      st('#btn-test-male', bn ? '♂ পুরুষ কণ্ঠ (অভিক)' : '♂ Male Voice (Abhik)');
+      st('#btn-test-female', bn ? '♀ নারী কণ্ঠ (চিঠি)' : '♀ Female Voice (Letter)');
+      document.querySelectorAll('#voice-engine-pills .mode-pill[data-engine="static"]').forEach(b => b.textContent = bn ? 'স্ট্যাটিক MP3' : 'Static MP3');
+      document.querySelectorAll('#voice-engine-pills .mode-pill[data-engine="browser"]').forEach(b => b.textContent = bn ? 'ব্রাউজার' : 'Browser');
+      st('#btn-retry-bad', bn ? 'অধ্যায় ৪ আবার খেলো' : 'Retry Chapter 4');
+      st('#btn-replay-good', bn ? 'অধ্যায় ৪ আবার খেলো' : 'Replay Chapter 4');
+      st('#btn-home-bad', bn ? 'হোমে যাও' : 'Go to Home');
+      st('#btn-home-good', bn ? 'হোমে যাও' : 'Go to Home');
+      st('#btn-next-ch5', bn ? 'অধ্যায় ৫-এ যাও →' : 'Continue to Chapter 5 →');
+      st('#modal-good .modal-tag', bn ? 'অধ্যায় ৪ শেষ • নিরাপদে বাড়িতে' : 'Chapter 4 Survived • Safe at Home ✅');
+      st('#modal-good .modal-title', bn ? 'আগামীকালের তারিখের চিঠি' : 'The Letter Dated Tomorrow');
+      const gBody = document.querySelector('#modal-good .modal-body-text');
+      if (gBody) gBody.innerHTML = bn
+        ? 'ভৌতিক আলোটা আসলে ছিল একটা বিড়ালের ধাক্কায় উল্টে যাওয়া <strong>চার্জার এমারজেন্সি লাইট</strong>। নিজের বাড়িতে ঢুকে অভিক ট্রাংকটা খুলতেই নিচে পেল একটা সিল করা খাম...'
+        : 'The "ghost" was only an auto-switching <strong>emergency lamp</strong> knocked over by a stray cat 🐈. Safe inside his Kalain home, Abhik opened the trunk—and found a sealed envelope on the table beneath...';
+      const letterP = document.querySelector('.letter-paper');
+      if (letterP) {
+        const dtLbl = document.getElementById('tomorrow-date-label').textContent;
+        letterP.innerHTML = bn
+          ? `<div class="letter-date" id="tomorrow-date-label">${dtLbl}</div><p><strong>প্রিয় অভিক,</strong></p><p style="margin-top:4px;">আজ রাতে যদি এই চিঠি পড়ে থাকো, তাহলে আগামীকাল ভোর ছয়টায় কালাইন ছেড়ে যেও না। মোড়ের লোডশেডিং দুর্ঘটনা ছিল না—আর যে জানালায় আলো জ্বালিয়েছিল, তার কাজ এখনো শেষ হয়নি।</p><p style="margin-top:6px;text-align:right;"><em>— ভোরে পেছনের গেটটা দেখো।</em></p>`
+          : `<div class="letter-date" id="tomorrow-date-label">${dtLbl}</div><p><strong>Dear Abhik,</strong></p><p style="margin-top:4px;">If you are reading this tonight, do <em>not</em> take the 6:00 AM road back out of Kalain tomorrow. The blackout at the fork was no accident—and the person who left the window glowing isn't done yet.</p><p style="margin-top:6px;text-align:right;"><em>— Check the back gate at dawn.</em></p>`;
+      }
+      dom.introKicker.textContent = bn ? `বাঁচাও! • অধ্যায় ৪ • ${HMTE_CORE.MODE_LABELS_BN[AudioEngine.settings.mode]}` : `Help me to escape! • Chapter 4 • ${getModeCfg().label}`;
+      dom.homeLink.href = HMTE_CORE.withModeUrl('index.html');
+      updateStageUI();
+      addNoise(0);
+      renderInventory();
+      renderEndingsChips();
+      refreshGoodModalCopy();
+      updateNextButton();
+      if (!state.started) st('#dialogue-text', bn ? 'পুকুরের পাশে ব্যাঙ ডাকছে, আর অভিকের ঘরের জানালায় একটা হলুদ আলো জ্বলছে...' : "Frogs croak beside the village pond as a lone amber light flickers in Abhik's window...");
+    }
+
+    /* =========================================================================
+       CHAPTER 3 -> CHAPTER 4 CONTINUITY & OPENING DIALOGUE
+       Reads storyFlags written at the end of Chapter 3 (chapterthree.html):
+       - ch3TorchLeft === 0 : player drained the weak Ch. 2 torch -> "fresh battery" line
+       - ch3Cleared === true: player finished Ch. 3 normally -> "caught the last bus" line
+       - fallback           : player jumped straight to Ch. 4 from Home -> standard intro
+       Wallet flags (hasNote500, hasCoin10, ch3DrankChai, ch3LostNote500) drive the 3rd recall line.
+       Note: All 5 core items (torch, wrench, mashiKey, ticket, backpack) stay
+       available even if skipped in earlier chapters so Stage 1–5 can never soft-lock.
+       Note: Do not alter existing spoken text strings unless regenerating MP3s.
+       ========================================================================= */
+    document.getElementById('btn-begin').addEventListener('click', () => {
+      AudioEngine.init();
+      state.started = true;
+      dom.introCard.classList.add('hidden');
+      const flags = HMTE_CORE.getStoryFlags();
+      const secondLine = flags.ch3TorchLeft === 0
+        ? "Fresh battery from the Kalain bus stand got my Ch. 2 Torch glowing again! Sweep the light and tap Stones 1, 2, and 3 to cross safely!"
+        : flags.ch3Cleared
+          ? "Caught that last ₹50 Silchar–Kalain bus just in time—still carrying my key, ticket, backpack, torch, and wrench! Now cross carefully past the pond!"
+          : "First I need to cross this dark pond path without slipping. Good thing I kept my Torch from Chapter 2—sweep the light and tap Stones 1, 2, and 3!";
+      const openBeats = [
+        { speaker: 'Abhik', text: "1:00 AM in Kalain... Everyone's away, so why is my bedroom window glowing amber?!" },
+        { speaker: 'Abhik', text: secondLine }
+      ];
+      if (flags.ch3LostNote500) {
+        openBeats.push({ speaker: 'Abhik', text: "Good thing I recovered from that ₹500 counter blunder back in Silchar—not losing another rupee tonight." });
+      } else if (flags.hasCoin10 === true && !flags.ch4CoinUsed) {
+        openBeats.push({ speaker: 'Abhik', text: "Glad I skipped that ₹10 ginger chai! Both my ₹500 note and ₹10 coin are still in my pocket." });
+      } else if (flags.ch3DrankChai) {
+        openBeats.push({ speaker: 'Abhik', text: "That ₹10 ginger chai saved me at the bus stand—at least my ₹500 note is still safe." });
+      }
+      queueDialogue(openBeats, true);
+    });
+
+    function _getShellParent() {
+      try { return (window.parent && window.parent !== window && window.parent.__HMTE_SHELL) ? window.parent.__HMTE_SHELL : null; }
+      catch (e) { return null; }
+    }
+    function _isLocalFs() {
+      const sh = _getShellParent();
+      return sh ? sh.isFullscreen() : Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    }
+    function _syncFsBtn() {
+      const active = _isLocalFs();
+      const b = document.getElementById('btn-fullscreen');
+      if (b) { b.classList.toggle('fs-active', active); b.setAttribute('aria-pressed', String(active)); }
+    }
+    function navigateGame(url) {
+      const sh = _getShellParent();
+      if (sh) {
+        if (/^index\.html(?:$|[?#])/i.test(url)) sh.goHome();
+        else sh.navigate(url);
+        return;
+      }
+      if (_isLocalFs()) HMTE_CORE.setSave({ wantFullscreen: true });
+      window.location.href = url;
+    }
+    let _chUnloading = false;
+    window.addEventListener('beforeunload', () => { _chUnloading = true; });
+    document.addEventListener('fullscreenchange', () => {
+      if (!_getShellParent() && !_chUnloading) HMTE_CORE.setSave({ wantFullscreen: _isLocalFs() });
+      _syncFsBtn();
+    });
+    document.addEventListener('webkitfullscreenchange', () => {
+      if (!_getShellParent() && !_chUnloading) HMTE_CORE.setSave({ wantFullscreen: _isLocalFs() });
+      _syncFsBtn();
+    });
+    document.addEventListener('pointerdown', () => {
+      const sh = _getShellParent();
+      if (sh) { if (HMTE_CORE.getSave().wantFullscreen && !sh.isFullscreen()) sh.enterFullscreen(); return; }
+      if (HMTE_CORE.getSave().wantFullscreen && !_isLocalFs()) {
+        const el = document.documentElement;
+        try {
+          const r = el.requestFullscreen ? el.requestFullscreen() : (el.webkitRequestFullscreen ? el.webkitRequestFullscreen() : null);
+          if (r && typeof r.catch === 'function') r.catch(() => {});
+        } catch (e) {}
+      }
+    }, { capture: true, once: true });
+    _syncFsBtn();
+
+    if (dom.homeLink) {
+      dom.homeLink.addEventListener('click', (e) => {
+        if (_getShellParent()) { e.preventDefault(); navigateGame(HMTE_CORE.withModeUrl('index.html')); }
+      });
+    }
+
+    document.getElementById('btn-fullscreen').addEventListener('click', () => {
+      const sh = _getShellParent();
+      if (sh) { sh.toggleFullscreen(); _syncFsBtn(); return; }
+      const el = document.documentElement;
+      const isFs = _isLocalFs();
+      HMTE_CORE.setSave({ wantFullscreen: !isFs });
+      try {
+        if (!isFs) {
+          const r = el.requestFullscreen ? el.requestFullscreen() : (el.webkitRequestFullscreen ? el.webkitRequestFullscreen() : null);
+          if (r && typeof r.catch === 'function') r.catch(() => {});
+        } else {
+          if (document.exitFullscreen) document.exitFullscreen();
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        }
+      } catch (e) {}
+    });
+
+    document.getElementById('btn-settings').addEventListener('click', () => { AudioEngine.init(); syncAudioUI(); openModal('modal-settings'); });
+    document.getElementById('btn-restart').addEventListener('click', resetChapter);
+    document.getElementById('btn-retry-bad').addEventListener('click', resetChapter);
+    document.getElementById('btn-replay-good').addEventListener('click', resetChapter);
+    document.getElementById('btn-home-bad').addEventListener('click', () => { navigateGame(HMTE_CORE.withModeUrl('index.html')); });
+    document.getElementById('btn-home-good').addEventListener('click', () => { navigateGame(HMTE_CORE.withModeUrl('index.html')); });
+    document.getElementById('btn-next-ch5').addEventListener('click', () => HMTE_CORE.goToNextChapterOrHome(showToast));
+
+    document.querySelectorAll('#horror-mode-pills .mode-pill').forEach(btn => {
+      btn.addEventListener('click', () => { AudioEngine.init(); applyChapterMode(btn.dataset.mode); AudioEngine.playStep(); });
+    });
+    document.querySelectorAll('#lang-pills .mode-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const next = btn.dataset.lang === 'bn' ? 'bn' : 'en';
+        HMTE_CORE.setLang(next); PiperTTS.stop(); applyChapterLangUI(); syncAudioUI();
+        showToast(next === 'bn' ? 'ভাষা: বাংলা (সব অধ্যায়ে চালু)' : 'Language: English (synced across chapters)');
+      });
+    });
+
+    function bindSlider(id, valId, key) {
+      const el = document.getElementById(id), vEl = document.getElementById(valId);
+      el.addEventListener('input', () => {
+        const val = el.value / 100, patch = { [key]: val };
+        if (key === 'master' && val > 0 && AudioEngine.settings.muted) patch.muted = false;
+        const saved = HMTE_CORE.setAudioSettings(patch);
+        Object.assign(AudioEngine.settings, saved); vEl.textContent = el.value + '%'; syncAudioUI();
+      });
+    }
+    bindSlider('rng-master', 'val-master', 'master');
+    bindSlider('rng-ambience', 'val-ambience', 'ambience');
+    bindSlider('rng-sfx', 'val-sfx', 'sfx');
+    bindSlider('rng-heartbeat', 'val-heartbeat', 'heartbeat');
+
+    document.getElementById('tog-mute').addEventListener('click', () => {
+      AudioEngine.init();
+      const next = !HMTE_CORE.getAudioSettings().muted;
+      if (next) PiperTTS.stop();
+      HMTE_CORE.setAudioSettings({ muted: next }); syncAudioUI();
+    });
+    document.getElementById('tog-voice').addEventListener('click', () => {
+      const next = !HMTE_CORE.getAudioSettings().voice;
+      if (!next) PiperTTS.stop();
+      HMTE_CORE.setAudioSettings({ voice: next }); syncAudioUI();
+    });
+    document.getElementById('tog-hints').addEventListener('click', () => { HMTE_CORE.setAudioSettings({ hints: !HMTE_CORE.getAudioSettings().hints }); syncAudioUI(); });
+    document.getElementById('tog-fx').addEventListener('click', () => { HMTE_CORE.setAudioSettings({ fx: !HMTE_CORE.getAudioSettings().fx }); syncAudioUI(); });
+
+    document.querySelectorAll('#voice-engine-pills .mode-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const eng = btn.dataset.engine === 'browser' ? 'browser' : 'static';
+        HMTE_CORE.setAudioSettings({ voiceEngine: eng }); syncAudioUI();
+        showToast(eng === 'static' ? 'Static MP3 selected (instant, zero server!)' : 'Browser Voice selected');
+      });
+    });
+    function testVoiceRole(speaker, textEn, textBn) {
+      AudioEngine.init();
+      const s = HMTE_CORE.getAudioSettings(), lang = HMTE_CORE.getLang();
+      if (s.muted) return;
+      PiperTTS.speak(lang === 'bn' ? textBn : textEn, speaker, Object.assign({}, s, { voice: true }));
+    }
+    document.getElementById('btn-test-voice').addEventListener('click', () => testVoiceRole('Abhik', '1:00 AM in Kalain. Why is my window glowing?', 'রাত একটা, কালাইন। আমার জানালায় আলো জ্বলছে কেন?'));
+    document.getElementById('btn-test-male').addEventListener('click', () => testVoiceRole('Abhik', 'Sweep the torch and step on Stones 1, 2, and 3!', 'টর্চ ফেলে এক, দুই ও তিন নম্বর পাথরে পা রাখো!'));
+    document.getElementById('btn-test-female').addEventListener('click', () => testVoiceRole('Letter', 'Check the back gate at dawn.', 'ভোরে পেছনের গেটটা দেখো।'));
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open')); return; }
+      const anyModal = document.querySelector('.modal-backdrop.open');
+      if (e.key.toLowerCase() === 'm' && !e.ctrlKey && !e.metaKey) {
+        const next = !HMTE_CORE.getAudioSettings().muted;
+        if (next) PiperTTS.stop();
+        HMTE_CORE.setAudioSettings({ muted: next }); syncAudioUI();
+      } else if (!anyModal && state.started && (e.key === 'Enter' || e.key === ' ')) {
+        if (state.isTyping || state.dialogueQueue.length > 0 || state.pendingEndAction) { e.preventDefault(); advanceDialogue(); }
+      }
+    });
+
+    window.addEventListener('pageshow', () => { syncAudioUI(); applyChapterMode(HMTE_CORE.getMode()); applyChapterLangUI(); refreshHintBadge(); });
+    window.addEventListener('storage', (e) => { if (e.key === HMTE_CORE.SAVE_KEY) { syncAudioUI(); applyChapterMode(HMTE_CORE.getMode()); applyChapterLangUI(); } if (e.key === HMTE_CORE.HINTS_KEY) refreshHintBadge(); });
+
+    // Boot
+    restoreSelectedPick('torch');
+    syncAudioUI();
+    applyChapterMode(HMTE_CORE.getMode());
+    applyChapterLangUI();
+    updateStageUI();
+    renderInventory();
+    refreshHintBadge();
+    setInterval(refreshHintBadge, 1000);
+    requestAnimationFrame(updateAndRender);
+  </script>
+
+  <script>
+    // === SEQUENTIAL CHAPTER GATE (Requires Chapter 3 Completed) ===
+    (function enforceSequentialChapterLock() {
+      try {
+        const sv = HMTE_CORE.getSave();
+        const done = Array.isArray(sv.completedChapters) ? sv.completedChapters : [];
+        const unlocked = done.includes('chapterthree.html') || done.includes(3) || done.includes(String(3));
+        if (!unlocked) {
+          const bn = HMTE_CORE.getLang() === 'bn';
+          const ov = document.createElement('div');
+          ov.id = 'hmte-seq-lock';
+          ov.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,6,14,0.96);backdrop-filter:blur(10px);color:#f8fafc;font-family:var(--font-ui,system-ui,sans-serif);text-align:center;';
+          ov.innerHTML = `<div style="max-width:440px;width:100%;padding:26px 22px;border-radius:18px;background:rgba(15,20,36,0.96);border:1px solid rgba(251,191,36,0.4);box-shadow:0 24px 60px rgba(0,0,0,0.75);">
+            <div style="font-size:38px;margin-bottom:10px;">🔒</div>
+            <h2 style="font-size:20px;font-weight:900;color:#fef3c7;margin-bottom:8px;">${bn ? 'অধ্যায় 4 তালাবদ্ধ' : 'Chapter 4 Locked'}</h2>
+            <p style="font-size:13.5px;line-height:1.55;color:#cbd5e1;margin-bottom:18px;">${bn ? 'এই অধ্যায় খোলার আগে তোমাকে অধ্যায় 3 সম্পূর্ণ করতে হবে। প্রতিটি সিদ্ধান্ত গল্পের ধারা তৈরি করে!' : 'You must complete Chapter 3 before entering Chapter 4. Every choice shapes the timeline!'}</p>
+            <a href="index.html" style="display:inline-block;width:100%;padding:12px 16px;border-radius:12px;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#090d16;font-weight:900;text-decoration:none;font-size:14px;">${bn ? '🏠 হোমে ফিরে যাও' : '🏠 Return to Home'}</a>
+          </div>`;
+          document.body.appendChild(ov);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

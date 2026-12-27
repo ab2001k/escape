@@ -3,13 +3,17 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#04060d" />
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'><defs><radialGradient%20id='g'%20cx='50%'%20cy='32%'%20r='65%'><stop%20offset='0%'%20stop-color='%23fbbf24'%20stop-opacity='0.48'/><stop%20offset='100%'%20stop-color='%230b1021'%20stop-opacity='0'/></radialGradient></defs><rect%20width='64'%20height='64'%20rx='16'%20fill='%230b1021'/><rect%20width='64'%20height='64'%20rx='16'%20fill='url(%23g)'/><rect%20x='2.5'%20y='2.5'%20width='59'%20height='59'%20rx='14'%20fill='none'%20stroke='%23f59e0b'%20stroke-width='2.5'/><circle%20cx='51'%20cy='14'%20r='6'%20fill='%23fde047'%20opacity='0.35'/><circle%20cx='51'%20cy='14'%20r='3.2'%20fill='%23fef08a'/><path%20d='M13%2060%20C15%2047%2022%2043%2032%2043%20C42%2043%2049%2047%2051%2060%20Z'%20fill='%231e293b'/><path%20d='M27%2044%20L32%2053%20L37%2044%20Z'%20fill='%2364748b'/><circle%20cx='32'%20cy='31'%20r='16'%20fill='%23e5ab83'/><path%20d='M15%2030%20C13%2015%2025%2010%2034%2011%20C43%2010%2051%2017%2049%2030%20C45%2022%2039%2021%2032%2023%20C25%2020%2019%2023%2015%2030%20Z'%20fill='%23111827'/><circle%20cx='24'%20cy='15'%20r='5'%20fill='%23111827'/><circle%20cx='34'%20cy='13'%20r='5.5'%20fill='%23111827'/><circle%20cx='42'%20cy='16'%20r='4.5'%20fill='%23111827'/><ellipse%20cx='21.5'%20cy='36.5'%20rx='3.2'%20ry='2'%20fill='%23fb7185'%20opacity='0.55'/><ellipse%20cx='42.5'%20cy='36.5'%20rx='3.2'%20ry='2'%20fill='%23fb7185'%20opacity='0.55'/><circle%20cx='25.5'%20cy='32'%20r='4'%20fill='%230f172a'/><circle%20cx='38.5'%20cy='32'%20r='4'%20fill='%230f172a'/><circle%20cx='26.8'%20cy='30.6'%20r='1.5'%20fill='%23ffffff'/><circle%20cx='39.8'%20cy='30.6'%20r='1.5'%20fill='%23ffffff'/><ellipse%20cx='32'%20cy='38.5'%20rx='2.6'%20ry='2.1'%20fill='%237c2d12'/><path%20d='M47%2022%20Q50.5%2027%2047%2029.5%20Q43.5%2027%2047%2022%20Z'%20fill='%2338bdf8'/></svg>" />
   <link rel="apple-touch-icon"
     href="data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'><defs><radialGradient%20id='g'%20cx='50%'%20cy='32%'%20r='65%'><stop%20offset='0%'%20stop-color='%23fbbf24'%20stop-opacity='0.48'/><stop%20offset='100%'%20stop-color='%230b1021'%20stop-opacity='0'/></radialGradient></defs><rect%20width='64'%20height='64'%20rx='16'%20fill='%230b1021'/><rect%20width='64'%20height='64'%20rx='16'%20fill='url(%23g)'/><rect%20x='2.5'%20y='2.5'%20width='59'%20height='59'%20rx='14'%20fill='none'%20stroke='%23f59e0b'%20stroke-width='2.5'/><circle%20cx='51'%20cy='14'%20r='6'%20fill='%23fde047'%20opacity='0.35'/><circle%20cx='51'%20cy='14'%20r='3.2'%20fill='%23fef08a'/><path%20d='M13%2060%20C15%2047%2022%2043%2032%2043%20C42%2043%2049%2047%2051%2060%20Z'%20fill='%231e293b'/><path%20d='M27%2044%20L32%2053%20L37%2044%20Z'%20fill='%2364748b'/><circle%20cx='32'%20cy='31'%20r='16'%20fill='%23e5ab83'/><path%20d='M15%2030%20C13%2015%2025%2010%2034%2011%20C43%2010%2051%2017%2049%2030%20C45%2022%2039%2021%2032%2023%20C25%2020%2019%2023%2015%2030%20Z'%20fill='%23111827'/><circle%20cx='24'%20cy='15'%20r='5'%20fill='%23111827'/><circle%20cx='34'%20cy='13'%20r='5.5'%20fill='%23111827'/><circle%20cx='42'%20cy='16'%20r='4.5'%20fill='%23111827'/><ellipse%20cx='21.5'%20cy='36.5'%20rx='3.2'%20ry='2'%20fill='%23fb7185'%20opacity='0.55'/><ellipse%20cx='42.5'%20cy='36.5'%20rx='3.2'%20ry='2'%20fill='%23fb7185'%20opacity='0.55'/><circle%20cx='25.5'%20cy='32'%20r='4'%20fill='%230f172a'/><circle%20cx='38.5'%20cy='32'%20r='4'%20fill='%230f172a'/><circle%20cx='26.8'%20cy='30.6'%20r='1.5'%20fill='%23ffffff'/><circle%20cx='39.8'%20cy='30.6'%20r='1.5'%20fill='%23ffffff'/><ellipse%20cx='32'%20cy='38.5'%20rx='2.6'%20ry='2.1'%20fill='%237c2d12'/><path%20d='M47%2022%20Q50.5%2027%2047%2029.5%20Q43.5%2027%2047%2022%20Z'%20fill='%2338bdf8'/></svg>" />
   <title>Help me to escape! — Chapter 2: The Blackout Fork</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* =========================================================================
        1. DESIGN TOKENS & BASE RESET (Mobile-First Horror-Suspense Glassmorphism)
@@ -26,7 +30,33 @@
       --safe: #10b981;
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
-      --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-ui: 'Inter', 'Noto Serif Bengali', 'Hind Siliguri', 'Nirmala UI', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-bn-story: 'Noto Serif Bengali', 'Hind Siliguri', 'Nirmala UI', serif;
+    }
+
+    html[lang="bn"] #dialogue-text,
+    html[lang="bn"] .intro-desc,
+    html[lang="bn"] .modal-body-text,
+    html[lang="bn"] .logic-note {
+      font-family: var(--font-bn-story);
+      line-height: 1.58;
+      letter-spacing: 0.01em;
+    }
+    html[lang="bn"] #dialogue-text {
+      font-size: 0.92rem;
+    }
+    html[lang="bn"] .intro-title,
+    html[lang="bn"] .modal-title,
+    html[lang="bn"] .chapter-badge,
+    html[lang="bn"] .home-btn,
+    html[lang="bn"] #speaker-badge {
+      font-family: 'Noto Serif Bengali', 'Hind Siliguri', 'Nirmala UI', serif;
+    }
+    @media (orientation: landscape) and (max-height: 540px) {
+      html[lang="bn"] #dialogue-text {
+        font-size: 0.72rem;
+        line-height: 1.32;
+      }
     }
 
     * {
@@ -638,7 +668,8 @@
       align-items: center;
       gap: 8px;
       overflow-x: auto;
-      min-height: 44px;
+      min-height: 52px;
+      padding: 6px 4px;
     }
 
     .inv-meta {
@@ -666,6 +697,7 @@
       align-items: center;
       gap: 7px;
       flex: 1;
+      padding: 0 4px;
     }
 
     .inv-card {
@@ -688,16 +720,44 @@
       border-color: rgba(251, 191, 36, 0.55);
     }
 
-    .inv-card.selected {
-      background: rgba(245, 158, 11, 0.22);
-      border-color: var(--amber-bright);
-      box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+    @keyframes selectedItemGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.78), 0 0 14px rgba(251, 191, 36, 0.7), 0 0 26px rgba(245, 158, 11, 0.42), inset 0 0 10px rgba(254, 240, 138, 0.22);
+      }
+      50% {
+        box-shadow: 0 0 0 2px rgba(254, 240, 138, 0.98), 0 0 22px rgba(251, 191, 36, 0.95), 0 0 36px rgba(245, 158, 11, 0.65), inset 0 0 14px rgba(254, 240, 138, 0.36);
+      }
     }
 
     .inv-card.glow-torch {
       border-color: #34d399;
       background: rgba(16, 185, 129, 0.18);
       box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+    }
+
+    .inv-card.selected,
+    .inv-card.glow-torch.selected {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.34), rgba(245, 158, 11, 0.16));
+      border-color: #fef08a;
+      transform: translateY(-1px) scale(1.03);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.8), 0 0 18px rgba(251, 191, 36, 0.8), inset 0 0 10px rgba(254, 240, 138, 0.24);
+      animation: selectedItemGlow 1.5s ease-in-out infinite;
+    }
+
+    .inv-card.selected svg {
+      filter: drop-shadow(0 0 5px rgba(254, 240, 138, 0.9));
+    }
+
+    .inv-card.selected .inv-card-name {
+      color: #fef9c3;
+      text-shadow: 0 0 8px rgba(251, 191, 36, 0.55);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .inv-card.selected,
+      .inv-card.glow-torch.selected { animation: none; }
     }
 
     .inv-card svg {
@@ -1062,6 +1122,284 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* Fullscreen toggle button (available across PC & mobile) */
+    .fs-btn {
+      display: inline-flex;
+    }
+    .fs-btn.fs-active {
+      border-color: #fbbf24;
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.18);
+    }
+
+    /* =========================================================================
+       7. MOBILE LANDSCAPE OPTIMIZATION (PC version stays 100% intact)
+       ========================================================================= */
+    @media (hover: none) and (pointer: coarse) {
+      .fs-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (orientation: landscape) and (max-height: 540px) {
+      .fs-btn {
+        display: inline-flex;
+      }
+
+      #top-hud {
+        padding: 2px max(6px, env(safe-area-inset-right)) 2px max(6px, env(safe-area-inset-left));
+        gap: 4px;
+        min-height: 30px;
+      }
+
+      .hud-left {
+        gap: 4px;
+      }
+
+      .home-btn {
+        height: 24px;
+        padding: 0 6px;
+        font-size: 0.62rem;
+        border-radius: 7px;
+        gap: 3px;
+      }
+
+      .home-btn svg {
+        width: 12px;
+        height: 12px;
+      }
+
+      .chapter-badge {
+        font-size: 0.56rem;
+        padding: 1px 6px;
+      }
+
+      .next-ch-sub {
+        display: none !important;
+      }
+
+      .tension-pill {
+        padding: 2px 6px;
+        gap: 4px;
+      }
+
+      .tension-label {
+        display: none !important;
+      }
+
+      .tension-track {
+        width: 34px;
+        height: 5px;
+      }
+
+      .tension-status {
+        font-size: 0.56rem;
+        min-width: 34px;
+      }
+
+      .hud-actions {
+        gap: 3px;
+      }
+
+      .hint-btn {
+        height: 24px;
+        padding: 0 6px;
+        font-size: 0.58rem;
+        border-radius: 7px;
+      }
+
+      .icon-btn {
+        width: 24px;
+        height: 24px;
+        border-radius: 7px;
+      }
+
+      .icon-btn svg {
+        width: 13px;
+        height: 13px;
+      }
+
+      /* Single compact bottom row frees ~90px of height for the game canvas! */
+      #bottom-dock {
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
+        padding: 3px max(6px, env(safe-area-inset-right)) max(3px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+      }
+
+      #dialogue-strip {
+        flex: 1 1 56%;
+        min-width: 0;
+        min-height: 32px;
+        max-height: 38px;
+        padding: 3px 6px;
+        gap: 5px;
+        border-radius: 8px;
+      }
+
+      #speaker-badge {
+        font-size: 0.54rem;
+        padding: 2px 5px;
+        border-radius: 4px;
+      }
+
+      #dialogue-text {
+        font-size: 0.66rem;
+        line-height: 1.2;
+        max-height: 30px;
+        overflow-y: auto;
+      }
+
+      #btn-next {
+        padding: 3px 7px;
+        font-size: 0.6rem;
+        border-radius: 6px;
+      }
+
+      #inventory-dock {
+        flex: 0 1 44%;
+        min-width: 0;
+        min-height: 32px;
+        gap: 4px;
+        padding: 0;
+      }
+
+      .inv-meta {
+        display: none;
+      }
+
+      #inventory-cards {
+        gap: 4px;
+      }
+
+      .inv-card {
+        min-height: 28px;
+        padding: 2px 6px;
+        gap: 4px;
+        border-radius: 7px;
+      }
+
+      .inv-card svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .inv-card-name {
+        font-size: 0.62rem;
+      }
+
+      #objective {
+        top: 4px;
+        padding: 3px 10px;
+        font-size: 0.6rem;
+      }
+
+      #enter-ekdalia-banner {
+        top: 4px;
+        right: 6px;
+        padding: 4px 8px;
+        border-radius: 8px;
+      }
+
+      #enter-ekdalia-banner span {
+        font-size: 0.64rem;
+      }
+
+      /* Compact centered intro card so Tap to Begin is never clipped */
+      #intro-card {
+        top: 6px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(460px, 92%);
+        max-width: 92%;
+        max-height: calc(100% - 12px);
+        overflow-y: auto;
+        padding: 8px 12px;
+        border-radius: 11px;
+      }
+
+      #intro-card.hidden {
+        transform: translateX(-50%) translateY(-10px);
+      }
+
+      .intro-kicker {
+        font-size: 0.56rem;
+        margin-bottom: 1px;
+      }
+
+      .intro-title {
+        font-size: 0.9rem;
+        margin-bottom: 3px;
+      }
+
+      .intro-desc {
+        font-size: 0.68rem;
+        line-height: 1.3;
+        margin-bottom: 7px;
+      }
+
+      .btn-primary {
+        padding: 6px 10px;
+        font-size: 0.74rem;
+        border-radius: 8px;
+      }
+
+      .btn-secondary {
+        padding: 6px 10px;
+        font-size: 0.72rem;
+        border-radius: 8px;
+      }
+
+      .modal-backdrop {
+        padding: 8px;
+      }
+
+      .modal-box {
+        padding: 12px 14px;
+        max-height: calc(100dvh - 16px);
+        border-radius: 14px;
+      }
+
+      .modal-box.phone-frame {
+        padding: 10px 12px;
+        max-width: 300px;
+      }
+
+      .modal-header {
+        margin-bottom: 8px;
+      }
+
+      .modal-title {
+        font-size: 0.96rem;
+      }
+
+      .modal-body-text {
+        font-size: 0.74rem;
+        margin-bottom: 8px;
+      }
+
+      .logic-note {
+        font-size: 0.68rem;
+        padding: 6px 8px;
+        margin-bottom: 8px;
+      }
+
+      .setting-group {
+        margin-bottom: 8px;
+      }
+
+      .toggle-row {
+        padding: 4px 0;
+        font-size: 0.72rem;
+      }
+
+      #toast {
+        bottom: 48px;
+        padding: 5px 12px;
+        font-size: 0.66rem;
+      }
+    }
   </style>
 </head>
 
@@ -1096,6 +1434,17 @@
       <div class="hud-actions">
         <button class="hint-btn" id="btn-hint-quota" title="Use Contextual Hint (3 per hour across all chapters)">
           <span>💡</span><span id="hint-count-text">3/3</span>
+        </button>
+
+        <button class="icon-btn fs-btn" id="btn-fullscreen" type="button" title="Toggle Fullscreen"
+          aria-label="Toggle Fullscreen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9" />
+            <polyline points="9 21 3 21 3 15" />
+            <line x1="21" y1="3" x2="14" y2="10" />
+            <line x1="3" y1="21" x2="10" y2="14" />
+          </svg>
         </button>
 
         <button class="icon-btn" id="btn-settings" title="Audio &amp; Horror Settings">
@@ -1204,6 +1553,14 @@
         </div>
 
         <div class="setting-group">
+          <div class="setting-label"><span id="lbl-lang-title">Language / ভাষা</span></div>
+          <div class="mode-pills" id="lang-pills" style="grid-template-columns:1fr 1fr;">
+            <button class="mode-pill active" type="button" data-lang="en">English</button>
+            <button class="mode-pill" type="button" data-lang="bn">বাংলা (Bengali)</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
           <div class="setting-label"><span>Horror Intensity Mode</span></div>
           <div class="mode-pills" id="horror-mode-pills">
             <button class="mode-pill" data-mode="mild">Mild Tension</button>
@@ -1247,8 +1604,25 @@
         </div>
 
         <div class="toggle-row">
-          <span>Narrator Voice (Web Speech)</span>
-          <button class="switch-btn" id="tog-voice"></button>
+          <span>Narrator Voice (TTS)</span>
+          <button class="switch-btn" id="tog-voice" type="button"></button>
+        </div>
+        <div class="setting-group" id="voice-engine-panel"
+          style="margin-top:4px; padding:8px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08);">
+          <div class="setting-label" style="margin-bottom:5px;">
+            <span>Voice Engine</span>
+            <span id="voice-status" style="color:#94a3b8; font-weight:600; font-size:0.65rem;">Browser (Instant)</span>
+          </div>
+          <div class="mode-pills" id="voice-engine-pills" style="grid-template-columns:1fr 1fr;">
+            <button class="mode-pill active" type="button" data-engine="static">Static MP3</button>
+            <button class="mode-pill" type="button" data-engine="browser">Browser</button>
+          </div>
+          <button class="btn-secondary" id="btn-test-voice" type="button"
+            style="margin-top:6px; padding:6px 10px; font-size:0.72rem;">🎙️ Test Voice</button>
+          <div class="mode-pills" id="voice-cast-test" style="grid-template-columns:1fr 1fr; margin-top:5px;">
+            <button class="mode-pill" id="btn-test-male" type="button" style="font-size:0.66rem; padding:5px 4px;">♂ Male Voice</button>
+            <button class="mode-pill" id="btn-test-female" type="button" style="font-size:0.66rem; padding:5px 4px;">♀ Female Voice</button>
+          </div>
         </div>
         <div class="toggle-row">
           <span>Show Visual Hotspot Labels</span>
@@ -1320,20 +1694,28 @@
 
   <div id="toast" role="status" aria-live="polite"></div>
 
+  <script src="audio/manifest.js"></script>
   <script>
     /* =========================================================================
        1. SHARED HMTE_CORE (Synced with index.html, chapterone.html, chapterthree.html)
        ========================================================================= */
     const HMTE_CORE = {
       SAVE_KEY: 'hmte_save_v1',
+      COOKIE_KEY: 'hmte_save_c1',
       HINTS_KEY: 'hmte_hints_v1',
       MAX_HINTS: 3,
       HINT_WINDOW_MS: 3600000, // 60 minutes rolling window
       VALID_MODES: ['mild', 'horror', 'extreme'],
+      VALID_LANGS: ['en', 'bn'],
       MODE_LABELS: {
         mild: 'Mild Tension',
         horror: 'Horror',
         extreme: 'Extreme'
+      },
+      MODE_LABELS_BN: {
+        mild: 'হালকা উত্তেজনা',
+        horror: 'ভৌতিক',
+        extreme: 'চরম ভয়'
       },
       DEFAULT_AUDIO: {
         muted: false,
@@ -1342,6 +1724,11 @@
         sfx: 0.90,
         heartbeat: 0.80,
         voice: false,
+        voiceEngine: 'static',
+        piperVoice: 'en_US-hfc_female-medium',
+        piperServerUrl: 'http://localhost:8000',
+        piperMaleSid: 9,
+        piperFemaleSid: 12,
         hints: true,
         fx: true
       },
@@ -1351,41 +1738,70 @@
         return Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : fallback;
       },
 
+      _readCookie(name) {
+        try {
+          const hit = document.cookie.split('; ').find(r => r.startsWith(name + '='));
+          return hit ? decodeURIComponent(hit.slice(name.length + 1)) : null;
+        } catch (e) { return null; }
+      },
+
+      _writeCookie(name, obj) {
+        try {
+          const val = encodeURIComponent(JSON.stringify(obj));
+          if (val.length <= 3800) document.cookie = `${name}=${val}; path=/; max-age=31536000; SameSite=Lax`;
+        } catch (e) { }
+      },
+
       getSave() {
         const base = {
           currentChapter: 'chaptertwo.html',
           lastChapter: 'chaptertwo.html',
           completedChapters: [],
+          playedChapters: [],
+          lastPlayedAt: null,
           audioMuted: false,
           mode: 'horror',
+          lang: 'en',
           audio: Object.assign({}, this.DEFAULT_AUDIO),
-          endings: { ch1: {}, ch2: {}, ch3: {} },
+          endings: { ch1: {}, ch2: {}, ch3: {}, ch4: {}, ch5: {}, ch6: {} },
           storyFlags: {}
         };
+        let parsed = null;
         try {
           const raw = localStorage.getItem(this.SAVE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === 'object') {
-              const merged = Object.assign(base, parsed);
-              merged.completedChapters = Array.isArray(parsed.completedChapters) ? parsed.completedChapters : [];
-              merged.audio = Object.assign({}, this.DEFAULT_AUDIO, parsed.audio || {});
-              if (typeof parsed.audioMuted === 'boolean' && !(parsed.audio && typeof parsed.audio.muted === 'boolean')) {
-                merged.audio.muted = parsed.audioMuted;
-              }
-              merged.audioMuted = Boolean(merged.audio.muted);
-              merged.endings = Object.assign({ ch1: {}, ch2: {}, ch3: {} }, parsed.endings || {});
-              merged.storyFlags = Object.assign({}, parsed.storyFlags || {});
-              return merged;
-            }
-          }
+          if (raw) parsed = JSON.parse(raw);
         } catch (e) { }
+        if (!parsed || typeof parsed !== 'object') {
+          try {
+            const craw = this._readCookie(this.COOKIE_KEY);
+            if (craw) parsed = JSON.parse(craw);
+          } catch (e) { }
+        }
+        if (parsed && typeof parsed === 'object') {
+          const merged = Object.assign(base, parsed);
+          merged.completedChapters = Array.isArray(parsed.completedChapters) ? parsed.completedChapters : [];
+          merged.playedChapters = Array.isArray(parsed.playedChapters) ? parsed.playedChapters : [...merged.completedChapters];
+          merged.audio = Object.assign({}, this.DEFAULT_AUDIO, parsed.audio || {});
+          if (typeof parsed.audioMuted === 'boolean' && !(parsed.audio && typeof parsed.audio.muted === 'boolean')) {
+            merged.audio.muted = parsed.audioMuted;
+          }
+          merged.audioMuted = Boolean(merged.audio.muted);
+          merged.endings = Object.assign({ ch1: {}, ch2: {}, ch3: {}, ch4: {}, ch5: {}, ch6: {} }, parsed.endings || {});
+          merged.storyFlags = Object.assign({}, parsed.storyFlags || {});
+          return merged;
+        }
         return base;
       },
 
       setSave(patch) {
         const current = this.getSave();
         const next = Object.assign({}, current, patch);
+        next.completedChapters = Array.isArray(next.completedChapters) ? next.completedChapters : [];
+        next.playedChapters = Array.isArray(next.playedChapters) ? [...next.playedChapters] : [...next.completedChapters];
+        if (patch && patch.currentChapter && !next.playedChapters.includes(patch.currentChapter)) {
+          next.playedChapters.push(patch.currentChapter);
+        }
+        next.lastPlayedAt = Date.now();
         if (patch && patch.audio) {
           next.audio = Object.assign({}, current.audio, patch.audio);
         }
@@ -1397,13 +1813,17 @@
           next.endings = {
             ch1: Object.assign({}, current.endings.ch1, patch.endings.ch1 || {}),
             ch2: Object.assign({}, current.endings.ch2, patch.endings.ch2 || {}),
-            ch3: Object.assign({}, current.endings.ch3, patch.endings.ch3 || {})
+            ch3: Object.assign({}, current.endings.ch3, patch.endings.ch3 || {}),
+            ch4: Object.assign({}, current.endings.ch4, patch.endings.ch4 || {}),
+            ch5: Object.assign({}, current.endings.ch5, patch.endings.ch5 || {}),
+            ch6: Object.assign({}, current.endings.ch6, patch.endings.ch6 || {})
           };
         }
         if (patch && patch.storyFlags) {
           next.storyFlags = Object.assign({}, current.storyFlags, patch.storyFlags);
         }
         try { localStorage.setItem(this.SAVE_KEY, JSON.stringify(next)); } catch (e) { }
+        this._writeCookie(this.COOKIE_KEY, next);
         return next;
       },
 
@@ -1425,6 +1845,11 @@
           sfx: this._clamp01(a.sfx, this.DEFAULT_AUDIO.sfx),
           heartbeat: this._clamp01(a.heartbeat, this.DEFAULT_AUDIO.heartbeat),
           voice: typeof a.voice === 'boolean' ? a.voice : this.DEFAULT_AUDIO.voice,
+          voiceEngine: a.voiceEngine === 'browser' ? 'browser' : 'static',
+          piperVoice: typeof a.piperVoice === 'string' && a.piperVoice ? a.piperVoice : this.DEFAULT_AUDIO.piperVoice,
+          piperServerUrl: typeof a.piperServerUrl === 'string' && /^https?:\/\//i.test(a.piperServerUrl) ? a.piperServerUrl.replace(/\/+$/, '') : this.DEFAULT_AUDIO.piperServerUrl,
+          piperMaleSid: Number.isInteger(Number(a.piperMaleSid)) ? Math.max(0, Math.min(15, Number(a.piperMaleSid))) : this.DEFAULT_AUDIO.piperMaleSid,
+          piperFemaleSid: Number.isInteger(Number(a.piperFemaleSid)) ? Math.max(0, Math.min(15, Number(a.piperFemaleSid))) : this.DEFAULT_AUDIO.piperFemaleSid,
           hints: typeof a.hints === 'boolean' ? a.hints : this.DEFAULT_AUDIO.hints,
           fx: typeof a.fx === 'boolean' ? a.fx : this.DEFAULT_AUDIO.fx
         };
@@ -1439,6 +1864,11 @@
         next.sfx = this._clamp01(next.sfx, current.sfx);
         next.heartbeat = this._clamp01(next.heartbeat, current.heartbeat);
         next.voice = Boolean(next.voice);
+        next.voiceEngine = next.voiceEngine === 'browser' ? 'browser' : 'static';
+        next.piperVoice = typeof next.piperVoice === 'string' && next.piperVoice ? next.piperVoice : this.DEFAULT_AUDIO.piperVoice;
+        next.piperServerUrl = typeof next.piperServerUrl === 'string' && /^https?:\/\//i.test(next.piperServerUrl) ? next.piperServerUrl.replace(/\/+$/, '') : current.piperServerUrl;
+        next.piperMaleSid = Number.isInteger(Number(next.piperMaleSid)) ? Math.max(0, Math.min(15, Number(next.piperMaleSid))) : current.piperMaleSid;
+        next.piperFemaleSid = Number.isInteger(Number(next.piperFemaleSid)) ? Math.max(0, Math.min(15, Number(next.piperFemaleSid))) : current.piperFemaleSid;
         next.hints = Boolean(next.hints);
         next.fx = Boolean(next.fx);
         this.setSave({ audio: next, audioMuted: next.muted });
@@ -1448,11 +1878,36 @@
       syncModeUrl(mode) {
         try {
           const url = new URL(window.location.href);
-          if (url.searchParams.has('mode')) {
+          if (url.searchParams.has('mode') || url.searchParams.has('lang')) {
             url.searchParams.set('mode', mode);
+            url.searchParams.set('lang', this.getLang());
             history.replaceState(null, '', url);
           }
         } catch (e) { }
+      },
+
+      getLang() {
+        const fromUrl = new URLSearchParams(window.location.search).get('lang');
+        if (this.VALID_LANGS.includes(fromUrl)) {
+          this.setSave({ lang: fromUrl });
+          return fromUrl;
+        }
+        const saved = this.getSave().lang;
+        return this.VALID_LANGS.includes(saved) ? saved : 'en';
+      },
+
+      setLang(lang) {
+        const clean = this.VALID_LANGS.includes(lang) ? lang : 'en';
+        this.setSave({ lang: clean });
+        try {
+          const url = new URL(window.location.href);
+          if (url.searchParams.has('lang') || url.searchParams.has('mode')) {
+            url.searchParams.set('lang', clean);
+            url.searchParams.set('mode', this.getMode());
+            history.replaceState(null, '', url);
+          }
+        } catch (e) { }
+        return clean;
       },
 
       getMode() {
@@ -1474,8 +1929,9 @@
 
       withModeUrl(file) {
         const mode = this.getMode();
+        const lang = this.getLang();
         const sep = file.includes('?') ? '&' : '?';
-        return `${file}${sep}mode=${encodeURIComponent(mode)}`;
+        return `${file}${sep}mode=${encodeURIComponent(mode)}&lang=${encodeURIComponent(lang)}`;
       },
 
       getChapterEndings(chKey) {
@@ -1916,16 +2372,307 @@
       },
 
       speak(text, speaker) {
-        if (this.settings.muted || !this.settings.voice || !('speechSynthesis' in window)) return;
-        try {
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(text);
-          u.rate = speaker === 'Narrator' ? 0.95 : 1.05;
-          u.pitch = (speaker === 'Guddi' || speaker === 'Mashi') ? 1.22 : speaker === 'Abhik' ? 1.05 : 0.9;
-          window.speechSynthesis.speak(u);
-        } catch (e) { }
+        PiperTTS.speak(text, speaker, this.settings);
       }
     };
+
+    const PiperTTS = {
+      mod: null, loading: false, ready: false, activeVoice: null, activeVoices: {}, readyVoices: {}, availKeys: null, audioEl: null, audioUrl: null, reqId: 0,
+      SPEAKER_PROFILES: {
+        Narrator:        { gender: 'female', rate: 0.94, pitch: 0.96, bnSid: 12, bnPlayback: 1.00 },
+        Hint:            { gender: 'female', rate: 1.00, pitch: 1.04, bnSid: 12, bnPlayback: 1.01 },
+        Guddi:           { gender: 'female', rate: 1.04, pitch: 1.22, bnSid: 12, bnPlayback: 1.02 },
+        Mashi:           { gender: 'female', rate: 0.97, pitch: 1.12, bnSid: 12, bnPlayback: 1.00 },
+        Abhik:           { gender: 'male',   rate: 1.02, pitch: 0.96, bnSid: 9,  bnPlayback: 1.00 },
+        Chaiwala:        { gender: 'male',   rate: 1.08, pitch: 1.06, bnSid: 5,  bnPlayback: 1.00 },
+        Clerk:           { gender: 'male',   rate: 1.03, pitch: 0.86, bnSid: 0,  bnPlayback: 0.98 },
+        Conductor:       { gender: 'male',   rate: 1.07, pitch: 0.82, bnSid: 9,  bnPlayback: 0.97 },
+        'Electric Dept': { gender: 'male',   rate: 0.98, pitch: 0.84, bnSid: 13, bnPlayback: 0.98 }
+      },
+      getProfile(speaker) {
+        return this.SPEAKER_PROFILES[speaker] || { gender: 'female', rate: 0.98, pitch: 1.00, bnSid: 12, bnPlayback: 1.00 };
+      },
+      roleKey(lang, speaker) {
+        return lang === 'bn' ? 'bn' : (this.getProfile(speaker).gender === 'male' ? 'en_male' : 'en_female');
+      },
+      targetVoiceForLang(lang, preferred, speaker = 'Narrator') {
+        if (lang === 'bn') return 'bn_BD-google-medium';
+        return this.getProfile(speaker).gender === 'male' ? 'en_US-hfc_male-medium' : (preferred || 'en_US-hfc_female-medium');
+      },
+      pickBestManifestVoice(keys, lang, gender) {
+        if (!Array.isArray(keys) || !keys.length) return null;
+        if (lang === 'bn') return keys.includes('bn_BD-google-medium') ? 'bn_BD-google-medium' : (keys.find(k => /^bn/i.test(k)) || null);
+        const prefs = gender === 'male'
+          ? ['en_US-hfc_male-medium', 'en_US-ryan-medium', 'en_GB-alan-medium', 'en_GB-northern_english_male-medium', 'en_US-joe-medium', 'en_US-lessac-medium']
+          : ['en_US-hfc_female-medium', 'en_GB-alba-medium', 'en_US-amy-medium', 'en_US-lessac-medium'];
+        for (const p of prefs) if (keys.includes(p)) return p;
+        return keys.find(k => k.startsWith('en_IN')) || keys.find(k => k.startsWith('en_')) || keys[0];
+      },
+      getReadySummary(lang = HMTE_CORE.getLang()) {
+        if (lang === 'bn') return this.readyVoices[this.activeVoices.bn] ? `Piper বাংলা প্রস্তুত (${this.activeVoices.bn})` : null;
+        const hasF = Boolean(this.activeVoices.en_female && this.readyVoices[this.activeVoices.en_female]);
+        const hasM = Boolean(this.activeVoices.en_male && this.readyVoices[this.activeVoices.en_male]);
+        return hasF && hasM ? 'Piper HD Ready (♀+♂)' : hasF ? 'Piper HD Ready (♀ only)' : hasM ? 'Piper HD Ready (♂ only)' : null;
+      },
+      cleanText(text, lang = HMTE_CORE.getLang()) {
+        const bn = lang === 'bn';
+        return String(text || '').replace(/₹\s*(\d+)/g, bn ? '$1 টাকা' : '$1 rupees').replace(/→/g, bn ? ' থেকে ' : ' to ').replace(/\*[^*]*\*/g, ' ').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF✓⚠]/gu, ' ').replace(/\s+/g, ' ').trim();
+      },
+      setStatus(msg) { const el = document.getElementById('voice-status'); if (el) el.textContent = msg; },
+      stop() {
+        this.reqId++;
+        if (this.audioEl) { try { this.audioEl.pause(); } catch (e) { } this.audioEl = null; }
+        if (this.audioUrl) { try { URL.revokeObjectURL(this.audioUrl); } catch (e) { } this.audioUrl = null; }
+        try { window.speechSynthesis?.cancel(); } catch (e) { }
+      },
+      async ensureLoaded(voiceId, lang = HMTE_CORE.getLang(), speaker = 'Narrator') {
+        const prof = this.getProfile(speaker);
+        const role = this.roleKey(lang, speaker);
+        const desired = this.targetVoiceForLang(lang, voiceId, speaker);
+        if (this.activeVoices[role] && this.readyVoices[this.activeVoices[role]]) {
+          this.activeVoice = this.activeVoices[role]; this.ready = true;
+          this.setStatus(this.getReadySummary(lang) || `Piper HD Ready (${this.activeVoice})`);
+          return true;
+        }
+        if (this.loading) return false;
+        if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') { this.setStatus(lang === 'bn' ? 'HTTP/HTTPS দরকার — ব্রাউজার ভয়েস' : 'Needs HTTP/HTTPS — Browser fallback'); return false; }
+        this.loading = true;
+        try {
+          this.setStatus(lang === 'bn' ? 'vits-web লোড হচ্ছে...' : `Loading vits-web (${prof.gender})...`);
+          if (!this.mod) this.mod = await import('https://cdn.jsdelivr.net/npm/@diffusionstudio/vits-web/+esm');
+          let target = desired;
+          if (typeof this.mod.voices === 'function') {
+            if (!this.availKeys) {
+              const avail = await this.mod.voices();
+              this.availKeys = Array.isArray(avail) ? avail.map(v => v.key || v) : Object.keys(avail || {});
+            }
+            if (this.availKeys.length) {
+              const best = this.pickBestManifestVoice(this.availKeys, lang, prof.gender);
+              if (!best && lang === 'bn') { this.setStatus('বাংলা Piper মডেল ম্যানিফেস্টে নেই — Browser bn-IN/bn-BD চালু'); return false; }
+              if (best) target = best;
+            }
+          }
+          const stored = typeof this.mod.stored === 'function' ? await this.mod.stored() : [];
+          if (!Array.isArray(stored) || !stored.includes(target)) {
+            await this.mod.download(target, (p) => { const pct = p && p.total ? Math.min(100, Math.round((p.loaded / p.total) * 100)) : 0; this.setStatus(lang === 'bn' ? `Piper বাংলা ডাউনলোড: ${pct}%` : `Downloading Piper ${prof.gender === 'male' ? '♂' : '♀'}: ${pct}%`); });
+          }
+          this.readyVoices[target] = true; this.activeVoices[role] = target; this.activeVoice = target; this.ready = true;
+          this.setStatus(this.getReadySummary(lang) || `Piper HD Ready (${target})`);
+          return true;
+        } catch (e) { this.setStatus(lang === 'bn' ? 'Piper চালু হয়নি — ব্রাউজার বাংলা ভয়েস' : 'Piper unavailable — Browser fallback'); return false; }
+        finally { this.loading = false; }
+      },
+      pickBrowserVoice(speaker, lang = HMTE_CORE.getLang()) {
+        try {
+          const list = window.speechSynthesis?.getVoices?.() || [];
+          if (!list.length) return null;
+          const isFem = this.getProfile(speaker).gender === 'female';
+          const femRe = /female|tanisha|nabanita|priya|aditi|ritu|swara|neerja|heera|kalpana|veena|kavya|samantha|zira|aria|jenny|sonia|libby|ava|emma/i;
+          const maleRe = /male|bashkar|pradeep|amit|suman|arjun|prabhat|ravi|madhur|hemant|rishi|ryan|daniel|david|guy|mark|george|christopher|andrew|brian/i;
+          const score = v => (lang === 'bn' ? (/bn[-_]IN/i.test(v.lang) ? 100 : /bn[-_]BD/i.test(v.lang) ? 90 : /^bn/i.test(v.lang) ? 75 : /hi[-_]IN/i.test(v.lang) ? 15 : 0) : (/en[-_]IN/i.test(v.lang) ? 100 : /en[-_]GB/i.test(v.lang) ? 55 : /en[-_]US/i.test(v.lang) ? 45 : /^en/i.test(v.lang) ? 35 : 0))
+            + (/natural|neural|google|enhanced|online/i.test(v.name) ? 20 : 0)
+            + (isFem ? (femRe.test(v.name) ? 40 : maleRe.test(v.name) ? -30 : 0) : (maleRe.test(v.name) ? 40 : femRe.test(v.name) ? -30 : 0));
+          return list.slice().sort((a, b) => score(b) - score(a))[0];
+        } catch (e) { return null; }
+      },
+      speakBrowser(text, speaker, volume, lang = HMTE_CORE.getLang()) {
+        if (!('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const prof = this.getProfile(speaker);
+          const u = new SpeechSynthesisUtterance(this.cleanText(text, lang));
+          const chosen = this.pickBrowserVoice(speaker, lang);
+          if (chosen) { u.voice = chosen; u.lang = chosen.lang; } else u.lang = lang === 'bn' ? 'bn-IN' : 'en-IN';
+          u.volume = Math.max(0, Math.min(1, volume));
+          u.rate = prof.rate;
+          u.pitch = prof.pitch;
+          window.speechSynthesis.speak(u);
+        } catch (e) { }
+      },
+      async checkLocalServer(baseUrl = 'http://localhost:8000') {
+        try {
+          const clean = String(baseUrl || 'http://localhost:8000').replace(/\/+$/, '');
+          const res = await fetch(`${clean}/health`, { cache: 'no-store' });
+          if (!res.ok) return { ok: false };
+          const data = await res.json();
+          return { ok: Boolean(data && data.ok && data.bn_loaded), data };
+        } catch (e) { return { ok: false }; }
+      },
+      getStaticUrl(cleaned, speaker, lang = HMTE_CORE.getLang()) {
+        const m = window.HMTE_AUDIO_MANIFEST;
+        if (!m || typeof m !== 'object') return null;
+        const g = this.getProfile(speaker).gender;
+        const role = (speaker === 'Narrator' || speaker === 'Hint' || speaker === 'Letter') ? 'narrator' : (speaker === 'Abhik') ? 'abhik' : (speaker === 'Guddi') ? 'guddi' : (speaker === 'Mashi' || speaker === 'Mashi (Call)') ? 'mashi' : (speaker === 'Baba' || speaker === 'Haridas' || speaker === 'Nitai Da') ? 'elder' : (speaker === 'Caller') ? 'caller' : 'staff';
+        const rBase = `${lang}|${role}|`;
+        const base = `${lang}|${g}|`;
+        if (m[rBase + cleaned]) return m[rBase + cleaned];
+        if (m[base + cleaned]) return m[base + cleaned];
+        const stripped = cleaned.replace(/\s*\((?:\d+\/\d+\s+hints left this hour|এই ঘণ্টায়\s*[\d০-৯]+\/[\d০-৯]+টি ইঙ্গিত বাকি)\)\s*$/i, '').trim();
+        if (stripped !== cleaned && (m[rBase + stripped] || m[base + stripped])) return m[rBase + stripped] || m[base + stripped];
+        if (/^All 3 hourly hints used!/i.test(cleaned)) return m[rBase + 'All 3 hourly hints used! Please wait for the next recharge.'] || m[base + 'All 3 hourly hints used! Please wait for the next recharge.'] || null;
+        if (/^এই ঘণ্টার ৩টি ইঙ্গিত/.test(cleaned)) return m[rBase + 'এই ঘণ্টার ৩টি ইঙ্গিতই শেষ! পরের ইঙ্গিতের জন্য একটু অপেক্ষা করো।'] || m[base + 'এই ঘণ্টার ৩টি ইঙ্গিতই শেষ! পরের ইঙ্গিতের জন্য একটু অপেক্ষা করো।'] || null;
+        return null;
+      },
+      getStaticCount() {
+        const m = window.HMTE_AUDIO_MANIFEST;
+        return (m && typeof m === 'object') ? Object.keys(m).length : 0;
+      },
+      async speak(text, speaker, settings) {
+        if (!settings || settings.muted || !settings.voice) return;
+        this.stop();
+        const lang = HMTE_CORE.getLang();
+        const myReq = this.reqId;
+        const cleaned = this.cleanText(text, lang);
+        if (!cleaned) return;
+        if (settings.voiceEngine === 'static') {
+          const staticUrl = this.getStaticUrl(cleaned, speaker, lang);
+          if (staticUrl) {
+            try {
+              const audio = new Audio(staticUrl);
+              audio.volume = Math.max(0, Math.min(1, settings.master));
+              this.audioEl = audio; this.audioUrl = null;
+              const done = () => { if (this.audioEl === audio) this.audioEl = null; };
+              audio.addEventListener('ended', done); audio.addEventListener('error', done);
+              await audio.play();
+              return;
+            } catch (e) { if (myReq !== this.reqId) return; }
+          }
+          this.speakBrowser(cleaned, speaker, settings.master, lang);
+          return;
+        }
+        const prof = this.getProfile(speaker);
+        if (settings.voiceEngine === 'local') {
+          try {
+            const baseUrl = String(settings.piperServerUrl || 'http://localhost:8000').replace(/\/+$/, '');
+            const sid = prof.gender === 'male' ? (settings.piperMaleSid ?? 9) : (settings.piperFemaleSid ?? 12);
+            const res = await fetch(`${baseUrl}/speak`, {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ text: cleaned, speaker_id: sid, lang, gender: prof.gender })
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const wavBlob = await res.blob();
+            if (myReq !== this.reqId || settings.muted || !settings.voice) return;
+            const url = URL.createObjectURL(wavBlob);
+            const audio = new Audio(url);
+            audio.volume = Math.max(0, Math.min(1, settings.master));
+            this.audioEl = audio; this.audioUrl = url;
+            const done = () => { if (this.audioUrl === url) { URL.revokeObjectURL(url); this.audioUrl = null; this.audioEl = null; } };
+            audio.addEventListener('ended', done); audio.addEventListener('error', done);
+            await audio.play();
+            return;
+          } catch (e) {
+            if (myReq !== this.reqId) return;
+            this.setStatus(lang === 'bn' ? 'লোকাল সার্ভার বন্ধ — ব্রাউজার ভয়েস' : 'Local server offline — Browser fallback');
+          }
+        }
+        const role = this.roleKey(lang, speaker);
+        const voiceId = this.activeVoices[role];
+        if (settings.voiceEngine === 'piper' && voiceId && this.readyVoices[voiceId] && this.mod) {
+          try {
+            let wav;
+            if (lang === 'bn') {
+              try { wav = await this.mod.predict({ text: cleaned, voiceId, speakerId: prof.bnSid }); }
+              catch (e1) { wav = await this.mod.predict({ text: cleaned, voiceId }); }
+            } else {
+              wav = await this.mod.predict({ text: cleaned, voiceId });
+            }
+            if (myReq !== this.reqId || settings.muted || !settings.voice) return;
+            const url = URL.createObjectURL(wav);
+            const audio = new Audio(url);
+            audio.volume = Math.max(0, Math.min(1, settings.master));
+            if (lang === 'bn') {
+              audio.preservesPitch = false;
+              if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch = false;
+              audio.playbackRate = prof.bnPlayback;
+            }
+            this.audioEl = audio; this.audioUrl = url;
+            const done = () => { if (this.audioUrl === url) { URL.revokeObjectURL(url); this.audioUrl = null; this.audioEl = null; } };
+            audio.addEventListener('ended', done); audio.addEventListener('error', done);
+            await audio.play();
+            return;
+          } catch (e) { if (myReq !== this.reqId) return; }
+        }
+        this.speakBrowser(cleaned, speaker, settings.master, lang);
+      }
+    };
+    try { window.speechSynthesis?.getVoices?.(); if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = () => { try { window.speechSynthesis.getVoices(); } catch (e) { } }; } catch (e) { }
+
+    const BN_SPEAKERS = { Narrator: 'কথক', Abhik: 'অভিক', 'Electric Dept': 'বিদ্যুৎ দপ্তর', Mashi: 'মাসি', Guddi: 'গুড্ডি', Hint: 'ইঙ্গিত' };
+    const BN_MAP = {
+      "Dead Torch": "বন্ধ টর্চ",
+      "2x D-Cell Batteries": "২টি ব্যাটারি",
+      "Working Beam Torch": "সচল টর্চলাইট",
+      "Rusty Iron Wrench": "মরিচা ধরা রেঞ্চ",
+      "BOOM-BZZT!! The roadside 11kV transformer sparks violently and trips—plunging the entire highway fork into a sudden blackout!": "দুম-বজ্র!! রাস্তার পাশের ১১কেভি ট্রান্সফরমারটা ফেটে গেলো—পুরো মোড় হঠাৎ অন্ধকার হয়ে গেলো!",
+      "Great... just when I escaped Udaychal Lane's dogs! Mashi's house is in Ek Dalia Lane, but both lanes look identical in this weak moonlight.": "বাহ... সবে উদয়চল গলির কুকুর থেকে বাঁচলাম! মাসির বাড়ি এক ডালিয়া লেনে, কিন্তু চাঁদের আলোয় দুটো গলিই একরকম লাগছে।",
+      "Good thing I kept calm with those biscuits on Udaychal Lane—staying composed now too! Mashi's house is in Ek Dalia Lane, but both lanes look identical in this weak moonlight.": "ভালো হয়েছে উদয়চল গলিতে শান্ত থেকেছিলাম—এখনও শান্ত থাকতে হবে! মাসির বাড়ি এক ডালিয়া লেনে, কিন্তু দুটো গলিই অন্ধকারে একরকম লাগছে।",
+      "Ugh, I can still feel the bandage sting from Udaychal Lane's dogs... now this blackout! Mashi's house is in Ek Dalia Lane, but both lanes look identical.": "উফ্, উদয়চল গলির ব্যান্ডেজ এখনো টনটন করছে... তার ওপর আবার লোডশেডিং! দুটো গলিই অন্ধকারে একরকম লাগছে।",
+      "My phone is at 3% so its flashlight is locked. Let me inspect the tea stall, the signboards, or try calling 1912!": "ফোনে মাত্র ৩% চার্জ, ফ্ল্যাশলাইট বন্ধ। চায়ের দোকান, সাইনবোর্ড বা ১৯১২-এ ফোন করে দেখি!",
+      "Click! The 2x D-Cell Batteries snapped right in—now I have a Working Beam Torch! Let me shine it on the lane signboards.": "ক্লিক! দুটো ব্যাটারি ঠিক বসে গেছে—এবার সচল টর্চ! সাইনবোর্ডে আলো ফেলে দেখি।",
+      "Check Raju's closed Tea & Paan Stall on the left side of the highway—there is a Dead Torch resting on the wooden ledge!": "বাম দিকে রাজুর বন্ধ চায়ের দোকানটা দেখো—তাকের ওপর একটা বন্ধ টর্চ রাখা আছে!",
+      "The Dead Torch is missing batteries. Tap the Old Transistor Radio sitting on the tea stall's wooden bench to remove its 2x D-Cell Batteries!": "টর্চে ব্যাটারি নেই। বেঞ্চের ওপর থাকা পুরনো রেডিওতে ট্যাপ করে ২টি ব্যাটারি নিয়ে নাও!",
+      "Combine your 2x D-Cell Batteries with the Dead Torch! Drag one onto the other in your Inventory (or tap one, then tap the other).": "ব্যাটারি দুটো আর বন্ধ টর্চ একসাথে জুড়ে দাও (ইনভেন্টরিতে টেনে বা পরপর ট্যাপ করে)!",
+      "You have a Working Beam Torch! Drag it (or select & tap) onto the rusted lane Signboards at the fork to read which lane is Ek Dalia Lane.": "তোমার কাছে সচল টর্চ আছে! মোড়ের সাইনবোর্ডে আলো ফেলে দেখো কোনটা এক ডালিয়া লেন।",
+      "Ek Dalia Lane (right fork) is verified safe! Tap the Right Lane or the green 'Enter Ek Dalia Lane' banner to escape.": "এক ডালিয়া লেন (ডান দিক) নিশ্চিতভাবে নিরাপদ! ঢুকে পড়ো।",
+      "With the steady beam of the repaired torch cutting through the darkness, Abhik steps confidently into Ek Dalia Lane...": "টর্চের জোর আলোয় অন্ধকার চিরে অভিক নিশ্চিন্তে এক ডালিয়া লেনে ঢুকে পড়লো...",
+      "Wait—my phone just buzzed on its last 1%! It's an urgent SMS from Mashi!": "দাঁড়াও—ফোনের শেষ ১% চার্জে মাসির জরুরি মেসেজ এল!",
+      "\"Abhik! Uncle had a sudden checkup—we rushed to the clinic beside the Midnight Bus Stand! Come to the Midnight Bus Stand right away, I have the keys!\"": "\"অভিক! মেসোর হঠাৎ চেকআপ দরকার—আমরা রাতের বাস স্ট্যান্ডের পাশের ক্লিনিকে আছি! তাড়াতাড়ি চলে এসো, চাবি আমার কাছে!\"",
+      "Chapter 2 Survived! Tap Next to continue to Chapter 3: Midnight Bus Stand.": "অধ্যায় ২ শেষ! অধ্যায় ৩-এ যেতে পরেরটি চাপো।",
+      "That car's headlights hit the signboards! I caught a few letters, but it passed too fast. I need my own light.": "ওই গাড়ির হেডলাইট সাইনবোর্ডে পড়লো! কয়েকটা অক্ষর দেখলাম, কিন্তু খুব তাড়াতাড়ি চলে গেলো। আমার নিজের আলো চাই।",
+      "✅ Enter Ek Dalia Lane": "✅ এক ডালিয়া লেনে ঢোকো",
+      "🔦 Shine the torch on a signboard": "🔦 সাইনবোর্ডে টর্চের আলো ফেলো",
+      "🔧 Combine torch + batteries": "🔧 টর্চ আর ব্যাটারি জুড়ে দাও",
+      "🔋 Find batteries": "🔋 ব্যাটারি খুঁজে বের করো",
+      "🔦 Find a torch": "🔦 একটা টর্চ খোঁজো",
+      "🎯 Find a way to read the signs": "🎯 সাইনবোর্ড পড়ার উপায় খোঁজো",
+      "Okay, deep breath. The highway is dark—let me inspect the tea stall, my phone, and the fork carefully.": "শান্ত হয়ে ভাবি। চায়ের দোকান, ফোন আর দুটো গলি ভালো করে দেখি।",
+      "Aha! The torch beam reveals the rusted plate: '← CHANDAN SARANI — DEAD END / DRAIN WORK'. Good thing I didn't walk in there!": "বাহ্! টর্চের আলোয় লেখা দেখা গেলো: চন্দন সরণি — বন্ধ রাস্তা, ড্রেনের কাজ। ভালো হয়েছে ওদিকে ঢুকিনি!",
+      "Yes!! The beam lights up the plate: 'EK DALIA LANE →'! That's Mashi's lane! Tap Ek Dalia Lane to walk in safely.": "হ্যাঁ! টর্চের আলোয় স্পষ্ট লেখা: এক ডালিয়া লেন! এটাই মাসির গলি! ঢুকে পড়ার জন্য এক ডালিয়া লেনে ট্যাপ করো।",
+      "Wait—both lanes look identical in this weak moonlight. If I pick Chandan Sarani by mistake I'll end up trapped in the construction ditch. I must shine light on the signboard to be 100% sure!": "দাঁড়াও—চাঁদের হালকা আলোয় দুটো গলিই একরকম লাগছে। ভুল করে চন্দন সরণিতে ঢুকলে ড্রেনে আটকে পড়বো। আগে সাইনবোর্ডে আলো ফেলে নিশ্চিত হতে হবে!",
+      "Shine the Working Beam Torch directly onto the Left or Right Lane Signboards at the fork!": "সচল টর্চের আলো মোড়ের বাম বা ডান দিকের সাইনবোর্ডের ওপর ফেলো!",
+      "Stop... metal on a live 11kV box? The wrench is already humming. Bad idea. (Try again only if you want to risk it.)": "থামো... চালু এগারো কেভি বক্সে লোহার রেঞ্চ? ওটা তো এখনই গুনগুন করছে! খুব খারাপ বুদ্ধি। (ঝুঁকি নিতে চাইলে তবেই আবার চেষ্টা করো।)",
+      "Picked up a Dead Torch from Raju's tea stall ledge! The bulb looks intact, but the battery compartment is completely empty.": "রাজুর চায়ের দোকানের তাক থেকে একটা বন্ধ টর্চ নিলাম! বাল্ব ঠিক আছে, কিন্তু ভেতরে ব্যাটারি একদম নেই।",
+      "A Rusty Iron Wrench left near the curb. Solid metal—definitely NOT safe to poke near a live 11kV transformer.": "রাস্তার ধারে মরিচা ধরা লোহার রেঞ্চ পড়ে আছে। এটা নিয়ে চালু ট্রান্সফরমারের কাছে যাওয়া একদম নিরাপদ নয়!",
+      "Popped open the back cover of Raju's Old Transistor Radio—score! 2x D-Cell Batteries inside! Maybe they fit a torch.": "রাজুর পুরনো রেডিওর ঢাকনা খুলে দেখলাম—দারুণ! ভেতরে দুটি বড় ব্যাটারি আছে! হয়তো টর্চে লাগবে।",
+      "Already took the 2x D-Cell Batteries from this old radio.": "এই পুরনো রেডিও থেকে দুটি ব্যাটারি আগেই নিয়ে নিয়েছি।",
+      "Raju's roadside tea stall is shuttered for the night. Look closely at the wooden ledge and bench.": "রাতের জন্য রাজুর চায়ের দোকান বন্ধ। কাঠের তাক আর বেঞ্চটা ভালো করে দেখো।",
+      "Confirmed: Left lane is Chandan Sarani (dead end with open drain work). Do NOT go this way.": "নিশ্চিত: বাম দিকের গলিটা চন্দন সরণি, বন্ধ রাস্তা ও খোলা ড্রেনের কাজ। ওদিকে যেও না।",
+      "A faded, rusted tin nameplate. The moonlight is too weak for me to read it—I need a bright torch beam!": "মরিচা ধরা পুরনো টিনের নামফলক। চাঁদের আলোয় পড়া যাচ্ছে না—জোরালো টর্চের আলো দরকার!",
+      "Confirmed: Right lane is Ek Dalia Lane! Tap the lane mouth to head to Mashi's house.": "নিশ্চিত: ডান দিকের গলিটাই এক ডালিয়া লেন! মাসির বাড়ি যেতে ওখানে ট্যাপ করো।",
+      "Another faded tin nameplate. I can't make out the letters without shining a working torch on it.": "আরেকটা ঝাপসা টিনের নামফলক। টর্চের আলো না ফেললে অক্ষর পড়া যাচ্ছে না।",
+      "No way I'm walking into Chandan Sarani—it's a dark dead end with uncovered drainwork!": "কোনোভাবেই চন্দন সরণিতে যাবো না—ওটা খোলা ড্রেনওয়ালা অন্ধকার বন্ধ গলি!",
+      "Wait... it's pitch black down this left lane! If I guess wrong and walk into Chandan Sarani, I could get hurt. (Tap again only if you want to risk it blind!)": "দাঁড়াও... বাম দিকের গলিটা ঘুটঘুটে অন্ধকার! ভুল করে চন্দন সরণিতে ঢুকলে বিপদ হতে পারে। (না দেখেই ঝুঁকি নিতে চাইলে আবার ট্যাপ করো।)",
+      "BZZT! That 11kV transformer is spitting live blue arcs! Touching it again or poking it with metal would be suicidal.": "সাবধান! ওই এগারো কেভি ট্রান্সফরমার থেকে নীল আগুনের ফুলকি ছিটকে আসছে! ওটায় হাত দেওয়া বা লোহা লাগানো খুবই বিপজ্জনক।",
+      "Yellow-and-white concrete milestone: NH-37, 4 KM. Heavy highway trucks roar past periodically.": "হলুদ-সাদা মাইলফলকে লেখা চার কিলোমিটার। পাশ দিয়ে বড় ট্রাক জোরে ছুটে যাচ্ছে।",
+      "That's Udaychal Lane behind me—where I just escaped Guddi's street dogs. Not going back there!": "পেছনে উদয়চল গলি—যেখান থেকে একটু আগে কুকুরের হাত থেকে বাঁচলাম। আর ফিরে যাচ্ছি না!",
+      "I need to figure out which lane is Ek Dalia Lane before I make a move.": "পা বাড়ানোর আগে ঠিক করে নিতে হবে কোন গলিটা এক ডালিয়া লেন।",
+      "Hello? Electric Dept? The transformer at the NH-37 Chandan Sarani / Ek Dalia fork just blew!": "হ্যালো? বিদ্যুৎ দপ্তর? চন্দন সরণি আর এক ডালিয়া লেনের মোড়ের ট্রান্সফরমারটা এইমাত্র ফেটে গেলো!",
+      "*Yawn... static* ...1912 Helpline. Yeah, 11kV feeder fault logged. Our crew is out on another line—restoration will take 50 to 60 minutes.": "হেল্পলাইন এক নয় এক দুই। হ্যাঁ, এগারো কেভি লাইনের সমস্যা লিখে রাখলাম। আমাদের দল অন্য লাইনে আছে—ঠিক হতে পঞ্চাশ থেকে ষাট মিনিট লাগবে।",
+      "And listen carefully, young man: it's a live 11kV fault—do NOT touch that transformer box under any circumstances! *Click*": "আর মন দিয়ে শোনো, ওটা চালু এগারো কেভি লাইন—ভুলেও ওই ট্রান্সফরমার বক্সে হাত দেবে না!",
+      "Great... 1% battery left and an hour's wait on a dark highway. I need to find a real light source around here!": "দারুণ... ফোনে মাত্র এক পারসেন্ট চার্জ, আর অন্ধকার রাস্তায় এক ঘণ্টা অপেক্ষা! আশেপাশে আলোর ব্যবস্থা খুঁজতে হবে।",
+      "Blinded by the blackout, Abhik walked deep into Chandan Sarani—straight into an unmarked municipal drainwork trench!": "অন্ধকারে কিছু দেখতে না পেয়ে অভিক চন্দন সরণিতে ঢুকে সোজা একটা খোলা ড্রেনের গর্তে পড়ে গেলো!",
+      "Agh!! My ankle! The mud is knee-deep and my phone just died completely... I'm stranded down here!": "উহ্! আমার গোড়ালি! হাঁটুসমান কাদা, আর ফোনটাও পুরো বন্ধ হয়ে গেলো... এখানেই আটকে পড়লাম!",
+      "Bad Ending Found: Lost in Chandan Sarani.": "খারাপ সমাপ্তি পাওয়া গেছে: চন্দন সরণিতে পথ হারানো।",
+      "City Clinic Emergency Ward. The heart monitor beeps steadily beside Abhik's bed as Mashi and Guddi hurry in...": "সিটি ক্লিনিকের জরুরি বিভাগ। অভিকের বিছানার পাশে মনিটর বিপ-বিপ করছে, আর মাসি ও গুড্ডি ছুটে ঢুকছেন...",
+      "Abhik! Thank goodness a passing truck driver saw the flash and brought you here! Why on earth did you touch an 11kV transformer?!": "অভিক! ভালো হয়েছে এক ট্রাকচালক আলোটা দেখে তোমাকে এখানে এনেছিলেন! এগারো কেভি ট্রান্সফরমারে হাত দিতে গেলে কেন?!",
+      "First the street dogs on Udaychal Lane, and now high-voltage lines?! The lineman literally told you not to touch it!": "প্রথমে উদয়চল গলির কুকুর, আর এখন হাই-ভোল্টেজ লাইন! লাইনম্যান তো বারবার বারণ করেছিলেন হাত না দিতে!",
+      "Ugh... lesson learned. Never play electrician on a dark highway...": "উফ্... শিক্ষা হয়েছে। অন্ধকার রাস্তায় কখনো মিস্ত্রি সাজতে নেই...",
+      "Bad Ending Found: 11kV Arc-Flash Shock.": "খারাপ সমাপ্তি পাওয়া গেছে: এগারো কেভি বিদ্যুৎ শক।",
+      "Abhik jammed the Rusty Iron Wrench into the live 11kV transformer feeder box—a blinding blue arc-flash threw him backward!": "অভিক মরিচা ধরা লোহার রেঞ্চটা চালু এগারো কেভি ট্রান্সফরমার বক্সে ঢুকিয়ে দিলো—তীব্র নীল বিদ্যুতের ঝলকানিতে সে ছিটকে পেছনে পড়ে গেলো!",
+      "Abhik reached bare-handed into the sparking 11kV feeder box to reset the trip switch—a massive arc-flash shocked him unconscious!": "অভিক খালি হাতেই ফুলকি ছোটা এগারো কেভি ফিডার বক্সে সুইচ তুলতে গেলো—প্রচণ্ড বিদ্যুৎ শকে সে অজ্ঞান হয়ে পড়ে গেলো!"
+    };
+    function spTr(sp) { return HMTE_CORE.getLang() === 'bn' ? (BN_SPEAKERS[sp] || sp) : sp; }
+    function tr(txt) {
+      if (HMTE_CORE.getLang() !== 'bn' || !txt) return txt;
+      if (BN_MAP[txt]) return BN_MAP[txt];
+      const hm = txt.match(/^(.*) \((\d+)\/(\d+) hints left this hour\)$/);
+      if (hm) return `${tr(hm[1])} (এই ঘণ্টায় ${hm[2]}/${hm[3]}টি ইঙ্গিত বাকি)`;
+      const am = txt.match(/^All 3 hourly hints used! Next hint recharges in ([\d:]+)\.$/);
+      if (am) return `এই ঘণ্টার ৩টি ইঙ্গিতই শেষ! পরেরটি আসবে ${am[1]} পরে।`;
+      const sm = txt.match(/^Selected (.+?)\. Drag or tap a target in the scene/);
+      if (sm) return `${tr(sm[1])} নেওয়া হয়েছে। টার্গেটে বা অন্য জিনিসে ট্যাপ/ড্র্যাগ করো!`;
+      return txt;
+    }
 
     const getModeCfg = () => MODE_CONFIG[AudioEngine.settings.mode] || MODE_CONFIG.horror;
 
@@ -1964,6 +2711,8 @@
       torchAim: { active: false, x: 780, y: 360 },
       // Dialogue Queue
       dialogueQueue: [],
+      pendingEndAction: null,
+      pendingEndLabel: null,
       isTyping: false,
       typeTimer: null,
       fullDialogue: '',
@@ -2019,24 +2768,29 @@
     }
 
     function updateNextButton() {
+      const bn = HMTE_CORE.getLang() === 'bn';
       if (state.isTyping) {
-        dom.btnNext.textContent = 'Skip ⏭';
+        dom.btnNext.textContent = bn ? 'বাদ দাও ⏭' : 'Skip ⏭';
         dom.btnNext.classList.add('waiting');
       } else if (state.dialogueQueue.length > 0) {
-        dom.btnNext.textContent = 'Next ▶';
+        dom.btnNext.textContent = bn ? 'পরেরটি ▶' : 'Next ▶';
+        dom.btnNext.classList.add('waiting');
+      } else if (state.pendingEndAction) {
+        dom.btnNext.textContent = state.pendingEndLabel || (bn ? 'সমাপ্তি দেখো ▶' : 'View Ending ▶');
         dom.btnNext.classList.add('waiting');
       } else {
-        dom.btnNext.textContent = state.scene === 'highway' ? 'Explore' : 'Cutscene';
+        dom.btnNext.textContent = state.scene === 'highway' ? (bn ? 'খুঁজে দেখো' : 'Explore') : (bn ? 'দৃশ্য' : 'Cutscene');
         dom.btnNext.classList.remove('waiting');
       }
     }
 
     function displayBeat(beat) {
       clearInterval(state.typeTimer);
-      state.fullDialogue = beat.text;
+      const dispText = tr(beat.text);
+      state.fullDialogue = dispText;
       state.isTyping = true;
 
-      dom.speakerBadge.textContent = beat.speaker;
+      dom.speakerBadge.textContent = spTr(beat.speaker);
       dom.speakerBadge.className = '';
       if (beat.speaker === 'Abhik') dom.speakerBadge.classList.add('speaker-abhik');
       if (beat.speaker === 'Electric Dept') dom.speakerBadge.classList.add('speaker-electric');
@@ -2046,14 +2800,14 @@
       dom.dialogueText.textContent = '';
 
       if (typeof beat.onShow === 'function') beat.onShow();
-      AudioEngine.speak(beat.text, beat.speaker);
+      AudioEngine.speak(dispText, beat.speaker);
       updateNextButton();
 
       let i = 0;
       state.typeTimer = setInterval(() => {
-        dom.dialogueText.textContent += beat.text.charAt(i);
+        dom.dialogueText.textContent += dispText.charAt(i);
         i++;
-        if (i >= beat.text.length) {
+        if (i >= dispText.length) {
           clearInterval(state.typeTimer);
           state.isTyping = false;
           updateNextButton();
@@ -2084,6 +2838,14 @@
       if (state.dialogueQueue.length > 0) {
         const next = state.dialogueQueue.shift();
         displayBeat(next);
+        return;
+      }
+      if (state.pendingEndAction) {
+        const fn = state.pendingEndAction;
+        state.pendingEndAction = null;
+        state.pendingEndLabel = null;
+        updateNextButton();
+        fn();
       }
     }
 
@@ -2093,21 +2855,22 @@
     function setTension(val) {
       state.tension = Math.max(0, Math.min(100, val));
       dom.tensionFill.style.width = state.tension + '%';
+      const bn = HMTE_CORE.getLang() === 'bn';
       if (state.tension < 25) {
         dom.tensionFill.style.backgroundColor = '#10b981';
-        dom.tensionStatus.textContent = 'Calm';
+        dom.tensionStatus.textContent = bn ? 'শান্ত' : 'Calm';
         dom.tensionStatus.style.color = '#6ee7b7';
       } else if (state.tension < 55) {
         dom.tensionFill.style.backgroundColor = '#f59e0b';
-        dom.tensionStatus.textContent = 'Uneasy';
+        dom.tensionStatus.textContent = bn ? 'অস্বস্তি' : 'Uneasy';
         dom.tensionStatus.style.color = '#fbbf24';
       } else if (state.tension < 85) {
         dom.tensionFill.style.backgroundColor = '#f97316';
-        dom.tensionStatus.textContent = 'Tense';
+        dom.tensionStatus.textContent = bn ? 'উত্তেজিত' : 'Tense';
         dom.tensionStatus.style.color = '#fdba74';
       } else {
         dom.tensionFill.style.backgroundColor = '#ef4444';
-        dom.tensionStatus.textContent = 'Critical';
+        dom.tensionStatus.textContent = bn ? 'সঙ্কট!' : 'Critical';
         dom.tensionStatus.style.color = '#fca5a5';
       }
     }
@@ -2152,28 +2915,40 @@
     });
 
     function updateEndingsChips() {
-      const setChip = (id, unlocked, label, isBad) => {
+      const bn = HMTE_CORE.getLang() === 'bn';
+      const setChip = (id, unlocked, label, labelBn, isBad) => {
         const el = document.getElementById(id);
         if (!el) return;
-        el.textContent = `${label}: ${unlocked ? 'Found' : 'Locked'}`;
+        const st = unlocked ? (bn ? 'পাওয়া গেছে' : 'Found') : (bn ? 'লকড' : 'Locked');
+        el.textContent = `${bn ? labelBn : label}: ${st}`;
         el.className = 'ending-chip' + (unlocked ? (isBad ? ' unlocked-bad' : ' unlocked') : '');
       };
       ['1', '2'].forEach(n => {
-        setChip(`chip-bad-lane-${n}`, state.endings.bad_lane, 'Wrong Lane', true);
-        setChip(`chip-bad-shock-${n}`, state.endings.bad_shock, '11kV Shock', true);
-        setChip(`chip-good-${n}`, state.endings.good, 'Good Ending', false);
+        setChip(`chip-bad-lane-${n}`, state.endings.bad_lane, 'Wrong Lane', 'ভুল গলি', true);
+        setChip(`chip-bad-shock-${n}`, state.endings.bad_shock, '11kV Shock', '১১কেভি শক', true);
+        setChip(`chip-good-${n}`, state.endings.good, 'Good Ending', 'ভালো এন্ডিং', false);
       });
     }
 
     /* =========================================================================
        6. INVENTORY RENDERING & ITEM COMBINATION (DRAG OR TAP-TO-COMBINE)
        ========================================================================= */
+    function saveSelectedPick(id) {
+      HMTE_CORE.setStoryFlags({ ch2Pick: id || '' });
+    }
+
+    function restoreSelectedPick() {
+      const pick = HMTE_CORE.getStoryFlags().ch2Pick;
+      state.selectedItem = (pick && state.inventory.includes(pick)) ? pick : null;
+    }
+
     function tryCombineItems(idA, idB) {
       const pair = [idA, idB].sort().join('+');
       if (pair === 'batteries+dead_torch') {
         state.inventory = state.inventory.filter(i => i !== 'dead_torch' && i !== 'batteries');
         state.inventory.push('working_torch');
         state.selectedItem = 'working_torch';
+        saveSelectedPick('working_torch');
         state.abhik.holdingTorch = true;
         AudioEngine.playTorchClick();
         setTension(Math.max(20, state.tension - 15));
@@ -2192,7 +2967,8 @@
         const card = document.createElement('div');
         card.className = 'inv-card' + (state.selectedItem === id ? ' selected' : '') + (id === 'working_torch' ? ' glow-torch' : '');
         card.dataset.itemId = id;
-        const displayName = id === 'phone' ? `Abhik's Phone (${state.phoneBattery}%)` : item.name;
+        const bn = HMTE_CORE.getLang() === 'bn';
+        const displayName = id === 'phone' ? (bn ? `অভিকের ফোন (${state.phoneBattery}%)` : `Abhik's Phone (${state.phoneBattery}%)`) : tr(item.name);
         card.innerHTML = `${item.iconSvg}<span class="inv-card-name">${displayName}</span>`;
 
         card.addEventListener('pointerdown', (e) => {
@@ -2240,7 +3016,6 @@
     function useTorchOnSign(side) {
       AudioEngine.playTorchClick();
       state.abhik.holdingTorch = true;
-      state.selectedItem = null;
       renderInventory();
 
       if (side === 'left') {
@@ -2295,13 +3070,21 @@
           speaker: 'Narrator',
           text: "Chapter 2 Survived! Tap Next to continue to Chapter 3: Midnight Bus Stand.",
           onShow: () => {
-            state.phase = 'victory';
             state.endings.good = true;
             HMTE_CORE.markEnding('ch2', 'good');
-            HMTE_CORE.setStoryFlags({ ch2Torch: true, ch2Called1912: state.called1912 });
+            HMTE_CORE.setStoryFlags({
+              ch2Torch: true,
+              ch2Keys: true,
+              ch2Wrench: Boolean(HMTE_CORE.getStoryFlags().ch2Wrench || state.inventory.includes('wrench')),
+              ch2Called1912: state.called1912
+            });
             HMTE_CORE.markCompleted('chaptertwo.html');
             updateEndingsChips();
-            dom.modalGood.classList.add('open');
+            state.pendingEndLabel = null;
+            state.pendingEndAction = () => {
+              state.phase = 'victory';
+              dom.modalGood.classList.add('open');
+            };
           }
         }
       ], true);
@@ -2334,7 +3117,10 @@
               dom.badTitle.textContent = 'Lost in Chandan Sarani';
               dom.badDesc.textContent = "Without a light source to read the faded lane signboards, Abhik took the wrong turn and fell into an uncovered construction drain.";
               dom.badLogic.innerHTML = "<strong>Survival Logic:</strong> Never enter an unlit unfamiliar lane blindly. Repair the Dead Torch with D-Cell Batteries from the radio to read the signboards first.";
-              dom.modalBad.classList.add('open');
+              state.pendingEndLabel = null;
+              state.pendingEndAction = () => {
+                dom.modalBad.classList.add('open');
+              };
             }
           }
         ], true);
@@ -2351,47 +3137,54 @@
       }
       AudioEngine.playElectricArc(true);
       if (navigator.vibrate) try { navigator.vibrate([120, 40, 180, 40, 220]); } catch (e) { }
+      state.pendingEndLabel = HMTE_CORE.getLang() === 'bn' ? 'পরেরটি ▶' : 'Next ▶';
       showDialogue('Narrator', reason);
 
-      later(() => {
+      state.pendingEndAction = () => {
         dom.transKicker.textContent = '11kV Arc-Flash Shock';
         dom.transTitle.textContent = '1 Hour Later — City Clinic';
         dom.transitionOverlay.classList.add('visible');
         AudioEngine.playAmbulanceSiren();
-      }, 1250);
 
-      later(() => {
-        state.scene = 'hospital';
-        state.hospital.visitorsX = 1180;
-        state.hospital.targetVisitorsX = 835;
-        AudioEngine.startHospitalECG();
-        dom.transitionOverlay.classList.remove('visible');
+        later(() => {
+          state.scene = 'hospital';
+          state.hospital.visitorsX = 1180;
+          state.hospital.targetVisitorsX = 835;
+          AudioEngine.startHospitalECG();
+          dom.transitionOverlay.classList.remove('visible');
 
-        queueDialogue([
-          { speaker: 'Narrator', text: "City Clinic Emergency Ward. The heart monitor beeps steadily beside Abhik's bed as Mashi and Guddi hurry in..." },
-          { speaker: 'Mashi', text: "Abhik! Thank goodness a passing truck driver saw the flash and brought you here! Why on earth did you touch an 11kV transformer?!" },
-          { speaker: 'Guddi', text: "First the street dogs on Udaychal Lane, and now high-voltage lines?! The lineman literally told you not to touch it!" },
-          { speaker: 'Abhik', text: "Ugh... lesson learned. Never play electrician on a dark highway..." },
-          {
-            speaker: 'Narrator',
-            text: "Bad Ending Found: 11kV Arc-Flash Shock.",
-            onShow: () => {
-              state.endings.bad_shock = true;
-              HMTE_CORE.markEnding('ch2', 'bad_shock');
-              updateEndingsChips();
-              dom.badTag.textContent = 'Bad Ending 2 • High Voltage';
-              dom.badTitle.textContent = '11kV Arc-Flash Shock';
-              dom.badDesc.textContent = reason;
-              dom.badLogic.innerHTML = "<strong>Survival Logic:</strong> High-voltage 11kV transformers can arc-flash through metal wrenches or bare hands. Never attempt DIY electrical repairs—find a portable light source instead.";
-              dom.modalBad.classList.add('open');
+          queueDialogue([
+            { speaker: 'Narrator', text: "City Clinic Emergency Ward. The heart monitor beeps steadily beside Abhik's bed as Mashi and Guddi hurry in..." },
+            { speaker: 'Mashi', text: "Abhik! Thank goodness a passing truck driver saw the flash and brought you here! Why on earth did you touch an 11kV transformer?!" },
+            { speaker: 'Guddi', text: "First the street dogs on Udaychal Lane, and now high-voltage lines?! The lineman literally told you not to touch it!" },
+            { speaker: 'Abhik', text: "Ugh... lesson learned. Never play electrician on a dark highway..." },
+            {
+              speaker: 'Narrator',
+              text: "Bad Ending Found: 11kV Arc-Flash Shock.",
+              onShow: () => {
+                state.endings.bad_shock = true;
+                HMTE_CORE.markEnding('ch2', 'bad_shock');
+                HMTE_CORE.setStoryFlags({ ch2Shocked: true });
+                updateEndingsChips();
+                dom.badTag.textContent = 'Bad Ending 2 • High Voltage';
+                dom.badTitle.textContent = '11kV Arc-Flash Shock';
+                dom.badDesc.textContent = reason;
+                dom.badLogic.innerHTML = "<strong>Survival Logic:</strong> High-voltage 11kV transformers can arc-flash through metal wrenches or bare hands. Never attempt DIY electrical repairs—find a portable light source instead.";
+                state.pendingEndLabel = null;
+                state.pendingEndAction = () => {
+                  dom.modalBad.classList.add('open');
+                };
+              }
             }
-          }
-        ], true);
-      }, 3300);
+          ], true);
+        }, 1450);
+      };
+      updateNextButton();
     }
 
     function resetChapter() {
       cutsceneTimers.forEach(clearTimeout); cutsceneTimers = [];
+      state.pendingEndAction = null; state.pendingEndLabel = null;
       state.carSeen = false; state.wrenchWarned = false;
       AudioEngine.stopHospitalECG();
       state.scene = 'highway';
@@ -2405,7 +3198,7 @@
       state.chandanWarned = false;
       state.transformerTouched = 0;
       state.inventory = ['phone'];
-      state.selectedItem = null;
+      restoreSelectedPick();
       state.torchAim = { active: false, x: 780, y: 360 };
       state.callouts = [];
       state.shakeTime = 0;
@@ -2427,6 +3220,7 @@
        ========================================================================= */
     function resizeCanvas() {
       const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width < 2 || rect.height < 2) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(rect.width * dpr);
       canvas.height = Math.round(rect.height * dpr);
@@ -2440,6 +3234,9 @@
     }
     window.addEventListener('resize', resizeCanvas);
     if (window.ResizeObserver) new ResizeObserver(resizeCanvas).observe(canvas.parentElement);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', resizeCanvas);
+    window.addEventListener('orientationchange', () => { setTimeout(resizeCanvas, 120); setTimeout(resizeCanvas, 350); });
+    document.addEventListener('fullscreenchange', () => { setTimeout(resizeCanvas, 80); setTimeout(resizeCanvas, 250); });
     resizeCanvas();
 
     function clientToVirtual(clientX, clientY) {
@@ -2503,6 +3300,7 @@
       if (!state.inventory.includes('wrench')) {
         if (Math.hypot(pt.x - ITEMS.wrench.x, pt.y - ITEMS.wrench.y) <= 56) {
           state.inventory.push('wrench');
+          HMTE_CORE.setStoryFlags({ ch2Wrench: true });
           AudioEngine.playPickup();
           renderInventory();
           spawnCallout(ITEMS.wrench.x, ITEMS.wrench.y - 36, 'Rusty Iron Wrench', 'Metal • Conductive');
@@ -2646,6 +3444,7 @@
           if (tryCombineItems(state.selectedItem, d.itemId)) return;
         }
         state.selectedItem = (state.selectedItem === d.itemId) ? null : d.itemId;
+        saveSelectedPick(state.selectedItem);
         renderInventory();
         if (state.selectedItem) {
           showDialogue('Abhik', `Selected ${ITEMS[d.itemId].name}. Drag or tap a target in the scene (or another inventory item to combine).`);
@@ -3125,11 +3924,12 @@
       const obj = document.getElementById('objective');
       obj.style.display = state.started && state.phase === 'explore' ? 'block' : 'none';
       const has = id => state.inventory.includes(id);
-      const goal = state.ekDaliaRevealed ? '✅ Enter Ek Dalia Lane'
+      const rawGoal = state.ekDaliaRevealed ? '✅ Enter Ek Dalia Lane'
         : has('working_torch') ? '🔦 Shine the torch on a signboard'
           : has('dead_torch') && has('batteries') ? '🔧 Combine torch + batteries'
             : has('dead_torch') ? '🔋 Find batteries'
               : has('batteries') ? '🔦 Find a torch' : '🎯 Find a way to read the signs';
+      const goal = tr(rawGoal);
       if (obj.textContent !== goal) obj.textContent = goal;
       if (state.phase === 'explore' && state.started && !state.carSeen && carFlash() && !state.isTyping && !state.dialogueQueue.length) {
         state.carSeen = true;
@@ -3186,6 +3986,14 @@
       if (AudioEngine.settings.fx) { state.shakeTime = 0.45; state.flashAlpha = 0.85; }
       AudioEngine.playPowerDownBoom();
       const flags = HMTE_CORE.getStoryFlags();
+      if (flags.ch6Reported1930) {
+          setTimeout(() => showToast(HMTE_CORE.getLang() === 'bn' ? '⚡ ভবিষ্যতের স্মৃতি: ১৯১২ বিদ্যুৎ অফিসের জন্য, আর ১৯৩০ সাইবার জালিয়াতির জন্য!' : '⚡ Future Déjà Vu: 1912 is for electricity faults — 1930 is for cyber scams!'), 5200);
+        }
+        if (flags.ch4LetterFound) {
+        showToast(HMTE_CORE.getLang() === 'bn'
+          ? '🔄 দেজা-ভু... চিঠিতে লেখা ছিল এই লোডশেডিং দুর্ঘটনা ছিল না!'
+          : '🔄 Deja-vu... tomorrow\'s letter warned this blackout was no accident!');
+      }
       const ch1Endings = HMTE_CORE.getChapterEndings('ch1');
       const calmBonus = flags.ch1CleanRun ? -5 : 0;
       setTension(Math.max(10, getModeCfg().blackoutTension + calmBonus));
@@ -3201,6 +4009,75 @@
         { speaker: 'Abhik', text: introLine },
         { speaker: 'Abhik', text: "My phone is at 3% so its flashlight is locked. Let me inspect the tea stall, the signboards, or try calling 1912!" }
       ], true);
+    });
+
+    function _getShellParent() {
+      try { return (window.parent && window.parent !== window && window.parent.__HMTE_SHELL) ? window.parent.__HMTE_SHELL : null; }
+      catch (e) { return null; }
+    }
+    function _isLocalFs() {
+      const sh = _getShellParent();
+      return sh ? sh.isFullscreen() : Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    }
+    function _syncFsBtn() {
+      const active = _isLocalFs();
+      const b = document.getElementById('btn-fullscreen');
+      if (b) { b.classList.toggle('fs-active', active); b.setAttribute('aria-pressed', String(active)); }
+    }
+    function navigateGame(url) {
+      const sh = _getShellParent();
+      if (sh) {
+        if (/^index\.html(?:$|[?#])/i.test(url)) sh.goHome();
+        else sh.navigate(url);
+        return;
+      }
+      if (_isLocalFs()) HMTE_CORE.setSave({ wantFullscreen: true });
+      window.location.href = url;
+    }
+    let _chUnloading = false;
+    window.addEventListener('beforeunload', () => { _chUnloading = true; });
+    document.addEventListener('fullscreenchange', () => {
+      if (!_getShellParent() && !_chUnloading) HMTE_CORE.setSave({ wantFullscreen: _isLocalFs() });
+      _syncFsBtn();
+    });
+    document.addEventListener('webkitfullscreenchange', () => {
+      if (!_getShellParent() && !_chUnloading) HMTE_CORE.setSave({ wantFullscreen: _isLocalFs() });
+      _syncFsBtn();
+    });
+    document.addEventListener('pointerdown', () => {
+      const sh = _getShellParent();
+      if (sh) { if (HMTE_CORE.getSave().wantFullscreen && !sh.isFullscreen()) sh.enterFullscreen(); return; }
+      if (HMTE_CORE.getSave().wantFullscreen && !_isLocalFs()) {
+        const el = document.documentElement;
+        try {
+          const r = el.requestFullscreen ? el.requestFullscreen() : (el.webkitRequestFullscreen ? el.webkitRequestFullscreen() : null);
+          if (r && typeof r.catch === 'function') r.catch(() => {});
+        } catch (e) {}
+      }
+    }, { capture: true, once: true });
+    _syncFsBtn();
+
+    if (dom.homeLink) {
+      dom.homeLink.addEventListener('click', (e) => {
+        if (_getShellParent()) { e.preventDefault(); navigateGame(HMTE_CORE.withModeUrl('index.html')); }
+      });
+    }
+
+    document.getElementById('btn-fullscreen').addEventListener('click', () => {
+      const sh = _getShellParent();
+      if (sh) { sh.toggleFullscreen(); _syncFsBtn(); return; }
+      const el = document.documentElement;
+      const isFs = _isLocalFs();
+      HMTE_CORE.setSave({ wantFullscreen: !isFs });
+      try {
+        if (!isFs) {
+          const r = el.requestFullscreen ? el.requestFullscreen() : (el.webkitRequestFullscreen ? el.webkitRequestFullscreen() : null);
+          if (r && typeof r.catch === 'function') r.catch(() => {});
+        } else {
+          if (document.exitFullscreen) document.exitFullscreen();
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        }
+      } catch (e) { }
     });
 
     dom.enterBanner.addEventListener('click', enterEkDaliaLane);
@@ -3233,7 +4110,7 @@
         syncAudioUI();
         showToast(nextMuted ? 'Audio muted across all chapters' : 'Audio unmuted');
       } else if (!anyModal && state.started && (e.key === 'Enter' || e.key === ' ')) {
-        if (state.isTyping || state.dialogueQueue.length > 0) {
+        if (state.isTyping || state.dialogueQueue.length > 0 || state.pendingEndAction) {
           e.preventDefault();
           advanceDialogue();
         }
@@ -3255,9 +4132,9 @@
     document.getElementById('btn-restart').addEventListener('click', resetChapter);
     document.getElementById('btn-retry-bad').addEventListener('click', resetChapter);
     document.getElementById('btn-replay-good').addEventListener('click', resetChapter);
-    document.getElementById('btn-home-bad').addEventListener('click', () => { window.location.href = HMTE_CORE.withModeUrl('index.html'); });
-    document.getElementById('btn-home-good').addEventListener('click', () => { window.location.href = HMTE_CORE.withModeUrl('index.html'); });
-    document.getElementById('btn-next-ch3').addEventListener('click', () => { window.location.href = HMTE_CORE.withModeUrl('chapterthree.html'); });
+    document.getElementById('btn-home-bad').addEventListener('click', () => { navigateGame(HMTE_CORE.withModeUrl('index.html')); });
+    document.getElementById('btn-home-good').addEventListener('click', () => { navigateGame(HMTE_CORE.withModeUrl('index.html')); });
+    document.getElementById('btn-next-ch3').addEventListener('click', () => { navigateGame(HMTE_CORE.withModeUrl('chapterthree.html')); });
 
     /* ---------- Audio & Game Mode sync across all chapters ---------- */
     function syncAudioUI() {
@@ -3276,6 +4153,12 @@
       const togMute = document.getElementById('tog-mute');
       if (togMute) togMute.classList.toggle('danger-on', a.muted);
       document.getElementById('tog-voice').classList.toggle('on', a.voice);
+      document.querySelectorAll('#voice-engine-pills .mode-pill').forEach(b => b.classList.toggle('active', b.dataset.engine === a.voiceEngine));
+      const bn = HMTE_CORE.getLang() === 'bn';
+      const staticCount = PiperTTS.getStaticCount();
+      if (a.voiceEngine === 'browser') PiperTTS.setStatus(bn ? 'ব্রাউজার (পুরুষ/নারী অটো)' : 'Browser (Male/Female Auto)');
+      else PiperTTS.setStatus(staticCount > 0 ? (bn ? `স্ট্যাটিক MP3 প্রস্তুত (${staticCount})` : `Static MP3 Ready (${staticCount})`) : (bn ? 'MP3 নেই — ব্রাউজার ভয়েস চালু' : 'No MP3 yet — Browser fallback'));
+      if (a.muted) PiperTTS.stop();
       document.getElementById('tog-hints').classList.toggle('on', a.hints);
       document.getElementById('tog-fx').classList.toggle('on', a.fx);
       document.getElementById('btn-settings').classList.toggle('muted-dot', a.muted);
@@ -3287,7 +4170,9 @@
       AudioEngine.settings.mode = clean;
       document.querySelectorAll('#horror-mode-pills .mode-pill').forEach(b => b.classList.toggle('active', b.dataset.mode === clean));
       if (dom.introKicker) {
-        dom.introKicker.textContent = `Help me to escape! • Chapter 2 • ${getModeCfg().label}`;
+        const bn = HMTE_CORE.getLang() === 'bn';
+        const mLabel = bn ? HMTE_CORE.MODE_LABELS_BN[clean] : getModeCfg().label;
+        dom.introKicker.textContent = bn ? `বাঁচাও! • অধ্যায় ২ • ${mLabel}` : `Help me to escape! • Chapter 2 • ${mLabel}`;
       }
       if (dom.homeLink) {
         dom.homeLink.href = HMTE_CORE.withModeUrl('index.html');
@@ -3311,12 +4196,14 @@
     window.addEventListener('pageshow', () => {
       syncAudioUI();
       applyMode(HMTE_CORE.getMode(), false);
+      applyChapterLangUI();
       refreshHintBadge();
     });
     window.addEventListener('storage', (e) => {
       if (e.key === HMTE_CORE.SAVE_KEY) {
         syncAudioUI();
         applyMode(HMTE_CORE.getMode(), false);
+        applyChapterLangUI();
       }
       if (e.key === HMTE_CORE.HINTS_KEY) refreshHintBadge();
     });
@@ -3340,9 +4227,101 @@
 
     document.getElementById('tog-voice').addEventListener('click', () => {
       const next = !HMTE_CORE.getAudioSettings().voice;
-      if (!next) try { window.speechSynthesis?.cancel(); } catch (e) { }
+      if (!next) PiperTTS.stop();
       HMTE_CORE.setAudioSettings({ voice: next });
       syncAudioUI();
+    });
+    document.querySelectorAll('#voice-engine-pills .mode-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const eng = btn.dataset.engine === 'browser' ? 'browser' : 'static';
+        HMTE_CORE.setAudioSettings({ voiceEngine: eng });
+        syncAudioUI();
+        showToast(eng === 'static' ? 'Static MP3 selected (instant, zero server!)' : 'Browser Voice selected');
+      });
+    });
+    function applyChapterLangUI() {
+      const bn = HMTE_CORE.getLang() === 'bn';
+      document.documentElement.lang = bn ? 'bn' : 'en';
+      document.title = bn ? 'বাঁচাও! — অধ্যায় ২: অন্ধকার মোড়' : 'Help me to escape! — Chapter 2: The Blackout Fork';
+      document.querySelectorAll('#lang-pills .mode-pill').forEach(b => b.classList.toggle('active', b.dataset.lang === (bn ? 'bn' : 'en')));
+      const st = (sel, txt) => { const el = document.querySelector(sel); if (el) el.textContent = txt; };
+      st('#link-home span', bn ? 'হোম' : 'Home');
+      st('.chapter-badge', bn ? 'অধ্যায় ২: অন্ধকার মোড়' : 'Ch. 2: Blackout Fork');
+      st('.next-ch-sub', bn ? 'পরেরটি: অধ্যায় ৩ — রাতের বাস স্ট্যান্ড' : 'Next: Ch. 3 — Midnight Bus Stand');
+      st('.tension-label', bn ? 'টেনশন' : 'Tension');
+      st('.intro-title', bn ? 'অন্ধকার মোড়' : 'The Blackout Fork');
+      st('.intro-desc', bn ? 'উদয়চল গলির কুকুর থেকে বেঁচে অভিক NH-37 মোড়ে পৌঁছালো—হঠাৎ ট্রান্সফরমার ফেটে পুরো রাস্তা অন্ধকার! সঠিক গলিটা খুঁজে বের করো।' : "Safe from Udaychal Lane's dogs, Abhik reaches the NH-37 fork between Chandan Sarani and Ek Dalia Lane (Mashi's house). Suddenly, the roadside 11kV transformer blows! Find a way to identify the right lane in the dark.");
+      st('#btn-begin', bn ? 'শুরু করতে ট্যাপ করো' : 'Tap to Begin');
+      st('#modal-settings .modal-title', bn ? 'অডিও ও হরর সেটিংস' : 'Audio & Horror Settings');
+      st('#btn-test-voice', bn ? '🎙️ ভয়েস পরীক্ষা করো' : '🎙️ Test Voice');
+      st('#btn-test-male', bn ? '♂ পুরুষ কণ্ঠ (অভিক)' : '♂ Male Voice (Abhik)');
+      st('#btn-test-female', bn ? '♀ নারী কণ্ঠ (মাসি)' : '♀ Female Voice (Mashi)');
+      document.querySelectorAll('#voice-engine-pills .mode-pill[data-engine="static"]').forEach(b => b.textContent = bn ? 'স্ট্যাটিক MP3' : 'Static MP3');
+      document.querySelectorAll('#voice-engine-pills .mode-pill[data-engine="browser"]').forEach(b => b.textContent = bn ? 'ব্রাউজার' : 'Browser');
+      st('.inv-title', bn ? 'জিনিসপত্র' : 'Inventory');
+      st('.inv-hint', bn ? 'জোড়া লাগাতে বা ব্যবহারে টেনে দাও' : 'Drag to combine / use');
+      const sl = (id, txt) => { const s = document.getElementById(id)?.previousElementSibling?.querySelector('span:first-child'); if (s) s.textContent = txt; };
+      sl('rng-master', bn ? 'মাস্টার ভলিউম' : 'Master Volume');
+      sl('rng-ambience', bn ? 'পরিবেশ ও বাতাসের শব্দ' : 'Ambience & Wind Drone');
+      sl('rng-sfx', bn ? 'সাউন্ড এফেক্ট (SFX)' : 'SFX (Arcs, Trucks, Clicks)');
+      sl('rng-heartbeat', bn ? 'হৃৎস্পন্দনের শব্দ' : 'Dynamic Heartbeat');
+      const trw = (id, txt) => { const s = document.getElementById(id)?.previousElementSibling; if (s) s.textContent = txt; };
+      trw('tog-mute', bn ? 'সব অডিও মিউট করো' : 'Mute All Audio (Synced)');
+      trw('tog-voice', bn ? 'বর্ণনাকারীর কণ্ঠ (TTS)' : 'Narrator Voice (TTS)');
+      trw('tog-hints', bn ? 'ভিজ্যুয়াল হটস্পট লেবেল দেখাও' : 'Show Visual Hotspot Labels');
+      trw('tog-fx', bn ? 'ফ্লিকার ও কাঁপুনি এফেক্ট' : 'Screen Flicker & Shake Effects');
+      st('#voice-engine-panel .setting-label span:first-child', bn ? 'ভয়েস ইঞ্জিন' : 'Voice Engine');
+      st('.phone-label', bn ? 'বিদ্যুৎ দপ্তর জরুরি হেল্পলাইন' : 'Electric Dept. Emergency Helpline');
+      st('#btn-close-phone', bn ? 'বন্ধ করো' : 'Close Phone');
+      st('#modal-good .modal-tag', bn ? 'অধ্যায় ২ শেষ • ভালো সমাপ্তি' : 'Chapter 2 Survived • Good Ending');
+      st('#modal-good .modal-title', bn ? 'নিরাপদে এক ডালিয়া লেনে!' : 'Safe in Ek Dalia Lane!');
+      st('#btn-retry-bad', bn ? 'অধ্যায় ২ আবার খেলো' : 'Retry Chapter 2');
+      st('#btn-replay-good', bn ? 'অধ্যায় ২ আবার খেলো' : 'Replay Chapter 2');
+      st('#btn-home-bad', bn ? 'হোমে যাও' : 'Go to Home');
+      st('#btn-home-good', bn ? 'হোমে যাও' : 'Go to Home');
+      st('#btn-next-ch3', bn ? 'অধ্যায় ৩-এ যাও →' : 'Continue to Chapter 3: Midnight Bus Stand →');
+      st('#enter-ekdalia-banner span', bn ? '✅ এক ডালিয়া লেন নিশ্চিত! ঢুকতে ট্যাপ করো →' : '✅ Ek Dalia Lane Verified! Tap to Enter →');
+      st('#rotate-tip', bn ? '🔄 বড় ভিউর জন্য ফোন ঘোরাও' : '🔄 Rotate phone for a bigger view');
+      if (dom.introKicker) {
+        const mLabel = bn ? HMTE_CORE.MODE_LABELS_BN[AudioEngine.settings.mode] : getModeCfg().label;
+        dom.introKicker.textContent = bn ? `বাঁচাও! • অধ্যায় ২ • ${mLabel}` : `Help me to escape! • Chapter 2 • ${mLabel}`;
+      }
+      setTension(state.tension);
+      renderInventory();
+      updateEndingsChips();
+      updateNextButton();
+      if (!state.started) st('#dialogue-text', bn ? 'উদয়চল গলি পেরিয়ে অভিক NH-37 হাইওয়ের মোড়ে পৌঁছালো...' : 'The National Highway hums quietly ahead as Abhik leaves Udaychal Lane behind...');
+    }
+
+    document.querySelectorAll('#lang-pills .mode-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const next = btn.dataset.lang === 'bn' ? 'bn' : 'en';
+        HMTE_CORE.setLang(next);
+        PiperTTS.stop();
+        applyChapterLangUI();
+        syncAudioUI();
+        showToast(next === 'bn' ? 'ভাষা: বাংলা (সব অধ্যায়ে চালু)' : 'Language: English (synced across chapters)');
+      });
+    });
+
+    function testVoiceRole(speaker, textEn, textBn) {
+      AudioEngine.init();
+      const s = HMTE_CORE.getAudioSettings();
+      const lang = HMTE_CORE.getLang();
+      if (s.muted) { showToast(lang === 'bn' ? 'অডিও মিউট করা আছে — আগে মিউট বন্ধ করো' : 'Audio is muted — turn off Mute All Audio first'); return; }
+      if (s.voiceEngine === 'static' && PiperTTS.getStaticCount() === 0) {
+        showToast(lang === 'bn' ? 'MP3 নেই — ব্রাউজার ভয়েস চালু' : 'No static MP3s — Browser fallback');
+      }
+      PiperTTS.speak(lang === 'bn' ? textBn : textEn, speaker, Object.assign({}, s, { voice: true }));
+    }
+    document.getElementById('btn-test-voice').addEventListener('click', () => {
+      testVoiceRole('Mashi', 'Ek Dalia Lane is just ahead. Stay safe, Abhik!', 'এক ডালিয়া লেন ঠিক সামনে। সাবধানে থেকো অভিক!');
+    });
+    document.getElementById('btn-test-male').addEventListener('click', () => {
+      testVoiceRole('Electric Dept', '1912 Helpline. Do not touch that live 11kV transformer box!', '১৯১২ হেল্পলাইন। ওই ১১কেভি ট্রান্সফরমারে একদম হাত দেবে না!');
+    });
+    document.getElementById('btn-test-female').addEventListener('click', () => {
+      testVoiceRole('Mashi', 'Come to the Midnight Bus Stand right away, I have the keys!', 'রাতের বাস স্ট্যান্ডে তাড়াতাড়ি চলে এসো, চাবি আমার কাছে!');
     });
     document.getElementById('tog-hints').addEventListener('click', () => {
       HMTE_CORE.setAudioSettings({ hints: !HMTE_CORE.getAudioSettings().hints });
@@ -3356,12 +4335,37 @@
     // Boot
     syncAudioUI();
     applyMode(HMTE_CORE.getMode(), false);
+    applyChapterLangUI();
     setTension(getModeCfg().startTension);
     updateEndingsChips();
     renderInventory();
     refreshHintBadge();
     setInterval(refreshHintBadge, 1000);
     requestAnimationFrame(updateAndRender);
+  </script>
+
+  <script>
+    // === SEQUENTIAL CHAPTER GATE (Requires Chapter 1 Completed) ===
+    (function enforceSequentialChapterLock() {
+      try {
+        const sv = HMTE_CORE.getSave();
+        const done = Array.isArray(sv.completedChapters) ? sv.completedChapters : [];
+        const unlocked = done.includes('chapterone.html') || done.includes(1) || done.includes(String(1));
+        if (!unlocked) {
+          const bn = HMTE_CORE.getLang() === 'bn';
+          const ov = document.createElement('div');
+          ov.id = 'hmte-seq-lock';
+          ov.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,6,14,0.96);backdrop-filter:blur(10px);color:#f8fafc;font-family:var(--font-ui,system-ui,sans-serif);text-align:center;';
+          ov.innerHTML = `<div style="max-width:440px;width:100%;padding:26px 22px;border-radius:18px;background:rgba(15,20,36,0.96);border:1px solid rgba(251,191,36,0.4);box-shadow:0 24px 60px rgba(0,0,0,0.75);">
+            <div style="font-size:38px;margin-bottom:10px;">🔒</div>
+            <h2 style="font-size:20px;font-weight:900;color:#fef3c7;margin-bottom:8px;">${bn ? 'অধ্যায় 2 তালাবদ্ধ' : 'Chapter 2 Locked'}</h2>
+            <p style="font-size:13.5px;line-height:1.55;color:#cbd5e1;margin-bottom:18px;">${bn ? 'এই অধ্যায় খোলার আগে তোমাকে অধ্যায় 1 সম্পূর্ণ করতে হবে। প্রতিটি সিদ্ধান্ত গল্পের ধারা তৈরি করে!' : 'You must complete Chapter 1 before entering Chapter 2. Every choice shapes the timeline!'}</p>
+            <a href="index.html" style="display:inline-block;width:100%;padding:12px 16px;border-radius:12px;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#090d16;font-weight:900;text-decoration:none;font-size:14px;">${bn ? '🏠 হোমে ফিরে যাও' : '🏠 Return to Home'}</a>
+          </div>`;
+          document.body.appendChild(ov);
+        }
+      } catch (e) {}
+    })();
   </script>
 </body>
 

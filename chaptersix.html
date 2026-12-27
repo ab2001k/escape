@@ -1,0 +1,2384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#04060d" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'><defs><radialGradient%20id='g'%20cx='50%'%20cy='32%'%20r='65%'><stop%20offset='0%'%20stop-color='%23fbbf24'%20stop-opacity='0.48'/><stop%20offset='100%'%20stop-color='%230b1021'%20stop-opacity='0'/></radialGradient></defs><rect%20width='64'%20height='64'%20rx='16'%20fill='%230b1021'/><rect%20width='64'%20height='64'%20rx='16'%20fill='url(%23g)'/><rect%20x='2.5'%20y='2.5'%20width='59'%20height='59'%20rx='14'%20fill='none'%20stroke='%23f59e0b'%20stroke-width='2.5'/><circle%20cx='51'%20cy='14'%20r='6'%20fill='%23fde047'%20opacity='0.35'/><circle%20cx='51'%20cy='14'%20r='3.2'%20fill='%23fef08a'/><path%20d='M13%2060%20C15%2047%2022%2043%2032%2043%20C42%2043%2049%2047%2051%2060%20Z'%20fill='%231e293b'/><path%20d='M27%2044%20L32%2053%20L37%2044%20Z'%20fill='%2364748b'/><circle%20cx='32'%20cy='31'%20r='16'%20fill='%23e5ab83'/><path%20d='M15%2030%20C13%2015%2025%2010%2034%2011%20C43%2010%2051%2017%2049%2030%20C45%2022%2039%2021%2032%2023%20C25%2020%2019%2023%2015%2030%20Z'%20fill='%23111827'/><circle%20cx='24'%20cy='15'%20r='5'%20fill='%23111827'/><circle%20cx='34'%20cy='13'%20r='5.5'%20fill='%23111827'/><circle%20cx='42'%20cy='16'%20r='4.5'%20fill='%23111827'/><ellipse%20cx='21.5'%20cy='36.5'%20rx='3.2'%20ry='2'%20fill='%23fb7185'%20opacity='0.55'/><ellipse%20cx='42.5'%20cy='36.5'%20rx='3.2'%20ry='2'%20fill='%23fb7185'%20opacity='0.55'/><circle%20cx='25.5'%20cy='32'%20r='4'%20fill='%230f172a'/><circle%20cx='38.5'%20cy='32'%20r='4'%20fill='%230f172a'/><circle%20cx='26.8'%20cy='30.6'%20r='1.5'%20fill='%23ffffff'/><circle%20cx='39.8'%20cy='30.6'%20r='1.5'%20fill='%23ffffff'/><ellipse%20cx='32'%20cy='38.5'%20rx='2.6'%20ry='2.1'%20fill='%237c2d12'/><path%20d='M47%2022%20Q50.5%2027%2047%2029.5%20Q43.5%2027%2047%2022%20Z'%20fill='%2338bdf8'/></svg>" />
+  <title>Help me to escape! — Chapter 6: The Call at Dusk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #05070e;
+      --glass-bg: rgba(9, 12, 24, 0.88);
+      --glass-card: rgba(15, 20, 36, 0.96);
+      --border-dim: rgba(255, 200, 120, 0.18);
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --cyan: #38bdf8;
+      --danger: #ef4444;
+      --safe: #10b981;
+      --gold: #facc15;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --font-ui: 'Inter', 'Noto Serif Bengali', 'Hind Siliguri', 'Nirmala UI', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg-void); color: var(--text-main);
+      font-family: var(--font-ui); touch-action: manipulation;
+    }
+    #app-shell {
+      position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh;
+      display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+      background: #04060d;
+    }
+    #stage-wrap {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; background: #04060d;
+    }
+    canvas#game-canvas {
+      width: 100%; height: 100%; display: block; cursor: pointer; touch-action: none;
+    }
+
+    /* TOP HUD */
+    #top-hud {
+      position: relative; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 8px max(10px, env(safe-area-inset-left));
+      background: linear-gradient(180deg, rgba(4, 6, 14, 0.94) 0%, rgba(4, 6, 14, 0.65) 75%, transparent 100%);
+      pointer-events: none; flex-wrap: nowrap;
+    }
+    #top-hud > * { pointer-events: auto; }
+    .hud-left, .hud-right { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap; }
+    .hud-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      height: 34px; padding: 0 11px; border-radius: 10px;
+      border: 1px solid var(--border-dim); background: var(--glass-bg);
+      color: var(--text-main); font-size: 12px; font-weight: 700; letter-spacing: 0.2px;
+      cursor: pointer; backdrop-filter: blur(10px); text-decoration: none;
+      transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease;
+      white-space: nowrap;
+    }
+    .hud-btn:hover { border-color: rgba(251, 191, 36, 0.55); background: rgba(25, 32, 56, 0.94); }
+    .hud-btn:active { transform: scale(0.95); }
+    .hud-btn.icon-only { width: 34px; padding: 0; }
+    .hud-btn.hint-btn { border-color: rgba(250, 204, 21, 0.45); color: #fde047; }
+    .hud-btn.hint-btn.empty { opacity: 0.52; border-color: rgba(148, 163, 184, 0.25); color: #94a3b8; }
+    .hud-btn.fs-btn { width: 34px; padding: 0; }
+    .hud-btn.fs-btn.fs-active { border-color: rgba(56, 189, 248, 0.65); color: #7dd3fc; background: rgba(14, 165, 233, 0.16); }
+
+    .chapter-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 34px; padding: 0 11px; border-radius: 10px;
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.38);
+      color: #fde68a; font-size: 11px; font-weight: 800; letter-spacing: 0.7px;
+      text-transform: uppercase; backdrop-filter: blur(10px); white-space: nowrap;
+    }
+    .hud-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 34px; padding: 0 10px; border-radius: 10px;
+      background: var(--glass-bg); border: 1px solid var(--border-dim);
+      font-size: 11px; font-weight: 700; color: #e2e8f0;
+      backdrop-filter: blur(10px); white-space: nowrap;
+    }
+    .panic-track {
+      width: 54px; height: 7px; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.12); overflow: hidden;
+    }
+    .panic-fill {
+      height: 100%; width: 20%; border-radius: 99px;
+      background: linear-gradient(90deg, #10b981, #f59e0b, #ef4444);
+      transition: width 0.32s ease;
+    }
+    .hud-pill.panic-danger { border-color: rgba(239, 68, 68, 0.65); color: #fca5a5; animation: pulseDanger 1.1s infinite; }
+    @keyframes pulseDanger {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.35); }
+      50% { box-shadow: 0 0 12px 2px rgba(239, 68, 68, 0.55); }
+    }
+
+    /* STAGE BAR */
+    #stage-bar {
+      position: relative; z-index: 18;
+      display: flex; justify-content: center; gap: 6px;
+      padding: 0 12px; pointer-events: none;
+    }
+    .stage-step {
+      padding: 4px 10px; border-radius: 99px; font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.3px; background: rgba(9, 13, 25, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22); color: #94a3b8;
+      backdrop-filter: blur(8px); transition: all 0.22s ease;
+    }
+    .stage-step.active {
+      background: rgba(245, 158, 11, 0.2); border-color: rgba(251, 191, 36, 0.65);
+      color: #fef3c7; box-shadow: 0 0 14px rgba(245, 158, 11, 0.2);
+    }
+    .stage-step.done {
+      background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7;
+    }
+
+    /* BOTTOM DOCK */
+    #bottom-dock {
+      position: relative; z-index: 20;
+      display: flex; flex-direction: column; gap: 7px;
+      padding: 6px max(10px, env(safe-area-inset-right)) max(9px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+      background: linear-gradient(0deg, rgba(4, 6, 14, 0.96) 0%, rgba(4, 6, 14, 0.78) 76%, transparent 100%);
+      pointer-events: none;
+    }
+    #bottom-dock > * { pointer-events: auto; }
+    #dialogue-strip {
+      max-width: 920px; width: 100%; margin: 0 auto;
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 13px; border-radius: 14px;
+      background: var(--glass-bg); border: 1px solid var(--border-dim);
+      backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.48);
+    }
+    #speaker-badge {
+      flex-shrink: 0; padding: 4px 9px; border-radius: 8px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.45px; text-transform: uppercase;
+      background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(251, 191, 36, 0.45); color: #fde68a;
+    }
+    #speaker-badge.spk-abhik { background: rgba(56, 189, 248, 0.18); border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; }
+    #speaker-badge.spk-caller { background: rgba(239, 68, 68, 0.22); border-color: rgba(239, 68, 68, 0.6); color: #fca5a5; }
+    #speaker-badge.spk-mashi { background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.55); color: #6ee7b7; }
+    #speaker-badge.spk-guddi { background: rgba(244, 114, 182, 0.2); border-color: rgba(244, 114, 182, 0.55); color: #f9a8d4; }
+    #speaker-badge.spk-rafiq { background: rgba(251, 146, 60, 0.2); border-color: rgba(251, 146, 60, 0.55); color: #fdba74; }
+    #speaker-badge.spk-cyber { background: rgba(99, 102, 241, 0.22); border-color: rgba(129, 140, 248, 0.6); color: #c7d2fe; }
+    #speaker-badge.spk-hint { background: rgba(250, 204, 21, 0.2); border-color: rgba(250, 204, 21, 0.55); color: #fef08a; }
+
+    #dialogue-text {
+      flex: 1; font-size: 13.5px; line-height: 1.48; color: #f8fafc; min-height: 22px;
+    }
+    #btn-next {
+      flex-shrink: 0; padding: 7px 14px; border-radius: 10px;
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(217, 119, 6, 0.2));
+      color: #fef3c7; font-size: 11.5px; font-weight: 800; letter-spacing: 0.4px;
+      cursor: pointer; display: none; animation: nextPulse 1.3s ease-in-out infinite;
+    }
+    #btn-next.show { display: inline-flex; align-items: center; gap: 5px; }
+    @keyframes nextPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.4); }
+      50% { transform: scale(1.04); box-shadow: 0 0 14px 2px rgba(251, 191, 36, 0.45); }
+    }
+
+    #inventory-dock {
+      max-width: 920px; width: 100%; margin: 0 auto;
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 10px; border-radius: 13px;
+      background: rgba(9, 12, 24, 0.84); border: 1px solid rgba(148, 163, 184, 0.18);
+      backdrop-filter: blur(10px); overflow-x: auto; scrollbar-width: none;
+    }
+    #inventory-dock::-webkit-scrollbar { display: none; }
+    .inv-label {
+      font-size: 10px; font-weight: 800; letter-spacing: 0.9px; text-transform: uppercase;
+      color: #94a3b8; white-space: nowrap; padding-right: 4px;
+    }
+    .inv-empty { font-size: 12px; color: #64748b; font-style: italic; }
+    .inv-item {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 10px; border-radius: 10px;
+      background: rgba(30, 41, 59, 0.72); border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #f1f5f9; font-size: 12px; font-weight: 700; cursor: pointer;
+      white-space: nowrap; transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .inv-item:hover { border-color: rgba(251, 191, 36, 0.55); background: rgba(38, 52, 74, 0.9); }
+    .inv-item.selected {
+      border-color: #fbbf24; background: rgba(245, 158, 11, 0.24); color: #fef3c7;
+      animation: selectedItemGlow 1.5s ease-in-out infinite;
+    }
+    @keyframes selectedItemGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.45); }
+      50% { box-shadow: 0 0 14px 2px rgba(251, 191, 36, 0.55); }
+    }
+    .inv-svg { width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    #drag-ghost {
+      position: fixed; z-index: 95; pointer-events: none; display: none;
+      padding: 6px 11px; border-radius: 10px; background: rgba(15, 23, 42, 0.95);
+      border: 1.5px solid #fbbf24; color: #fef3c7; font-size: 12px; font-weight: 800;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6); transform: translate(-50%, -120%);
+    }
+
+    /* INTRO OVERLAY */
+    #intro-card {
+      position: fixed; inset: 0; z-index: 60;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+      background: radial-gradient(circle at 50% 30%, rgba(28, 18, 46, 0.86), rgba(4, 6, 14, 0.96));
+      backdrop-filter: blur(8px);
+    }
+    #intro-card.hidden { display: none; }
+    .intro-box {
+      max-width: 520px; width: 100%; padding: 26px 24px; border-radius: 20px;
+      background: var(--glass-card); border: 1px solid rgba(251, 191, 36, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72); text-align: center;
+    }
+    .intro-eyebrow {
+      display: inline-block; padding: 4px 12px; border-radius: 99px;
+      background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.42);
+      color: #fde68a; font-size: 11px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .intro-title { font-size: 26px; font-weight: 900; color: #fff; margin-bottom: 10px; letter-spacing: -0.3px; }
+    .intro-desc { font-size: 14px; line-height: 1.6; color: #cbd5e1; margin-bottom: 14px; }
+    .continuity-note {
+      font-size: 12px; line-height: 1.45; color: #7dd3fc;
+      background: rgba(14, 165, 233, 0.12); border: 1px solid rgba(56, 189, 248, 0.32);
+      padding: 8px 12px; border-radius: 11px; margin-bottom: 16px; text-align: left;
+      display: none;
+    }
+    .continuity-note.show { display: block; }
+    .primary-btn {
+      width: 100%; padding: 13px 18px; border-radius: 13px; border: none;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #090d16; font-size: 14.5px; font-weight: 900; letter-spacing: 0.3px;
+      cursor: pointer; box-shadow: 0 10px 24px rgba(245, 158, 11, 0.34);
+      transition: transform 0.15s ease, filter 0.18s ease;
+    }
+    .primary-btn:hover { filter: brightness(1.08); }
+    .primary-btn:active { transform: scale(0.98); }
+
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 70;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+      background: rgba(2, 4, 12, 0.82); backdrop-filter: blur(8px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto;
+      padding: 20px; border-radius: 18px;
+      background: var(--glass-card); border: 1px solid rgba(251, 191, 36, 0.3);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+    }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .modal-head h2 { font-size: 17px; font-weight: 800; color: #fef3c7; }
+    .close-btn {
+      width: 32px; height: 32px; border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(30, 41, 59, 0.7);
+      color: #e2e8f0; font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+    .choice-prompt { font-size: 13.5px; line-height: 1.55; color: #e2e8f0; margin-bottom: 14px; }
+    .choice-list { display: flex; flex-direction: column; gap: 9px; }
+    .choice-btn {
+      width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(20, 29, 49, 0.86);
+      color: #f8fafc; font-size: 13.5px; font-weight: 700; cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
+    }
+    .choice-btn:hover { border-color: rgba(251, 191, 36, 0.65); background: rgba(35, 48, 78, 0.94); }
+    .choice-btn:active { transform: scale(0.99); }
+    .choice-btn small { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 500; color: #94a3b8; }
+    .choice-btn.secret-choice { border-color: rgba(250, 204, 21, 0.6); background: rgba(250, 204, 21, 0.12); color: #fef08a; }
+    .choice-btn.danger-choice { border-color: rgba(239, 68, 68, 0.45); }
+
+    /* SETTINGS CONTROLS */
+    .setting-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 9px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .setting-row:last-child { border-bottom: none; }
+    .setting-meta { display: flex; flex-direction: column; gap: 2px; }
+    .setting-meta strong { font-size: 13px; color: #f1f5f9; }
+    .setting-meta span { font-size: 11px; color: #94a3b8; }
+    .seg-group { display: inline-flex; gap: 4px; background: rgba(15, 23, 42, 0.85); padding: 3px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.22); }
+    .seg-btn {
+      padding: 5px 10px; border-radius: 7px; border: none; background: transparent;
+      color: #94a3b8; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .seg-btn.active { background: rgba(245, 158, 11, 0.24); color: #fef3c7; }
+    .switch-btn {
+      min-width: 58px; padding: 6px 12px; border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.3); background: rgba(30, 41, 59, 0.78);
+      color: #cbd5e1; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .switch-btn.on { background: rgba(16, 185, 129, 0.22); border-color: rgba(16, 185, 129, 0.55); color: #6ee7b7; }
+    .switch-btn.danger-on { background: rgba(239, 68, 68, 0.22); border-color: rgba(239, 68, 68, 0.6); color: #fca5a5; }
+    .range-wrap { display: flex; align-items: center; gap: 8px; }
+    .range-wrap input[type="range"] { width: 110px; accent-color: #f59e0b; }
+    .range-val { width: 34px; text-align: right; font-size: 11.5px; font-weight: 700; color: #fde68a; }
+    .mini-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .mini-btn {
+      padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.78); color: #e2e8f0; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .mini-btn:hover { border-color: rgba(251, 191, 36, 0.55); }
+
+    /* ENDING MODAL */
+    #end-cutscene-canvas {
+      width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px;
+      border: 1px solid rgba(251, 191, 36, 0.28); background: #04070f;
+      display: block; margin-bottom: 12px;
+    }
+    .end-badge {
+      display: inline-block; padding: 4px 10px; border-radius: 99px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .end-badge.good { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+    .end-badge.secret { background: rgba(250, 204, 21, 0.2); color: #fef08a; border: 1px solid rgba(250, 204, 21, 0.5); }
+    .end-badge.bad { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.5); }
+    .end-title { font-size: 21px; font-weight: 900; color: #fff; margin-bottom: 6px; }
+    .end-desc { font-size: 13.5px; line-height: 1.55; color: #cbd5e1; margin-bottom: 11px; }
+    .logic-note {
+      padding: 10px 12px; border-radius: 11px; margin-bottom: 12px;
+      background: rgba(56, 189, 248, 0.11); border: 1px solid rgba(56, 189, 248, 0.3);
+      font-size: 12.5px; line-height: 1.5; color: #bae6fd;
+    }
+    .end-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 6px;
+      margin-bottom: 14px;
+    }
+    .end-chip {
+      padding: 6px 8px; border-radius: 9px; font-size: 11px; font-weight: 700; text-align: center;
+      border: 1px solid rgba(148, 163, 184, 0.22); background: rgba(15, 23, 42, 0.72); color: #64748b;
+    }
+    .end-chip.found { border-color: rgba(16, 185, 129, 0.48); background: rgba(16, 185, 129, 0.14); color: #a7f3d0; }
+    .end-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .end-actions button { flex: 1; min-width: 130px; }
+    .sec-btn {
+      padding: 12px 14px; border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.35); background: rgba(30, 41, 59, 0.85);
+      color: #f1f5f9; font-size: 13.5px; font-weight: 800; cursor: pointer;
+    }
+    .sec-btn:hover { border-color: rgba(251, 191, 36, 0.55); }
+
+    /* TOAST */
+    #toast {
+      position: fixed; left: 50%; top: 58px; z-index: 90;
+      transform: translate(-50%, -18px); opacity: 0; pointer-events: none;
+      padding: 9px 15px; border-radius: 11px; max-width: min(92vw, 520px);
+      background: rgba(12, 18, 34, 0.96); border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fef3c7; font-size: 12.5px; font-weight: 700; text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 640px) {
+      .chapter-badge { display: none; }
+      #dialogue-text { font-size: 12.5px; }
+      .stage-step { font-size: 10px; padding: 3px 8px; }
+    }
+    @media (max-height: 520px) {
+      #top-hud { padding-top: 4px; padding-bottom: 4px; }
+      #stage-bar { display: none; }
+      #dialogue-strip { padding: 7px 10px; }
+      #inventory-dock { padding: 4px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-shell">
+    <div id="stage-wrap">
+      <canvas id="game-canvas" width="1280" height="720"></canvas>
+    </div>
+
+    <header id="top-hud">
+      <div class="hud-left">
+        <a id="link-home" class="hud-btn icon-only" href="index.html" title="Home" aria-label="Home">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
+        </a>
+        <div class="chapter-badge" id="hud-chapter-badge">CH. 6 · THE CALL AT DUSK</div>
+        <div class="hud-pill" id="stage-pill">1/4 · DUSK ROOM</div>
+      </div>
+      <div class="hud-right">
+        <div class="hud-pill" id="panic-pill">
+          <span id="panic-label">PANIC</span>
+          <span class="panic-track"><span class="panic-fill" id="panic-bar-fill"></span></span>
+          <span id="panic-val">20%</span>
+        </div>
+        <div class="hud-pill" id="battery-pill">🔋 4%</div>
+        <button id="btn-lang" class="hud-btn" type="button" title="Toggle English / Bengali">বাংলা</button>
+        <button id="btn-hint" class="hud-btn hint-btn" type="button" title="Hint">💡 3/3</button>
+        <button id="btn-fullscreen" class="hud-btn fs-btn" type="button" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+        <button id="btn-settings" class="hud-btn icon-only" type="button" title="Settings" aria-label="Settings">⚙️</button>
+        <button id="btn-restart" class="hud-btn icon-only" type="button" title="Restart Chapter" aria-label="Restart">↺</button>
+      </div>
+    </header>
+
+    <nav id="stage-bar" aria-label="Chapter progress">
+      <span class="stage-step active" data-stage="1" id="st-1">1. Call</span>
+      <span class="stage-step" data-stage="2" id="st-2">2. Charge</span>
+      <span class="stage-step" data-stage="3" id="st-3">3. Fog Path</span>
+      <span class="stage-step" data-stage="4" id="st-4">4. Temple</span>
+    </nav>
+
+    <footer id="bottom-dock">
+      <div id="dialogue-strip">
+        <span id="speaker-badge">NARRATOR</span>
+        <div id="dialogue-text">Dusk settles over Kalain. The phone on the bed vibrates violently...</div>
+        <button id="btn-next" type="button">NEXT ▶</button>
+      </div>
+      <div id="inventory-dock">
+        <span class="inv-label" id="inv-label">POCKET</span>
+        <div id="inv-list" style="display:flex;align-items:center;gap:7px;"></div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="drag-ghost"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- INTRO OVERLAY -->
+  <div id="intro-card">
+    <div class="intro-box">
+      <div class="intro-eyebrow" id="intro-eyebrow">CHAPTER 6 · 5:45 PM · KALAIN</div>
+      <h1 class="intro-title" id="intro-title">The Call at Dusk</h1>
+      <p class="intro-desc" id="intro-desc">
+        Just after the 5:00 PM temple bell, an unknown number rings. A frantic voice claims Mashi is hurt and demands ₹500 or an OTP right now — while your phone battery sits at 4%. Stay calm, verify the truth, and cross the foggy canal safely.
+      </p>
+      <div class="continuity-note" id="continuity-note"></div>
+      <button class="primary-btn" id="btn-play" type="button">Play Chapter 6 ▶</button>
+    </div>
+  </div>
+
+  <!-- CHOICE MODAL -->
+  <div class="modal-backdrop" id="modal-choice">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="choice-title">Make a Choice</h2>
+        <button class="close-btn" id="btn-close-choice" type="button">✕</button>
+      </div>
+      <p class="choice-prompt" id="choice-prompt"></p>
+      <div class="choice-list" id="choice-list"></div>
+    </div>
+  </div>
+
+  <!-- UNIFIED SETTINGS MODAL -->
+  <div class="modal-backdrop" id="modal-settings">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="set-heading">⚙️ Game Settings (Synced Across Chapters)</h2>
+        <button class="close-btn" id="btn-close-settings" type="button">✕</button>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-meta">
+          <strong id="set-lang-lbl">Language</strong>
+          <span id="set-lang-sub">English / বাংলা</span>
+        </div>
+        <div class="seg-group" id="set-lang-pills">
+          <button type="button" class="seg-btn" data-lang="en">EN</button>
+          <button type="button" class="seg-btn" data-lang="bn">বাংলা</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-meta">
+          <strong id="set-mode-lbl">Horror Intensity</strong>
+          <span id="set-mode-sub">Mild / Horror / Extreme</span>
+        </div>
+        <div class="seg-group" id="set-mode-pills">
+          <button type="button" class="seg-btn" data-mode="mild">Mild</button>
+          <button type="button" class="seg-btn" data-mode="horror">Horror</button>
+          <button type="button" class="seg-btn" data-mode="extreme">Extreme</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-meta">
+          <strong id="set-mute-lbl">Mute All Audio</strong>
+          <span id="set-mute-sub">Silences ambience, SFX &amp; voice</span>
+        </div>
+        <button type="button" class="switch-btn" id="btn-set-mute">OFF</button>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-meta"><strong>Master Volume</strong><span>Overall mix level</span></div>
+        <div class="range-wrap">
+          <input type="range" id="rng-master" min="0" max="100" value="85" />
+          <span class="range-val" id="val-master">85%</span>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-meta"><strong>Ambience</strong><span>Dusk crickets &amp; wind</span></div>
+        <div class="range-wrap">
+          <input type="range" id="rng-amb" min="0" max="100" value="75" />
+          <span class="range-val" id="val-amb">75%</span>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-meta"><strong>SFX</strong><span>Ringtone, footsteps &amp; clicks</span></div>
+        <div class="range-wrap">
+          <input type="range" id="rng-sfx" min="0" max="100" value="90" />
+          <span class="range-val" id="val-sfx">90%</span>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-meta"><strong>Dynamic Heartbeat</strong><span>Pulses faster as panic rises</span></div>
+        <div class="range-wrap">
+          <input type="range" id="rng-hb" min="0" max="100" value="80" />
+          <span class="range-val" id="val-hb">80%</span>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-meta"><strong>Test Dusk Audio</strong><span>Preview phone ring &amp; bell</span></div>
+        <button type="button" class="mini-btn" id="btn-test-sfx">🔔 Test Sound</button>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-meta">
+          <strong>Narrator Voice (TTS)</strong>
+          <span id="voice-status">Ready</span>
+        </div>
+        <button type="button" class="switch-btn on" id="btn-set-tts">ON</button>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-meta">
+          <strong>Voice Engine</strong>
+          <span>Static MP3 clips or Browser TTS</span>
+        </div>
+        <div class="seg-group" id="set-voice-pills">
+          <button type="button" class="seg-btn" data-engine="static">Static MP3</button>
+          <button type="button" class="seg-btn" data-engine="browser">Browser</button>
+        </div>
+      </div>
+
+      <div class="mini-actions" style="padding-bottom:8px; border-bottom:1px solid rgba(148,163,184,0.12);">
+        <button type="button" class="mini-btn" id="btn-test-voice">🎙️ Test Narrator</button>
+        <button type="button" class="mini-btn" id="btn-test-male">🧑 Test Abhik</button>
+        <button type="button" class="mini-btn" id="btn-test-female">👩 Test Mashi</button>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-meta"><strong>Visual Hotspot Rings</strong><span>Pulsing interactive markers</span></div>
+        <button type="button" class="switch-btn on" id="btn-set-hints">ON</button>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-meta"><strong>Flicker &amp; Shake FX</strong><span>Camera shake &amp; storm flicker</span></div>
+        <button type="button" class="switch-btn on" id="btn-set-fx">ON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENDING MODAL -->
+  <div class="modal-backdrop" id="modal-ending">
+    <div class="modal-card">
+      <canvas id="end-cutscene-canvas" width="640" height="360"></canvas>
+      <div class="end-badge good" id="end-badge">ENDING</div>
+      <h2 class="end-title" id="end-title">Mashi Is Safe</h2>
+      <p class="end-desc" id="end-desc"></p>
+      <div class="logic-note" id="end-lesson"></div>
+      <div class="end-grid" id="end-grid"></div>
+      <div class="end-actions">
+        <button type="button" class="sec-btn" id="btn-end-replay">↺ Replay Chapter 6</button>
+        <button type="button" class="primary-btn" id="btn-end-home">🏠 Return Home</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio/manifest.js"></script>
+  <script>
+    'use strict';
+
+    /* =========================================================================
+       1. UNIFIED HMTE_CORE (100% Parity Across Home & Chapters 1–6)
+       ========================================================================= */
+    const HMTE_CORE = {
+      SAVE_KEY: 'hmte_save_v1',
+      COOKIE_KEY: 'hmte_save_c1',
+      HINTS_KEY: 'hmte_hints_v1',
+      MAX_HINTS: 3,
+      HINT_WINDOW_MS: 3600000,
+      VALID_MODES: ['mild', 'horror', 'extreme'],
+      VALID_LANGS: ['en', 'bn'],
+      DEFAULT_AUDIO: {
+        muted: false,
+        master: 0.85,
+        ambience: 0.75,
+        sfx: 0.9,
+        heartbeat: 0.8,
+        tts: true,
+        voiceEngine: 'static',
+        piperMaleSid: 9,
+        piperFemaleSid: 12,
+        hints: true,
+        fx: true
+      },
+      CHAPTER_CATALOG: [
+        { id: 1, chKey: 'ch1', endingCount: 2, file: 'chapterone.html' },
+        { id: 2, chKey: 'ch2', endingCount: 3, file: 'chaptertwo.html' },
+        { id: 3, chKey: 'ch3', endingCount: 6, file: 'chapterthree.html' },
+        { id: 4, chKey: 'ch4', endingCount: 5, file: 'chapterfour.html' },
+        { id: 5, chKey: 'ch5', endingCount: 4, file: 'chapterfive.html' },
+        { id: 6, chKey: 'ch6', endingCount: 5, file: 'chaptersix.html' }
+      ],
+      _readCookie(name) {
+        try {
+          const hit = document.cookie.split('; ').find(r => r.startsWith(name + '='));
+          return hit ? decodeURIComponent(hit.slice(name.length + 1)) : null;
+        } catch (e) { return null; }
+      },
+      _writeCookie(name, obj) {
+        try {
+          const val = encodeURIComponent(JSON.stringify(obj));
+          if (val.length <= 3800) {
+            document.cookie = `${name}=${val}; path=/; max-age=31536000; SameSite=Lax`;
+          }
+        } catch (e) { }
+      },
+      getSave() {
+        const base = {
+          currentChapter: null,
+          lastChapter: null,
+          completedChapters: [],
+          playedChapters: [],
+          lastPlayedAt: null,
+          audioMuted: false,
+          mode: 'horror',
+          lang: 'en',
+          audio: Object.assign({}, this.DEFAULT_AUDIO),
+          endings: { ch1: {}, ch2: {}, ch3: {}, ch4: {}, ch5: {}, ch6: {} },
+          storyFlags: {}
+        };
+        let parsed = null;
+        try { const raw = localStorage.getItem(this.SAVE_KEY); if (raw) parsed = JSON.parse(raw); } catch (e) { }
+        if (!parsed || typeof parsed !== 'object') {
+          try { const craw = this._readCookie(this.COOKIE_KEY); if (craw) parsed = JSON.parse(craw); } catch (e) { }
+        }
+        if (parsed && typeof parsed === 'object') {
+          const merged = Object.assign(base, parsed);
+          merged.completedChapters = Array.isArray(parsed.completedChapters) ? parsed.completedChapters : [];
+          merged.playedChapters = Array.isArray(parsed.playedChapters) ? parsed.playedChapters : [...merged.completedChapters];
+          merged.audio = Object.assign({}, this.DEFAULT_AUDIO, parsed.audio || {});
+          if (merged.audio.voiceEngine !== 'static' && merged.audio.voiceEngine !== 'browser') merged.audio.voiceEngine = 'static';
+          merged.audioMuted = Boolean(merged.audio.muted);
+          merged.endings = Object.assign({ ch1: {}, ch2: {}, ch3: {}, ch4: {}, ch5: {}, ch6: {} }, parsed.endings || {});
+          merged.storyFlags = Object.assign({}, parsed.storyFlags || {});
+          return merged;
+        }
+        return base;
+      },
+      setSave(patch) {
+        const current = this.getSave();
+        const next = Object.assign({}, current, patch);
+        next.completedChapters = Array.isArray(next.completedChapters) ? next.completedChapters : [];
+        next.playedChapters = Array.isArray(next.playedChapters) ? [...next.playedChapters] : [...next.completedChapters];
+        if (patch && patch.currentChapter && !next.playedChapters.includes(patch.currentChapter)) {
+          next.playedChapters.push(patch.currentChapter);
+        }
+        next.lastPlayedAt = Date.now();
+        if (patch && patch.audio) next.audio = Object.assign({}, current.audio, patch.audio);
+        if (next.audio) next.audioMuted = Boolean(next.audio.muted);
+        if (patch && patch.endings) {
+          next.endings = {
+            ch1: Object.assign({}, current.endings.ch1, patch.endings.ch1 || {}),
+            ch2: Object.assign({}, current.endings.ch2, patch.endings.ch2 || {}),
+            ch3: Object.assign({}, current.endings.ch3, patch.endings.ch3 || {}),
+            ch4: Object.assign({}, current.endings.ch4, patch.endings.ch4 || {}),
+            ch5: Object.assign({}, current.endings.ch5, patch.endings.ch5 || {}),
+            ch6: Object.assign({}, current.endings.ch6, patch.endings.ch6 || {})
+          };
+        }
+        if (patch && patch.storyFlags) {
+          next.storyFlags = Object.assign({}, current.storyFlags, patch.storyFlags);
+        }
+        try { localStorage.setItem(this.SAVE_KEY, JSON.stringify(next)); } catch (e) { }
+        this._writeCookie(this.COOKIE_KEY, next);
+        return next;
+      },
+      getStoryFlags() { return Object.assign({}, this.getSave().storyFlags || {}); },
+      setStoryFlags(patch) { return this.setSave({ storyFlags: patch || {} }); },
+      getAudioSettings() { return Object.assign({}, this.DEFAULT_AUDIO, this.getSave().audio || {}); },
+      setAudioSettings(patch) { return this.setSave({ audio: Object.assign({}, this.getAudioSettings(), patch || {}) }); },
+      getMode() { const m = this.getSave().mode; return this.VALID_MODES.includes(m) ? m : 'horror'; },
+      setMode(m) { return this.setSave({ mode: this.VALID_MODES.includes(m) ? m : 'horror' }); },
+      getLang() { const l = this.getSave().lang; return this.VALID_LANGS.includes(l) ? l : 'en'; },
+      setLang(l) { return this.setSave({ lang: this.VALID_LANGS.includes(l) ? l : 'en' }); },
+      markChapterStarted(num) { return this.setSave({ currentChapter: num, lastChapter: num }); },
+      markChapterCompleted(num) {
+        const s = this.getSave();
+        const done = new Set(s.completedChapters || []);
+        done.add(num);
+        return this.setSave({ completedChapters: Array.from(done).sort((a, b) => a - b), lastChapter: num });
+      },
+      recordEnding(chKey, endId) {
+        const s = this.getSave();
+        const cur = Object.assign({}, (s.endings && s.endings[chKey]) || {});
+        cur[endId] = true;
+        return this.setSave({ endings: { [chKey]: cur } });
+      },
+      getChapterEndings(chKey) { return Object.assign({}, (this.getSave().endings && this.getSave().endings[chKey]) || {}); },
+      getHintQuota() {
+        const now = Date.now();
+        let arr = [];
+        try { arr = JSON.parse(localStorage.getItem(this.HINTS_KEY) || '[]'); } catch (e) { arr = []; }
+        if (!Array.isArray(arr)) arr = [];
+        arr = arr.filter(t => typeof t === 'number' && (now - t) < this.HINT_WINDOW_MS);
+        try { localStorage.setItem(this.HINTS_KEY, JSON.stringify(arr)); } catch (e) { }
+        return { remaining: Math.max(0, this.MAX_HINTS - arr.length), max: this.MAX_HINTS, timestamps: arr };
+      },
+      useHint() {
+        const q = this.getHintQuota();
+        if (q.remaining <= 0) return { ok: false, remaining: 0, max: this.MAX_HINTS };
+        q.timestamps.push(Date.now());
+        try { localStorage.setItem(this.HINTS_KEY, JSON.stringify(q.timestamps)); } catch (e) { }
+        return { ok: true, remaining: Math.max(0, this.MAX_HINTS - q.timestamps.length), max: this.MAX_HINTS };
+      },
+      goToNextChapterOrHome(currentNum) {
+        const next = this.CHAPTER_CATALOG.find(c => c.id === currentNum + 1);
+        window.location.href = next ? next.file : 'index.html';
+      }
+    };
+
+    const MODE_CONFIG = {
+      mild:    { panicBase: 14, panicMult: 0.72, ringRate: 2.2, label: 'Mild' },
+      horror:  { panicBase: 20, panicMult: 1.00, ringRate: 3.4, label: 'Horror' },
+      extreme: { panicBase: 28, panicMult: 1.32, ringRate: 4.8, label: 'Extreme' }
+    };
+
+    /* =========================================================================
+       2. CONVERSATIONAL BENGALI TRANSLATION MAP (অভিক / কালাইন)
+       ========================================================================= */
+    const BN_MAP = {
+      'Narrator': 'কথক',
+      'Abhik': 'অভিক',
+      'Caller': 'অচেনা কলার',
+      'Mashi': 'মাসি',
+      'Guddi': 'গুড্ডি',
+      'Rafiq': 'রফিক দা',
+      'Electric Dept': 'বিদ্যুৎ অফিস',
+      'Cyber Officer': 'সাইবার অফিসার',
+      'Hint': 'ইঙ্গিত',
+
+      'CH. 6 · THE CALL AT DUSK': 'অধ্যায় ৬ · সন্ধ্যার ফোন',
+      '1/4 · DUSK ROOM': '১/৪ · সন্ধ্যার ঘর',
+      '2/4 · CHARGE & CALL': '২/৪ · চার্জ ও কল',
+      '3/4 · FOGGY CANAL': '৩/৪ · কুয়াশার খাল',
+      '4/4 · TEMPLE YARD': '৪/৪ · মন্দির প্রাঙ্গণ',
+      '1. Call': '১. ফোন',
+      '2. Charge': '২. চার্জ',
+      '3. Fog Path': '৩. কুয়াশা পথ',
+      '4. Temple': '৪. মন্দির',
+      'PANIC': 'আতঙ্ক',
+      'POCKET': 'পকেট',
+      'NEXT ▶': 'পরেরটা ▶',
+      'Play Chapter 6 ▶': 'অধ্যায় ৬ শুরু করো ▶',
+      'CHAPTER 6 · 5:45 PM · KALAIN': 'অধ্যায় ৬ · বিকেল ৫:৪৫ · কালাইন',
+      'The Call at Dusk': 'সন্ধ্যার ফোন',
+      'Just after the 5:00 PM temple bell, an unknown number rings. A frantic voice claims Mashi is hurt and demands ₹500 or an OTP right now — while your phone battery sits at 4%. Stay calm, verify the truth, and cross the foggy canal safely.':
+        'বিকেল ৫টার মন্দিরের ঘণ্টার ঠিক পরেই একটা অচেনা নম্বর থেকে ফোন এলো। ওপাশ থেকে আতঙ্কিত গলায় কেউ বললো মাসির নাকি বিপদ হয়েছে, আর এখনই ৫০০ টাকা বা ওটিপি পাঠাতে হবে — অথচ তোমার ফোনে চার্জ মাত্র ৪%! মাথা ঠান্ডা রাখো, সত্যিটা যাচাই করো, আর কুয়াশাচ্ছন্ন খাল পেরিয়ে নিরাপদে পৌঁছাও।',
+      '⚙️ Game Settings (Synced Across Chapters)': '⚙️ গেম সেটিংস (সব অধ্যায়ে সিঙ্ক করা)',
+      '↺ Replay Chapter 6': '↺ অধ্যায় ৬ আবার খেলো',
+      '🏠 Return Home': '🏠 হোমে ফিরে যাও',
+
+      'Photo Box': 'ছবির বাক্স',
+      'Power Bank': 'পাওয়ার ব্যাংক',
+      'USB Cable': 'ইউএসবি ক্যাবল',
+      'Torch': 'টর্চ',
+      '₹500 Note': '৫০০ টাকার নোট',
+      '₹10 Coin': '১০ টাকার কয়েন',
+
+      'Dusk settles over Kalain. Just minutes after the 5:00 PM temple bell, the phone on the bed buzzes violently — Unknown Number, battery at 4%.':
+        'কালাইনে সন্ধ্যা নেমে এসেছে। বিকেল ৫টার মন্দিরের ঘণ্টার কিছুক্ষণ পরেই বিছানার ওপর রাখা ফোনটা জোরে কেঁপে উঠলো — অচেনা নম্বর, ব্যাটারি মাত্র ৪%।',
+      'Look around the room first, or tap the ringing phone to answer.':
+        'আগে ঘরের চারপাশটা দেখে নাও, অথবা বাজতে থাকা ফোনে ট্যাপ করে রিসিভ করো।',
+      'Inside the tin photo box sits a faded snapshot of Mashi holding her calico cat — written on the back: "Mashi & Minti, Kalain Puja."':
+        'টিনের ছবির বাক্সটার ভেতরে মাসির একটা পুরোনো ছবি, কোলে ওনার প্রিয় বিড়াল — পেছনে লেখা: "মাসি আর মিন্টি, কালাইন পূজা।"',
+      'Good thing I looked! Mashi always talks about Minti. Nobody outside the family would know that name.':
+        'ভালোই হলো দেখে নিলাম! মাসি সবসময় মিন্টির কথা বলে। পরিবারের বাইরের কেউ এই নামটা জানবে না।',
+      'Found a slim Power Bank tucked under old receipts! It still has two glowing charge bars.':
+        'পুরোনো রশিদের নিচে একটা পাতলা পাওয়ার ব্যাংক পাওয়া গেলো! এখনো দুটো চার্জ লাইট জ্বলছে।',
+      'Grabbed the braided USB Cable from the wooden shelf. Pair it with a Power Bank to charge anywhere.':
+        'কাঠের তাক থেকে ইউএসবি ক্যাবলটা নিয়ে নিলাম। পাওয়ার ব্যাংকের সাথে জোড়া দিলেই যেকোনো জায়গায় চার্জ দেওয়া যাবে।',
+      'Picked up the heavy brass Torch from the wall hook. Fog is rolling in off the canal — I will need this.':
+        'দেয়ালের হুক থেকে ভারী টর্চটা তুলে নিলাম। খালের দিক থেকে কুয়াশা আসছে — এটা লাগবেই।',
+      'My trusty torch from the NH-37 blackout! Still shining bright for the foggy canal path.':
+        'এনএইচ-৩৭ অন্ধকার মোড়ের সেই ভরসার টর্চ! কুয়াশার খাল পার হতে এখনো দারুণ আলো দেবে।',
+      '"Hurry! Your Mashi slipped near the clinic! Send ₹500 on UPI or read the 6-digit OTP right now before her bed is cancelled!"':
+        '"তাড়াতাড়ি করো! তোমার মাসি ক্লিনিকের কাছে পড়ে গেছে! বেড ক্যান্সেল হওয়ার আগেই এখনই ইউপিআইতে ৫০০ টাকা পাঠাও বা ৬ সংখ্যার ওটিপি বলো!"',
+      'Wait... why is he rushing me so hard? And why did he call from an unknown number?':
+        'দাঁড়াও... ও আমাকে এত তাড়া দিচ্ছে কেন? আর অচেনা নম্বর থেকেই বা ফোন করলো কেন?',
+      '"Uh... Mimi? No, Kitty! Stop wasting time and send the money!" *Click!* The scammer panicked and hung up!':
+        '"উম... মিমি? না, কিটি! সময় নষ্ট না করে টাকা পাঠাও!" *ক্লিক!* প্রতারকটা ধরা পড়ে ভয়ে লাইন কেটে দিলো!',
+      'Ha! Mashi\'s cat is MINTI! That caller was a total scammer. Still, let me charge my phone and call Mashi\'s real number to be 100% sure.':
+        'হা! মাসির বিড়ালের নাম তো মিন্টি! লোকটা পুরোপুরি প্রতারক। তবুও, ফোনটা চার্জ দিয়ে মাসির আসল নম্বরে কল করে ১০০% নিশ্চিত হই।',
+      'I hung up without sending a rupee. My hands are shaking, and the screen flashes 2% battery. I must step outside, charge the phone, and call Mashi\'s saved number.':
+        'এক টাকাও না পাঠিয়ে ফোনটা কেটে দিলাম। হাত কাঁপছে, আর স্ক্রিনে ২% ব্যাটারি দেখাচ্ছে। বাইরে বেরিয়ে ফোন চার্জ দিয়ে মাসির সেভ করা নম্বরে কল করতে হবে।',
+
+      'Outside, dusk mist curls down the Kalain lane. My phone is nearly dead at 2%. I can combine my Power Bank + USB Cable, or ask Rafiq Da at his tea-and-inverter shop.':
+        'বাইরে কালাইনের গলিতে সন্ধ্যার কুয়াশা নামছে। আমার ফোনে চার্জ প্রায় শেষ, মাত্র ২%। আমি পাওয়ার ব্যাংক + ইউএসবি ক্যাবল জোড়া দিতে পারি, অথবা রফিক দার চায়ের দোকানের ইনভার্টার ব্যবহার করতে পারি।',
+      'I plugged the USB Cable into the Power Bank! The phone hums to life — 65% battery, zero rupees spent!':
+        'পাওয়ার ব্যাংকের সাথে ইউএসবি ক্যাবল জুড়ে দিলাম! ফোনটা চালু হয়ে গেলো — ৬৫% ব্যাটারি, এক টাকাও খরচ হলো না!',
+      'To charge on the go, I need BOTH a Power Bank and a USB Cable — or a ₹10 coin for Rafiq Da\'s inverter.':
+        'রাস্তায় চার্জ দিতে গেলে পাওয়ার ব্যাংক আর ইউএসবি ক্যাবল দুটোই লাগবে — অথবা রফিক দার ইনভার্টারের জন্য ১০ টাকার কয়েন।',
+      '"Inverter is on, Abhik! Drop a ₹10 coin in the jar and plug in for five minutes."':
+        '"ইনভার্টার চলছে, অভিক! জারে ১০ টাকার কয়েন দিয়ে পাঁচ মিনিট চার্জ বসিয়ে নাও।"',
+      'Paid ₹10 to Rafiq Da\'s inverter jar. Phone jumped to 65%! Now let me call Mashi\'s REAL saved number.':
+        'রফিক দার ইনভার্টার জারে ১০ টাকা দিলাম। ফোনে চার্জ ৬৫% হয়ে গেলো! এবার মাসির আসল সেভ করা নম্বরে কল করি।',
+      'I don\'t have a ₹10 coin left! Good thing I can combine my Power Bank and USB Cable instead.':
+        'আমার কাছে ১০ টাকার কয়েন নেই! ভালোই হলো, পাওয়ার ব্যাংক আর ইউএসবি ক্যাবল জোড়া দিয়েই চার্জ দিতে পারবো।',
+      'The phone is charged! Tap the glowing phone icon on the bench to dial Mashi.':
+        'ফোন চার্জ হয়ে গেছে! বেঞ্চের ওপর জ্বলতে থাকা ফোন আইকনে ট্যাপ করে মাসিকে কল করো।',
+      '"Hello Abhik? Why are you panting, beta? I\'m completely fine — just lighting lamps at the Kalain Temple courtyard! Come over slowly."':
+        '"হ্যালো অভিক? এত হাঁপাচ্ছিস কেন রে বাবা? আমি একদম ভালো আছি — কালাইন মন্দির প্রাঙ্গণে প্রদীপ জ্বালাচ্ছি! ধীরেসুস্থে চলে আয়।"',
+      'Thank goodness! Mashi is safe at the temple! Let\'s head down the foggy canal path to meet her.':
+        'যাক বাবা বাঁচা গেলো! মাসি মন্দিরে নিরাপদেই আছে! চলো কুয়াশার খাল পেরিয়ে ওনার কাছে যাই।',
+      'Even Guddi texted: "Stay calm Abhik! Never pay an unknown caller without calling Mashi\'s real number first."':
+        'গুড্ডিও মেসেজ পাঠিয়েছে: "মাথা ঠান্ডা রাখো অভিক! মাসির আসল নম্বরে কল না করে কখনো অচেনা কাউকে টাকা দিও না।"',
+
+      'Thick evening fog blankets the Kalain canal fork. Left is the creaking Bamboo Bridge; right is the Brick Path. Shine the Torch before stepping!':
+        'কালাইন খালের মোড়ে ঘন সন্ধ্যার কুয়াশা। বাঁ দিকে নড়বড়ে বাঁশের সাঁকো; ডান দিকে ইটের রাস্তা। পা বাড়ানোর আগে টর্চ জ্বেলে দেখো!',
+      'Whoa! The torch beam reveals a snapped plank right in the middle of the bamboo bridge — one step there and I\'d be in the canal!':
+        'ওরে বাবা! টর্চের আলোয় দেখা যাচ্ছে বাঁশের সাঁকোর মাঝখানেই একটা তক্তা ভাঙা — ওদিকে পা রাখলেই সোজা খালে পড়তাম!',
+      'The torch catches fresh white paint along the Brick Path curb. Solid, dry, and straight to the Kalain Temple!':
+        'টর্চের আলোয় ইটের রাস্তার ধারে সাদা রঙের দাগ স্পষ্ট দেখা যাচ্ছে। শক্ত, শুকনো, আর সোজা কালাইন মন্দিরে যায়!',
+      'It\'s pitch foggy — I should select my Torch from the pocket and inspect the paths before walking blindly!':
+        'চারদিকে ঘন কুয়াশা — অন্ধকারে হাঁটার আগে পকেট থেকে টর্চ সিলেক্ট করে রাস্তা দুটো যাচাই করা উচিত!',
+      'Steady footsteps along the white-edged Brick Path. Warm temple lamps glow ahead through the mist!':
+        'সাদা দাগ দেওয়া ইটের রাস্তা ধরে নিরাপদে এগোলাম। কুয়াশার ভেতর দিয়ে সামনে মন্দিরের উজ্জ্বল আলো দেখা যাচ্ছে!',
+
+      'The Kalain Temple courtyard glows with warm diyas. Mashi stands safely by the steps — and the Cyber Crime Notice Board hangs by the gate.':
+        'কালাইন মন্দির প্রাঙ্গণ মাটির প্রদীপের আলোয় ঝলমল করছে। মাসি সিঁড়ির পাশে নিরাপদেই দাঁড়িয়ে আছেন — আর গেটের পাশে সাইবার ক্রাইম হেল্পলাইন বোর্ড ঝুলছে।',
+      '"Abhik! There you are! Someone tried to fool you over the phone? Come, let\'s report that scammer\'s number so they can\'t trick anyone else in Kalain."':
+        '"অভিক! এসে গেছিস! কেউ ফোনে তোকে ঠকাতে চেয়েছিলো? আয়, ওই প্রতারকের নম্বরটা রিপোর্ট করে দিই যাতে কালাইনের আর কাউকে ঠকাতে না পারে।"',
+      'First tap Mashi by the temple steps to make sure she is truly safe.':
+        'আগে মন্দিরের সিঁড়ির কাছে দাঁড়ানো মাসির সাথে কথা বলে নিশ্চিত হও যে উনি নিরাপদ।',
+      'I remember from the NH-37 blackout: 1912 is for electricity faults, NOT cyber fraud! Cyber scams go to 1930.':
+        'এনএইচ-৩৭ অন্ধকার মোড়ের কথা মনে আছে: ১৯১২ তো বিদ্যুৎ অফিসের নম্বর, সাইবার প্রতারণার নয়! সাইবার জালিয়াতির নম্বর ১৯৩০।',
+      '"1930 Cyber Crime Helpline logged! We\'ve flagged the scam number and alerted local carriers. Well done staying calm, Abhik."':
+        '"১৯৩০ সাইবার ক্রাইম হেল্পলাইনে অভিযোগ নথিভুক্ত হয়েছে! প্রতারকের নম্বরটি ব্লক ও ফ্ল্যাগ করা হলো। মাথা ঠান্ডা রাখার জন্য সাবাশ, অভিক।"',
+      '"Sir, 1912 is the Electricity Helpline! For UPI or OTP phone scams, please dial 1930 immediately."':
+        '"দাদা, ১৯১২ তো বিদ্যুৎ পরিষেবার নম্বর! ইউপিআই বা ওটিপি জালিয়াতির জন্য দয়া করে এখনই ১৯৩০ নম্বরে কল করুন।"',
+      'Shouting back at a scammer only wastes breath — they just block you and call the next victim. Let\'s report them properly on 1930 instead!':
+        'প্রতারককে গালি দিয়ে শুধু সময় নষ্ট — ওরা ব্লক করে অন্য কাউকে ফোন করবে। তার চেয়ে ১৯৩০ নম্বরে ঠিকমতো রিপোর্ট করি!',
+      'My chest is pounding too fast... the screen just went black...':
+        'আমার বুকটা বড্ড জোরে ধড়ফড় করছে... ফোনের স্ক্রিনটা কালো হয়ে গেলো...',
+
+      'Inspect the tin Photo Box on the table (Mashi\'s cat!), grab the Power Bank & USB Cable, and pick up the Torch before answering the phone.':
+        'টেবিলের টিনের ছবির বাক্সটা দেখো (মাসির বিড়ালের নাম!), পাওয়ার ব্যাংক আর ইউএসবি ক্যাবল নাও, আর ফোন ধরার আগে টর্চটা তুলে নাও।',
+      'Combine Power Bank + USB Cable (select one and tap the Phone/Bench, or tap Rafiq\'s shop with a ₹10 coin) to charge, then call Mashi\'s saved number.':
+        'পাওয়ার ব্যাংক আর ইউএসবি ক্যাবল দিয়ে চার্জ দাও (অথবা ১০ টাকার কয়েন দিয়ে রফিক দার ইনভার্টারে), তারপর মাসির সেভ করা নম্বরে কল করো।',
+      'Select your Torch from the pocket and shine it on both the Bamboo Bridge and the Brick Path before crossing!':
+        'পকেট থেকে টর্চ সিলেক্ট করে পার হওয়ার আগে বাঁশের সাঁকো আর ইটের রাস্তা দুটোতেই আলো ফেলো!',
+      'Talk to Mashi by the temple steps, then tap the Notice Board to report the scammer to 1930 Cyber Crime Helpline.':
+        'মন্দিরের সিঁড়ির কাছে মাসির সাথে কথা বলো, তারপর নোটিশ বোর্ডে ট্যাপ করে ১৯৩০ সাইবার ক্রাইম হেল্পলাইনে রিপোর্ট করো।',
+
+      'Sharp Ears': 'তীক্ষ্ণ বুদ্ধি',
+      'Mashi Is Safe': 'মাসি নিরাপদ',
+      'Scammed!': 'প্রতারণার শিকার!',
+      'Into the Canal': 'খালে পড়ে গেলে!',
+      'Panic Won': 'আতঙ্ক জিতে গেলো',
+      'SECRET ENDING 🏆': 'গোপন এন্ডিং 🏆',
+      'TRUE ENDING ✅': 'আসল এন্ডিং ✅',
+      'BAD ENDING ✕': 'খারাপ এন্ডিং ✕'
+    };
+
+    function t(str) {
+      if (HMTE_CORE.getLang() !== 'bn') return str;
+      return BN_MAP[str] || str;
+    }
+
+    /* =========================================================================
+       3. AUDIO ENGINE & UNIFIED PIPER TTS (Static MP3 | Browser ONLY)
+       ========================================================================= */
+    const AudioEngine = {
+      ctx: null,
+      ambGain: null,
+      ambNodes: [],
+      hbTimer: null,
+      init() {
+        if (this.ctx) {
+          if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+          return;
+        }
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        this.ctx = new AC();
+        this.startAmbience();
+        this.startHeartbeatLoop();
+      },
+      _cfg() { return HMTE_CORE.getAudioSettings(); },
+      startAmbience() {
+        if (!this.ctx || this.ambGain) return;
+        const g = this.ctx.createGain();
+        g.gain.value = 0;
+        g.connect(this.ctx.destination);
+        this.ambGain = g;
+
+        const bufSize = this.ctx.sampleRate * 2;
+        const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < bufSize; i++) {
+          const w = Math.random() * 2 - 1;
+          last = (last + 0.02 * w) / 1.02;
+          data[i] = last * 1.4;
+        }
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        const filt = this.ctx.createBiquadFilter();
+        filt.type = 'lowpass';
+        filt.frequency.value = 340;
+        src.connect(filt);
+        filt.connect(g);
+        src.start();
+        this.ambNodes.push(src);
+
+        const osc = this.ctx.createOscillator();
+        const og = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 72;
+        og.gain.value = 0.09;
+        osc.connect(og);
+        og.connect(g);
+        osc.start();
+        this.ambNodes.push(osc);
+        this.syncVolumes();
+      },
+      syncVolumes() {
+        if (!this.ctx || !this.ambGain) return;
+        const c = this._cfg();
+        const target = c.muted ? 0 : (c.master * c.ambience * 0.16);
+        this.ambGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.15);
+      },
+      startHeartbeatLoop() {
+        if (this.hbTimer) return;
+        const tick = () => {
+          const panic = (typeof state !== 'undefined' && state.started && !state.ended) ? state.panic : 0;
+          const interval = Math.max(460, 1450 - panic * 9.5);
+          if (panic >= 35 && this.ctx && this.ctx.state === 'running') {
+            const c = this._cfg();
+            if (!c.muted && c.heartbeat > 0.02) {
+              const vol = c.master * c.heartbeat * Math.min(0.45, ((panic - 25) / 85) * 0.42);
+              this._thump(vol, 58, 0.0);
+              this._thump(vol * 0.72, 49, 0.18);
+            }
+          }
+          this.hbTimer = setTimeout(tick, interval);
+        };
+        this.hbTimer = setTimeout(tick, 900);
+      },
+      _thump(vol, freq, delay) {
+        if (!this.ctx || vol <= 0.002) return;
+        const now = this.ctx.currentTime + delay;
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(freq, now);
+        o.frequency.exponentialRampToValueAtTime(28, now + 0.14);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(vol, now + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        o.connect(g); g.connect(this.ctx.destination);
+        o.start(now); o.stop(now + 0.17);
+      },
+      playSfx(kind) {
+        this.init();
+        if (!this.ctx) return;
+        const c = this._cfg();
+        if (c.muted) return;
+        const v = c.master * c.sfx;
+        if (v <= 0.01) return;
+        const now = this.ctx.currentTime;
+
+        const tone = (freq, dur, type, vol, startOffset = 0, endFreq = null) => {
+          const o = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          o.type = type;
+          o.frequency.setValueAtTime(freq, now + startOffset);
+          if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, now + startOffset + dur);
+          g.gain.setValueAtTime(0.001, now + startOffset);
+          g.gain.linearRampToValueAtTime(vol * v, now + startOffset + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, now + startOffset + dur);
+          o.connect(g); g.connect(this.ctx.destination);
+          o.start(now + startOffset); o.stop(now + startOffset + dur + 0.02);
+        };
+
+        if (kind === 'click') tone(520, 0.07, 'triangle', 0.16, 0, 380);
+        else if (kind === 'pickup') { tone(520, 0.09, 'sine', 0.18, 0); tone(780, 0.14, 'sine', 0.2, 0.08); }
+        else if (kind === 'ring') { tone(880, 0.12, 'sine', 0.22, 0); tone(1174, 0.12, 'sine', 0.22, 0.14); tone(880, 0.12, 'sine', 0.22, 0.28); }
+        else if (kind === 'charge') { tone(440, 0.12, 'triangle', 0.18, 0); tone(660, 0.14, 'triangle', 0.2, 0.1); tone(990, 0.2, 'sine', 0.22, 0.22); }
+        else if (kind === 'bell') { tone(420, 1.35, 'sine', 0.28, 0, 412); tone(846, 0.9, 'sine', 0.12, 0, 836); }
+        else if (kind === 'alert') { tone(240, 0.16, 'sawtooth', 0.2, 0, 180); tone(190, 0.22, 'sawtooth', 0.2, 0.18, 130); }
+        else if (kind === 'splash') { tone(160, 0.35, 'sawtooth', 0.26, 0, 62); }
+        else if (kind === 'success') { tone(523, 0.14, 'triangle', 0.2, 0); tone(659, 0.14, 'triangle', 0.2, 0.11); tone(784, 0.26, 'triangle', 0.24, 0.22); }
+        else if (kind === 'fail') { tone(260, 0.22, 'sawtooth', 0.22, 0, 190); tone(180, 0.38, 'sawtooth', 0.24, 0.22, 95); }
+      }
+    };
+
+    const PiperTTS = {
+      currentAudio: null,
+      SPEAKER_PROFILES: {
+        'Narrator':      { bnSid: 12, pitch: 1.0,  rate: 0.96, gender: 'female' },
+        'Hint':          { bnSid: 12, pitch: 1.05, rate: 1.0,  gender: 'female' },
+        'Mashi':         { bnSid: 12, pitch: 1.08, rate: 0.94, gender: 'female' },
+        'Guddi':         { bnSid: 12, pitch: 1.14, rate: 1.02, gender: 'female' },
+        'Abhik':         { bnSid: 9,  pitch: 0.96, rate: 1.02, gender: 'male'   },
+        'Caller':        { bnSid: 0,  pitch: 0.84, rate: 1.12, gender: 'male'   },
+        'Rafiq':         { bnSid: 5,  pitch: 0.9,  rate: 0.96, gender: 'male'   },
+        'Electric Dept': { bnSid: 13, pitch: 0.88, rate: 0.98, gender: 'male'   },
+        'Cyber Officer': { bnSid: 13, pitch: 0.86, rate: 0.96, gender: 'male'   }
+      },
+      stop() {
+        if (this.currentAudio) {
+          try { this.currentAudio.pause(); this.currentAudio.currentTime = 0; } catch (e) { }
+          this.currentAudio = null;
+        }
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) { }
+        }
+      },
+      _hashKey(lang, sid, text) {
+        const clean = String(text || '').trim().replace(/\s+/g, ' ');
+        return `${lang}|${sid}|${clean}`;
+      },
+      speak(speaker, text) {
+        const cfg = HMTE_CORE.getAudioSettings();
+        if (cfg.muted || !cfg.tts) return;
+        this.stop();
+        const lang = HMTE_CORE.getLang();
+        const prof = this.SPEAKER_PROFILES[speaker] || this.SPEAKER_PROFILES.Narrator;
+        const cleanText = String(text || '').trim();
+        if (!cleanText) return;
+
+        if (cfg.voiceEngine === 'static' && window.HMTE_AUDIO_MANIFEST) {
+          const manifest = window.HMTE_AUDIO_MANIFEST;
+          const role = (speaker === 'Narrator' || speaker === 'Hint' || speaker === 'Letter') ? 'narrator' : (speaker === 'Abhik') ? 'abhik' : (speaker === 'Guddi') ? 'guddi' : (speaker === 'Mashi' || speaker === 'Mashi (Call)') ? 'mashi' : (speaker === 'Baba' || speaker === 'Haridas' || speaker === 'Nitai Da') ? 'elder' : (speaker === 'Caller') ? 'caller' : 'staff';
+          const gender = prof.gender === 'male' ? 'male' : 'female';
+          const hit = manifest[this._hashKey(lang, role, cleanText)] || manifest[this._hashKey(lang, gender, cleanText)] || manifest[cleanText];
+          if (hit) {
+            try {
+              const a = new Audio(hit);
+              a.volume = Math.max(0, Math.min(1, cfg.master));
+              this.currentAudio = a;
+              a.play().catch(() => this._speakBrowser(cleanText, lang, prof, cfg.master));
+              return;
+            } catch (e) { }
+          }
+        }
+        this._speakBrowser(cleanText, lang, prof, cfg.master);
+      },
+      _speakBrowser(text, lang, prof, vol) {
+        if (!('speechSynthesis' in window)) return;
+        try {
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = lang === 'bn' ? 'bn-IN' : 'en-IN';
+          u.pitch = prof.pitch || 1.0;
+          u.rate = prof.rate || 1.0;
+          u.volume = Math.max(0, Math.min(1, vol));
+          const voices = window.speechSynthesis.getVoices() || [];
+          const match = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(lang === 'bn' ? 'bn' : 'en'));
+          if (match) u.voice = match;
+          window.speechSynthesis.speak(u);
+        } catch (e) { }
+      }
+    };
+
+    /* =========================================================================
+       4. INLINE SVG ITEM ICONS
+       ========================================================================= */
+    const ITEM_DEFS = {
+      photo: {
+        name: 'Photo Box',
+        svg: `<svg viewBox="0 0 28 28" width="22" height="22"><rect x="3" y="5" width="22" height="18" rx="3" fill="#b45309" stroke="#fde68a" stroke-width="1.6"/><rect x="6" y="8" width="16" height="12" rx="1.5" fill="#fef3c7"/><circle cx="12" cy="13" r="2.2" fill="#7c2d12"/><circle cx="17.5" cy="14.5" r="1.8" fill="#f97316"/><path d="M9 19c1-2.5 5-2.5 6 0" fill="#0f766e"/></svg>`
+      },
+      powerbank: {
+        name: 'Power Bank',
+        svg: `<svg viewBox="0 0 28 28" width="22" height="22"><rect x="6" y="3" width="16" height="22" rx="3.5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6"/><circle cx="11" cy="8" r="1.4" fill="#38bdf8"/><circle cx="15" cy="8" r="1.4" fill="#38bdf8"/><path d="M14.5 11.5L11.5 16h3l-1 4.5 4-5h-3z" fill="#fbbf24"/></svg>`
+      },
+      cable: {
+        name: 'USB Cable',
+        svg: `<svg viewBox="0 0 28 28" width="22" height="22"><path d="M7 20 C7 11, 21 17, 21 8" fill="none" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="19" width="5" height="5" rx="1" fill="#94a3b8"/><rect x="18.5" y="4" width="5" height="5" rx="1" fill="#38bdf8"/></svg>`
+      },
+      torch: {
+        name: 'Torch',
+        svg: `<svg viewBox="0 0 28 28" width="22" height="22"><rect x="4" y="11" width="13" height="6" rx="2" fill="#d97706" stroke="#fde68a" stroke-width="1.3"/><path d="M17 10l5-2v12l-5-2z" fill="#fbbf24"/><path d="M22 9l4-2v14l-4-2z" fill="#fef08a" opacity="0.6"/></svg>`
+      },
+      note500: {
+        name: '₹500 Note',
+        svg: `<svg viewBox="0 0 28 28" width="22" height="22"><rect x="3" y="7" width="22" height="14" rx="2.5" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/><text x="14" y="17" text-anchor="middle" font-size="8.5" font-weight="800" fill="#f8fafc">₹500</text></svg>`
+      },
+      coin10: {
+        name: '₹10 Coin',
+        svg: `<svg viewBox="0 0 28 28" width="22" height="22"><circle cx="14" cy="14" r="10" fill="#f59e0b" stroke="#fde68a" stroke-width="1.6"/><circle cx="14" cy="14" r="6.5" fill="#cbd5e1"/><text x="14" y="16.8" text-anchor="middle" font-size="7.5" font-weight="900" fill="#0f172a">₹10</text></svg>`
+      }
+    };
+
+    /* =========================================================================
+       5. GAME STATE & PAST–FUTURE CONTINUITY
+       ========================================================================= */
+    const state = {
+      started: false,
+      ended: false,
+      stage: 1,
+      panic: 20,
+      battery: 4,
+      inventory: [],
+      selectedItem: null,
+      photoTaken: false,
+      powerbankTaken: false,
+      cableTaken: false,
+      torchTaken: false,
+      answeredCall: false,
+      caughtScammerEarly: false,
+      phoneCharged: false,
+      paidRafiq: false,
+      calledRealMashi: false,
+      checkedBridge: false,
+      checkedBrick: false,
+      talkedMashi: false,
+      reported1930: false,
+      dialogueQueue: [],
+      currentLine: null,
+      pendingEndAction: null,
+      shakeT: 0,
+      flashT: 0,
+      flashColor: '#ef4444',
+      hoverId: null,
+      priorFlags: {}
+    };
+
+    const ENDINGS_META = {
+      secret:  { id: 'secret',  badge: 'SECRET ENDING 🏆',  cls: 'secret', title: 'Sharp Ears',
+        desc: 'You spotted the scammer immediately using Mashi\'s cat Minti from the Photo Box, verified Mashi safely at the Kalain Temple, and logged the fraudster on 1930 Cyber Crime Helpline!',
+        descBn: 'ছবির বাক্স থেকে মাসির বিড়াল মিন্টির নাম ব্যবহার করে তুমি সাথে সাথেই প্রতারককে ধরে ফেলেছো, কালাইন মন্দিরে মাসিকে নিরাপদে পেয়েছো, আর ১৯৩০ সাইবার ক্রাইম হেল্পলাইনে নম্বরটা রিপোর্ট করেছো!',
+        lesson: 'Real-World Survival Lesson: Verify emergency calls with a personal question only family knows, hang up, and call back on your saved number — then report scams to 1930.',
+        lessonBn: 'বাস্তব জীবনের শিক্ষা: জরুরি কল এলে এমন ব্যক্তিগত প্রশ্ন করো যা শুধু পরিবারই জানে, লাইন কেটে সেভ করা আসল নম্বরে কল ব্যাক করো — আর প্রতারণা হলে ১৯৩০-এ রিপোর্ট করো।'
+      },
+      home:    { id: 'home',    badge: 'TRUE ENDING ✅',    cls: 'good',   title: 'Mashi Is Safe',
+        desc: 'You refused to send money under pressure, charged your phone, called Mashi\'s real saved number, checked the foggy path with your torch, and reported the scammer to 1930.',
+        descBn: 'চাপের মুখে টাকা না পাঠিয়ে তুমি ফোন চার্জ দিয়েছো, মাসির আসল সেভ করা নম্বরে কল করেছো, টর্চ দিয়ে কুয়াশার রাস্তা যাচাই করেছো, আর প্রতারককে ১৯৩০-এ রিপোর্ট করেছো।',
+        lesson: 'Real-World Survival Lesson: Scammers weaponize panic and urgency. Pause, verify independently, and report UPI/OTP fraud on India\'s National Cyber Crime Helpline 1930.',
+        lessonBn: 'বাস্তব জীবনের শিক্ষা: প্রতারকরা আতঙ্ক আর তাড়াহুড়োকে অস্ত্র বানায়। একটু থামো, নিজে যাচাই করো, আর ইউপিআই বা ওটিপি জালিয়াতির জন্য জাতীয় সাইবার ক্রাইম হেল্পলাইন ১৯৩০-এ জানাও।'
+      },
+      scammed: { id: 'scammed', badge: 'BAD ENDING ✕',      cls: 'bad',    title: 'Scammed!',
+        desc: 'You sent ₹500 or shared the OTP with a stranger pretending to be at the clinic. The line went dead immediately — while Mashi was completely fine at the temple.',
+        descBn: 'ক্লিনিকের নাম করে ফোন করা অচেনা লোকটাকে তুমি ৫০০ টাকা বা ওটিপি দিয়ে দিলে। সাথে সাথেই লাইন কেটে গেলো — অথচ মাসি মন্দিরে একদম ভালো ছিলেন।',
+        lesson: 'Real-World Survival Lesson: Never share an OTP or send emergency UPI money to an unverified caller. Hang up and call your family member\'s saved number directly.',
+        lessonBn: 'বাস্তব জীবনের শিক্ষা: যাচাই না করে কখনো অচেনা কলারকে ওটিপি বা ইউপিআইতে টাকা পাঠিও না। ফোন কেটে সরাসরি পরিবারের সেভ করা নম্বরে কল করো।'
+      },
+      canal:   { id: 'canal',   badge: 'BAD ENDING ✕',      cls: 'bad',    title: 'Into the Canal',
+        desc: 'You stepped onto the foggy bamboo bridge without checking it with a torch. A rotten plank snapped beneath your feet — splash into the chilly Kalain canal!',
+        descBn: 'টর্চ না জ্বেলেই কুয়াশার মধ্যে বাঁশের সাঁকোয় পা বাড়ালে। পচা তক্তা ভেঙে সোজা ঠান্ডা কালাইন খালে পড়ে গেলে!',
+        lesson: 'Real-World Survival Lesson: Never cross an unlit bridge or unfamiliar path in heavy fog without shining a light first.',
+        lessonBn: 'বাস্তব জীবনের শিক্ষা: ঘন কুয়াশা বা অন্ধকারে আলো না ফেলে কখনো অচেনা সাঁকো বা রাস্তায় পা বাড়িও না।'
+      },
+      panic:   { id: 'panic',   badge: 'BAD ENDING ✕',      cls: 'bad',    title: 'Panic Won',
+        desc: 'Your heart raced to 100% panic as the caller screamed and the battery died. Frozen in the dark room, you couldn\'t think straight.',
+        descBn: 'কলারের চিৎকার আর ব্যাটারি শেষ হওয়ার চাপে তোমার আতঙ্ক ১০০%-এ পৌঁছে গেলো। অন্ধকার ঘরে জমে গিয়ে আর ঠিকমতো ভাবতে পারলে না।',
+        lesson: 'Real-World Survival Lesson: Artificial urgency is a scammer\'s main trick. Take a slow breath, lower your panic, and check facts one step at a time.',
+        lessonBn: 'বাস্তব জীবনের শিক্ষা: কৃত্রিম তাড়াহুড়ো তৈরি করাই প্রতারকদের প্রধান কৌশল। ধীরে শ্বাস নাও, মাথা ঠান্ডা রাখো, আর এক এক করে সত্যিটা যাচাই করো।'
+      }
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    function addPanic(delta) {
+      if (state.ended) return;
+      const mult = (MODE_CONFIG[HMTE_CORE.getMode()] || MODE_CONFIG.horror).panicMult;
+      const adj = delta > 0 ? Math.round(delta * mult) : delta;
+      state.panic = Math.max(0, Math.min(100, state.panic + adj));
+      if (delta > 0 && HMTE_CORE.getAudioSettings().fx) {
+        state.shakeT = 0.28;
+        state.flashT = 0.25;
+        state.flashColor = '#ef4444';
+      }
+      updateHUD();
+      if (state.panic >= 100) {
+        queueDialogue([
+          { speaker: 'Abhik', text: 'My chest is pounding too fast... the screen just went black...' }
+        ], () => triggerEnding('panic'));
+      }
+    }
+
+    function addItem(id) {
+      if (!state.inventory.includes(id)) {
+        state.inventory.push(id);
+        AudioEngine.playSfx('pickup');
+        renderInventory();
+      }
+    }
+
+    function removeItem(id) {
+      state.inventory = state.inventory.filter(x => x !== id);
+      if (state.selectedItem === id) {
+        state.selectedItem = null;
+        HMTE_CORE.setStoryFlags({ ch6Pick: null });
+      }
+      renderInventory();
+    }
+
+    function selectItem(id) {
+      state.selectedItem = (state.selectedItem === id) ? null : id;
+      HMTE_CORE.setStoryFlags({ ch6Pick: state.selectedItem });
+      AudioEngine.playSfx('click');
+      renderInventory();
+    }
+
+    function renderInventory() {
+      const wrap = document.getElementById('inv-list');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      if (!state.inventory.length) {
+        const em = document.createElement('span');
+        em.className = 'inv-empty';
+        em.textContent = HMTE_CORE.getLang() === 'bn' ? 'পকেট খালি — ঘরের জিনিসগুলো দেখো' : 'Empty — tap objects in the room';
+        wrap.appendChild(em);
+        return;
+      }
+      state.inventory.forEach(id => {
+        const def = ITEM_DEFS[id];
+        if (!def) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'inv-item' + (state.selectedItem === id ? ' selected' : '');
+        btn.dataset.itemId = id;
+        btn.innerHTML = `<span class="inv-svg">${def.svg}</span><span>${t(def.name)}</span>`;
+        btn.addEventListener('click', () => selectItem(id));
+        btn.addEventListener('pointerdown', (ev) => startItemDrag(ev, id));
+        wrap.appendChild(btn);
+      });
+    }
+
+    /* =========================================================================
+       6. DIALOGUE QUEUE & NEXT-GATED ENDINGS
+       ========================================================================= */
+    function queueDialogue(lines, onDone = null) {
+      state.dialogueQueue = lines.slice();
+      state.pendingEndAction = onDone;
+      advanceDialogue();
+    }
+
+    function say(speaker, text, onDone = null) {
+      queueDialogue([{ speaker, text }], onDone);
+    }
+
+    function advanceDialogue() {
+      const btnNext = document.getElementById('btn-next');
+      if (state.dialogueQueue.length > 0) {
+        const next = state.dialogueQueue.shift();
+        state.currentLine = next;
+        renderDialogueLine(next);
+        PiperTTS.speak(next.speaker, t(next.text));
+        const hasMore = state.dialogueQueue.length > 0 || typeof state.pendingEndAction === 'function';
+        btnNext.classList.toggle('show', hasMore);
+      } else if (typeof state.pendingEndAction === 'function') {
+        const fn = state.pendingEndAction;
+        state.pendingEndAction = null;
+        btnNext.classList.remove('show');
+        fn();
+      } else {
+        btnNext.classList.remove('show');
+      }
+    }
+
+    function renderDialogueLine(line) {
+      const badge = document.getElementById('speaker-badge');
+      const txt = document.getElementById('dialogue-text');
+      if (!line) return;
+      badge.textContent = t(line.speaker);
+      badge.className = '';
+      const mapCls = {
+        'Abhik': 'spk-abhik', 'Caller': 'spk-caller', 'Mashi': 'spk-mashi',
+        'Guddi': 'spk-guddi', 'Rafiq': 'spk-rafiq', 'Cyber Officer': 'spk-cyber',
+        'Electric Dept': 'spk-cyber', 'Hint': 'spk-hint'
+      };
+      if (mapCls[line.speaker]) badge.classList.add(mapCls[line.speaker]);
+      txt.textContent = t(line.text);
+    }
+
+    /* =========================================================================
+       7. HUD & STAGE SYNC
+       ========================================================================= */
+    function updateHUD() {
+      const stageTitles = {
+        1: '1/4 · DUSK ROOM',
+        2: '2/4 · CHARGE & CALL',
+        3: '3/4 · FOGGY CANAL',
+        4: '4/4 · TEMPLE YARD'
+      };
+      document.getElementById('stage-pill').textContent = t(stageTitles[state.stage] || '1/4 · DUSK ROOM');
+      document.getElementById('panic-label').textContent = t('PANIC');
+      document.getElementById('panic-val').textContent = `${state.panic}%`;
+      document.getElementById('panic-bar-fill').style.width = `${state.panic}%`;
+      document.getElementById('panic-pill').classList.toggle('panic-danger', state.panic >= 70);
+      document.getElementById('battery-pill').textContent = state.phoneCharged ? `⚡ ${state.battery}%` : `🔋 ${state.battery}%`;
+
+      document.querySelectorAll('#stage-bar .stage-step').forEach(el => {
+        const n = Number(el.dataset.stage);
+        el.classList.toggle('active', n === state.stage);
+        el.classList.toggle('done', n < state.stage);
+      });
+
+      const q = HMTE_CORE.getHintQuota();
+      const hb = document.getElementById('btn-hint');
+      hb.textContent = `💡 ${q.remaining}/${q.max}`;
+      hb.classList.toggle('empty', q.remaining <= 0);
+    }
+
+    function applyLanguageUI() {
+      const bn = HMTE_CORE.getLang() === 'bn';
+      document.documentElement.lang = bn ? 'bn' : 'en';
+      document.title = bn ? 'বাঁচাও! — অধ্যায় ৬: সন্ধ্যার ফোন' : 'Help me to escape! — Chapter 6: The Call at Dusk';
+      document.getElementById('btn-lang').textContent = bn ? 'EN' : 'বাংলা';
+      document.getElementById('hud-chapter-badge').textContent = t('CH. 6 · THE CALL AT DUSK');
+      document.getElementById('inv-label').textContent = t('POCKET');
+      document.getElementById('btn-next').textContent = t('NEXT ▶');
+      document.getElementById('st-1').textContent = t('1. Call');
+      document.getElementById('st-2').textContent = t('2. Charge');
+      document.getElementById('st-3').textContent = t('3. Fog Path');
+      document.getElementById('st-4').textContent = t('4. Temple');
+      document.getElementById('intro-eyebrow').textContent = t('CHAPTER 6 · 5:45 PM · KALAIN');
+      document.getElementById('intro-title').textContent = t('The Call at Dusk');
+      document.getElementById('intro-desc').textContent = t('Just after the 5:00 PM temple bell, an unknown number rings. A frantic voice claims Mashi is hurt and demands ₹500 or an OTP right now — while your phone battery sits at 4%. Stay calm, verify the truth, and cross the foggy canal safely.');
+      document.getElementById('btn-play').textContent = t('Play Chapter 6 ▶');
+      document.getElementById('set-heading').textContent = t('⚙️ Game Settings (Synced Across Chapters)');
+      document.getElementById('btn-end-replay').textContent = t('↺ Replay Chapter 6');
+      document.getElementById('btn-end-home').textContent = t('🏠 Return Home');
+      if (state.currentLine) renderDialogueLine(state.currentLine);
+      renderInventory();
+      updateHUD();
+      syncSettingsUI();
+    }
+
+    /* =========================================================================
+       8. STAGE HOTSPOTS & INTERACTIONS
+       ========================================================================= */
+    function getHotspots() {
+      if (state.stage === 1) {
+        const hs = [];
+        if (!state.photoTaken) hs.push({ id: 'photo', x: 250, y: 455, r: 58, label: 'Photo Box', labelBn: 'ছবির বাক্স' });
+        if (!state.powerbankTaken) hs.push({ id: 'drawer', x: 430, y: 525, r: 58, label: 'Drawer', labelBn: 'ড্রয়ার' });
+        if (!state.cableTaken) hs.push({ id: 'shelf', x: 1030, y: 345, r: 60, label: 'Shelf', labelBn: 'তাক' });
+        if (!state.torchTaken) hs.push({ id: 'torch', x: 1060, y: 520, r: 56, label: 'Torch Hook', labelBn: 'টর্চ হুক' });
+        hs.push({ id: 'phone', x: 700, y: 490, r: 68, label: state.answeredCall ? 'Step Outside ▶' : 'Ringing Phone', labelBn: state.answeredCall ? 'বাইরে যাও ▶' : 'ফোন বাজছে' });
+        return hs;
+      }
+      if (state.stage === 2) {
+        return [
+          { id: 'bench', x: 350, y: 505, r: 74, label: state.phoneCharged ? 'Call Mashi 📞' : 'Charge Phone (Free)', labelBn: state.phoneCharged ? 'মাসিকে কল করো 📞' : 'ফোন চার্জ (ফ্রি)' },
+          { id: 'rafiq', x: 920, y: 445, r: 80, label: "Rafiq's Inverter (₹10)", labelBn: 'রফিক দার ইনভার্টার (₹১০)' }
+        ];
+      }
+      if (state.stage === 3) {
+        return [
+          { id: 'bridge', x: 380, y: 495, r: 85, label: state.checkedBridge ? 'Broken Bridge ✕' : 'Bamboo Bridge', labelBn: state.checkedBridge ? 'ভাঙা সাঁকো ✕' : 'বাঁশের সাঁকো' },
+          { id: 'brick', x: 910, y: 495, r: 85, label: state.checkedBrick ? 'Safe Brick Path ▶' : 'Brick Path', labelBn: state.checkedBrick ? 'নিরাপদ ইটের পথ ▶' : 'ইটের রাস্তা' }
+        ];
+      }
+      if (state.stage === 4) {
+        return [
+          { id: 'mashi', x: 460, y: 470, r: 82, label: state.talkedMashi ? 'Mashi (Safe ✓)' : 'Talk to Mashi', labelBn: state.talkedMashi ? 'মাসি (নিরাপদ ✓)' : 'মাসির সাথে কথা বলো' },
+          { id: 'board', x: 920, y: 410, r: 78, label: 'Report Scammer (Helpline)', labelBn: 'প্রতারক রিপোর্ট করো' }
+        ];
+      }
+      return [];
+    }
+
+    function openChoice(title, prompt, options) {
+      const modal = document.getElementById('modal-choice');
+      document.getElementById('choice-title').textContent = title;
+      document.getElementById('choice-prompt').textContent = prompt;
+      const list = document.getElementById('choice-list');
+      list.innerHTML = '';
+      options.forEach(opt => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'choice-btn' + (opt.cls ? ' ' + opt.cls : '');
+        b.innerHTML = `${opt.label}${opt.sub ? `<small>${opt.sub}</small>` : ''}`;
+        b.addEventListener('click', () => {
+          modal.classList.remove('open');
+          AudioEngine.playSfx('click');
+          opt.onPick();
+        });
+        list.appendChild(b);
+      });
+      modal.classList.add('open');
+    }
+
+    function handleHotspotClick(hsId, forcedItem = null) {
+      if (state.ended || !state.started) return;
+      const useItem = forcedItem || state.selectedItem;
+      const bn = HMTE_CORE.getLang() === 'bn';
+
+      if (state.stage === 1) {
+        if (hsId === 'photo') {
+          state.photoTaken = true;
+          addItem('photo');
+          HMTE_CORE.setStoryFlags({ ch5PhotoBoxFound: true, discoveredItems: Object.assign({}, HMTE_CORE.getStoryFlags().discoveredItems || {}, { photoBox: true }) });
+          queueDialogue([
+            { speaker: 'Narrator', text: 'Inside the tin photo box sits a faded snapshot of Mashi holding her calico cat — written on the back: "Mashi & Minti, Kalain Puja."' },
+            { speaker: 'Abhik', text: 'Good thing I looked! Mashi always talks about Minti. Nobody outside the family would know that name.' }
+          ]);
+          return;
+        }
+        if (hsId === 'drawer') {
+          state.powerbankTaken = true;
+          addItem('powerbank');
+          say('Abhik', 'Found a slim Power Bank tucked under old receipts! It still has two glowing charge bars.');
+          return;
+        }
+        if (hsId === 'shelf') {
+          state.cableTaken = true;
+          addItem('cable');
+          say('Abhik', 'Grabbed the braided USB Cable from the wooden shelf. Pair it with a Power Bank to charge anywhere.');
+          return;
+        }
+        if (hsId === 'torch') {
+          state.torchTaken = true;
+          addItem('torch');
+          say('Abhik', state.priorFlags.ch2Torch
+            ? 'My trusty torch from the NH-37 blackout! Still shining bright for the foggy canal path.'
+            : 'Picked up the heavy brass Torch from the wall hook. Fog is rolling in off the canal — I will need this.');
+          return;
+        }
+        if (hsId === 'phone') {
+          if (state.answeredCall) {
+            state.stage = 2;
+            state.battery = 2;
+            updateHUD();
+            const lines = [
+              { speaker: 'Narrator', text: 'Outside, dusk mist curls down the Kalain lane. My phone is nearly dead at 2%. I can combine my Power Bank + USB Cable, or ask Rafiq Da at his tea-and-inverter shop.' }
+            ];
+            if (state.priorFlags.ch5CalledGuddi) {
+              lines.push({ speaker: 'Guddi', text: 'Even Guddi texted: "Stay calm Abhik! Never pay an unknown caller without calling Mashi\'s real number first."' });
+            }
+            queueDialogue(lines);
+            return;
+          }
+          AudioEngine.playSfx('ring');
+          addPanic(12);
+          queueDialogue([
+            { speaker: 'Caller', text: '"Hurry! Your Mashi slipped near the clinic! Send ₹500 on UPI or read the 6-digit OTP right now before her bed is cancelled!"' },
+            { speaker: 'Abhik', text: 'Wait... why is he rushing me so hard? And why did he call from an unknown number?' }
+          ], () => {
+            const opts = [];
+            if (state.photoTaken) {
+              opts.push({
+                label: bn ? '🐱 "তাহলে বলুন তো, মাসির বিড়ালের নাম কী?" (ছবির বাক্সের সূত্র)' : '🐱 "Quick — what is Mashi\'s cat\'s name?" (Photo Box Clue)',
+                sub: bn ? 'পরিবারের গোপন তথ্য দিয়ে যাচাই করো' : 'Test the caller with a detail only family knows',
+                cls: 'secret-choice',
+                onPick: () => {
+                  state.answeredCall = true;
+                  state.caughtScammerEarly = true;
+                  addPanic(-8);
+                  AudioEngine.playSfx('success');
+                  queueDialogue([
+                    { speaker: 'Caller', text: '"Uh... Mimi? No, Kitty! Stop wasting time and send the money!" *Click!* The scammer panicked and hung up!' },
+                    { speaker: 'Abhik', text: 'Ha! Mashi\'s cat is MINTI! That caller was a total scammer. Still, let me charge my phone and call Mashi\'s real number to be 100% sure.' }
+                  ], () => {
+                    state.stage = 2;
+                    state.battery = 2;
+                    updateHUD();
+                    say('Narrator', 'Outside, dusk mist curls down the Kalain lane. My phone is nearly dead at 2%. I can combine my Power Bank + USB Cable, or ask Rafiq Da at his tea-and-inverter shop.');
+                  });
+                }
+              });
+            }
+            opts.push({
+              label: bn ? '📵 ফোন কেটে দাও ও পরে মাসির আসল নম্বরে কল করো' : '📵 Hang up & verify on Mashi\'s saved number',
+              sub: bn ? 'টাকা বা ওটিপি না পাঠিয়ে নিরাপদ থাকো' : 'Refuse to pay under pressure',
+              onPick: () => {
+                state.answeredCall = true;
+                addPanic(-4);
+                queueDialogue([
+                  { speaker: 'Abhik', text: 'I hung up without sending a rupee. My hands are shaking, and the screen flashes 2% battery. I must step outside, charge the phone, and call Mashi\'s saved number.' }
+                ], () => {
+                  state.stage = 2;
+                  state.battery = 2;
+                  updateHUD();
+                  say('Narrator', 'Outside, dusk mist curls down the Kalain lane. My phone is nearly dead at 2%. I can combine my Power Bank + USB Cable, or ask Rafiq Da at his tea-and-inverter shop.');
+                });
+              }
+            });
+            opts.push({
+              label: bn ? '💸 ভয়ে এখনই ₹৫০০ পাঠাও বা ওটিপি বলে দাও' : '💸 Panic & send ₹500 / share the 6-digit OTP',
+              sub: bn ? 'বিপদজনক — যাচাই না করে টাকা দেওয়া' : 'Risky — paying an unverified stranger',
+              cls: 'danger-choice',
+              onPick: () => {
+                AudioEngine.playSfx('fail');
+                HMTE_CORE.setStoryFlags({ hasNote500: false, ch6Scammed: true });
+                removeItem('note500');
+                triggerEnding('scammed');
+              }
+            });
+            openChoice(
+              bn ? '📞 অচেনা কলার (ব্যাটারি ৪%)' : '📞 Unknown Caller (4% Battery)',
+              bn ? 'কলারটা চিৎকার করে এখনই ₹৫০০ বা ওটিপি চাইছে। কী করবে?' : 'The caller demands ₹500 or a 6-digit OTP immediately. What do you do?',
+              opts
+            );
+          });
+          return;
+        }
+      }
+
+      if (state.stage === 2) {
+        if (hsId === 'bench') {
+          if (!state.phoneCharged) {
+            if (state.inventory.includes('powerbank') && state.inventory.includes('cable')) {
+              state.phoneCharged = true;
+              state.battery = 65;
+              AudioEngine.playSfx('charge');
+              addPanic(-6);
+              updateHUD();
+              say('Abhik', 'I plugged the USB Cable into the Power Bank! The phone hums to life — 65% battery, zero rupees spent!');
+            } else {
+              addPanic(6);
+              say('Abhik', 'To charge on the go, I need BOTH a Power Bank and a USB Cable — or a ₹10 coin for Rafiq Da\'s inverter.');
+            }
+            return;
+          }
+          openChoice(
+            bn ? '📞 কাকে কল করবে?' : '📞 Who do you call?',
+            bn ? 'ফোনে ৬৫% চার্জ আছে। কোন নম্বরটা ডায়াল করবে?' : 'Your phone is at 65%. Which contact do you dial?',
+            [
+              {
+                label: bn ? '💚 মাসি (সেভ করা আসল নম্বর)' : '💚 Mashi (Saved Family Contact)',
+                sub: bn ? 'আগে থেকেই সেভ করা বিশ্বস্ত নম্বর' : 'Trusted number already in your phonebook',
+                onPick: () => {
+                  state.calledRealMashi = true;
+                  AudioEngine.playSfx('success');
+                  addPanic(-12);
+                  queueDialogue([
+                    { speaker: 'Mashi', text: '"Hello Abhik? Why are you panting, beta? I\'m completely fine — just lighting lamps at the Kalain Temple courtyard! Come over slowly."' },
+                    { speaker: 'Abhik', text: 'Thank goodness! Mashi is safe at the temple! Let\'s head down the foggy canal path to meet her.' }
+                  ], () => {
+                    state.stage = 3;
+                    updateHUD();
+                    say('Narrator', 'Thick evening fog blankets the Kalain canal fork. Left is the creaking Bamboo Bridge; right is the Brick Path. Shine the Torch before stepping!');
+                  });
+                }
+              },
+              {
+                label: bn ? '⚠️ Mashi NEW (অচেনা কল ব্যাক)' : '⚠️ "Mashi NEW" (Call back the unknown number)',
+                sub: bn ? 'একই প্রতারকের নম্বরে আবার কল করা' : 'Redialing the frantic stranger',
+                cls: 'danger-choice',
+                onPick: () => {
+                  AudioEngine.playSfx('fail');
+                  HMTE_CORE.setStoryFlags({ hasNote500: false, ch6Scammed: true });
+                  removeItem('note500');
+                  triggerEnding('scammed');
+                }
+              }
+            ]
+          );
+          return;
+        }
+        if (hsId === 'rafiq') {
+          if (state.phoneCharged) {
+            say('Abhik', 'The phone is charged! Tap the glowing phone icon on the bench to dial Mashi.');
+            return;
+          }
+          if (state.inventory.includes('coin10')) {
+            openChoice(
+              bn ? '☕ রফিক দার ইনভার্টার চার্জ' : "☕ Rafiq Da's Inverter Charge",
+              bn ? 'রফিক দা বললেন ₹১০ কয়েন দিলে ইনভার্টারে ৫ মিনিট চার্জ দেওয়া যাবে।' : 'Rafiq Da offers 5 minutes of inverter charging for a ₹10 coin.',
+              [
+                {
+                  label: bn ? '🪙 ₹১০ কয়েন দিয়ে চার্জ করো' : '🪙 Pay ₹10 Coin & Charge Now',
+                  onPick: () => {
+                    removeItem('coin10');
+                    state.phoneCharged = true;
+                    state.paidRafiq = true;
+                    state.battery = 65;
+                    HMTE_CORE.setStoryFlags({ hasCoin10: false, ch6PaidRafiq: true });
+                    AudioEngine.playSfx('charge');
+                    addPanic(-5);
+                    updateHUD();
+                    queueDialogue([
+                      { speaker: 'Rafiq', text: '"Inverter is on, Abhik! Drop a ₹10 coin in the jar and plug in for five minutes."' },
+                      { speaker: 'Abhik', text: 'Paid ₹10 to Rafiq Da\'s inverter jar. Phone jumped to 65%! Now let me call Mashi\'s REAL saved number.' }
+                    ]);
+                  }
+                },
+                {
+                  label: bn ? '🔙 পরে দেখছি (পাওয়ার ব্যাংক ব্যবহার করবো)' : '🔙 Never mind (Use Power Bank instead)',
+                  onPick: () => {}
+                }
+              ]
+            );
+          } else {
+            say('Abhik', 'I don\'t have a ₹10 coin left! Good thing I can combine my Power Bank and USB Cable instead.');
+          }
+          return;
+        }
+      }
+
+      if (state.stage === 3) {
+        if (hsId === 'bridge') {
+          if (useItem === 'torch') {
+            state.checkedBridge = true;
+            AudioEngine.playSfx('alert');
+            say('Abhik', 'Whoa! The torch beam reveals a snapped plank right in the middle of the bamboo bridge — one step there and I\'d be in the canal!');
+            return;
+          }
+          if (state.checkedBridge) {
+            say('Abhik', 'Whoa! The torch beam reveals a snapped plank right in the middle of the bamboo bridge — one step there and I\'d be in the canal!');
+            return;
+          }
+          AudioEngine.playSfx('splash');
+          triggerEnding('canal');
+          return;
+        }
+        if (hsId === 'brick') {
+          if (useItem === 'torch' && !state.checkedBrick) {
+            state.checkedBrick = true;
+            AudioEngine.playSfx('success');
+            say('Abhik', 'The torch catches fresh white paint along the Brick Path curb. Solid, dry, and straight to the Kalain Temple!');
+            return;
+          }
+          if (!state.checkedBrick && state.inventory.includes('torch')) {
+            say('Abhik', 'It\'s pitch foggy — I should select my Torch from the pocket and inspect the paths before walking blindly!');
+            return;
+          }
+          AudioEngine.playSfx('bell');
+          queueDialogue([
+            { speaker: 'Abhik', text: 'Steady footsteps along the white-edged Brick Path. Warm temple lamps glow ahead through the mist!' }
+          ], () => {
+            state.stage = 4;
+            addPanic(-10);
+            updateHUD();
+            say('Narrator', 'The Kalain Temple courtyard glows with warm diyas. Mashi stands safely by the steps — and the Cyber Crime Notice Board hangs by the gate.');
+          });
+          return;
+        }
+      }
+
+      if (state.stage === 4) {
+        if (hsId === 'mashi') {
+          state.talkedMashi = true;
+          AudioEngine.playSfx('success');
+          say('Mashi', '"Abhik! There you are! Someone tried to fool you over the phone? Come, let\'s report that scammer\'s number so they can\'t trick anyone else in Kalain."');
+          return;
+        }
+        if (hsId === 'board') {
+          if (!state.talkedMashi) {
+            say('Abhik', 'First tap Mashi by the temple steps to make sure she is truly safe.');
+            return;
+          }
+          const lines = [];
+          if (state.priorFlags.ch2Called1912) {
+            lines.push({ speaker: 'Abhik', text: 'I remember from the NH-37 blackout: 1912 is for electricity faults, NOT cyber fraud! Cyber scams go to 1930.' });
+          }
+          const showHelplineModal = () => {
+            openChoice(
+              bn ? '🛡️ প্রতারকের নম্বর রিপোর্ট করো' : '🛡️ Report the Scammer',
+              bn ? 'ইউপিআই / ওটিপি প্রতারণার নম্বরটি কোন হেল্পলাইনে রিপোর্ট করবে?' : 'Which helpline do you dial to report a UPI / OTP phone scam in India?',
+              [
+                {
+                  label: bn ? '🛡️ ১৯৩০ — ন্যাশনাল সাইবার ক্রাইম হেল্পলাইন' : '🛡️ Dial 1930 — National Cyber Crime Helpline',
+                  sub: bn ? 'অফিসিয়াল সাইবার জালিয়াতি রিপোর্ট নম্বর' : 'Official Indian helpline for phone & UPI fraud',
+                  cls: 'secret-choice',
+                  onPick: () => {
+                    state.reported1930 = true;
+                    AudioEngine.playSfx('bell');
+                    queueDialogue([
+                      { speaker: 'Cyber Officer', text: '"1930 Cyber Crime Helpline logged! We\'ve flagged the scam number and alerted local carriers. Well done staying calm, Abhik."' }
+                    ], () => {
+                      triggerEnding(state.caughtScammerEarly ? 'secret' : 'home');
+                    });
+                  }
+                },
+                {
+                  label: bn ? '⚡ ১৯১২ — বিদ্যুৎ হেল্পলাইন' : '⚡ Dial 1912 — Electricity Helpline',
+                  sub: bn ? 'বিদ্যুৎ বিভ্রাটের নম্বর' : 'Power outage helpline',
+                  onPick: () => {
+                    addPanic(8);
+                    AudioEngine.playSfx('alert');
+                    say('Electric Dept', '"Sir, 1912 is the Electricity Helpline! For UPI or OTP phone scams, please dial 1930 immediately."');
+                  }
+                },
+                {
+                  label: bn ? '😠 প্রতারককে কল করে বকাঝকা করো' : '😠 Call back and shout at the scammer',
+                  sub: bn ? 'রাগ মেটানো ছাড়া কোনো লাভ হবে না' : 'Venting anger without blocking the number',
+                  onPick: () => {
+                    addPanic(10);
+                    AudioEngine.playSfx('alert');
+                    say('Abhik', 'Shouting back at a scammer only wastes breath — they just block you and call the next victim. Let\'s report them properly on 1930 instead!');
+                  }
+                }
+              ]
+            );
+          };
+          if (lines.length) queueDialogue(lines, showHelplineModal);
+          else showHelplineModal();
+          return;
+        }
+      }
+    }
+
+    /* =========================================================================
+       9. ENDINGS & ANIMATED ENDING CUTSCENE CANVAS
+       ========================================================================= */
+    let endAnimId = null;
+    function triggerEnding(endId) {
+      state.ended = true;
+      PiperTTS.stop();
+      HMTE_CORE.recordEnding('ch6', endId);
+
+      const isGood = (endId === 'home' || endId === 'secret');
+      if (isGood) {
+        HMTE_CORE.markChapterCompleted('chaptersix.html');
+        const prevDisc = (HMTE_CORE.getStoryFlags().discoveredItems && typeof HMTE_CORE.getStoryFlags().discoveredItems === 'object') ? HMTE_CORE.getStoryFlags().discoveredItems : {};
+        const prevLock = (HMTE_CORE.getStoryFlags().lockedChoices && typeof HMTE_CORE.getStoryFlags().lockedChoices === 'object') ? HMTE_CORE.getStoryFlags().lockedChoices : {};
+        HMTE_CORE.setStoryFlags({
+          ch6Cleared: true,
+          ch6Reported1930: true,
+          ch6Secret: endId === 'secret' ? true : Boolean(state.priorFlags.ch6Secret),
+          ch6PastAltered: true,
+          hasNote500: state.inventory.includes('note500'),
+          hasCoin10: state.inventory.includes('coin10'),
+          discoveredItems: Object.assign({}, prevDisc, { powerBank: state.powerbankTaken || prevDisc.powerBank, helpline1930: true, photoBox: state.photoTaken || prevDisc.photoBox }),
+          lockedChoices: Object.assign({}, prevLock, { ch6Charge: state.paidRafiq ? 'rafiq' : 'powerbank', ch6Ending: endId })
+        });
+        AudioEngine.playSfx('success');
+      } else {
+        if (endId === 'scammed') HMTE_CORE.setStoryFlags({ ch6Scammed: true });
+        AudioEngine.playSfx('fail');
+      }
+
+      const meta = ENDINGS_META[endId] || ENDINGS_META.home;
+      const bn = HMTE_CORE.getLang() === 'bn';
+      const badge = document.getElementById('end-badge');
+      badge.className = `end-badge ${meta.cls}`;
+      badge.textContent = t(meta.badge);
+      document.getElementById('end-title').textContent = t(meta.title);
+      document.getElementById('end-desc').textContent = bn ? meta.descBn : meta.desc;
+      document.getElementById('end-lesson').textContent = bn ? meta.lessonBn : meta.lesson;
+
+      const unlocked = HMTE_CORE.getChapterEndings('ch6');
+      const grid = document.getElementById('end-grid');
+      grid.innerHTML = '';
+      ['secret', 'home', 'scammed', 'canal', 'panic'].forEach(k => {
+        const m = ENDINGS_META[k];
+        const chip = document.createElement('div');
+        chip.className = 'end-chip' + (unlocked[k] ? ' found' : '');
+        chip.textContent = (unlocked[k] ? '✓ ' : '🔒 ') + t(m.title);
+        grid.appendChild(chip);
+      });
+
+      document.getElementById('modal-ending').classList.add('open');
+      startEndCutscene(endId);
+    }
+
+    function startEndCutscene(endId) {
+      if (endAnimId) cancelAnimationFrame(endAnimId);
+      const cv = document.getElementById('end-cutscene-canvas');
+      const c = cv.getContext('2d');
+      let t0 = performance.now();
+      const loop = (now) => {
+        const dt = (now - t0) / 1000;
+        const W = cv.width, H = cv.height;
+        c.clearRect(0, 0, W, H);
+        if (endId === 'secret' || endId === 'home') {
+          const g = c.createLinearGradient(0, 0, 0, H);
+          g.addColorStop(0, '#1e1b4b'); g.addColorStop(0.65, '#431407'); g.addColorStop(1, '#1c1917');
+          c.fillStyle = g; c.fillRect(0, 0, W, H);
+          c.fillStyle = '#78350f'; c.fillRect(180, 90, 280, 190);
+          c.fillStyle = '#0f172a'; c.beginPath(); c.arc(320, 190, 72, Math.PI, 0); c.lineTo(392, 280); c.lineTo(248, 280); c.fill();
+          for (let i = 0; i < 7; i++) {
+            const dx = 140 + i * 60;
+            const fl = Math.sin(dt * 8 + i) * 2.5;
+            c.fillStyle = 'rgba(251,191,36,0.28)';
+            c.beginPath(); c.arc(dx, 285, 16 + fl, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#fde047';
+            c.beginPath(); c.arc(dx, 285, 5, 0, Math.PI * 2); c.fill();
+          }
+          c.fillStyle = endId === 'secret' ? '#facc15' : '#10b981';
+          c.beginPath(); c.arc(520, 96, 36 + Math.sin(dt * 3) * 2, 0, Math.PI * 2); c.fill();
+          c.fillStyle = '#090d16'; c.font = 'bold 20px sans-serif'; c.textAlign = 'center';
+          c.fillText('1930', 520, 103);
+          c.fillStyle = '#e5ab83';
+          c.beginPath(); c.arc(285, 218, 16, 0, Math.PI * 2); c.fill();
+          c.beginPath(); c.arc(355, 212, 17, 0, Math.PI * 2); c.fill();
+          c.fillStyle = '#0f766e'; c.fillRect(336, 230, 38, 52);
+          c.fillStyle = '#1e293b'; c.fillRect(268, 235, 34, 47);
+        } else if (endId === 'canal') {
+          const g = c.createLinearGradient(0, 0, 0, H);
+          g.addColorStop(0, '#0f172a'); g.addColorStop(1, '#082f49');
+          c.fillStyle = g; c.fillRect(0, 0, W, H);
+          for (let i = 0; i < 4; i++) {
+            const r = ((dt * 55 + i * 32) % 130) + 12;
+            c.strokeStyle = `rgba(125,211,252,${Math.max(0, 1 - r / 145)})`;
+            c.lineWidth = 3;
+            c.beginPath(); c.ellipse(320, 245, r, r * 0.35, 0, 0, Math.PI * 2); c.stroke();
+          }
+          c.fillStyle = '#78350f';
+          c.save(); c.translate(220, 195); c.rotate(0.28); c.fillRect(0, 0, 110, 14); c.restore();
+          c.save(); c.translate(340, 200); c.rotate(-0.34); c.fillRect(0, 0, 110, 14); c.restore();
+        } else {
+          c.fillStyle = '#19060a'; c.fillRect(0, 0, W, H);
+          const pulse = 0.22 + 0.14 * Math.sin(dt * 6);
+          c.fillStyle = `rgba(239,68,68,${pulse})`; c.fillRect(0, 0, W, H);
+          c.fillStyle = '#0f172a'; c.strokeStyle = '#ef4444'; c.lineWidth = 4;
+          c.fillRect(255, 65, 130, 225); c.strokeRect(255, 65, 130, 225);
+          c.fillStyle = '#fca5a5'; c.font = 'bold 22px sans-serif'; c.textAlign = 'center';
+          c.fillText(endId === 'scammed' ? '- ₹500' : '0% BAT', 320, 182);
+        }
+        endAnimId = requestAnimationFrame(loop);
+      };
+      endAnimId = requestAnimationFrame(loop);
+    }
+
+    /* =========================================================================
+       10. CANVAS 2D ATMOSPHERIC RENDERER (1280×720)
+       ========================================================================= */
+    const canvas = document.getElementById('game-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function drawScene(now) {
+      const time = now / 1000;
+      const W = 1280, H = 720;
+      ctx.save();
+      if (state.shakeT > 0 && HMTE_CORE.getAudioSettings().fx) {
+        state.shakeT = Math.max(0, state.shakeT - 0.016);
+        ctx.translate((Math.random() - 0.5) * 14, (Math.random() - 0.5) * 10);
+      }
+
+      if (state.stage === 1) drawStage1Room(time, W, H);
+      else if (state.stage === 2) drawStage2Lane(time, W, H);
+      else if (state.stage === 3) drawStage3Canal(time, W, H);
+      else drawStage4Temple(time, W, H);
+
+      const showRings = HMTE_CORE.getAudioSettings().hints;
+      const bn = HMTE_CORE.getLang() === 'bn';
+      getHotspots().forEach(hs => {
+        const hovered = state.hoverId === hs.id;
+        if (showRings || hovered) {
+          const pulse = 1 + 0.08 * Math.sin(time * 4.2);
+          ctx.save();
+          ctx.strokeStyle = hovered ? '#fbbf24' : 'rgba(251,191,36,0.58)';
+          ctx.lineWidth = hovered ? 3.2 : 2;
+          ctx.setLineDash(hovered ? [] : [7, 6]);
+          ctx.beginPath();
+          ctx.arc(hs.x, hs.y, hs.r * pulse, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          const lbl = bn ? hs.labelBn : hs.label;
+          ctx.font = 'bold 15px "Inter", "Hind Siliguri", sans-serif';
+          const tw = ctx.measureText(lbl).width + 20;
+          ctx.fillStyle = 'rgba(7, 11, 22, 0.88)';
+          ctx.strokeStyle = hovered ? '#fbbf24' : 'rgba(251,191,36,0.45)';
+          ctx.lineWidth = 1.4;
+          roundRect(ctx, hs.x - tw / 2, hs.y - hs.r - 34, tw, 28, 9);
+          ctx.fill(); ctx.stroke();
+          ctx.fillStyle = hovered ? '#fef3c7' : '#e2e8f0';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(lbl, hs.x, hs.y - hs.r - 20);
+          ctx.restore();
+        }
+      });
+
+      if (state.panic > 35) {
+        const alpha = Math.min(0.45, ((state.panic - 35) / 65) * 0.42);
+        const vg = ctx.createRadialGradient(W / 2, H / 2, 220, W / 2, H / 2, 760);
+        vg.addColorStop(0, 'rgba(0,0,0,0)');
+        vg.addColorStop(1, `rgba(185,28,28,${alpha})`);
+        ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+      }
+
+      if (state.flashT > 0) {
+        state.flashT = Math.max(0, state.flashT - 0.02);
+        ctx.fillStyle = `rgba(239,68,68,${state.flashT * 0.6})`;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      ctx.restore();
+      requestAnimationFrame(drawScene);
+    }
+
+    function roundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+      c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
+      c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y);
+      c.closePath();
+    }
+
+    function drawStage1Room(time, W, H) {
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#131629'); bg.addColorStop(0.65, '#1e1b2e'); bg.addColorStop(1, '#0e101c');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#18141c'; ctx.fillRect(0, 520, W, 200);
+      const wg = ctx.createLinearGradient(0, 110, 0, 340);
+      wg.addColorStop(0, '#312e81'); wg.addColorStop(0.55, '#9a3412'); wg.addColorStop(1, '#1e1b4b');
+      ctx.fillStyle = wg; ctx.fillRect(490, 110, 300, 210);
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 10; ctx.strokeRect(490, 110, 300, 210);
+      ctx.beginPath(); ctx.moveTo(640, 110); ctx.lineTo(640, 320); ctx.moveTo(490, 215); ctx.lineTo(790, 215); ctx.stroke();
+
+      const lg = ctx.createRadialGradient(250, 360, 14, 250, 410, 260);
+      lg.addColorStop(0, 'rgba(251,191,36,0.34)'); lg.addColorStop(1, 'rgba(251,191,36,0)');
+      ctx.fillStyle = lg; ctx.fillRect(0, 150, 550, 500);
+
+      ctx.fillStyle = '#451a03'; roundRect(ctx, 140, 465, 360, 22, 6); ctx.fill();
+      ctx.fillStyle = '#3b1505'; ctx.fillRect(160, 487, 320, 140);
+      ctx.strokeStyle = '#78350f'; ctx.lineWidth = 3; ctx.strokeRect(365, 502, 100, 52);
+      ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(415, 528, 5, 0, Math.PI * 2); ctx.fill();
+
+      if (!state.photoTaken) {
+        ctx.fillStyle = '#b45309'; roundRect(ctx, 212, 426, 76, 39, 6); ctx.fill();
+        ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#fef3c7'; ctx.fillRect(224, 434, 52, 22);
+      }
+
+      ctx.fillStyle = '#1e293b'; roundRect(ctx, 540, 460, 340, 145, 16); ctx.fill();
+      ctx.fillStyle = '#334155'; roundRect(ctx, 560, 472, 95, 42, 12); ctx.fill();
+      const vib = state.answeredCall ? 0 : Math.sin(time * 38) * 3.5;
+      ctx.save();
+      ctx.translate(700 + vib, 492);
+      ctx.fillStyle = '#090d16'; ctx.strokeStyle = state.answeredCall ? '#10b981' : '#ef4444'; ctx.lineWidth = 3;
+      roundRect(ctx, -26, -42, 52, 84, 9); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = state.answeredCall ? '#064e3b' : '#7f1d1d';
+      ctx.fillRect(-20, -32, 40, 62);
+      ctx.fillStyle = '#fef2f2'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(state.answeredCall ? '2%' : 'CALL', 0, 2);
+      ctx.restore();
+
+      ctx.fillStyle = '#451a03'; roundRect(ctx, 940, 360, 190, 16, 4); ctx.fill();
+      if (!state.cableTaken) {
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(1000, 355); ctx.bezierCurveTo(1010, 315, 1055, 360, 1065, 325); ctx.stroke();
+      }
+      ctx.fillStyle = '#64748b'; ctx.fillRect(1055, 495, 12, 10);
+      if (!state.torchTaken) {
+        ctx.fillStyle = '#d97706'; roundRect(ctx, 1030, 512, 60, 22, 6); ctx.fill();
+        ctx.fillStyle = '#fef08a'; ctx.fillRect(1084, 515, 8, 16);
+      }
+    }
+
+    function drawStage2Lane(time, W, H) {
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#090d1e'); bg.addColorStop(0.6, '#171d36'); bg.addColorStop(1, '#0b0f1c');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#111827'; ctx.fillRect(0, 495, W, 225);
+      const cg = ctx.createRadialGradient(350, 210, 10, 350, 440, 290);
+      cg.addColorStop(0, 'rgba(251,191,36,0.42)'); cg.addColorStop(1, 'rgba(251,191,36,0)');
+      ctx.fillStyle = cg; ctx.fillRect(50, 180, 620, 480);
+      ctx.fillStyle = '#334155'; ctx.fillRect(215, 180, 14, 340);
+      ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(350, 200, 12, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#475569'; roundRect(ctx, 250, 495, 210, 24, 6); ctx.fill();
+      ctx.fillStyle = '#0f172a'; ctx.strokeStyle = state.phoneCharged ? '#10b981' : '#38bdf8'; ctx.lineWidth = 3;
+      roundRect(ctx, 325, 445, 50, 74, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = state.phoneCharged ? '#6ee7b7' : '#7dd3fc';
+      ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(state.phoneCharged ? '65%' : '2%', 350, 487);
+
+      ctx.fillStyle = '#291c14'; roundRect(ctx, 760, 230, 330, 290, 10); ctx.fill();
+      ctx.fillStyle = '#7c2d12'; ctx.fillRect(750, 215, 350, 36);
+      ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText("RAFIQ'S TEA & INVERTER", 925, 240);
+      const sg = ctx.createRadialGradient(925, 360, 20, 925, 390, 175);
+      sg.addColorStop(0, 'rgba(245,158,11,0.36)'); sg.addColorStop(1, 'rgba(245,158,11,0)');
+      ctx.fillStyle = sg; ctx.fillRect(760, 250, 330, 270);
+      ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.5;
+      roundRect(ctx, 875, 415, 96, 60, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc(952, 432, 5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    function drawStage3Canal(time, W, H) {
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#070c18'); bg.addColorStop(0.55, '#132033'); bg.addColorStop(1, '#081826');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#0c273b'; ctx.fillRect(0, 450, W, 270);
+      ctx.fillStyle = '#713f12';
+      for (let i = 0; i < 8; i++) {
+        if (state.checkedBridge && i === 4) continue;
+        ctx.fillRect(250 + i * 32, 465 + i * 7, 26, 12);
+      }
+      if (state.checkedBridge) {
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(390, 495, 28, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.fillStyle = '#475569';
+      ctx.beginPath(); ctx.moveTo(820, 720); ctx.lineTo(885, 360); ctx.lineTo(965, 360); ctx.lineTo(1045, 720); ctx.closePath(); ctx.fill();
+      if (state.checkedBrick) {
+        ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(828, 710); ctx.lineTo(888, 368); ctx.moveTo(1036, 710); ctx.lineTo(960, 368); ctx.stroke();
+      }
+      for (let i = 0; i < 6; i++) {
+        const fx = ((time * (18 + i * 5) + i * 240) % (W + 300)) - 150;
+        ctx.fillStyle = 'rgba(203, 213, 225, 0.08)';
+        ctx.beginPath(); ctx.ellipse(fx, 360 + i * 44, 210, 38, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      const tg = ctx.createRadialGradient(930, 320, 8, 930, 320, 120);
+      tg.addColorStop(0, 'rgba(251,191,36,0.45)'); tg.addColorStop(1, 'rgba(251,191,36,0)');
+      ctx.fillStyle = tg; ctx.fillRect(800, 200, 260, 240);
+      // Drifting dusk fireflies
+      for (let i = 0; i < 12; i++) {
+        const fx = (i * 113 + Math.sin(time * 0.9 + i) * 45 + 1280) % 1280;
+        const fy = 260 + (i * 37) % 210 + Math.cos(time * 1.4 + i) * 14;
+        ctx.fillStyle = `rgba(253, 224, 71, ${0.28 + 0.35 * Math.sin(time * 3 + i)})`;
+        ctx.beginPath(); ctx.arc(fx, fy, 2.5, 0, Math.PI * 2); ctx.fill();
+      }
+      // Interactive Torch Spotlight cone when Torch is selected!
+      if (state.selectedItem === 'torch' && state.pointer) {
+        const px = state.pointer.x, py = state.pointer.y;
+        const beam = ctx.createRadialGradient(px, py, 16, px, py, 210);
+        beam.addColorStop(0, 'rgba(254, 240, 138, 0.38)');
+        beam.addColorStop(0.55, 'rgba(251, 191, 36, 0.14)');
+        beam.addColorStop(1, 'rgba(251, 191, 36, 0)');
+        ctx.fillStyle = beam;
+        ctx.beginPath(); ctx.arc(px, py, 210, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    function drawStage4Temple(time, W, H) {
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#1e1b4b'); bg.addColorStop(0.55, '#431407'); bg.addColorStop(1, '#1c1917');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#292524'; ctx.fillRect(0, 510, W, 210);
+      ctx.fillStyle = '#78350f'; roundRect(ctx, 250, 160, 420, 360, 16); ctx.fill();
+      ctx.fillStyle = '#1c1917';
+      ctx.beginPath(); ctx.arc(460, 330, 110, Math.PI, 0); ctx.lineTo(570, 520); ctx.lineTo(350, 520); ctx.fill();
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath(); ctx.moveTo(460, 220); ctx.lineTo(442, 265); ctx.lineTo(478, 265); ctx.closePath(); ctx.fill();
+      for (let i = 0; i < 6; i++) {
+        const dx = 285 + i * 70;
+        const r = 18 + Math.sin(time * 7 + i) * 3;
+        ctx.fillStyle = 'rgba(251,191,36,0.28)'; ctx.beginPath(); ctx.arc(dx, 512, r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(dx, 512, 5, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = '#e5ab83'; ctx.beginPath(); ctx.arc(460, 408, 24, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0f766e'; roundRect(ctx, 430, 434, 60, 86, 14); ctx.fill();
+      ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+      roundRect(ctx, 825, 315, 190, 175, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('CYBER CRIME', 920, 358);
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 34px sans-serif';
+      ctx.fillText('1930', 920, 412);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText('REPORT UPI / OTP SCAMS', 920, 452);
+    }
+
+    /* =========================================================================
+       11. CANVAS POINTER + DRAG & DROP
+       ========================================================================= */
+    function canvasPoint(ev) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((ev.clientX - rect.left) / rect.width) * 1280,
+        y: ((ev.clientY - rect.top) / rect.height) * 720
+      };
+    }
+
+    function hitHotspot(pt) {
+      return getHotspots().find(hs => Math.hypot(pt.x - hs.x, pt.y - hs.y) <= hs.r + 14) || null;
+    }
+
+    state.pointer = { x: 640, y: 360 };
+    canvas.addEventListener('pointermove', (ev) => {
+      const pt = canvasPoint(ev);
+      state.pointer = pt;
+      const hit = hitHotspot(pt);
+      state.hoverId = hit ? hit.id : null;
+      canvas.style.cursor = hit ? 'pointer' : 'default';
+    });
+
+    canvas.addEventListener('pointerdown', (ev) => {
+      AudioEngine.init();
+      const hit = hitHotspot(canvasPoint(ev));
+      if (hit) handleHotspotClick(hit.id);
+    });
+
+    let draggingId = null;
+    function startItemDrag(ev, id) {
+      const ghost = document.getElementById('drag-ghost');
+      const startX = ev.clientX, startY = ev.clientY;
+      let moved = false;
+      const onMove = (e) => {
+        if (Math.hypot(e.clientX - startX, e.clientY - startY) > 10) {
+          moved = true;
+          draggingId = id;
+          ghost.style.display = 'block';
+          ghost.textContent = t(ITEM_DEFS[id].name);
+          ghost.style.left = `${e.clientX}px`;
+          ghost.style.top = `${e.clientY}px`;
+        }
+      };
+      const onUp = (e) => {
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        ghost.style.display = 'none';
+        if (moved && draggingId) {
+          const hit = hitHotspot(canvasPoint(e));
+          if (hit) handleHotspotClick(hit.id, draggingId);
+        }
+        draggingId = null;
+      };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+    }
+
+    /* =========================================================================
+       12. SETTINGS, FULLSCREEN SHELL & KEYBOARD SHORTCUTS
+       ========================================================================= */
+    function syncSettingsUI() {
+      const cfg = HMTE_CORE.getAudioSettings();
+      const lang = HMTE_CORE.getLang();
+      const mode = HMTE_CORE.getMode();
+      document.querySelectorAll('#set-lang-pills .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      document.querySelectorAll('#set-mode-pills .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+      document.querySelectorAll('#set-voice-pills .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.engine === cfg.voiceEngine));
+
+      const bm = document.getElementById('btn-set-mute');
+      bm.textContent = cfg.muted ? 'MUTED' : 'OFF';
+      bm.className = 'switch-btn' + (cfg.muted ? ' danger-on' : '');
+
+      const bt = document.getElementById('btn-set-tts');
+      bt.textContent = cfg.tts ? 'ON' : 'OFF';
+      bt.className = 'switch-btn' + (cfg.tts ? ' on' : '');
+
+      const bh = document.getElementById('btn-set-hints');
+      bh.textContent = cfg.hints ? 'ON' : 'OFF';
+      bh.className = 'switch-btn' + (cfg.hints ? ' on' : '');
+
+      const bf = document.getElementById('btn-set-fx');
+      bf.textContent = cfg.fx ? 'ON' : 'OFF';
+      bf.className = 'switch-btn' + (cfg.fx ? ' on' : '');
+
+      const setR = (id, vId, val) => {
+        const p = Math.round(val * 100);
+        document.getElementById(id).value = p;
+        document.getElementById(vId).textContent = `${p}%`;
+      };
+      setR('rng-master', 'val-master', cfg.master);
+      setR('rng-amb', 'val-amb', cfg.ambience);
+      setR('rng-sfx', 'val-sfx', cfg.sfx);
+      setR('rng-hb', 'val-hb', cfg.heartbeat);
+      document.getElementById('voice-status').textContent = cfg.voiceEngine === 'static' ? 'Static MP3 (auto-fallback to Browser)' : 'Browser Web Speech';
+    }
+
+    function toggleFullscreen() {
+      const btn = document.getElementById('btn-fullscreen');
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().then(() => {
+          HMTE_CORE.setStoryFlags({ wantFullscreen: true });
+          btn.classList.add('fs-active');
+        }).catch(() => {});
+      } else {
+        document.exitFullscreen?.().then(() => {
+          HMTE_CORE.setStoryFlags({ wantFullscreen: false });
+          btn.classList.remove('fs-active');
+        }).catch(() => {});
+      }
+    }
+
+    window.__HMTE_SHELL = {
+      chapter: 6,
+      toggleFullscreen,
+      getState: () => ({ stage: state.stage, panic: state.panic, battery: state.battery, inventory: [...state.inventory] })
+    };
+
+    /* =========================================================================
+       13. BOOT & RESET
+       ========================================================================= */
+    function initChapter6(showIntro = true) {
+      if (endAnimId) cancelAnimationFrame(endAnimId);
+      PiperTTS.stop();
+      const flags = HMTE_CORE.getStoryFlags();
+      state.priorFlags = flags;
+      state.started = !showIntro;
+      state.ended = false;
+      state.stage = 1;
+      state.battery = 4;
+      state.photoTaken = Boolean(flags.ch5PhotoBoxFound || (flags.discoveredItems && flags.discoveredItems.photoBox));
+      state.powerbankTaken = false;
+      state.cableTaken = false;
+      state.torchTaken = false;
+      state.answeredCall = false;
+      state.caughtScammerEarly = false;
+      state.phoneCharged = false;
+      state.paidRafiq = false;
+      state.calledRealMashi = false;
+      state.checkedBridge = false;
+      state.checkedBrick = false;
+      state.talkedMashi = false;
+      state.reported1930 = false;
+      state.pendingEndAction = null;
+
+      const basePanic = (MODE_CONFIG[HMTE_CORE.getMode()] || MODE_CONFIG.horror).panicBase;
+      state.panic = Math.max(5, basePanic - (flags.ch5Secret ? 5 : 0));
+
+      state.inventory = [];
+      if (flags.hasNote500 !== false) state.inventory.push('note500');
+      if (flags.hasCoin10 !== false) state.inventory.push('coin10');
+      state.selectedItem = (flags.ch6Pick && state.inventory.includes(flags.ch6Pick)) ? flags.ch6Pick : null;
+
+      const notes = [];
+      if (flags.ch5Secret) notes.push('🏆 Ch. 5 Secret: Calm focus bonus (-5 starting Panic)');
+      if (flags.ch5PhotoBoxFound) notes.push('📸 Ch. 5 Photo Box: Mashi\'s photo box sits ready on the table');
+      if (flags.ch5CalledGuddi) notes.push('💬 Ch. 5 Call: Guddi sent a calming reminder');
+      if (flags.ch2Called1912) notes.push('⚡ Ch. 2 Memory: You remember 1912 is for electricity');
+      if (flags.ch2Torch) notes.push('🔦 Ch. 2 Torch: Hanging on your wall hook');
+      const cn = document.getElementById('continuity-note');
+      if (notes.length) {
+        cn.innerHTML = notes.join('<br/>');
+        cn.classList.add('show');
+      } else {
+        cn.classList.remove('show');
+      }
+
+      document.getElementById('modal-choice').classList.remove('open');
+      document.getElementById('modal-ending').classList.remove('open');
+      document.getElementById('intro-card').classList.toggle('hidden', !showIntro);
+      HMTE_CORE.markChapterStarted('chaptersix.html');
+      applyLanguageUI();
+
+      if (!showIntro) {
+        AudioEngine.init();
+        AudioEngine.playSfx('ring');
+        queueDialogue([
+          { speaker: 'Narrator', text: 'Dusk settles over Kalain. Just minutes after the 5:00 PM temple bell, the phone on the bed buzzes violently — Unknown Number, battery at 4%.' },
+          { speaker: 'Narrator', text: 'Look around the room first, or tap the ringing phone to answer.' }
+        ]);
+      }
+    }
+
+    document.getElementById('btn-play').addEventListener('click', () => {
+      AudioEngine.init();
+      AudioEngine.playSfx('ring');
+      state.started = true;
+      document.getElementById('intro-card').classList.add('hidden');
+      queueDialogue([
+        { speaker: 'Narrator', text: 'Dusk settles over Kalain. Just minutes after the 5:00 PM temple bell, the phone on the bed buzzes violently — Unknown Number, battery at 4%.' },
+        { speaker: 'Narrator', text: 'Look around the room first, or tap the ringing phone to answer.' }
+      ]);
+    });
+
+    document.getElementById('btn-next').addEventListener('click', () => { AudioEngine.playSfx('click'); advanceDialogue(); });
+    document.getElementById('btn-lang').addEventListener('click', () => {
+      HMTE_CORE.setLang(HMTE_CORE.getLang() === 'bn' ? 'en' : 'bn');
+      AudioEngine.playSfx('click');
+      applyLanguageUI();
+    });
+    document.getElementById('btn-hint').addEventListener('click', () => {
+      const res = HMTE_CORE.useHint();
+      updateHUD();
+      if (!res.ok) {
+        showToast(HMTE_CORE.getLang() === 'bn' ? 'হিন্ট শেষ! ১ ঘণ্টা পরে আবার ৩টি হিন্ট পাবে।' : 'No hints left! Quota refills automatically after 1 hour.');
+        return;
+      }
+      AudioEngine.playSfx('pickup');
+      const hints = {
+        1: 'Inspect the tin Photo Box on the table (Mashi\'s cat!), grab the Power Bank & USB Cable, and pick up the Torch before answering the phone.',
+        2: 'Combine Power Bank + USB Cable (select one and tap the Phone/Bench, or tap Rafiq\'s shop with a ₹10 coin) to charge, then call Mashi\'s saved number.',
+        3: 'Select your Torch from the pocket and shine it on both the Bamboo Bridge and the Brick Path before crossing!',
+        4: 'Talk to Mashi by the temple steps, then tap the Notice Board to report the scammer to 1930 Cyber Crime Helpline.'
+      };
+      say('Hint', hints[state.stage]);
+    });
+    document.getElementById('btn-fullscreen').addEventListener('click', toggleFullscreen);
+    document.getElementById('btn-settings').addEventListener('click', () => { syncSettingsUI(); document.getElementById('modal-settings').classList.add('open'); });
+    document.getElementById('btn-close-settings').addEventListener('click', () => document.getElementById('modal-settings').classList.remove('open'));
+    document.getElementById('btn-close-choice').addEventListener('click', () => document.getElementById('modal-choice').classList.remove('open'));
+    document.getElementById('btn-restart').addEventListener('click', () => initChapter6(false));
+    document.getElementById('btn-end-replay').addEventListener('click', () => initChapter6(false));
+    document.getElementById('btn-end-home').addEventListener('click', () => HMTE_CORE.goToNextChapterOrHome(6));
+
+    document.querySelectorAll('#set-lang-pills .seg-btn').forEach(b => b.addEventListener('click', () => {
+      HMTE_CORE.setLang(b.dataset.lang); applyLanguageUI();
+    }));
+    document.querySelectorAll('#set-mode-pills .seg-btn').forEach(b => b.addEventListener('click', () => {
+      HMTE_CORE.setMode(b.dataset.mode); syncSettingsUI();
+      showToast(`Mode set to ${b.dataset.mode.toUpperCase()} (synced across all chapters)`);
+    }));
+    document.querySelectorAll('#set-voice-pills .seg-btn').forEach(b => b.addEventListener('click', () => {
+      HMTE_CORE.setAudioSettings({ voiceEngine: b.dataset.engine }); syncSettingsUI();
+    }));
+    document.getElementById('btn-set-mute').addEventListener('click', () => {
+      const c = HMTE_CORE.getAudioSettings();
+      HMTE_CORE.setAudioSettings({ muted: !c.muted });
+      if (!c.muted) PiperTTS.stop();
+      AudioEngine.syncVolumes(); syncSettingsUI();
+    });
+    document.getElementById('btn-set-tts').addEventListener('click', () => {
+      const c = HMTE_CORE.getAudioSettings();
+      HMTE_CORE.setAudioSettings({ tts: !c.tts });
+      if (c.tts) PiperTTS.stop();
+      syncSettingsUI();
+    });
+    document.getElementById('btn-set-hints').addEventListener('click', () => {
+      const c = HMTE_CORE.getAudioSettings();
+      HMTE_CORE.setAudioSettings({ hints: !c.hints }); syncSettingsUI();
+    });
+    document.getElementById('btn-set-fx').addEventListener('click', () => {
+      const c = HMTE_CORE.getAudioSettings();
+      HMTE_CORE.setAudioSettings({ fx: !c.fx }); syncSettingsUI();
+    });
+    [['rng-master', 'master'], ['rng-amb', 'ambience'], ['rng-sfx', 'sfx'], ['rng-hb', 'heartbeat']].forEach(([id, key]) => {
+      document.getElementById(id).addEventListener('input', (e) => {
+        HMTE_CORE.setAudioSettings({ [key]: Number(e.target.value) / 100 });
+        AudioEngine.syncVolumes(); syncSettingsUI();
+      });
+    });
+    document.getElementById('btn-test-sfx').addEventListener('click', () => { AudioEngine.playSfx('bell'); AudioEngine.playSfx('ring'); });
+    document.getElementById('btn-test-voice').addEventListener('click', () => PiperTTS.speak('Narrator', t('Dusk settles over Kalain.')));
+    document.getElementById('btn-test-male').addEventListener('click', () => PiperTTS.speak('Abhik', t('Good thing I looked! Mashi always talks about Minti. Nobody outside the family would know that name.')));
+    document.getElementById('btn-test-female').addEventListener('click', () => PiperTTS.speak('Mashi', t('"Hello Abhik? Why are you panting, beta? I\'m completely fine — just lighting lamps at the Kalain Temple courtyard! Come over slowly."')));
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+      } else if ((e.key === 'Enter' || e.key === ' ') && document.getElementById('btn-next').classList.contains('show')) {
+        e.preventDefault();
+        advanceDialogue();
+      } else if (e.key.toLowerCase() === 'm' && !e.ctrlKey && !e.metaKey) {
+        const c = HMTE_CORE.getAudioSettings();
+        HMTE_CORE.setAudioSettings({ muted: !c.muted });
+        AudioEngine.syncVolumes(); syncSettingsUI();
+        showToast(!c.muted ? 'Audio muted across all chapters' : 'Audio enabled across all chapters');
+      }
+    });
+
+    const syncViewport = () => {
+      const btn = document.getElementById('btn-fullscreen');
+      if (btn) btn.classList.toggle('fs-active', Boolean(document.fullscreenElement));
+    };
+    window.addEventListener('resize', syncViewport);
+    window.addEventListener('orientationchange', syncViewport);
+    document.addEventListener('fullscreenchange', syncViewport);
+
+    initChapter6(true);
+    requestAnimationFrame(drawScene);
+  </script>
+
+  <script>
+    // === SEQUENTIAL CHAPTER GATE (Requires Chapter 5 Completed) ===
+    (function enforceSequentialChapterLock() {
+      try {
+        const sv = HMTE_CORE.getSave();
+        const done = Array.isArray(sv.completedChapters) ? sv.completedChapters : [];
+        const unlocked = done.includes('chapterfive.html') || done.includes(5) || done.includes(String(5));
+        if (!unlocked) {
+          const bn = HMTE_CORE.getLang() === 'bn';
+          const ov = document.createElement('div');
+          ov.id = 'hmte-seq-lock';
+          ov.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,6,14,0.96);backdrop-filter:blur(10px);color:#f8fafc;font-family:var(--font-ui,system-ui,sans-serif);text-align:center;';
+          ov.innerHTML = `<div style="max-width:440px;width:100%;padding:26px 22px;border-radius:18px;background:rgba(15,20,36,0.96);border:1px solid rgba(251,191,36,0.4);box-shadow:0 24px 60px rgba(0,0,0,0.75);">
+            <div style="font-size:38px;margin-bottom:10px;">🔒</div>
+            <h2 style="font-size:20px;font-weight:900;color:#fef3c7;margin-bottom:8px;">${bn ? 'অধ্যায় 6 তালাবদ্ধ' : 'Chapter 6 Locked'}</h2>
+            <p style="font-size:13.5px;line-height:1.55;color:#cbd5e1;margin-bottom:18px;">${bn ? 'এই অধ্যায় খোলার আগে তোমাকে অধ্যায় 5 সম্পূর্ণ করতে হবে। প্রতিটি সিদ্ধান্ত গল্পের ধারা তৈরি করে!' : 'You must complete Chapter 5 before entering Chapter 6. Every choice shapes the timeline!'}</p>
+            <a href="index.html" style="display:inline-block;width:100%;padding:12px 16px;border-radius:12px;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#090d16;font-weight:900;text-decoration:none;font-size:14px;">${bn ? '🏠 হোমে ফিরে যাও' : '🏠 Return to Home'}</a>
+          </div>`;
+          document.body.appendChild(ov);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
