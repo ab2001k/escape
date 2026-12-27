@@ -105,20 +105,31 @@
     #stage-bar {
       position: relative; z-index: 18;
       display: flex; justify-content: center; gap: 6px;
-      padding: 0 12px; pointer-events: none;
+      padding: 0 12px; pointer-events: auto;
     }
     .stage-step {
-      padding: 4px 10px; border-radius: 99px; font-size: 10.5px; font-weight: 700;
-      letter-spacing: 0.3px; background: rgba(9, 13, 25, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.22); color: #94a3b8;
-      backdrop-filter: blur(8px); transition: all 0.22s ease;
+      padding: 4px 11px; border-radius: 99px; font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.3px; background: rgba(9, 13, 25, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.22); color: #64748b;
+      backdrop-filter: blur(8px); transition: all 0.2s ease;
+      user-select: none; cursor: not-allowed; opacity: 0.55;
+    }
+    .stage-step.unlocked {
+      cursor: pointer; opacity: 1; color: #cbd5e1;
+      border-color: rgba(148, 163, 184, 0.36);
+    }
+    .stage-step.unlocked:hover {
+      border-color: rgba(251, 191, 36, 0.75);
+      color: #fef3c7;
+      transform: translateY(-1px);
     }
     .stage-step.active {
-      background: rgba(245, 158, 11, 0.2); border-color: rgba(251, 191, 36, 0.65);
-      color: #fef3c7; box-shadow: 0 0 14px rgba(245, 158, 11, 0.2);
+      background: rgba(245, 158, 11, 0.24); border-color: rgba(251, 191, 36, 0.75);
+      color: #fef3c7; box-shadow: 0 0 14px rgba(245, 158, 11, 0.24);
+      opacity: 1; cursor: default;
     }
     .stage-step.done {
-      background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.48); color: #6ee7b7;
     }
 
     /* BOTTOM DOCK */
@@ -360,6 +371,175 @@
       border: 1px solid rgba(148, 163, 184, 0.22); background: rgba(15, 23, 42, 0.72); color: #64748b;
     }
     .end-chip.found { border-color: rgba(16, 185, 129, 0.48); background: rgba(16, 185, 129, 0.14); color: #a7f3d0; }
+    .end-chip.found-secret {
+      background: rgba(250, 204, 21, 0.16);
+      border-color: rgba(250, 204, 21, 0.55);
+      color: #fde047;
+    }
+    .photo-polaroid {
+      background: linear-gradient(180deg, #fefce8, #f5edd6);
+      border-radius: 14px;
+      padding: 12px 12px 16px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      margin-bottom: 12px;
+      transform: rotate(-0.8deg);
+    }
+    .photo-frame-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 2px solid #78350f;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.35);
+    }
+    .photo-caption {
+      margin-top: 10px;
+      text-align: center;
+      font-family: 'Georgia', 'Noto Serif Bengali', serif;
+      font-style: italic;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #451a03;
+    }
+    .photo-clue-pill {
+      margin-top: 8px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: rgba(180, 83, 9, 0.14);
+      border: 1px dashed rgba(180, 83, 9, 0.55);
+      color: #7c2d12;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .end-progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #cbd5e1;
+    }
+    .end-next-tip {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #bae6fd;
+      background: rgba(14, 116, 144, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 12px;
+    }
+    .end-creator-card {
+      display: none;
+      margin-bottom: 12px;
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(30, 41, 78, 0.92), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+    .end-creator-card.show { display: block; }
+    .end-creator-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fef3c7;
+    }
+    .end-creator-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+    .end-social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .end-social-btn {
+      flex: 1 1 130px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .end-social-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    .end-social-btn.web {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0b1020;
+    }
+    .end-social-btn.ig {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: #fff;
+    }
+    .end-social-btn.fb {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+    }
+    .end-chip.found-bad {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+    #objective-bar {
+      position: fixed;
+      top: calc(92px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 29;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      max-width: min(92vw, 680px);
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(16, 24, 46, 0.9), rgba(9, 13, 26, 0.94));
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      font-size: 12px;
+      font-weight: 700;
+      color: #e0f2fe;
+      pointer-events: none;
+      backdrop-filter: blur(8px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #objective-bar .obj-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+      flex-shrink: 0;
+    }
+    @media (max-height: 460px) and (orientation: landscape) {
+      #objective-bar {
+        top: calc(68px + env(safe-area-inset-top, 0px));
+        font-size: 10.5px;
+        padding: 3px 10px;
+      }
+    }
+    @media (max-width: 440px) {
+      #objective-bar {
+        top: calc(82px + env(safe-area-inset-top, 0px));
+        font-size: 11px;
+        padding: 4px 11px;
+      }
+    }
     .end-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .end-actions button { flex: 1; min-width: 130px; }
     .sec-btn {
@@ -706,6 +886,11 @@
       <span class="stage-step" data-stage="4" id="st-4">4. Temple</span>
     </nav>
 
+    <div id="objective-bar" role="status" aria-live="polite">
+      <span class="obj-dot"></span>
+      <span id="objective-text">Look around the room for clues &amp; gear, then answer the ringing phone</span>
+    </div>
+
     <footer id="bottom-dock">
       <div id="dialogue-strip">
         <span id="speaker-badge">NARRATOR</span>
@@ -860,6 +1045,113 @@
     </div>
   </div>
 
+  <!-- KEEPSAKE PHOTO VIEWER MODAL (MASHI & MINTI) -->
+  <div class="modal-backdrop" id="modal-photo">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-head">
+        <h2 id="photo-modal-title">📸 Mashi &amp; Minti — Keepsake Photo</h2>
+        <button class="close-btn" id="btn-close-photo" type="button">✕</button>
+      </div>
+      <div class="photo-polaroid">
+        <svg class="photo-frame-svg" viewBox="0 0 400 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Faded Puja photo of Mashi holding her calico cat Minti">
+          <defs>
+            <linearGradient id="pSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#312e81"/>
+              <stop offset="55%" stop-color="#9a3412"/>
+              <stop offset="100%" stop-color="#f59e0b"/>
+            </linearGradient>
+            <radialGradient id="pGlow" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#fef08a" stop-opacity="0.38"/>
+              <stop offset="100%" stop-color="#451a03" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- Warm Kalain Puja dusk backdrop -->
+          <rect width="400" height="265" fill="url(#pSky)"/>
+          <rect width="400" height="265" fill="url(#pGlow)"/>
+          <!-- Kalain Temple arch & pillars in background -->
+          <path d="M55 72 L200 18 L345 72 Z" fill="#7c2d12" opacity="0.88"/>
+          <rect x="64" y="70" width="272" height="195" fill="#5c2410" opacity="0.82"/>
+          <path d="M112 265 L112 135 A88 88 0 0 1 288 135 L288 265 Z" fill="#29120b" opacity="0.85"/>
+          <!-- Festive Marigold Toran Garland -->
+          <g fill="#fbbf24">
+            <circle cx="88" cy="78" r="7"/><circle cx="110" cy="88" r="7" fill="#f97316"/><circle cx="134" cy="95" r="7"/>
+            <circle cx="160" cy="100" r="7" fill="#f97316"/><circle cx="187" cy="102" r="7"/><circle cx="213" cy="102" r="7" fill="#f97316"/>
+            <circle cx="240" cy="100" r="7"/><circle cx="266" cy="95" r="7" fill="#f97316"/><circle cx="290" cy="88" r="7"/>
+            <circle cx="312" cy="78" r="7" fill="#f97316"/>
+          </g>
+          <!-- Hanging brass temple bell -->
+          <line x1="200" y1="70" x2="200" y2="96" stroke="#d97706" stroke-width="3"/>
+          <path d="M188 118 Q192 98 200 94 Q208 98 212 118 Z" fill="#f59e0b"/>
+          <circle cx="200" cy="120" r="3.5" fill="#fef08a"/>
+
+          <!-- Mashi (smiling warmly in teal & gold Durga Puja saree) -->
+          <g transform="translate(172, 168)">
+            <!-- Hair bun & dark hair -->
+            <circle cx="24" cy="-36" r="16" fill="#1e293b"/>
+            <circle cx="24" cy="-36" r="18" fill="none" stroke="#fef3c7" stroke-width="2" stroke-dasharray="4 4"/>
+            <circle cx="0" cy="-28" r="32" fill="#1e293b"/>
+            <!-- Face -->
+            <ellipse cx="0" cy="-22" rx="28" ry="31" fill="#e5ab83"/>
+            <path d="M-28 -28 Q-12 -52 14 -48 Q28 -42 29 -24 Q14 -38 -10 -34 Q-22 -32 -28 -28 Z" fill="#1e293b"/>
+            <!-- Red bindi & warm smiling face -->
+            <circle cx="0" cy="-31" r="3.6" fill="#dc2626"/>
+            <path d="M-15 -22 Q-10 -25 -5 -22" stroke="#0f172a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <path d="M5 -22 Q10 -25 15 -22" stroke="#0f172a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <circle cx="-10" cy="-17" r="2.8" fill="#0f172a"/><circle cx="10" cy="-17" r="2.8" fill="#0f172a"/>
+            <circle cx="-9" cy="-18" r="0.9" fill="#fff"/><circle cx="11" cy="-18" r="0.9" fill="#fff"/>
+            <path d="M-9 -6 Q0 3 9 -6" stroke="#7c2d12" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <!-- Gold earrings -->
+            <circle cx="-28" cy="-14" r="3.5" fill="#fbbf24"/><circle cx="28" cy="-14" r="3.5" fill="#fbbf24"/>
+            <!-- Teal & Gold Saree shoulders -->
+            <path d="M-56 97 Q-48 26 -18 14 L18 14 Q52 26 62 97 Z" fill="#0f766e"/>
+            <path d="M-38 22 L42 97 L22 97 L-46 34 Z" fill="#f59e0b" opacity="0.9"/>
+            <path d="M-32 19 L46 93" stroke="#dc2626" stroke-width="4"/>
+            <!-- Mashi's arm cradling Minti -->
+            <path d="M-36 52 Q6 78 58 64" stroke="#e5ab83" stroke-width="14" stroke-linecap="round" fill="none"/>
+          </g>
+
+          <!-- Minti the Calico Cat (white, orange & charcoal patches!) -->
+          <g transform="translate(238, 198)">
+            <!-- Curled tail -->
+            <path d="M24 22 Q46 14 44 -6" stroke="#1e293b" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <path d="M44 -4 Q44 -10 40 -12" stroke="#f97316" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <!-- Plump calico body -->
+            <ellipse cx="0" cy="18" rx="28" ry="26" fill="#fefce8"/>
+            <path d="M-24 10 Q-8 -2 8 10 Q2 28 -18 28 Z" fill="#ea580c"/>
+            <path d="M8 6 Q26 6 24 26 Q10 26 8 14 Z" fill="#1e293b"/>
+            <!-- Cute round cat head & ears -->
+            <polygon points="-20,-18 -24,-40 -4,-26" fill="#1e293b"/>
+            <polygon points="20,-18 24,-40 4,-26" fill="#ea580c"/>
+            <polygon points="-18,-20 -20,-33 -8,-25" fill="#fda4af"/>
+            <polygon points="18,-20 20,-33 8,-25" fill="#fda4af"/>
+            <circle cx="0" cy="-14" r="22" fill="#fefce8"/>
+            <!-- Calico face patches -->
+            <path d="M-21 -20 Q-8 -36 2 -22 Q-4 -8 -18 -10 Z" fill="#1e293b"/>
+            <path d="M4 -34 Q21 -28 21 -12 Q10 -12 6 -22 Z" fill="#ea580c"/>
+            <!-- Bright amber eyes, pink nose & whiskers -->
+            <circle cx="-8" cy="-14" r="3.8" fill="#f59e0b"/><circle cx="8" cy="-14" r="3.8" fill="#f59e0b"/>
+            <circle cx="-8" cy="-14" r="1.8" fill="#0f172a"/><circle cx="8" cy="-14" r="1.8" fill="#0f172a"/>
+            <polygon points="-3,-7 3,-7 0,-4" fill="#fb7185"/>
+            <path d="M-5 -2 Q0 2 5 -2" stroke="#475569" stroke-width="1.6" fill="none"/>
+            <g stroke="#64748b" stroke-width="1.2">
+              <line x1="-14" y1="-8" x2="-29" y2="-10"/><line x1="-14" y1="-5" x2="-29" y2="-4"/>
+              <line x1="14" y1="-8" x2="29" y2="-10"/><line x1="14" y1="-5" x2="29" y2="-4"/>
+            </g>
+            <!-- Red collar with golden bell -->
+            <path d="M-16 2 Q0 9 16 2" stroke="#dc2626" stroke-width="4" fill="none"/>
+            <circle cx="0" cy="8" r="4" fill="#fbbf24"/>
+          </g>
+
+          <!-- Vintage sepia photo vignette -->
+          <rect width="400" height="265" fill="rgba(180, 110, 40, 0.14)"/>
+        </svg>
+        <div class="photo-caption" id="photo-caption-text">"Mashi &amp; Minti — Kalain Puja"</div>
+        <div class="photo-clue-pill" id="photo-clue-text">🐱 Family Secret: Mashi's beloved calico cat is named MINTI</div>
+      </div>
+      <button class="primary-btn" id="btn-photo-ok" type="button">Keep Photo in Pocket ✓</button>
+    </div>
+  </div>
+
   <!-- ENDING MODAL -->
   <div class="modal-backdrop" id="modal-ending">
     <div class="modal-card">
@@ -868,7 +1160,23 @@
       <h2 class="end-title" id="end-title">Mashi Is Safe</h2>
       <p class="end-desc" id="end-desc"></p>
       <div class="logic-note" id="end-lesson"></div>
+      <div class="end-creator-card" id="end-creator-card">
+        <div class="end-creator-head">
+          <span id="end-creator-title">👋 Thanks for playing! — Abhik Dutta</span>
+          <span class="end-creator-sub">@ab2001k</span>
+        </div>
+        <div class="end-social-row">
+          <a class="end-social-btn web" id="end-link-web" href="https://ab2001k.github.io/visit" target="_blank" rel="noopener noreferrer">🌐 Visit Website</a>
+          <a class="end-social-btn ig" id="end-link-ig" href="https://instagram.com/ab2001k" target="_blank" rel="noopener noreferrer">📸 Instagram @ab2001k</a>
+          <a class="end-social-btn fb" id="end-link-fb" href="https://facebook.com/ab2001k" target="_blank" rel="noopener noreferrer">📘 Facebook @ab2001k</a>
+        </div>
+      </div>
+      <div class="end-progress-row">
+        <span id="end-progress-lbl">Chapter 6 Endings</span>
+        <span id="end-progress-count">0/5</span>
+      </div>
       <div class="end-grid" id="end-grid"></div>
+      <div class="end-next-tip" id="end-next-tip"></div>
       <div class="end-actions">
         <button type="button" class="sec-btn" id="btn-end-replay">↺ Replay Chapter 6</button>
         <button type="button" class="primary-btn" id="btn-end-home">🏠 Return Home</button>
@@ -934,6 +1242,7 @@
           playedChapters: [],
           lastPlayedAt: null,
           audioMuted: false,
+          wantFullscreen: false,
           mode: 'horror',
           lang: 'en',
           audio: Object.assign({}, this.DEFAULT_AUDIO),
@@ -1026,7 +1335,12 @@
       },
       goToNextChapterOrHome(currentNum) {
         const next = this.CHAPTER_CATALOG.find(c => c.id === currentNum + 1);
-        window.location.href = next ? next.file : 'index.html';
+        const dest = next ? next.file : 'index.html';
+        if (typeof navigateGame === 'function') {
+          navigateGame(dest);
+        } else {
+          window.location.href = dest;
+        }
       }
     };
 
@@ -1074,6 +1388,7 @@
       'Photo Box': 'ছবির বাক্স',
       'Power Bank': 'পাওয়ার ব্যাংক',
       'USB Cable': 'ইউএসবি ক্যাবল',
+      'Charger Rig': 'চার্জার রিগ (পাওয়ার ব্যাংক + ক্যাবল)',
       'Torch': 'টর্চ',
       '₹500 Note': '৫০০ টাকার নোট',
       '₹10 Coin': '১০ টাকার কয়েন',
@@ -1411,6 +1726,10 @@
         name: 'USB Cable',
         svg: `<svg viewBox="0 0 28 28" width="22" height="22"><path d="M7 20 C7 11, 21 17, 21 8" fill="none" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="19" width="5" height="5" rx="1" fill="#94a3b8"/><rect x="18.5" y="4" width="5" height="5" rx="1" fill="#38bdf8"/></svg>`
       },
+      chargerRig: {
+        name: 'Charger Rig',
+        svg: `<svg viewBox="0 0 28 28" width="22" height="22"><rect x="3" y="5" width="13" height="19" rx="3" fill="#0f172a" stroke="#10b981" stroke-width="1.6"/><path d="M16 14 C21 14, 21 20, 24 20" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/><rect x="22" y="17.5" width="4" height="5" rx="1" fill="#fde047"/><path d="M10.5 9.5L7.5 14h3l-1 4.5 4-5h-3z" fill="#34d399"/></svg>`
+      },
       torch: {
         name: 'Torch',
         svg: `<svg viewBox="0 0 28 28" width="22" height="22"><rect x="4" y="11" width="13" height="6" rx="2" fill="#d97706" stroke="#fde68a" stroke-width="1.3"/><path d="M17 10l5-2v12l-5-2z" fill="#fbbf24"/><path d="M22 9l4-2v14l-4-2z" fill="#fef08a" opacity="0.6"/></svg>`
@@ -1432,6 +1751,7 @@
       started: false,
       ended: false,
       stage: 1,
+      maxStage: 1,
       panic: 20,
       battery: 4,
       inventory: [],
@@ -1441,6 +1761,7 @@
       cableTaken: false,
       torchTaken: false,
       answeredCall: false,
+      phoneRungOnce: false,
       caughtScammerEarly: false,
       phoneCharged: false,
       paidRafiq: false,
@@ -1542,11 +1863,58 @@
       renderInventory();
     }
 
+    function openPhotoModal() {
+      const bn = HMTE_CORE.getLang() === 'bn';
+      const ttl = document.getElementById('photo-modal-title');
+      const cap = document.getElementById('photo-caption-text');
+      const clue = document.getElementById('photo-clue-text');
+      const ok = document.getElementById('btn-photo-ok');
+      if (ttl) ttl.textContent = bn ? '📸 মাসি ও মিন্টি — স্মৃতির ছবি' : '📸 Mashi & Minti — Keepsake Photo';
+      if (cap) cap.textContent = bn ? '"মাসি ও মিন্টি — কালাইন পূজা"' : '"Mashi & Minti — Kalain Puja"';
+      if (clue) clue.textContent = bn ? '🐱 পারিবারিক সূত্র: মাসির প্রিয় বিড়ালের নাম মিন্টি (MINTI)' : "🐱 Family Secret: Mashi's beloved calico cat is named MINTI";
+      if (ok) ok.textContent = bn ? 'পকেটে রাখো ✓' : 'Keep Photo in Pocket ✓';
+      document.getElementById('modal-photo').classList.add('open');
+    }
+
+    function combinePowerAndCable() {
+      const bn = HMTE_CORE.getLang() === 'bn';
+      removeItem('powerbank');
+      removeItem('cable');
+      addItem('chargerRig');
+      state.selectedItem = 'chargerRig';
+      HMTE_CORE.setStoryFlags({ ch6Pick: 'chargerRig' });
+      AudioEngine.playSfx('charge');
+      renderInventory();
+      updateHUD();
+      showToast(bn
+        ? '⚡ পাওয়ার ব্যাংক + ইউএসবি কেবল জোড়া লাগানো হয়েছে! চার্জ দিতে বেঞ্চে ব্যবহার করো।'
+        : '⚡ Combined Power Bank + USB Cable! Select Charger Rig and tap the Bench to charge.');
+    }
+
     function selectItem(id) {
+      const bn = HMTE_CORE.getLang() === 'bn';
+      // Tap Photo in Pocket -> view Mashi & Minti's keepsake photograph!
+      if (id === 'photo') {
+        AudioEngine.playSfx('click');
+        openPhotoModal();
+        return;
+      }
+      // Combine Power Bank + USB Cable when tapping one while the other is selected!
+      if ((state.selectedItem === 'powerbank' && id === 'cable') || (state.selectedItem === 'cable' && id === 'powerbank')) {
+        combinePowerAndCable();
+        return;
+      }
       state.selectedItem = (state.selectedItem === id) ? null : id;
       HMTE_CORE.setStoryFlags({ ch6Pick: state.selectedItem });
       AudioEngine.playSfx('click');
       renderInventory();
+      if (state.selectedItem === 'powerbank' && state.inventory.includes('cable')) {
+        showToast(bn ? '💡 এবার ইউএসবি কেবলে ট্যাপ করে পাওয়ার ব্যাংকের সাথে জোড়া লাগাও!' : '💡 Now tap USB Cable in your Pocket to plug it into the Power Bank!');
+      } else if (state.selectedItem === 'cable' && state.inventory.includes('powerbank')) {
+        showToast(bn ? '💡 এবার পাওয়ার ব্যাংকে ট্যাপ করে কেবলটা জোড়া লাগাও!' : '💡 Now tap Power Bank in your Pocket to connect the USB Cable!');
+      } else if (state.selectedItem === 'note500') {
+        showToast(bn ? '💵 জরুরি ₹৫০০ নোট — প্রতারককে কখনো দিও না!' : '💵 Emergency ₹500 Note — keep it safe from scammers!');
+      }
     }
 
     function renderInventory() {
@@ -1638,16 +2006,84 @@
       document.getElementById('panic-pill').classList.toggle('panic-danger', state.panic >= 70);
       document.getElementById('battery-pill').textContent = state.phoneCharged ? `⚡ ${state.battery}%` : `🔋 ${state.battery}%`;
 
+      state.maxStage = Math.max(state.maxStage || 1, state.stage);
       document.querySelectorAll('#stage-bar .stage-step').forEach(el => {
         const n = Number(el.dataset.stage);
+        const unlocked = n <= state.maxStage;
         el.classList.toggle('active', n === state.stage);
-        el.classList.toggle('done', n < state.stage);
+        el.classList.toggle('done', n < state.maxStage && n !== state.stage);
+        el.classList.toggle('unlocked', unlocked);
+        el.title = unlocked
+          ? (HMTE_CORE.getLang() === 'bn' ? 'এই জায়গায় যাও' : 'Jump to this location')
+          : (HMTE_CORE.getLang() === 'bn' ? 'এখনও আনলক হয়নি' : 'Locked');
       });
 
       const q = HMTE_CORE.getHintQuota();
       const hb = document.getElementById('btn-hint');
       hb.textContent = `💡 ${q.remaining}/${q.max}`;
       hb.classList.toggle('empty', q.remaining <= 0);
+
+      const objEl = document.getElementById('objective-text');
+      if (objEl) {
+        const bn = HMTE_CORE.getLang() === 'bn';
+        let objEn = '', objBn = '';
+        if (state.stage === 1) {
+          if (!state.answeredCall) {
+            objEn = 'The phone is ringing urgently! Check the desk or answer the Ringing Phone';
+            objBn = 'জরুরি ফোন বাজছে! টেবিলের ছবির বাক্স দেখে নিতে পারো বা সরাসরি ফোন ধরো';
+          } else {
+            const missing = [];
+            if (!state.powerbankTaken) missing.push(bn ? 'পাওয়ার ব্যাংক' : 'Power Bank');
+            if (!state.cableTaken) missing.push(bn ? 'কেবল' : 'USB Cable');
+            if (!state.torchTaken) missing.push(bn ? 'টর্চ' : 'Torch');
+            if (missing.length) {
+              objEn = `Call ended ✓ — Grab ${missing.join(', ')}, then tap the Door ▶`;
+              objBn = `কল কাটা হয়েছে ✓ — ${missing.join(', ')} নিয়ে দরজায় ট্যাপ করো ▶`;
+            } else {
+              objEn = 'All gear packed ✓ — Tap the glowing Room Door to step outside ▶';
+              objBn = 'সব জিনিস নেওয়া হয়ে গেছে ✓ — বাইরে যেতে ঘরের দরজায় ট্যাপ করো ▶';
+            }
+          }
+        } else if (state.stage === 2) {
+          if (!state.phoneCharged) {
+            if (state.inventory.includes('chargerRig')) {
+              objEn = 'Select Charger Rig in Pocket & tap the Bench to charge your phone';
+              objBn = 'পকেট থেকে চার্জার রিগ বেছে নিয়ে ফোন চার্জ করতে বেঞ্চে ট্যাপ করো';
+            } else if (state.inventory.includes('powerbank') && state.inventory.includes('cable')) {
+              objEn = 'Combine Power Bank + USB Cable in Pocket, or use ₹10 Coin at Rafiq\'s Stall';
+              objBn = 'পকেটে পাওয়ার ব্যাংক + কেবল জোড়া লাগাও, অথবা ₹১০ কয়েন রফিক দার দোকানে দাও';
+            } else {
+              objEn = "Grab Power Bank + USB Cable from Room, or use ₹10 Coin at Rafiq's Stall";
+              objBn = 'ঘর থেকে পাওয়ার ব্যাংক + কেবল আনো, অথবা ₹১০ কয়েন রফিক দার দোকানে ব্যবহার করো';
+            }
+          } else {
+            objEn = "Phone charged (65%) ✓ — Tap the Bench to call Mashi's saved number";
+            objBn = 'ফোন চার্জ হয়েছে (৬৫%) ✓ — মাসির সেভ করা নম্বরে কল করতে বেঞ্চে ট্যাপ করো';
+          }
+        } else if (state.stage === 3) {
+          if (!state.checkedBrick) {
+            if (!state.inventory.includes('torch')) {
+              objEn = 'Fog is too thick without light! Tap "1. Call" at the top to grab the Torch';
+              objBn = 'টর্চ ছাড়া ঘন কুয়াশায় পথ দেখা যাচ্ছে না! উপরের "১. কল" ট্যাবে গিয়ে ঘর থেকে টর্চ আনো';
+            } else {
+              objEn = 'Select Torch in Pocket & tap the Foggy Canal Crossing to inspect the way';
+              objBn = 'পকেট থেকে টর্চ বেছে নিয়ে কুয়াশাচ্ছন্ন খালের পথে ট্যাপ করে রাস্তা যাচাই করো';
+            }
+          } else {
+            objEn = 'Safe Brick Path revealed ✓ — Tap the Crossing to reach Kalain Temple ▶';
+            objBn = 'নিরাপদ ইটের পথ পাওয়া গেছে ✓ — কালাইন মন্দিরে যেতে পথে ট্যাপ করো ▶';
+          }
+        } else if (state.stage === 4) {
+          if (!state.talkedMashi) {
+            objEn = 'Tap Mashi by the temple steps to confirm she is safe';
+            objBn = 'মাসি নিরাপদ আছেন কি না দেখতে মন্দিরের সিঁড়ির কাছে মাসির সাথে কথা বলো';
+          } else {
+            objEn = 'Tap the 1930 Cyber Crime Notice Board to report the scammer';
+            objBn = 'প্রতারকের নম্বর রিপোর্ট করতে ১৯৩০ সাইবার ক্রাইম বোর্ডে ট্যাপ করো';
+          }
+        }
+        objEl.textContent = bn ? objBn : objEn;
+      }
     }
 
     function applyLanguageUI() {
@@ -1681,34 +2117,46 @@
     function getHotspots() {
       if (state.stage === 1) {
         const hs = [];
-        if (!state.photoTaken) hs.push({ id: 'photo', x: 250, y: 455, r: 58, label: 'Photo Box', labelBn: 'ছবির বাক্স' });
-        if (!state.powerbankTaken) hs.push({ id: 'drawer', x: 430, y: 525, r: 58, label: 'Drawer', labelBn: 'ড্রয়ার' });
-        if (!state.cableTaken) hs.push({ id: 'shelf', x: 1030, y: 345, r: 60, label: 'Shelf', labelBn: 'তাক' });
-        if (!state.torchTaken) hs.push({ id: 'torch', x: 1060, y: 520, r: 56, label: 'Torch Hook', labelBn: 'টর্চ হুক' });
-        hs.push({ id: 'phone', x: 700, y: 490, r: 68, label: state.answeredCall ? 'Step Outside ▶' : 'Ringing Phone', labelBn: state.answeredCall ? 'বাইরে যাও ▶' : 'ফোন বাজছে' });
+        // Before answering the ringing phone: only Phone & subtle Photo Box are active (no spoiling Drawer/Door!)
+        if (!state.photoTaken) hs.push({ id: 'photo', x: 250, y: 455, r: 56, label: 'Photo Box', labelBn: 'ছবির বাক্স' });
+        hs.push({ id: 'phone', x: 700, y: 490, r: 66, label: state.answeredCall ? 'Call Ended ✓' : 'Ringing Phone', labelBn: state.answeredCall ? 'কল কাটা হয়েছে ✓' : 'ফোন বাজছে' });
+        // Only AFTER encountering & ending the call do the charging gear, torch & exit door activate!
+        if (state.answeredCall) {
+          if (!state.powerbankTaken) hs.push({ id: 'drawer', x: 430, y: 525, r: 58, label: 'Desk Drawer', labelBn: 'টেবিলের ড্রয়ার' });
+          if (!state.cableTaken) hs.push({ id: 'shelf', x: 1030, y: 345, r: 60, label: 'Wall Shelf', labelBn: 'দেয়ালের তাক' });
+          if (!state.torchTaken) hs.push({ id: 'torch', x: 1060, y: 520, r: 56, label: 'Torch Hook', labelBn: 'টর্চ হুক' });
+          hs.push({ id: 'door', x: 1196, y: 372, r: 62, label: 'Step Outside ▶', labelBn: 'বাইরে যাও ▶' });
+        }
         return hs;
       }
       if (state.stage === 2) {
-        const hs2 = [
-          { id: 'bench', x: 350, y: 505, r: 74, label: state.phoneCharged ? 'Call Mashi 📞' : 'Charge Phone (Free)', labelBn: state.phoneCharged ? 'মাসিকে কল করো 📞' : 'ফোন চার্জ (ফ্রি)' },
-          { id: 'rafiq', x: 920, y: 445, r: 80, label: "Rafiq's Inverter (₹10)", labelBn: 'রফিক দার ইনভার্টার (₹১০)' }
+        return [
+          { id: 'bench', x: 350, y: 505, r: 74, label: state.phoneCharged ? 'Call Mashi 📞' : 'Concrete Bench', labelBn: state.phoneCharged ? 'মাসিকে কল করো 📞' : 'কংক্রিট বেঞ্চ' },
+          { id: 'rafiq', x: 920, y: 445, r: 80, label: "Rafiq's Tea Stall", labelBn: 'রফিক দার চায়ের দোকান' }
         ];
-        if (!state.phoneCharged) {
-          hs2.push({ id: 'back_room', x: 112, y: 505, r: 58, label: '◀ Back to Room', labelBn: '◀ ঘরে ফিরে যাও' });
-        }
-        return hs2;
       }
       if (state.stage === 3) {
+        // Unified Foggy Canal Crossing (Bamboo Bridge + Broken Bricks Path combined into ONE direct interaction!)
         return [
-          { id: 'bridge', x: 380, y: 495, r: 85, label: state.checkedBridge ? 'Broken Bridge ✕' : 'Bamboo Bridge', labelBn: state.checkedBridge ? 'ভাঙা সাঁকো ✕' : 'বাঁশের সাঁকো' },
-          { id: 'brick', x: 910, y: 495, r: 85, label: state.checkedBrick ? 'Safe Brick Path ▶' : 'Brick Path', labelBn: state.checkedBrick ? 'নিরাপদ ইটের পথ ▶' : 'ইটের রাস্তা' }
+          {
+            id: 'crossing',
+            x: state.checkedBrick ? 880 : 640,
+            y: 492,
+            r: state.checkedBrick ? 115 : 155,
+            label: state.checkedBrick ? 'Cross Safe Brick Path ▶' : 'Foggy Canal Crossing',
+            labelBn: state.checkedBrick ? 'নিরাপদ ইটের পথে যাও ▶' : 'কুয়াশাচ্ছন্ন খালের পারাপার'
+          }
         ];
       }
       if (state.stage === 4) {
-        return [
-          { id: 'mashi', x: 460, y: 470, r: 82, label: state.talkedMashi ? 'Mashi (Safe ✓)' : 'Talk to Mashi', labelBn: state.talkedMashi ? 'মাসি (নিরাপদ ✓)' : 'মাসির সাথে কথা বলো' },
-          { id: 'board', x: 920, y: 410, r: 78, label: 'Report Scammer (Helpline)', labelBn: 'প্রতারক রিপোর্ট করো' }
+        const hs4 = [
+          { id: 'mashi', x: 460, y: 470, r: 82, label: state.talkedMashi ? 'Mashi (Safe ✓)' : 'Talk to Mashi', labelBn: state.talkedMashi ? 'মাসি (নিরাপদ ✓)' : 'মাসির সাথে কথা বলো' }
         ];
+        // Only AFTER talking to Mashi does the 1930 Notice Board light up & activate!
+        if (state.talkedMashi) {
+          hs4.push({ id: 'board', x: 920, y: 410, r: 78, label: 'Report Scammer (1930)', labelBn: 'প্রতারক রিপোর্ট (১৯৩০)' });
+        }
+        return hs4;
       }
       return [];
     }
@@ -1736,6 +2184,7 @@
 
     function handleHotspotClick(hsId, forcedItem = null) {
       if (state.ended || !state.started) return;
+      if (document.getElementById('modal-choice').classList.contains('open')) return;
       const useItem = forcedItem || state.selectedItem;
       const bn = HMTE_CORE.getLang() === 'bn';
 
@@ -1744,6 +2193,7 @@
           state.photoTaken = true;
           addItem('photo');
           HMTE_CORE.setStoryFlags({ ch5PhotoBoxFound: true, discoveredItems: Object.assign({}, HMTE_CORE.getStoryFlags().discoveredItems || {}, { photoBox: true }) });
+          openPhotoModal();
           queueDialogue([
             { speaker: 'Narrator', text: 'Inside the tin photo box sits a faded snapshot of Mashi holding her calico cat — written on the back: "Mashi & Minti, Kalain Puja."' },
             { speaker: 'Abhik', text: 'Good thing I looked! Mashi always talks about Minti. Nobody outside the family would know that name.' }
@@ -1770,28 +2220,39 @@
             : 'Picked up the heavy brass Torch from the wall hook. Fog is rolling in off the canal — I will need this.');
           return;
         }
+        if (hsId === 'door') {
+          if (!state.answeredCall) {
+            showToast(bn ? '📞 আগে বিছানায় বাজতে থাকা ফোনটা ধরে দেখো কে কল করছে!' : '📞 Answer the ringing phone on the bed first before stepping out!');
+            return;
+          }
+          state.stage = 2;
+          state.battery = 2;
+          updateHUD();
+          const lines = [
+            { speaker: 'Narrator', text: 'Outside, dusk mist curls down the Kalain lane. My phone is nearly dead at 2%. I can combine my Power Bank + USB Cable, or ask Rafiq Da at his tea-and-inverter shop.' }
+          ];
+          if (state.priorFlags.ch5CalledGuddi) {
+            lines.push({ speaker: 'Guddi', text: 'Even Guddi texted: "Stay calm Abhik! Never pay an unknown caller without calling Mashi\'s real number first."' });
+          }
+          queueDialogue(lines);
+          return;
+        }
         if (hsId === 'phone') {
           if (state.answeredCall) {
-            state.stage = 2;
-            state.battery = 2;
-            updateHUD();
-            const lines = [
-              { speaker: 'Narrator', text: 'Outside, dusk mist curls down the Kalain lane. My phone is nearly dead at 2%. I can combine my Power Bank + USB Cable, or ask Rafiq Da at his tea-and-inverter shop.' }
-            ];
-            if (state.priorFlags.ch5CalledGuddi) {
-              lines.push({ speaker: 'Guddi', text: 'Even Guddi texted: "Stay calm Abhik! Never pay an unknown caller without calling Mashi\'s real number first."' });
-            }
-            queueDialogue(lines);
+            showToast(bn ? '✅ প্রতারকের কল কাটা হয়ে গেছে! দরজায় ট্যাপ করে বাইরে যাও ▶' : '✅ Scammer call ended! Grab your gear and tap the Room Door ▶ to step outside.');
             return;
           }
           AudioEngine.playSfx('ring');
-          addPanic(12);
+          if (!state.phoneRungOnce) {
+            state.phoneRungOnce = true;
+            addPanic(12);
+          }
           queueDialogue([
             { speaker: 'Caller', text: '"Hurry! Your Mashi slipped near the clinic! Send ₹500 on UPI or read the 6-digit OTP right now before her bed is cancelled!"' },
             { speaker: 'Abhik', text: 'Wait... why is he rushing me so hard? And why did he call from an unknown number?' }
           ], () => {
             const opts = [];
-            if (state.photoTaken) {
+            if (state.photoTaken && state.inventory.includes('photo')) {
               opts.push({
                 label: bn ? '🐱 "তাহলে বলুন তো, মাসির বিড়ালের নাম কী?" (ছবির বাক্সের সূত্র)' : '🐱 "Quick — what is Mashi\'s cat\'s name?" (Photo Box Clue)',
                 sub: bn ? 'পরিবারের গোপন তথ্য দিয়ে যাচাই করো' : 'Test the caller with a detail only family knows',
@@ -1807,7 +2268,7 @@
                     { speaker: 'Caller', text: '"Uh... Mimi? No, Kitty! Stop wasting time and send the money!" *Click!* The scammer panicked and hung up!' },
                     { speaker: 'Abhik', text: 'Ha! Mashi\'s cat is MINTI! That caller was a total scammer. Still, let me charge my phone and call Mashi\'s real number to be 100% sure.' }
                   ], () => {
-                    showToast(bn ? '🎒 পাওয়ার ব্যাংক, কেবল ও টর্চ নিয়ে "বাইরে যাও ▶" ট্যাপ করো!' : '🎒 Grab Power Bank, Cable & Torch, then tap "Step Outside ▶"!');
+                    showToast(bn ? '🎒 পাওয়ার ব্যাংক, কেবল ও টর্চ নিয়ে ডানদিকের দরজায় ("বাইরে যাও ▶") ট্যাপ করো!' : '🎒 Grab Power Bank, Cable & Torch, then tap the Room Door ("Step Outside ▶")!');
                   });
                 }
               });
@@ -1823,7 +2284,7 @@
                 queueDialogue([
                   { speaker: 'Abhik', text: 'I hung up without sending a rupee. My hands are shaking, and the screen flashes 2% battery. I must step outside, charge the phone, and call Mashi\'s saved number.' }
                 ], () => {
-                  showToast(bn ? '🎒 পাওয়ার ব্যাংক, কেবল ও টর্চ নিয়ে "বাইরে যাও ▶" ট্যাপ করো!' : '🎒 Grab Power Bank, Cable & Torch, then tap "Step Outside ▶"!');
+                  showToast(bn ? '🎒 পাওয়ার ব্যাংক, কেবল ও টর্চ নিয়ে ডানদিকের দরজায় ("বাইরে যাও ▶") ট্যাপ করো!' : '🎒 Grab Power Bank, Cable & Torch, then tap the Room Door ("Step Outside ▶")!');
                 });
               }
             });
@@ -1851,6 +2312,7 @@
       if (state.stage === 2) {
         if (hsId === 'back_room') {
           state.stage = 1;
+      state.maxStage = 1;
           updateHUD();
           AudioEngine.playSfx('click');
           showToast(bn ? '🏠 ঘরে ফিরে এলে — প্রয়োজনীয় জিনিসগুলো নিয়ে নাও!' : '🏠 Back inside your room — grab any items you missed!');
@@ -1858,13 +2320,36 @@
         }
         if (hsId === 'bench') {
           if (!state.phoneCharged) {
-            if (state.inventory.includes('powerbank') && state.inventory.includes('cable')) {
+            if (useItem === 'chargerRig') {
+              removeItem('chargerRig');
               state.phoneCharged = true;
               state.battery = 65;
               AudioEngine.playSfx('charge');
               addPanic(-6);
               updateHUD();
               say('Abhik', 'I plugged the USB Cable into the Power Bank! The phone hums to life — 65% battery, zero rupees spent!');
+            } else if (useItem === 'powerbank' || useItem === 'cable') {
+              if (state.inventory.includes('powerbank') && state.inventory.includes('cable')) {
+                showToast(bn
+                  ? '🔌 আগে পকেটে পাওয়ার ব্যাংক + ইউএসবি কেবল জোড়া লাগাও (একটা বেছে আরেকটায় ট্যাপ করো), তারপর বেঞ্চে ব্যবহার করো!'
+                  : '🔌 Combine Power Bank + USB Cable in your Pocket first (tap one, then tap the other), then use it on the Bench!');
+              } else {
+                showToast(bn
+                  ? '🔋 চার্জ দিতে পাওয়ার ব্যাংক ও ইউএসবি কেবল দুটোই লাগবে — ঘর থেকে বাকিটা নিয়ে এসো!'
+                  : '🔋 You need BOTH Power Bank and USB Cable — tap "◀ Back to Room" to grab the missing piece!');
+              }
+            } else if (useItem === 'coin10' || useItem === 'note500') {
+              showToast(bn
+                ? '🪙 টাকা দিয়ে বেঞ্চে চার্জ হবে না — ₹১০ কয়েন রফিক দার দোকানে ব্যবহার করো!'
+                : '🪙 Cash won\'t charge the phone on the bench — use your ₹10 Coin at Rafiq\'s Tea Stall!');
+            } else if (state.inventory.includes('chargerRig')) {
+              showToast(bn
+                ? '⚡ পকেট থেকে "চার্জার রিগ" বেছে নিয়ে বেঞ্চে ট্যাপ করো!'
+                : '⚡ Select your combined "Charger Rig" from the Pocket and tap the Bench to charge!');
+            } else if (state.inventory.includes('powerbank') && state.inventory.includes('cable')) {
+              showToast(bn
+                ? '🔌 পকেটে পাওয়ার ব্যাংক ও ইউএসবি কেবল একসাথে জোড়া লাগাও, তারপর বেঞ্চে ট্যাপ করো!'
+                : '🔌 Combine Power Bank + USB Cable in your Pocket first, then use the Charger Rig here!');
             } else {
               addPanic(6);
               say('Abhik', 'To charge on the go, I need BOTH a Power Bank and a USB Cable — or a ₹10 coin for Rafiq Da\'s inverter.');
@@ -1893,14 +2378,43 @@
                 }
               },
               {
-                label: bn ? '⚠️ Mashi NEW (অচেনা কল ব্যাক)' : '⚠️ "Mashi NEW" (Call back the unknown number)',
-                sub: bn ? 'একই প্রতারকের নম্বরে আবার কল করা' : 'Redialing the frantic stranger',
+                label: bn ? '⚠️ "Mashi NEW" (আগের অচেনা নম্বরে কল ব্যাক)' : '⚠️ "Mashi NEW" (Redial the unknown caller)',
+                sub: bn ? 'বিপদজনক — এটি আগের সেই অচেনা প্রতারকের নম্বর' : 'Risky — same unverified number that demanded ₹500/OTP',
                 cls: 'danger-choice',
                 onPick: () => {
-                  AudioEngine.playSfx('fail');
-                  HMTE_CORE.setStoryFlags({ hasNote500: false, ch6Scammed: true });
-                  removeItem('note500');
-                  triggerEnding('scammed');
+                  AudioEngine.playSfx('ring');
+                  addPanic(8);
+                  if (state.panic >= 100) return;
+                  queueDialogue([
+                    { speaker: 'Caller', text: '"Hurry! Your Mashi slipped near the clinic! Send ₹500 on UPI or read the 6-digit OTP right now before her bed is cancelled!"' },
+                    { speaker: 'Abhik', text: 'Wait... why is he rushing me so hard? And why did he call from an unknown number?' }
+                  ], () => {
+                    openChoice(
+                      bn ? '⚠️ আবার সেই অচেনা কলার!' : '⚠️ Same Unknown Caller!',
+                      bn ? 'ওটা মাসির নম্বর নয় — একই প্রতারক আবার ₹৫০০ বা ওটিপি চাইছে! এখন কী করবে?' : 'That is NOT Mashi — the same stranger is demanding ₹500 or your OTP again! What do you do?',
+                      [
+                        {
+                          label: bn ? '📵 এখনই কল কেটে দাও ও মাসির আসল নম্বরে কল করো' : '📵 Hang up right now & dial Mashi\'s saved number',
+                          sub: bn ? 'নিরাপদ পথ — প্রতারককে এক টাকাও না দেওয়া' : 'Safe — refuse to send money or OTP',
+                          onPick: () => {
+                            AudioEngine.playSfx('success');
+                            showToast(bn ? '📵 কল কেটে দিয়েছো! এবার বেঞ্চে ট্যাপ করে মাসির সেভ করা নম্বরে কল করো।' : '📵 Hung up safely! Tap the Bench again to call Mashi\'s saved number.');
+                          }
+                        },
+                        {
+                          label: bn ? '💸 চাপে পড়ে ₹৫০০ পাঠাও / ওটিপি বলে দাও' : '💸 Give in & send ₹500 / share the 6-digit OTP',
+                          sub: bn ? 'খারাপ সমাপ্তি — প্রতারণার শিকার হবে' : 'Bad Ending — fall for the scam',
+                          cls: 'danger-choice',
+                          onPick: () => {
+                            AudioEngine.playSfx('fail');
+                            HMTE_CORE.setStoryFlags({ hasNote500: false, ch6Scammed: true });
+                            removeItem('note500');
+                            triggerEnding('scammed');
+                          }
+                        }
+                      ]
+                    );
+                  });
                 }
               }
             ]
@@ -1912,7 +2426,13 @@
             say('Abhik', 'The phone is charged! Tap the glowing phone icon on the bench to dial Mashi.');
             return;
           }
-          if (state.inventory.includes('coin10')) {
+          if (useItem === 'note500') {
+            showToast(bn
+              ? '💵 রফিক দা বললেন: "সন্ধ্যাবেলা ₹৫০০-এর ভাঙতি নেই ভাই! ₹১০ কয়েন দাও, নাহলে নিজের পাওয়ার ব্যাংক ব্যবহার করো।"'
+              : '💵 Rafiq Da: "No change for ₹500 at dusk, beta! Use a ₹10 Coin or your own Power Bank + USB Cable."');
+            return;
+          }
+          if (useItem === 'coin10' && state.inventory.includes('coin10')) {
             openChoice(
               bn ? '☕ রফিক দার ইনভার্টার চার্জ' : "☕ Rafiq Da's Inverter Charge",
               bn ? 'রফিক দা বললেন ₹১০ কয়েন দিলে ইনভার্টারে ৫ মিনিট চার্জ দেওয়া যাবে।' : 'Rafiq Da offers 5 minutes of inverter charging for a ₹10 coin.',
@@ -1939,6 +2459,11 @@
                 }
               ]
             );
+          } else if (state.inventory.includes('coin10')) {
+            say('Rafiq', '"Inverter is on, Abhik! Drop a ₹10 coin in the jar and plug in for five minutes."');
+            showToast(bn
+              ? '🪙 পকেট থেকে "₹১০ কয়েন" বেছে নিয়ে রফিক দার দোকানে ট্যাপ করো (অথবা পাওয়ার ব্যাংক + কেবল জোড়া লাগাও)!'
+              : '🪙 Select "₹10 Coin" from your Pocket and tap Rafiq\'s Stall to pay (or combine Power Bank + USB Cable for free)!');
           } else {
             say('Abhik', 'I don\'t have a ₹10 coin left! Good thing I can combine my Power Bank and USB Cable instead.');
           }
@@ -1947,45 +2472,90 @@
       }
 
       if (state.stage === 3) {
-        if (hsId === 'bridge') {
+        if (hsId === 'crossing') {
+          // Already inspected & cleared -> pass straight across the Safe Brick Path to Kalain Temple!
+          if (state.checkedBrick) {
+            AudioEngine.playSfx('bell');
+            queueDialogue([
+              { speaker: 'Abhik', text: 'Steady footsteps along the white-edged Brick Path. Warm temple lamps glow ahead through the mist!' }
+            ], () => {
+              state.stage = 4;
+              addPanic(-10);
+              updateHUD();
+              say('Narrator', 'The Kalain Temple courtyard glows with warm diyas. Mashi stands safely by the steps — and the Cyber Crime Notice Board hangs by the gate.');
+            });
+            return;
+          }
+          // Torch equipped -> sweep beam across BOTH the broken bridge and safe brick edge in one clear reveal!
           if (useItem === 'torch') {
             state.checkedBridge = true;
-            AudioEngine.playSfx('alert');
-            say('Abhik', 'Whoa! The torch beam reveals a snapped plank right in the middle of the bamboo bridge — one step there and I\'d be in the canal!');
-            return;
-          }
-          if (state.checkedBridge) {
-            say('Abhik', 'Whoa! The torch beam reveals a snapped plank right in the middle of the bamboo bridge — one step there and I\'d be in the canal!');
-            return;
-          }
-          AudioEngine.playSfx('splash');
-          triggerEnding('canal');
-          return;
-        }
-        if (hsId === 'brick') {
-          if (useItem === 'torch' && !state.checkedBrick) {
             state.checkedBrick = true;
             AudioEngine.playSfx('success');
-            say('Abhik', 'The torch catches fresh white paint along the Brick Path curb. Solid, dry, and straight to the Kalain Temple!');
-            return;
-          }
-          if (!state.checkedBrick && state.inventory.includes('torch')) {
-            say('Abhik', 'It\'s pitch foggy — I should select my Torch from the pocket and inspect the paths before walking blindly!');
-            return;
-          }
-          if (!state.checkedBrick && !state.inventory.includes('torch')) {
-            addPanic(10);
-            if (state.panic >= 100) return;
-          }
-          AudioEngine.playSfx('bell');
-          queueDialogue([
-            { speaker: 'Abhik', text: 'Steady footsteps along the white-edged Brick Path. Warm temple lamps glow ahead through the mist!' }
-          ], () => {
-            state.stage = 4;
-            addPanic(-10);
             updateHUD();
-            say('Narrator', 'The Kalain Temple courtyard glows with warm diyas. Mashi stands safely by the steps — and the Cyber Crime Notice Board hangs by the gate.');
-          });
+            queueDialogue([
+              { speaker: 'Abhik', text: 'Whoa! The torch beam reveals a snapped plank right in the middle of the bamboo bridge — one step there and I\'d be in the canal!' },
+              { speaker: 'Abhik', text: 'The torch catches fresh white paint along the Brick Path curb. Solid, dry, and straight to the Kalain Temple!' }
+            ], () => {
+              showToast(bn ? '✅ নিরাপদ ইটের পথ পাওয়া গেছে! এবার পথে ট্যাপ করে মন্দিরে যাও ▶' : '✅ Safe Brick Path revealed! Tap the crossing again to walk to Kalain Temple ▶');
+            });
+            return;
+          }
+          // No Torch equipped -> let player go back for Torch (or equip it), OR risk stepping blindly (keeps 'Into the Canal' ending reachable!)
+          if (!state.inventory.includes('torch')) {
+            openChoice(
+              bn ? '🌫️ ঘন কুয়াশা — কোনো আলো নেই!' : '🌫️ Pitch Fog — No Light!',
+              bn ? 'টর্চ ছাড়া খালের পারাপার কিছুই দেখা যাচ্ছে না। আগে ঘর থেকে টর্চ আনবে?' : 'You left your Torch behind in your room! You cannot see which side of the canal crossing is safe.',
+              [
+                {
+                  label: bn ? '🔦 ১. ঘরে ফিরে গিয়ে টর্চ নিয়ে আসো' : '🔦 Go back to 1. Dusk Room to grab Torch',
+                  sub: bn ? 'নিরাপদ পথ — উপরের ট্যাব দিয়ে আবার এখানে ফিরতে পারবে' : 'Safe — grab the Torch and return via the top bar',
+                  cls: 'secret-choice',
+                  onPick: () => {
+                    state.stage = 1;
+                    updateHUD();
+                    showToast(bn ? '🏠 ঘরে ফিরে এলে — দেয়ালের হুক থেকে টর্চ নাও!' : '🏠 Back in your room — grab the Torch from the wall hook!');
+                  }
+                },
+                {
+                  label: bn ? '⚠️ অন্ধকারেই সাঁকো দিয়ে পার হওয়ার চেষ্টা করো' : '⚠️ Step into the foggy crossing blindly anyway',
+                  sub: bn ? 'বিপদজনক — অন্ধকারে পা ফসকে খালে পড়ে যেতে পারো' : 'Risky — stepping blind onto the misty bridge',
+                  cls: 'danger-choice',
+                  onPick: () => {
+                    AudioEngine.playSfx('splash');
+                    triggerEnding('canal');
+                  }
+                }
+              ]
+            );
+            return;
+          }
+          // Player HAS Torch in Pocket, just hasn't selected it yet
+          openChoice(
+            bn ? '🌫️ কুয়াশাচ্ছন্ন খালের পারাপার' : '🌫️ Foggy Canal Crossing',
+            bn ? 'কুয়াশার মধ্যে সাঁকো আর ইটের পথ দুটোই ঝাপসা। পকেটে টর্চ আছে — কী করবে?' : 'Both the Bamboo Bridge and Broken Bricks edge vanish into thick fog. You have a Torch in your Pocket!',
+            [
+              {
+                label: bn ? '🔦 পকেট থেকে টর্চ জ্বালিয়ে রাস্তা যাচাই করো' : '🔦 Equip Torch & Inspect the Crossing',
+                sub: bn ? 'নিরাপদ পথ — টর্চের আলোয় ভাঙা সাঁকো ও নিরাপদ পথ দেখো' : 'Safe — shine your Torch before stepping',
+                cls: 'secret-choice',
+                onPick: () => {
+                  state.selectedItem = 'torch';
+                  HMTE_CORE.setStoryFlags({ ch6Pick: 'torch' });
+                  renderInventory();
+                  handleHotspotClick('crossing', 'torch');
+                }
+              },
+              {
+                label: bn ? '⚠️ টর্চ ছাড়াই সোজা পা বাড়াও' : '⚠️ Walk across blindly without Torch',
+                sub: bn ? 'বিপদজনক — কুয়াশায় অন্ধকারে পা বাড়ানো' : 'Risky — step onto the unlit bamboo bridge',
+                cls: 'danger-choice',
+                onPick: () => {
+                  AudioEngine.playSfx('splash');
+                  triggerEnding('canal');
+                }
+              }
+            ]
+          );
           return;
         }
       }
@@ -2070,6 +2640,7 @@
         HMTE_CORE.setStoryFlags({
           ch6Cleared: true,
           ch6Reported1930: true,
+          ch6Scammed: false,
           ch6Secret: endId === 'secret' ? true : Boolean(state.priorFlags.ch6Secret),
           ch6PastAltered: true,
           hasNote500: state.inventory.includes('note500'),
@@ -2095,16 +2666,224 @@
       const unlocked = HMTE_CORE.getChapterEndings('ch6');
       const grid = document.getElementById('end-grid');
       grid.innerHTML = '';
+      let foundCount = 0;
+      const missingKeys = [];
       ['secret', 'home', 'scammed', 'canal', 'panic'].forEach(k => {
         const m = ENDINGS_META[k];
+        if (unlocked[k]) foundCount++;
+        else missingKeys.push(k);
         const chip = document.createElement('div');
-        chip.className = 'end-chip' + (unlocked[k] ? ' found' : '');
-        chip.textContent = (unlocked[k] ? '✓ ' : '🔒 ') + t(m.title);
+        const foundCls = unlocked[k] ? (m.cls === 'secret' ? ' found-secret' : (m.cls === 'bad' ? ' found-bad' : ' found')) : '';
+        chip.className = 'end-chip' + foundCls;
+        const icon = unlocked[k] ? (m.cls === 'secret' ? '🏆 ' : (m.cls === 'bad' ? '✕ ' : '✓ ')) : '🔒 ';
+        chip.textContent = icon + t(m.title);
         grid.appendChild(chip);
       });
 
+      const progLbl = document.getElementById('end-progress-lbl');
+      const progCnt = document.getElementById('end-progress-count');
+      if (progLbl) progLbl.textContent = bn ? 'অধ্যায় ৬ সমাপ্তি সংগ্রহ' : 'Chapter 6 Endings Unlocked';
+      if (progCnt) progCnt.textContent = `${foundCount}/5`;
+
+      const tipEl = document.getElementById('end-next-tip');
+      if (tipEl) {
+        const tipsEn = {
+          secret: '💡 Secret Ending Hint: Inspect the Photo Box on the desk BEFORE answering the phone to expose the scammer with Minti\'s name!',
+          home: '💡 True Ending Hint: Hang up on the scammer without using the Photo Box clue, charge your phone, call Mashi, and report to 1930.',
+          scammed: '💡 Alternate Ending Hint: Choose to send ₹500 / share the OTP when the scammer pressures you.',
+          canal: '💡 Alternate Ending Hint: In Stage 3, step onto the foggy Bamboo Bridge without inspecting it with your Torch.',
+          panic: '💡 Alternate Ending Hint: Let Panic reach 100% by making risky mistakes under pressure.'
+        };
+        const tipsBn = {
+          secret: '💡 গোপন সমাপ্তির ইঙ্গিত: ফোন ধরার আগে টেবিলের ছবির বাক্স দেখে নাও — মিন্টির নাম বলে প্রতারককে হাতেনাতে ধরতে পারবে!',
+          home: '💡 আসল সমাপ্তির ইঙ্গিত: ছবির বাক্স ছাড়াই ফোন কেটে দাও, ফোন চার্জ করে মাসিকে কল করো এবং ১৯৩০-এ রিপোর্ট করো।',
+          scammed: '💡 বিকল্প সমাপ্তির ইঙ্গিত: প্রতারকের চাপে পড়ে ₹৫০০ বা ওটিপি দিয়ে দিলে এই সমাপ্তি আনলক হবে।',
+          canal: '💡 বিকল্প সমাপ্তির ইঙ্গিত: ৩য় ধাপে টর্চ না জ্বেলেই বাঁশের সাঁকোয় পা বাড়ালে এই সমাপ্তি আনলক হবে।',
+          panic: '💡 বিকল্প সমাপ্তির ইঙ্গিত: ভুল সিদ্ধান্তে আতঙ্ক ১০০%-এ পৌঁছালে এই সমাপ্তি আনলক হবে।'
+        };
+        if (missingKeys.length > 0) {
+          const nextK = missingKeys[0];
+          tipEl.textContent = bn ? tipsBn[nextK] : tipsEn[nextK];
+          tipEl.style.display = 'block';
+        } else {
+          tipEl.textContent = bn ? '🌟 অসাধারণ! অধ্যায় ৬-এর ৫টি সমাপ্তিই আনলক করে ফেলেছো!' : '🌟 Master Detective! You unlocked all 5/5 endings in Chapter 6!';
+          tipEl.style.display = 'block';
+        }
+      }
+
+      // Show Creator Connect Card ONLY on Final Good / Secret Endings (visual only, no narration!)
+      const creatorCard = document.getElementById('end-creator-card');
+      if (creatorCard) {
+        creatorCard.classList.toggle('show', isGood);
+        const ct = document.getElementById('end-creator-title');
+        const lw = document.getElementById('end-link-web');
+        const li = document.getElementById('end-link-ig');
+        const lf = document.getElementById('end-link-fb');
+        if (ct) ct.textContent = bn ? '👋 খেলার জন্য ধন্যবাদ! — অভিক দত্ত' : '👋 Thanks for playing! — Abhik Dutta';
+        if (lw) lw.textContent = bn ? '🌐 ওয়েবসাইট ভিজিট করো' : '🌐 Visit Website';
+        if (li) li.textContent = '📸 Instagram @ab2001k';
+        if (lf) lf.textContent = '📘 Facebook @ab2001k';
+      }
+
       document.getElementById('modal-ending').classList.add('open');
       startEndCutscene(endId);
+    }
+
+    function drawAbhikCreatorAvatar(c, x, y, dt, bn) {
+      const bob = Math.sin(dt * 2.6) * 3;
+      const blink = (dt % 3.8) > 3.65;
+      const wave = Math.sin(dt * 6.5) * 0.38;
+
+      c.save();
+      c.translate(x, y + bob);
+
+      // Soft amber rim aura behind avatar
+      const aura = c.createRadialGradient(0, -10, 12, 0, -10, 74);
+      aura.addColorStop(0, 'rgba(251, 191, 36, 0.34)');
+      aura.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      c.fillStyle = aura;
+      c.beginPath(); c.arc(0, -10, 74, 0, Math.PI * 2); c.fill();
+
+      // Waving right arm + hand (animated!)
+      c.save();
+      c.translate(-26, 18);
+      c.rotate(-0.55 + wave);
+      c.strokeStyle = '#1e293b';
+      c.lineWidth = 13;
+      c.lineCap = 'round';
+      c.beginPath(); c.moveTo(0, 0); c.lineTo(-14, -26); c.stroke();
+      // Hand palm
+      c.fillStyle = '#e5ab83';
+      c.beginPath(); c.arc(-16, -31, 8.5, 0, Math.PI * 2); c.fill();
+      c.restore();
+
+      // Shoulders & Dark Jacket (matching protagonist style)
+      const jg = c.createLinearGradient(-44, 14, 44, 72);
+      jg.addColorStop(0, '#0f172a');
+      jg.addColorStop(0.7, '#1e293b');
+      jg.addColorStop(1, '#473523');
+      c.fillStyle = jg;
+      c.beginPath();
+      c.moveTo(-46, 76);
+      c.quadraticCurveTo(-40, 22, -16, 14);
+      c.lineTo(16, 14);
+      c.quadraticCurveTo(40, 22, 46, 76);
+      c.closePath();
+      c.fill();
+      // Inner tee & jacket lapel accent
+      c.fillStyle = '#94a3b8';
+      c.beginPath(); c.moveTo(-12, 15); c.lineTo(0, 42); c.lineTo(12, 15); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+      c.lineWidth = 2;
+      c.beginPath(); c.moveTo(15, 16); c.lineTo(7, 46); c.stroke();
+
+      // Neck
+      c.fillStyle = '#c88c65';
+      roundRect(c, -9, -2, 18, 22, 7); c.fill();
+
+      // Ears & Head
+      c.fillStyle = '#c88c65';
+      c.beginPath(); c.ellipse(-25, -24, 5, 8, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#edb78d';
+      c.beginPath(); c.ellipse(25, -24, 5, 8, 0, 0, Math.PI * 2); c.fill();
+
+      const sg = c.createLinearGradient(-24, -48, 26, 2);
+      sg.addColorStop(0, '#c68a63');
+      sg.addColorStop(0.65, '#e2a67d');
+      sg.addColorStop(1, '#f6c48f');
+      c.fillStyle = sg;
+      c.beginPath();
+      c.ellipse(0, -24, 24, 28, 0, 0, Math.PI * 2);
+      c.fill();
+
+      // Styled dark hair with golden rim light
+      c.fillStyle = '#0d101b';
+      c.beginPath();
+      c.arc(0, -31, 25.5, Math.PI * 0.92, Math.PI * 2.08);
+      c.quadraticCurveTo(18, -38, 6, -40);
+      c.quadraticCurveTo(-8, -36, -24, -30);
+      c.closePath();
+      c.fill();
+      c.strokeStyle = 'rgba(251, 191, 36, 0.65)';
+      c.lineWidth = 2;
+      c.beginPath(); c.arc(2, -31, 24.5, -0.75, 0.05); c.stroke();
+
+      // Eyebrows & Blinking Eyes
+      c.strokeStyle = '#0f172a'; c.lineWidth = 2.4; c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(-14, -31); c.quadraticCurveTo(-9, -34, -4, -31);
+      c.moveTo(4, -31); c.quadraticCurveTo(9, -34, 14, -31);
+      c.stroke();
+
+      if (!blink) {
+        c.fillStyle = '#f8fafc';
+        c.beginPath(); c.ellipse(-9, -24, 4.8, 3.2, 0, 0, Math.PI * 2); c.ellipse(9, -24, 4.8, 3.2, 0, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#0f172a';
+        c.beginPath(); c.arc(-8.5, -24, 2.2, 0, Math.PI * 2); c.arc(9.5, -24, 2.2, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#ffffff';
+        c.beginPath(); c.arc(-7.8, -24.8, 0.8, 0, Math.PI * 2); c.arc(10.2, -24.8, 0.8, 0, Math.PI * 2); c.fill();
+      } else {
+        c.strokeStyle = '#0f172a'; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(-13, -24); c.lineTo(-5, -24); c.moveTo(5, -24); c.lineTo(13, -24); c.stroke();
+      }
+
+      // Warm smile
+      c.strokeStyle = '#7c2d12'; c.lineWidth = 2.2;
+      c.beginPath(); c.arc(0, -14, 7, 0.12 * Math.PI, 0.88 * Math.PI); c.stroke();
+
+      // Creator nameplate
+      c.fillStyle = 'rgba(15, 23, 42, 0.9)';
+      c.strokeStyle = 'rgba(251, 191, 36, 0.7)';
+      c.lineWidth = 1.4;
+      roundRect(c, -48, 54, 96, 20, 10); c.fill(); c.stroke();
+      c.fillStyle = '#fde047';
+      c.font = '800 10.5px sans-serif';
+      c.textAlign = 'center';
+      c.fillText('ABHIK · @ab2001k', 0, 67.5);
+      c.restore();
+
+      // Visual Speech Bubble (No Narration — text only!)
+      const bScale = Math.min(1, dt * 3.2);
+      c.save();
+      c.translate(x - 122, y - 106);
+      c.scale(bScale, bScale);
+      c.shadowColor = 'rgba(0,0,0,0.45)';
+      c.shadowBlur = 14;
+      c.shadowOffsetY = 4;
+      const bg = c.createLinearGradient(0, 0, 0, 72);
+      bg.addColorStop(0, '#fefce8');
+      bg.addColorStop(1, '#fef3c7');
+      c.fillStyle = bg;
+      c.strokeStyle = '#f59e0b';
+      c.lineWidth = 2.2;
+      roundRect(c, -108, -32, 236, 68, 14);
+      c.fill(); c.stroke();
+      c.shadowBlur = 0; c.shadowOffsetY = 0;
+      // Speech tail pointing toward Abhik's avatar
+      c.beginPath();
+      c.moveTo(92, 34); c.lineTo(116, 48); c.lineTo(110, 34);
+      c.closePath();
+      c.fillStyle = '#fef3c7'; c.fill();
+      c.strokeStyle = '#f59e0b'; c.beginPath(); c.moveTo(92, 35); c.lineTo(116, 48); c.lineTo(110, 35); c.stroke();
+
+      c.fillStyle = '#0f172a';
+      c.textAlign = 'center';
+      if (bn) {
+        c.font = '800 12px "Hind Siliguri", sans-serif';
+        c.fillText('খেলার জন্য ধন্যবাদ! আমার ওয়েবসাইট', 10, -8);
+        c.fillText('ঘুরে দেখো ও @ab2001k ফলো করো!', 10, 10);
+        c.fillStyle = '#b45309';
+        c.font = '800 10.5px sans-serif';
+        c.fillText('ab2001k.github.io/visit · IG & FB', 10, 26);
+      } else {
+        c.font = '800 12px "Inter", system-ui, sans-serif';
+        c.fillText('Thanks for playing! Visit my', 10, -8);
+        c.fillText('website & follow me on IG & FB!', 10, 9);
+        c.fillStyle = '#b45309';
+        c.font = '800 10.5px sans-serif';
+        c.fillText('ab2001k.github.io/visit · @ab2001k', 10, 25);
+      }
+      c.restore();
     }
 
     function startEndCutscene(endId) {
@@ -2115,51 +2894,137 @@
       const loop = (now) => {
         const dt = (now - t0) / 1000;
         const W = cv.width, H = cv.height;
+        const bn = HMTE_CORE.getLang() === 'bn';
         c.clearRect(0, 0, W, H);
+
         if (endId === 'secret' || endId === 'home') {
+          // Warm celebratory dusk temple sky + floating golden embers
           const g = c.createLinearGradient(0, 0, 0, H);
-          g.addColorStop(0, '#1e1b4b'); g.addColorStop(0.65, '#431407'); g.addColorStop(1, '#1c1917');
+          g.addColorStop(0, '#131136'); g.addColorStop(0.58, '#431407'); g.addColorStop(1, '#1c1917');
           c.fillStyle = g; c.fillRect(0, 0, W, H);
-          c.fillStyle = '#78350f'; c.fillRect(180, 90, 280, 190);
-          c.fillStyle = '#0f172a'; c.beginPath(); c.arc(320, 190, 72, Math.PI, 0); c.lineTo(392, 280); c.lineTo(248, 280); c.fill();
-          for (let i = 0; i < 7; i++) {
-            const dx = 140 + i * 60;
-            const fl = Math.sin(dt * 8 + i) * 2.5;
-            c.fillStyle = 'rgba(251,191,36,0.28)';
-            c.beginPath(); c.arc(dx, 285, 16 + fl, 0, Math.PI * 2); c.fill();
-            c.fillStyle = '#fde047';
-            c.beginPath(); c.arc(dx, 285, 5, 0, Math.PI * 2); c.fill();
+
+          // Twinkling stars & gentle celebratory sparks
+          for (let i = 0; i < 20; i++) {
+            const sx = (i * 89 + 30) % W;
+            const sy = 18 + (i * 31) % 140;
+            const a = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(dt * 3 + i));
+            c.fillStyle = `rgba(254, 240, 138, ${a.toFixed(2)})`;
+            c.beginPath(); c.arc(sx, sy, (i % 3 === 0) ? 2.2 : 1.3, 0, Math.PI * 2); c.fill();
           }
-          c.fillStyle = endId === 'secret' ? '#facc15' : '#10b981';
-          c.beginPath(); c.arc(520, 96, 36 + Math.sin(dt * 3) * 2, 0, Math.PI * 2); c.fill();
-          c.fillStyle = '#090d16'; c.font = 'bold 20px sans-serif'; c.textAlign = 'center';
-          c.fillText('1930', 520, 103);
+          // Soft floating lantern embers
+          for (let i = 0; i < 12; i++) {
+            const ex = (i * 57 + Math.sin(dt * 1.4 + i) * 18 + W) % W;
+            const ey = H - ((dt * 26 + i * 33) % (H + 20));
+            c.fillStyle = 'rgba(251, 191, 36, 0.45)';
+            c.beginPath(); c.arc(ex, ey, 2.2, 0, Math.PI * 2); c.fill();
+          }
+
+          // Temple archway shifted cleanly left so Abhik's Avatar shines on the right
+          c.fillStyle = '#92400e';
+          c.beginPath(); c.moveTo(96, 128); c.lineTo(220, 62); c.lineTo(344, 128); c.closePath(); c.fill();
+          c.fillStyle = '#78350f'; roundRect(c, 92, 126, 256, 194, 8); c.fill();
+          c.fillStyle = '#0f172a';
+          c.beginPath(); c.arc(220, 218, 66, Math.PI, 0); c.lineTo(286, 320); c.lineTo(154, 320); c.fill();
+
+          // Warm flickering earthen diyas
+          for (let i = 0; i < 6; i++) {
+            const dx = 98 + i * 48;
+            const fl = Math.sin(dt * 8 + i) * 2.4;
+            c.fillStyle = 'rgba(251,191,36,0.28)';
+            c.beginPath(); c.arc(dx, 320, 15 + fl, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#fde047';
+            c.beginPath(); c.arc(dx, 320, 4.5, 0, Math.PI * 2); c.fill();
+          }
+
+          // Mashi & Abhik safely together in temple archway
           c.fillStyle = '#e5ab83';
-          c.beginPath(); c.arc(285, 218, 16, 0, Math.PI * 2); c.fill();
-          c.beginPath(); c.arc(355, 212, 17, 0, Math.PI * 2); c.fill();
-          c.fillStyle = '#0f766e'; c.fillRect(336, 230, 38, 52);
-          c.fillStyle = '#1e293b'; c.fillRect(268, 235, 34, 47);
+          c.beginPath(); c.arc(192, 248, 15, 0, Math.PI * 2); c.fill();
+          c.beginPath(); c.arc(250, 242, 16, 0, Math.PI * 2); c.fill();
+          c.fillStyle = '#0f766e'; roundRect(c, 232, 260, 36, 56, 10); c.fill();
+          c.fillStyle = '#1e293b'; roundRect(c, 175, 264, 34, 52, 10); c.fill();
+
+          // 1930 Cyber Crime Shield badge top-left
+          c.save();
+          c.translate(64, 62);
+          const sp = 1 + 0.04 * Math.sin(dt * 3.5);
+          c.scale(sp, sp);
+          c.fillStyle = endId === 'secret' ? '#facc15' : '#10b981';
+          c.beginPath(); c.arc(0, 0, 34, 0, Math.PI * 2); c.fill();
+          c.fillStyle = '#090d16'; c.font = '900 18px sans-serif'; c.textAlign = 'center';
+          c.fillText('1930', 0, 5);
+          c.font = '800 9px sans-serif';
+          c.fillText(endId === 'secret' ? 'SECRET' : 'SAFE ✓', 0, 18);
+          c.restore();
+
+          // Abhik's Animated Creator Avatar waving + visual speech bubble (NO narration!)
+          drawAbhikCreatorAvatar(c, 534, 248, dt, bn);
         } else if (endId === 'canal') {
           const g = c.createLinearGradient(0, 0, 0, H);
-          g.addColorStop(0, '#0f172a'); g.addColorStop(1, '#082f49');
+          g.addColorStop(0, '#0b1224'); g.addColorStop(0.55, '#0f2942'); g.addColorStop(1, '#051c2e');
           c.fillStyle = g; c.fillRect(0, 0, W, H);
+          // Drifting fog bank
           for (let i = 0; i < 4; i++) {
-            const r = ((dt * 55 + i * 32) % 130) + 12;
-            c.strokeStyle = `rgba(125,211,252,${Math.max(0, 1 - r / 145)})`;
-            c.lineWidth = 3;
-            c.beginPath(); c.ellipse(320, 245, r, r * 0.35, 0, 0, Math.PI * 2); c.stroke();
+            const fx = ((dt * 24 + i * 190) % (W + 220)) - 110;
+            c.fillStyle = 'rgba(203, 213, 225, 0.1)';
+            c.beginPath(); c.ellipse(fx, 110 + i * 28, 140, 24, 0, 0, Math.PI * 2); c.fill();
           }
+          // Expanding splash ripples
+          for (let i = 0; i < 4; i++) {
+            const r = ((dt * 58 + i * 34) % 145) + 12;
+            c.strokeStyle = `rgba(125,211,252,${Math.max(0, 1 - r / 155).toFixed(2)})`;
+            c.lineWidth = 3;
+            c.beginPath(); c.ellipse(320, 258, r, r * 0.34, 0, 0, Math.PI * 2); c.stroke();
+          }
+          // Bobbing snapped bamboo planks
+          const bob = Math.sin(dt * 3.2) * 5;
           c.fillStyle = '#78350f';
-          c.save(); c.translate(220, 195); c.rotate(0.28); c.fillRect(0, 0, 110, 14); c.restore();
-          c.save(); c.translate(340, 200); c.rotate(-0.34); c.fillRect(0, 0, 110, 14); c.restore();
-        } else {
-          c.fillStyle = '#19060a'; c.fillRect(0, 0, W, H);
-          const pulse = 0.22 + 0.14 * Math.sin(dt * 6);
-          c.fillStyle = `rgba(239,68,68,${pulse})`; c.fillRect(0, 0, W, H);
+          c.save(); c.translate(215, 200 + bob); c.rotate(0.28 + Math.sin(dt * 2) * 0.04); roundRect(c, 0, 0, 112, 16, 4); c.fill(); c.restore();
+          c.save(); c.translate(335, 206 - bob); c.rotate(-0.34 - Math.sin(dt * 2.2) * 0.04); roundRect(c, 0, 0, 112, 16, 4); c.fill(); c.restore();
+        } else if (endId === 'scammed') {
+          c.fillStyle = '#180509'; c.fillRect(0, 0, W, H);
+          const pulse = 0.16 + 0.12 * Math.sin(dt * 5.5);
+          c.fillStyle = `rgba(239,68,68,${pulse.toFixed(2)})`; c.fillRect(0, 0, W, H);
+          // Falling ₹500 notes in background
+          for (let i = 0; i < 6; i++) {
+            const nx = 90 + i * 95 + Math.sin(dt * 2 + i) * 18;
+            const ny = ((dt * 55 + i * 65) % (H + 50)) - 25;
+            c.save(); c.translate(nx, ny); c.rotate(Math.sin(dt * 2 + i) * 0.3);
+            c.fillStyle = 'rgba(248, 113, 113, 0.22)';
+            roundRect(c, -26, -12, 52, 24, 4); c.fill();
+            c.fillStyle = 'rgba(254, 202, 202, 0.45)';
+            c.font = 'bold 11px sans-serif'; c.textAlign = 'center';
+            c.fillText('₹500', 0, 4);
+            c.restore();
+          }
+          // Cracked alert smartphone
           c.fillStyle = '#0f172a'; c.strokeStyle = '#ef4444'; c.lineWidth = 4;
-          c.fillRect(255, 65, 130, 225); c.strokeRect(255, 65, 130, 225);
-          c.fillStyle = '#fca5a5'; c.font = 'bold 22px sans-serif'; c.textAlign = 'center';
-          c.fillText(endId === 'scammed' ? '- ₹500' : '0% BAT', 320, 182);
+          roundRect(c, 250, 56, 140, 248, 16); c.fill(); c.stroke();
+          c.fillStyle = '#450a0a'; roundRect(c, 260, 74, 120, 202, 8); c.fill();
+          c.fillStyle = '#fca5a5'; c.font = '900 24px sans-serif'; c.textAlign = 'center';
+          c.fillText('- ₹500', 320, 152);
+          c.fillStyle = '#ef4444'; c.font = '800 12px sans-serif';
+          c.fillText('CALL DISCONNECTED', 320, 184);
+          c.fillStyle = '#94a3b8'; c.font = '700 10.5px sans-serif';
+          c.fillText('UNVERIFIED UPI / OTP', 320, 212);
+        } else {
+          // Panic Won: Live animated ECG heartbeat spike + 0% battery
+          c.fillStyle = '#14050a'; c.fillRect(0, 0, W, H);
+          const pulse = 0.2 + 0.16 * Math.sin(dt * 8);
+          c.fillStyle = `rgba(220, 38, 38, ${pulse.toFixed(2)})`; c.fillRect(0, 0, W, H);
+          // Animated ECG waveform
+          c.strokeStyle = '#f87171'; c.lineWidth = 3;
+          c.beginPath();
+          for (let px = 40; px <= W - 40; px += 6) {
+            const ph = ((px * 0.045 - dt * 6) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+            let py = 180;
+            if (ph > 2.6 && ph < 2.9) py -= 52;
+            else if (ph >= 2.9 && ph < 3.15) py += 36;
+            else if (ph >= 3.15 && ph < 3.4) py -= 18;
+            if (px === 40) c.moveTo(px, py); else c.lineTo(px, py);
+          }
+          c.stroke();
+          c.fillStyle = '#fecaca'; c.font = '900 28px sans-serif'; c.textAlign = 'center';
+          c.fillText('PANIC 100% · 0% BAT', 320, 290);
         }
         endAnimId = requestAnimationFrame(loop);
       };
@@ -2455,6 +3320,32 @@
       const bg = ctx.createLinearGradient(0, 0, 0, 520);
       bg.addColorStop(0, '#14172b'); bg.addColorStop(0.65, '#211c32'); bg.addColorStop(1, '#1a1526');
       ctx.fillStyle = bg; ctx.fillRect(0, 0, W, 520);
+      // Gently spinning ceiling fan at top center with subtle ambient sweep
+      ctx.save();
+      ctx.translate(640, 38);
+      const fanSweep = Math.sin(time * 5.2) * 0.04;
+      ctx.fillStyle = `rgba(0, 0, 0, ${(0.08 + Math.abs(fanSweep)).toFixed(3)})`;
+      ctx.beginPath(); ctx.ellipse(0, 12, 185, 22, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#334155'; ctx.fillRect(-4, -38, 8, 38);
+      for (let b = 0; b < 3; b++) {
+        const ang = time * 5.4 + b * (Math.PI * 2 / 3);
+        const bx = Math.cos(ang) * 116;
+        const by = Math.sin(ang) * 14;
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(bx, by); ctx.stroke();
+      }
+      ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.ellipse(0, 0, 18, 8, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Floating warm dust motes drifting across the dusk room
+      for (let m = 0; m < 12; m++) {
+        const mx = (120 + m * 92 + Math.sin(time * 0.6 + m) * 28) % W;
+        const my = 150 + (m * 43) % 310 + Math.cos(time * 0.85 + m) * 12;
+        const ma = 0.16 + 0.22 * (0.5 + 0.5 * Math.sin(time * 1.9 + m));
+        ctx.fillStyle = `rgba(254, 240, 138, ${ma.toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(mx, my, 1.8, 0, Math.PI * 2); ctx.fill();
+      }
+
       // Skirting board & classic red-oxide floor
       ctx.fillStyle = '#2d1c1e'; ctx.fillRect(0, 508, W, 14);
       const fl = ctx.createLinearGradient(0, 520, 0, H);
@@ -2534,15 +3425,16 @@
       // Left cabinet & right clearly recognizable Drawer (Power Bank inside!)
       ctx.strokeStyle = '#5c2d14'; ctx.lineWidth = 2.5;
       ctx.strokeRect(172, 502, 175, 110);
-      ctx.fillStyle = state.powerbankTaken ? '#2c1306' : '#4a230d';
+      const drawerActive = state.answeredCall && !state.powerbankTaken;
+      ctx.fillStyle = state.powerbankTaken ? '#2c1306' : (drawerActive ? '#4a230d' : '#3a1b0a');
       roundRect(ctx, 365, 502, 108, 56, 4); ctx.fill();
-      ctx.strokeStyle = state.powerbankTaken ? '#6b3416' : '#f59e0b'; ctx.lineWidth = 2.6; ctx.stroke();
+      ctx.strokeStyle = drawerActive ? '#f59e0b' : '#5c2d14'; ctx.lineWidth = drawerActive ? 2.4 : 1.8; ctx.stroke();
       // Drawer brass handle
-      ctx.fillStyle = '#fbbf24'; roundRect(ctx, 404, 526, 30, 8, 4); ctx.fill();
-      if (!state.powerbankTaken) {
-        // Subtle cyan LED glint peeking from slightly ajar drawer!
+      ctx.fillStyle = drawerActive ? '#fbbf24' : '#b45309'; roundRect(ctx, 404, 526, 30, 8, 4); ctx.fill();
+      if (drawerActive) {
+        // Subtle cyan LED glint peeking ONLY after encountering the low-battery call!
         ctx.fillStyle = '#0f172a'; ctx.fillRect(374, 496, 56, 8);
-        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(386, 500, 2.5, 0, Math.PI * 2); ctx.arc(395, 500, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(386, 500, 2.4, 0, Math.PI * 2); ctx.arc(395, 500, 2.4, 0, Math.PI * 2); ctx.fill();
       }
 
       // Mashi's Keepsake Photo Box on desk (clearly showing peeking photo & clasp!)
@@ -2595,7 +3487,7 @@
       // Phone battery bar & caller icon
       ctx.fillStyle = '#ef4444'; ctx.fillRect(6, -30, 12, 5);
       ctx.fillStyle = '#fef2f2'; ctx.font = '900 11px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(state.answeredCall ? '2%' : 'CALL', 0, -4);
+      ctx.fillText(state.answeredCall ? 'ENDED' : 'CALL', 0, -4);
       ctx.fillStyle = state.answeredCall ? '#34d399' : '#22c55e';
       ctx.beginPath(); ctx.arc(-9, 18, 6.5, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#ef4444';
@@ -2635,6 +3527,47 @@
         ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.moveTo(1078, 510); ctx.lineTo(1092, 506); ctx.lineTo(1092, 540); ctx.lineTo(1078, 536); ctx.closePath(); ctx.fill();
         ctx.fillStyle = '#fef08a'; ctx.fillRect(1090, 509, 5, 28);
       }
+
+      // Bedroom Exit Door on right wall (glows subtly once scammer call is ended!)
+      ctx.save();
+      const doorReady = state.answeredCall;
+      if (doorReady) {
+        const dg = ctx.createRadialGradient(1196, 370, 12, 1196, 370, 118);
+        dg.addColorStop(0, `rgba(52, 211, 153, ${(0.24 + 0.08 * Math.sin(time * 3.5)).toFixed(2)})`);
+        dg.addColorStop(1, 'rgba(52, 211, 153, 0)');
+        ctx.fillStyle = dg;
+        ctx.fillRect(1080, 200, 200, 340);
+      }
+      // Door frame
+      ctx.fillStyle = '#2d180c';
+      roundRect(ctx, 1146, 208, 102, 314, 6); ctx.fill();
+      // Door leaf
+      const dGrad = ctx.createLinearGradient(1154, 216, 1240, 520);
+      dGrad.addColorStop(0, doorReady ? '#4a2b17' : '#3a2011');
+      dGrad.addColorStop(1, '#26140a');
+      ctx.fillStyle = dGrad;
+      roundRect(ctx, 1154, 216, 86, 304, 4); ctx.fill();
+      ctx.strokeStyle = doorReady ? '#34d399' : '#5c341a';
+      ctx.lineWidth = doorReady ? 2.4 : 1.5;
+      ctx.stroke();
+      // Recessed door panels
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1.5;
+      ctx.strokeRect(1166, 234, 62, 112);
+      ctx.strokeRect(1166, 366, 62, 128);
+      // Brass doorknob
+      ctx.fillStyle = doorReady ? '#fde047' : '#d97706';
+      ctx.beginPath(); ctx.arc(1168, 372, 6, 0, Math.PI * 2); ctx.fill();
+      // Warm corridor light slit at bottom of door
+      ctx.fillStyle = doorReady ? 'rgba(251, 191, 36, 0.58)' : 'rgba(251, 191, 36, 0.16)';
+      ctx.fillRect(1154, 516, 86, 5);
+      if (doorReady) {
+        const ax = 1197 + Math.sin(time * 4.5) * 4;
+        ctx.fillStyle = '#6ee7b7';
+        ctx.font = '900 18px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('▶', ax, 304);
+      }
+      ctx.restore();
     }
 
     function drawStage2Lane(time, W, H) {
@@ -2694,8 +3627,18 @@
       // Smartphone on bench (shows power bank & cable when charged!)
       if (state.phoneCharged) {
         ctx.fillStyle = '#1e293b'; roundRect(ctx, 268, 474, 44, 20, 5); ctx.fill();
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(278, 484, 2.2, 0, Math.PI * 2); ctx.arc(286, 484, 2.2, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.moveTo(312, 484); ctx.quadraticCurveTo(320, 502, 330, 494); ctx.stroke();
+        // Animated charge energy dot flowing into phone + green ready halo
+        const ct = (time * 1.4) % 1;
+        const cx = (1 - ct) * (1 - ct) * 312 + 2 * (1 - ct) * ct * 320 + ct * ct * 330;
+        const cy = (1 - ct) * (1 - ct) * 484 + 2 * (1 - ct) * ct * 502 + ct * ct * 494;
+        ctx.fillStyle = '#6ee7b7'; ctx.beginPath(); ctx.arc(cx, cy, 3.2, 0, Math.PI * 2); ctx.fill();
+        const rp2 = (time * 1.3) % 1;
+        ctx.strokeStyle = `rgba(16, 185, 129, ${(0.65 * (1 - rp2)).toFixed(2)})`;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.arc(351, 480, 34 + rp2 * 24, 0, Math.PI * 2); ctx.stroke();
       }
       ctx.fillStyle = '#0f172a'; ctx.strokeStyle = state.phoneCharged ? '#10b981' : '#38bdf8'; ctx.lineWidth = 3;
       roundRect(ctx, 325, 442, 52, 76, 8); ctx.fill(); ctx.stroke();
@@ -2818,16 +3761,26 @@
       // Bamboo handrail pole
       ctx.strokeStyle = '#854d0e'; ctx.lineWidth = 5;
       ctx.beginPath(); ctx.moveTo(252, 412); ctx.lineTo(515, 482); ctx.stroke();
-      // Footbridge cross-planks
+      // Shimmering moonlight & distant lantern reflections on canal water
+      for (let w = 0; w < 9; w++) {
+        const wy = 470 + w * 26;
+        const wx = 585 + Math.sin(time * 1.4 + w * 1.3) * 28;
+        const ww = 38 + (w % 3) * 18;
+        ctx.fillStyle = `rgba(148, 163, 184, ${(0.08 + 0.04 * Math.sin(time * 2.5 + w)).toFixed(2)})`;
+        roundRect(ctx, wx, wy, ww, 3.5, 2); ctx.fill();
+      }
+
+      // Footbridge cross-planks (all look deceptively intact in mist until checked with Torch!)
       for (let i = 0; i < 8; i++) {
         const px = 250 + i * 32, py = 462 + i * 8;
         if (state.checkedBridge && i === 4) {
-          // Clearly snapped rotten plank gap!
-          ctx.fillStyle = '#451a03';
-          ctx.save(); ctx.translate(px, py); ctx.rotate(0.45); ctx.fillRect(0, 0, 14, 10); ctx.restore();
+          // Snapped rotten plank gap REVEALED only after Torch encounter!
+          ctx.fillStyle = '#3b1604';
+          ctx.save(); ctx.translate(px, py); ctx.rotate(0.52); ctx.fillRect(0, 0, 14, 10); ctx.restore();
+          ctx.save(); ctx.translate(px + 18, py + 4); ctx.rotate(-0.48); ctx.fillRect(0, 0, 11, 9); ctx.restore();
           continue;
         }
-        ctx.fillStyle = (i === 4) ? '#5c2d0c' : '#92400e';
+        ctx.fillStyle = '#854d0e';
         roundRect(ctx, px, py, 27, 13, 3); ctx.fill();
         ctx.strokeStyle = '#451a03'; ctx.lineWidth = 1.5; ctx.stroke();
       }
@@ -2838,13 +3791,15 @@
         ctx.fillText(HMTE_CORE.getLang() === 'bn' ? 'ভাঙা!' : 'ROTTEN!', 390, 540);
       }
 
-      // RIGHT: Raised Perspective Red-Brick Path leading straight to the Temple!
+      // RIGHT: Weathered Broken Bricks Path (looks rough/ambiguous until Torch reveals the real safe way!)
       const brickGrad = ctx.createLinearGradient(925, 360, 925, 720);
-      brickGrad.addColorStop(0, '#573630'); brickGrad.addColorStop(0.55, '#6b3e35'); brickGrad.addColorStop(1, '#4a2b25');
+      brickGrad.addColorStop(0, state.checkedBrick ? '#5c3830' : '#312322');
+      brickGrad.addColorStop(0.55, state.checkedBrick ? '#714237' : '#3f2b27');
+      brickGrad.addColorStop(1, state.checkedBrick ? '#4c2c26' : '#2a1d1c');
       ctx.fillStyle = brickGrad;
       ctx.beginPath(); ctx.moveTo(815, 720); ctx.lineTo(885, 360); ctx.lineTo(965, 360); ctx.lineTo(1050, 720); ctx.closePath(); ctx.fill();
       // Perspective brick course lines
-      ctx.strokeStyle = 'rgba(20, 12, 10, 0.42)'; ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(15, 10, 9, 0.45)'; ctx.lineWidth = 2;
       for (let r = 1; r <= 9; r++) {
         const frac = r / 10;
         const y = 360 + frac * 360;
@@ -2852,13 +3807,70 @@
         const xr = 965 + frac * 85;
         ctx.beginPath(); ctx.moveTo(xl, y); ctx.lineTo(xr, y); ctx.stroke();
       }
-      // Whitewashed safety curb lines (glows crisp once checked with torch!)
-      ctx.strokeStyle = state.checkedBrick ? '#f8fafc' : 'rgba(226, 232, 240, 0.25)';
-      ctx.lineWidth = state.checkedBrick ? 5.5 : 2.5;
-      ctx.beginPath();
-      ctx.moveTo(824, 712); ctx.lineTo(888, 366);
-      ctx.moveTo(1041, 712); ctx.lineTo(961, 366);
-      ctx.stroke();
+      // Scattered broken red bricks & crumbled masonry around the fork entrance (environmental realism!)
+      const brokenBricks = [
+        { x: 822, y: 638, w: 28, h: 12, r: -0.24, c: '#7c3424' },
+        { x: 848, y: 652, w: 20, h: 10, r: 0.35, c: '#65281c' },
+        { x: 804, y: 668, w: 24, h: 11, r: 0.14, c: '#8c3b28' },
+        { x: 998, y: 618, w: 26, h: 11, r: 0.28, c: '#743022' },
+        { x: 1022, y: 642, w: 22, h: 10, r: -0.32, c: '#5c2419' },
+        { x: 866, y: 558, w: 18, h: 9, r: -0.18, c: '#6e2d1f' },
+        { x: 974, y: 544, w: 19, h: 9, r: 0.22, c: '#7c3424' }
+      ];
+      brokenBricks.forEach(br => {
+        ctx.save();
+        ctx.translate(br.x, br.y);
+        ctx.rotate(br.r);
+        ctx.fillStyle = 'rgba(0,0,0,0.35)';
+        roundRect(ctx, 2, 3, br.w, br.h, 2); ctx.fill();
+        ctx.fillStyle = br.c;
+        roundRect(ctx, 0, 0, br.w, br.h, 2); ctx.fill();
+        ctx.strokeStyle = '#3b150e'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.restore();
+      });
+      // Mossy tufts around broken bricks
+      ctx.fillStyle = '#1b3a28';
+      [[814, 650], [858, 662], [1014, 630], [984, 554]].forEach(([mx, my]) => {
+        ctx.beginPath(); ctx.ellipse(mx, my, 12, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Whitewashed safety curb lines REVEALED ONLY AFTER shining Torch on the Brick Path!
+      if (state.checkedBrick) {
+        ctx.save();
+        ctx.shadowColor = 'rgba(248, 250, 252, 0.55)';
+        ctx.shadowBlur = 10;
+        ctx.strokeStyle = '#f8fafc';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(824, 712); ctx.lineTo(888, 366);
+        ctx.moveTo(1041, 712); ctx.lineTo(961, 366);
+        ctx.stroke();
+        ctx.restore();
+        // Warm distant temple beacon emerges once real way is found!
+        const tg = ctx.createRadialGradient(925, 342, 6, 925, 342, 72);
+        tg.addColorStop(0, 'rgba(253, 224, 71, 0.55)');
+        tg.addColorStop(1, 'rgba(253, 224, 71, 0)');
+        ctx.fillStyle = tg;
+        ctx.beginPath(); ctx.arc(925, 342, 72, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Wooden Village Fork Signpost visually uniting the Bamboo Bridge & Brick Path crossing
+      ctx.save();
+      ctx.fillStyle = '#3b2010';
+      ctx.fillRect(634, 412, 12, 118);
+      // Left arrow board (Bamboo Bridge)
+      ctx.fillStyle = state.checkedBridge ? '#451a03' : '#573415';
+      ctx.beginPath(); ctx.moveTo(638, 424); ctx.lineTo(560, 424); ctx.lineTo(548, 436); ctx.lineTo(560, 448); ctx.lineTo(638, 448); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = state.checkedBridge ? '#ef4444' : '#78350f'; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.fillStyle = state.checkedBridge ? '#fca5a5' : '#cbd5e1'; ctx.font = '800 10px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(state.checkedBridge ? '✕ ROTTEN' : '← BRIDGE', 596, 440);
+      // Right arrow board (Brick Path -> Temple)
+      ctx.fillStyle = state.checkedBrick ? '#14532d' : '#573415';
+      ctx.beginPath(); ctx.moveTo(642, 446); ctx.lineTo(724, 446); ctx.lineTo(736, 458); ctx.lineTo(724, 470); ctx.lineTo(642, 470); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = state.checkedBrick ? '#34d399' : '#78350f'; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.fillStyle = state.checkedBrick ? '#6ee7b7' : '#cbd5e1'; ctx.font = '800 10px sans-serif';
+      ctx.fillText(state.checkedBrick ? 'SAFE ▶' : 'BRICKS →', 686, 462);
+      ctx.restore();
 
       // Layered drifting evening fog banks
       for (let i = 0; i < 6; i++) {
@@ -2875,15 +3887,22 @@
         ctx.beginPath(); ctx.arc(fx, fy, 2.5, 0, Math.PI * 2); ctx.fill();
       }
 
-      // Smoothly eased Interactive Torch Spotlight cone when Torch is selected!
+      // True Interactive Torch Spotlight: dims surrounding fog while illuminating the beam!
       if (state.selectedItem === 'torch') {
         const px = state.torchCurX, py = state.torchCurY;
-        const beam = ctx.createRadialGradient(px, py, 16, px, py, 220);
-        beam.addColorStop(0, 'rgba(254, 240, 138, 0.42)');
-        beam.addColorStop(0.55, 'rgba(251, 191, 36, 0.14)');
+        const fogCut = ctx.createRadialGradient(px, py, 95, px, py, 360);
+        fogCut.addColorStop(0, 'rgba(4, 9, 20, 0)');
+        fogCut.addColorStop(0.65, 'rgba(4, 9, 20, 0.34)');
+        fogCut.addColorStop(1, 'rgba(4, 9, 20, 0.54)');
+        ctx.fillStyle = fogCut;
+        ctx.fillRect(0, 0, W, H);
+
+        const beam = ctx.createRadialGradient(px, py, 14, px, py, 230);
+        beam.addColorStop(0, 'rgba(254, 249, 195, 0.45)');
+        beam.addColorStop(0.5, 'rgba(251, 191, 36, 0.16)');
         beam.addColorStop(1, 'rgba(251, 191, 36, 0)');
         ctx.fillStyle = beam;
-        ctx.beginPath(); ctx.arc(px, py, 220, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(px, py, 230, 0, Math.PI * 2); ctx.fill();
       }
     }
 
@@ -3004,21 +4023,42 @@
       ctx.beginPath(); ctx.ellipse(920, 562, 110, 12, 0, 0, Math.PI * 2); ctx.fill();
       // Twin iron signpost legs planted in ground
       ctx.fillStyle = '#475569'; ctx.fillRect(852, 486, 12, 76); ctx.fillRect(976, 486, 12, 76);
-      // Board body & subtle top light
-      const bGlow = ctx.createRadialGradient(920, 315, 8, 920, 385, 130);
-      bGlow.addColorStop(0, 'rgba(56, 189, 248, 0.24)'); bGlow.addColorStop(1, 'rgba(56, 189, 248, 0)');
-      ctx.fillStyle = bGlow; ctx.fillRect(790, 290, 260, 220);
-      ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+      // Board body & top light (unlit & quiet until AFTER you talk to Mashi!)
+      const boardLit = state.talkedMashi;
+      if (boardLit) {
+        const bGlow = ctx.createRadialGradient(920, 315, 8, 920, 385, 136);
+        bGlow.addColorStop(0, 'rgba(56, 189, 248, 0.30)'); bGlow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = bGlow; ctx.fillRect(784, 285, 272, 230);
+      }
+      ctx.fillStyle = boardLit ? '#0f172a' : '#111827';
+      ctx.strokeStyle = boardLit ? '#38bdf8' : '#334155';
+      ctx.lineWidth = boardLit ? 4 : 2.5;
       roundRect(ctx, 822, 314, 196, 178, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#1e293b'; ctx.fillRect(826, 318, 188, 34);
-      ctx.fillStyle = '#7dd3fc'; ctx.font = '800 14px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = boardLit ? '#1e293b' : '#172033'; ctx.fillRect(826, 318, 188, 34);
+      ctx.fillStyle = boardLit ? '#7dd3fc' : '#64748b'; ctx.font = '800 14px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('🛡️ CYBER CRIME HELPLINE', 920, 340);
-      ctx.fillStyle = '#fde047'; ctx.font = '900 38px sans-serif';
+      ctx.fillStyle = boardLit ? '#fde047' : '#475569'; ctx.font = '900 38px sans-serif';
       ctx.fillText('1930', 920, 405);
-      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 12.5px sans-serif';
+      ctx.fillStyle = boardLit ? '#cbd5e1' : '#475569'; ctx.font = 'bold 12.5px sans-serif';
       ctx.fillText('REPORT UPI / OTP SCAMS', 920, 444);
-      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillStyle = boardLit ? '#38bdf8' : '#475569'; ctx.font = 'bold 11px sans-serif';
       ctx.fillText('24×7 NATIONAL HELPLINE', 920, 468);
+
+      // Gentle incense smoke curls & floating temple fireflies
+      for (let k = 0; k < 3; k++) {
+        const sy = 492 - ((time * 24 + k * 42) % 120);
+        const sx = 392 + Math.sin(time * 2.2 + k * 2) * 10;
+        const sa = Math.max(0, 1 - (492 - sy) / 120) * 0.24;
+        ctx.fillStyle = `rgba(226, 232, 240, ${sa.toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(sx, sy, 6 + (492 - sy) * 0.06, 0, Math.PI * 2); ctx.fill();
+      }
+      if (state.talkedMashi) {
+        const bp = (time * 1.4) % 1;
+        ctx.strokeStyle = `rgba(56, 189, 248, ${(0.75 * (1 - bp)).toFixed(2)})`;
+        ctx.lineWidth = 2.6;
+        roundRect(ctx, 822 - bp * 16, 314 - bp * 16, 196 + bp * 32, 178 + bp * 32, 16);
+        ctx.stroke();
+      }
     }
 
     /* =========================================================================
@@ -3091,6 +4131,16 @@
         window.removeEventListener('pointerup', onUp);
         ghost.style.display = 'none';
         if (moved && draggingId) {
+          const elUnder = document.elementFromPoint(e.clientX, e.clientY);
+          const invBtn = elUnder && elUnder.closest ? elUnder.closest('.inv-item') : null;
+          if (invBtn && invBtn.dataset.itemId) {
+            const targetId = invBtn.dataset.itemId;
+            if ((draggingId === 'powerbank' && targetId === 'cable') || (draggingId === 'cable' && targetId === 'powerbank')) {
+              combinePowerAndCable();
+              draggingId = null;
+              return;
+            }
+          }
           const hit = hitHotspot(canvasPoint(e));
           if (hit) handleHotspotClick(hit.id, draggingId);
         }
@@ -3139,19 +4189,54 @@
       document.getElementById('voice-status').textContent = cfg.voiceEngine === 'static' ? 'Static MP3 (auto-fallback to Browser)' : 'Browser Web Speech';
     }
 
-    function toggleFullscreen() {
-      const btn = document.getElementById('btn-fullscreen');
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen?.().then(() => {
-          HMTE_CORE.setStoryFlags({ wantFullscreen: true });
-          btn.classList.add('fs-active');
-        }).catch(() => {});
-      } else {
-        document.exitFullscreen?.().then(() => {
-          HMTE_CORE.setStoryFlags({ wantFullscreen: false });
-          btn.classList.remove('fs-active');
-        }).catch(() => {});
+    function _getShellParent() {
+      try { return (window.parent && window.parent !== window && window.parent.__HMTE_SHELL) ? window.parent.__HMTE_SHELL : null; }
+      catch (e) { return null; }
+    }
+    function _isLocalFs() {
+      const sh = _getShellParent();
+      return sh ? sh.isFullscreen() : Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    }
+    function _withFsParam(url, wantFs) {
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const cleaned = url.replace(/([?&])fs=[01](&|$)/, (m, p1, p2) => p2 ? p1 : '');
+        return `${cleaned}${cleaned.includes('?') ? '&' : '?'}fs=${wantFs ? '1' : '0'}`;
+      } catch (e) { return url; }
+    }
+    let _chUnloading = false;
+    window.addEventListener('beforeunload', () => { _chUnloading = true; });
+    try {
+      const _fsParam = new URLSearchParams(window.location.search).get('fs');
+      if (_fsParam === '1') HMTE_CORE.setSave({ wantFullscreen: true });
+      else if (_fsParam === '0') HMTE_CORE.setSave({ wantFullscreen: false });
+    } catch (e) {}
+
+    function navigateGame(url) {
+      PiperTTS.stop();
+      const sh = _getShellParent();
+      if (sh) {
+        if (/^index\.html(?:$|[?#])/i.test(url)) sh.goHome();
+        else sh.navigate(url);
+        return;
       }
+      _chUnloading = true;
+      const wantFs = Boolean(_isLocalFs() || HMTE_CORE.getSave().wantFullscreen);
+      HMTE_CORE.setSave({ wantFullscreen: wantFs });
+      window.location.href = _withFsParam(url, wantFs);
+    }
+
+    function toggleFullscreen() {
+      const sh = _getShellParent();
+      if (sh) { sh.toggleFullscreen(); setTimeout(syncViewport, 150); return; }
+      const want = !_isLocalFs();
+      HMTE_CORE.setSave({ wantFullscreen: want });
+      const el = document.documentElement;
+      const req = want
+        ? (el.requestFullscreen ? el.requestFullscreen() : (el.webkitRequestFullscreen ? el.webkitRequestFullscreen() : null))
+        : (document.exitFullscreen ? document.exitFullscreen() : (document.webkitExitFullscreen ? document.webkitExitFullscreen() : null));
+      if (req && typeof req.catch === 'function') req.catch(() => {});
+      setTimeout(syncViewport, 150);
     }
 
     window.__HMTE_SHELL = {
@@ -3172,12 +4257,21 @@
       state.ended = false;
       state.stage = 1;
       state.battery = 4;
-      state.photoTaken = Boolean(flags.ch5PhotoBoxFound || (flags.discoveredItems && flags.discoveredItems.photoBox));
+      state.photoTaken = false;
+      state.ripples = [];
+      state.callouts = [];
+      state.hoverId = null;
+      state.hoverProp = null;
+      state.shakeT = 0;
+      state.flashT = 0;
       state.powerbankTaken = false;
       state.cableTaken = false;
       state.torchTaken = false;
       state.answeredCall = false;
+      state.phoneRungOnce = false;
       state.caughtScammerEarly = false;
+      state.dialogueQueue = [];
+      state.currentLine = null;
       state.phoneCharged = false;
       state.paidRafiq = false;
       state.calledRealMashi = false;
@@ -3190,9 +4284,9 @@
       const basePanic = (MODE_CONFIG[HMTE_CORE.getMode()] || MODE_CONFIG.horror).panicBase;
       state.panic = Math.max(5, basePanic - (flags.ch5Secret ? 5 : 0));
 
-      state.inventory = [];
-      if (flags.hasNote500 !== false) state.inventory.push('note500');
-      if (flags.hasCoin10 !== false) state.inventory.push('coin10');
+      state.inventory = ['note500'];
+      const hadCoinFromPrior = !(flags.ch3DrankChai === true && flags.hasCoin10 === false);
+      if (hadCoinFromPrior) state.inventory.push('coin10');
       state.selectedItem = (flags.ch6Pick && state.inventory.includes(flags.ch6Pick)) ? flags.ch6Pick : null;
 
       const notes = [];
@@ -3211,6 +4305,11 @@
 
       document.getElementById('modal-choice').classList.remove('open');
       document.getElementById('modal-ending').classList.remove('open');
+      document.getElementById('modal-settings').classList.remove('open');
+      document.getElementById('modal-photo').classList.remove('open');
+      document.getElementById('btn-next').classList.remove('show');
+      const cc = document.getElementById('end-creator-card');
+      if (cc) cc.classList.remove('show');
       document.getElementById('intro-card').classList.toggle('hidden', !showIntro);
       HMTE_CORE.markChapterStarted('chaptersix.html');
       applyLanguageUI();
@@ -3224,6 +4323,29 @@
         ]);
       }
     }
+
+    // Clickable Top Room-Switch Bar (like Chapter 5 — jump back to any unlocked room!)
+    document.querySelectorAll('#stage-bar .stage-step').forEach(el => {
+      el.addEventListener('click', () => {
+        if (!state.started || state.ended) return;
+        if (document.getElementById('modal-choice').classList.contains('open')) return;
+        const targetStage = Number(el.dataset.stage);
+        if (!targetStage || targetStage > state.maxStage || targetStage === state.stage) return;
+        AudioEngine.playSfx('click');
+        state.stage = targetStage;
+        state.hoverId = null;
+        state.hoverProp = null;
+        updateHUD();
+        const bn = HMTE_CORE.getLang() === 'bn';
+        const roomNames = {
+          1: bn ? '🏠 ১. সন্ধ্যার ঘর' : '🏠 1. Dusk Room',
+          2: bn ? '🛣️ ২. কালাইন গলি' : '🛣️ 2. Kalain Lane',
+          3: bn ? '🌫️ ৩. কুয়াশাচ্ছন্ন খালের পারাপার' : '🌫️ 3. Foggy Canal Crossing',
+          4: bn ? '🛕 ৪. কালাইন মন্দির' : '🛕 4. Kalain Temple'
+        };
+        showToast(roomNames[targetStage] || '');
+      });
+    });
 
     document.getElementById('btn-play').addEventListener('click', () => {
       AudioEngine.init();
@@ -3262,6 +4384,8 @@
     document.getElementById('btn-settings').addEventListener('click', () => { syncSettingsUI(); document.getElementById('modal-settings').classList.add('open'); });
     document.getElementById('btn-close-settings').addEventListener('click', () => document.getElementById('modal-settings').classList.remove('open'));
     document.getElementById('btn-close-choice').addEventListener('click', () => document.getElementById('modal-choice').classList.remove('open'));
+    document.getElementById('btn-close-photo').addEventListener('click', () => document.getElementById('modal-photo').classList.remove('open'));
+    document.getElementById('btn-photo-ok').addEventListener('click', () => document.getElementById('modal-photo').classList.remove('open'));
     document.getElementById('btn-restart').addEventListener('click', () => initChapter6(false));
     document.getElementById('btn-end-replay').addEventListener('click', () => initChapter6(false));
     document.getElementById('btn-end-home').addEventListener('click', () => HMTE_CORE.goToNextChapterOrHome(6));
@@ -3323,11 +4447,44 @@
 
     const syncViewport = () => {
       const btn = document.getElementById('btn-fullscreen');
-      if (btn) btn.classList.toggle('fs-active', Boolean(document.fullscreenElement));
+      const active = _isLocalFs();
+      if (btn) {
+        btn.classList.toggle('fs-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      }
+    };
+    const _onCh6FsChange = () => {
+      if (!_getShellParent() && !_chUnloading) {
+        HMTE_CORE.setSave({ wantFullscreen: _isLocalFs() });
+      }
+      syncViewport();
     };
     window.addEventListener('resize', syncViewport);
     window.addEventListener('orientationchange', syncViewport);
-    document.addEventListener('fullscreenchange', syncViewport);
+    document.addEventListener('fullscreenchange', _onCh6FsChange);
+    document.addEventListener('webkitfullscreenchange', _onCh6FsChange);
+    const _autoRestoreFs = () => {
+      const sh = _getShellParent();
+      if (sh) {
+        if (HMTE_CORE.getSave().wantFullscreen && !sh.isFullscreen()) sh.enterFullscreen();
+        return;
+      }
+      if (HMTE_CORE.getSave().wantFullscreen && !_isLocalFs()) {
+        const el = document.documentElement;
+        const r = el.requestFullscreen ? el.requestFullscreen() : (el.webkitRequestFullscreen ? el.webkitRequestFullscreen() : null);
+        if (r && typeof r.catch === 'function') r.catch(() => {});
+      }
+    };
+    document.addEventListener('pointerdown', _autoRestoreFs, { capture: true, once: true });
+    document.addEventListener('keydown', _autoRestoreFs, { capture: true, once: true });
+    const _homeLink = document.getElementById('link-home');
+    if (_homeLink) {
+      _homeLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigateGame('index.html');
+      });
+    }
+    syncViewport();
 
     initChapter6(true);
     requestAnimationFrame(drawScene);

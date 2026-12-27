@@ -1471,6 +1471,7 @@
           shellParent.navigate(targetUrl);
           return;
         }
+        if (typeof navigateGame === 'function') { navigateGame(targetUrl); return; }
         if (Boolean(document.fullscreenElement || document.webkitFullscreenElement)) this.setSave({ wantFullscreen: true });
         window.location.href = targetUrl;
       }
@@ -2104,6 +2105,7 @@
       trunkDigits: [0, 0, 0],
       coinUsedNow: false,
       foundGardenWrench: Boolean(HMTE_CORE.getStoryFlags().ch4FoundWrench),
+      gateEncountered: false,
       shakeTime: 0,
       redFlash: 0,
       lampPower: 1,
@@ -2716,6 +2718,7 @@
       state.torchCurY = state.torchY;
       state.trunkDigits = [0, 0, 0];
       state.foundGardenWrench = false;
+      state.gateEncountered = false;
       HMTE_CORE.setStoryFlags({ ch4FoundWrench: false });
       state.callouts = [];
       ['modal-keys', 'modal-fuses', 'modal-clue', 'modal-trunk', 'modal-bad', 'modal-good'].forEach(closeModal);
@@ -2770,7 +2773,7 @@
         const list = [
           { id: 'latch', en: 'Rusty Iron Gate Latch', bn: 'মরচে পড়া লোহার ছিটকিনি', x: 640, y: 455, hit: (x, y) => Math.hypot(x - 640, y - 455) <= 85, primary: true }
         ];
-        if (!hasWrench) {
+        if (!hasWrench && state.gateEncountered) {
           list.push({ id: 'wrench_ground', en: "Baba's Garden Wrench", bn: 'বাবার বাগানের রেঞ্চ', x: 225, y: 575, hit: (x, y) => Math.hypot(x - 225, y - 575) <= 72, primary: true });
         } else {
           list.push({ id: 'bricks', en: 'Mossy Brick Pile', bn: 'শ্যাওলা ধরা ইটের স্তূপ', x: 225, y: 575, hit: (x, y) => x >= 150 && x <= 300 && y >= 520 && y <= 635, primary: false });
@@ -2901,7 +2904,7 @@
       if (state.stage === 1) {
         const hasWrench = Boolean(HMTE_CORE.getStoryFlags().ch2Wrench || state.foundGardenWrench);
         // Baba's Garden Wrench on left brick pile (only appears if player didn't pick up Ch. 2's wrench!)
-        if (!hasWrench && Math.hypot(pt.x - 225, pt.y - 575) <= 72) {
+        if (!hasWrench && state.gateEncountered && Math.hypot(pt.x - 225, pt.y - 575) <= 72) {
           state.foundGardenWrench = true;
           HMTE_CORE.setStoryFlags({ ch4FoundWrench: true });
           state.selectedItem = 'wrench';
@@ -2932,6 +2935,7 @@
             spawnCallout(640, 395, 'LOUD CLANG!', '+NOISE');
             if (state.phase === 'explore') {
               if (!hasWrench) {
+                state.gateEncountered = true;
                 showToast(HMTE_CORE.getLang() === 'bn' ? '💡 অধ্যায় ২-এ রেঞ্চ নাওনি! বাঁ দিকের ইটের স্তূপে বাবার পুরনো রেঞ্চ পড়ে আছে—ওটা নাও!' : "💡 Didn't grab the wrench in Ch. 2! Pick up Baba's old Garden Wrench on the brick pile to the left (or replay Ch. 2).");
                 showDialogue('Abhik', "Ouch—yanking the rusty gate made a loud CLANG! I didn't grab Raju's wrench in Ch. 2—maybe Baba left an old wrench by the brick pile on the left!");
               } else {
@@ -3476,7 +3480,14 @@
       ctx.fillStyle = '#853f2a';
       ctx.fillRect(184, 542, 82, 24); ctx.strokeRect(184, 542, 82, 24);
 
-      if (!HMTE_CORE.getStoryFlags().ch2Wrench && !state.foundGardenWrench) {
+      // Extra weathered broken brick fragments & moss accents
+      ctx.fillStyle = '#5a291b';
+      ctx.save(); ctx.translate(152, 608); ctx.rotate(-0.22); ctx.fillRect(0, 0, 24, 11); ctx.restore();
+      ctx.save(); ctx.translate(284, 604); ctx.rotate(0.28); ctx.fillRect(0, 0, 22, 10); ctx.restore();
+      ctx.fillStyle = 'rgba(34, 84, 52, 0.72)';
+      ctx.beginPath(); ctx.ellipse(185, 566, 18, 4.5, 0, 0, Math.PI * 2); ctx.ellipse(246, 590, 20, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+
+      if (!HMTE_CORE.getStoryFlags().ch2Wrench && !state.foundGardenWrench && state.gateEncountered) {
         const wrHov = state.hoverObj && state.hoverObj.id === 'wrench_ground';
         ctx.save();
         ctx.translate(225, 575); ctx.rotate(-0.45);
@@ -4100,11 +4111,15 @@
         else sh.navigate(url);
         return;
       }
-      if (_isLocalFs()) HMTE_CORE.setSave({ wantFullscreen: true });
-      window.location.href = url;
+      _chUnloading = true;
+      const _wantFs = Boolean(_isLocalFs() || HMTE_CORE.getSave().wantFullscreen);
+      HMTE_CORE.setSave({ wantFullscreen: _wantFs });
+      const _cleanUrl = url.replace(/([?&])fs=[01](&|$)/, (mm, p1, p2) => p2 ? p1 : '');
+      window.location.href = `${_cleanUrl}${_cleanUrl.includes('?') ? '&' : '?'}fs=${_wantFs ? '1' : '0'}`;
     }
     let _chUnloading = false;
     window.addEventListener('beforeunload', () => { _chUnloading = true; });
+    try { const _fsp = new URLSearchParams(window.location.search).get('fs'); if (_fsp === '1') HMTE_CORE.setSave({ wantFullscreen: true }); else if (_fsp === '0') HMTE_CORE.setSave({ wantFullscreen: false }); } catch (e) {}
     document.addEventListener('fullscreenchange', () => {
       if (!_getShellParent() && !_chUnloading) HMTE_CORE.setSave({ wantFullscreen: _isLocalFs() });
       _syncFsBtn();
@@ -4128,7 +4143,7 @@
 
     if (dom.homeLink) {
       dom.homeLink.addEventListener('click', (e) => {
-        if (_getShellParent()) { e.preventDefault(); navigateGame(HMTE_CORE.withModeUrl('index.html')); }
+        e.preventDefault(); navigateGame(HMTE_CORE.withModeUrl('index.html'));
       });
     }
 
