@@ -1110,7 +1110,39 @@
       #top-bar { padding-top: max(3px, env(safe-area-inset-top)); }
       #hero-main { padding-bottom: max(6px, env(safe-area-inset-bottom)); }
     }
-  </style>
+  
+    /* === ANDROID CHROME 20:9 FHD+ (2412x1080) FIT === */
+    @supports (height: 100dvh) {
+      html, body { min-height: 100dvh; }
+    }
+    @media (orientation: portrait) and (max-width: 440px) {
+      body {
+        padding-left: env(safe-area-inset-left, 0px);
+        padding-right: env(safe-area-inset-right, 0px);
+        padding-bottom: max(14px, env(safe-area-inset-bottom, 0px));
+        overflow-x: hidden;
+      }
+      .modal-card, .modal-box {
+        max-width: calc(100vw - 16px) !important;
+        max-height: calc(100dvh - 20px) !important;
+        padding: 14px 14px !important;
+        overflow-y: auto !important;
+      }
+    }
+    @media (orientation: landscape) and (max-height: 460px) {
+      body {
+        padding-left: max(10px, env(safe-area-inset-left, 0px));
+        padding-right: max(10px, env(safe-area-inset-right, 0px));
+        padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+      }
+      .modal-card, .modal-box {
+        max-width: min(640px, calc(100vw - 24px)) !important;
+        max-height: calc(100dvh - 14px) !important;
+        padding: 12px 16px !important;
+        overflow-y: auto !important;
+      }
+    }
+</style>
 </head>
 
 <body>

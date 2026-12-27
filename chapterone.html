@@ -1063,7 +1063,195 @@
       #top-hud { padding-top: max(2px, env(safe-area-inset-top)); }
       .modal-box { max-height: 92dvh; }
     }
-  </style>
+  
+    /* === ANDROID CHROME 20:9 FHD+ (2412x1080) FIT === */
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: manipulation;
+    }
+    #app-shell, #game-shell, .game-shell {
+      height: 100dvh;
+      max-height: 100dvh;
+    }
+    /* 20:9 Android Chrome Portrait (360 x 804 CSS px / 2412 x 1080 @ 3x DPR) */
+    @media (orientation: portrait) and (max-width: 440px) {
+      #top-hud {
+        padding: max(4px, env(safe-area-inset-top, 0px)) max(6px, env(safe-area-inset-right, 0px)) 4px max(6px, env(safe-area-inset-left, 0px)) !important;
+        gap: 4px !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      #top-hud::-webkit-scrollbar { display: none; }
+      #top-hud button, #top-hud a, .hud-pill, .home-btn, .hint-btn, .icon-btn, .hud-btn {
+        font-size: 11px !important;
+        padding: 4px 7px !important;
+        min-height: 28px !important;
+        flex-shrink: 0;
+      }
+      #dialogue-strip {
+        padding: 6px 8px !important;
+        min-height: 44px !important;
+        height: auto !important;
+        max-height: 78px !important;
+      }
+      #dialogue-text {
+        font-size: 12px !important;
+        line-height: 1.32 !important;
+      }
+      #inventory-dock {
+        padding: 4px 6px max(4px, env(safe-area-inset-bottom, 0px)) 6px !important;
+        min-height: 44px !important;
+        height: auto !important;
+      }
+      #travel-bar {
+        padding: 3px 6px !important;
+        gap: 4px !important;
+      }
+      .travel-tab {
+        font-size: 10.5px !important;
+        padding: 4px 6px !important;
+      }
+      #shadow-dial-bar {
+        bottom: 6px !important;
+        padding: 5px 10px !important;
+        max-width: calc(100vw - 14px) !important;
+      }
+      .modal-box, .modal-card, #intro-card {
+        max-width: calc(100vw - 16px) !important;
+        max-height: calc(100dvh - 18px) !important;
+        padding: 14px 14px !important;
+        overflow-y: auto !important;
+      }
+    }
+    /* 20:9 Android Chrome Landscape (804 x 304-360 CSS px / 2412 x 1080 @ 3x DPR) */
+    @media (orientation: landscape) and (max-height: 460px) {
+      #top-hud {
+        padding: 2px max(10px, env(safe-area-inset-right, 0px)) 2px max(10px, env(safe-area-inset-left, 0px)) !important;
+        min-height: 30px !important;
+        height: auto !important;
+        gap: 4px !important;
+      }
+      #top-hud button, #top-hud a, .hud-pill, .home-btn, .hint-btn, .icon-btn, .hud-btn {
+        font-size: 10.5px !important;
+        padding: 3px 7px !important;
+        min-height: 24px !important;
+        height: 24px !important;
+        line-height: 1 !important;
+      }
+      #travel-bar {
+        padding: 2px max(10px, env(safe-area-inset-right, 0px)) 2px max(10px, env(safe-area-inset-left, 0px)) !important;
+        gap: 5px !important;
+      }
+      .travel-tab {
+        font-size: 10px !important;
+        padding: 2px 8px !important;
+        min-height: 22px !important;
+      }
+      #stage-bar {
+        top: 4px !important;
+        padding: 2px 8px !important;
+        gap: 4px !important;
+      }
+      .stage-step {
+        font-size: 9.5px !important;
+        padding: 2px 6px !important;
+      }
+      #dialogue-strip {
+        padding: 3px max(10px, env(safe-area-inset-right, 0px)) 3px max(10px, env(safe-area-inset-left, 0px)) !important;
+        min-height: 32px !important;
+        height: auto !important;
+        max-height: 44px !important;
+        gap: 6px !important;
+      }
+      #dialogue-speaker, .speaker-badge {
+        font-size: 10px !important;
+        padding: 2px 7px !important;
+      }
+      #dialogue-text {
+        font-size: 11px !important;
+        line-height: 1.24 !important;
+      }
+      #btn-next {
+        font-size: 10.5px !important;
+        padding: 4px 10px !important;
+        min-height: 24px !important;
+      }
+      #inventory-dock {
+        padding: 2px max(10px, env(safe-area-inset-right, 0px)) max(2px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px)) !important;
+        min-height: 32px !important;
+        height: 34px !important;
+        gap: 5px !important;
+      }
+      .inv-card, .inv-item, .gear-item {
+        padding: 2px 7px !important;
+        min-height: 26px !important;
+        height: 28px !important;
+        font-size: 10.5px !important;
+      }
+      .inv-card svg, .inv-item svg, .gear-item svg {
+        width: 16px !important;
+        height: 16px !important;
+      }
+      #shadow-dial-bar {
+        bottom: 4px !important;
+        padding: 3px 10px !important;
+        gap: 6px !important;
+        font-size: 10.5px !important;
+      }
+      #shadow-dial-bar input[type="range"] {
+        width: 120px !important;
+      }
+      #object-name-chip {
+        top: 34px !important;
+        left: max(10px, env(safe-area-inset-left, 0px)) !important;
+        padding: 3px 9px !important;
+        font-size: 10.5px !important;
+      }
+      #toast {
+        top: 34px !important;
+        padding: 5px 12px !important;
+        font-size: 11px !important;
+      }
+      .modal-backdrop {
+        padding: 6px max(12px, env(safe-area-inset-right, 0px)) 6px max(12px, env(safe-area-inset-left, 0px)) !important;
+        align-items: center !important;
+      }
+      .modal-box, .modal-card, #intro-card {
+        max-width: min(560px, calc(100vw - 24px)) !important;
+        max-height: calc(100dvh - 12px) !important;
+        padding: 10px 14px !important;
+        border-radius: 14px !important;
+        overflow-y: auto !important;
+      }
+      .modal-head, .modal-header {
+        margin-bottom: 6px !important;
+        padding-bottom: 6px !important;
+      }
+      .modal-box h2, .modal-card h2, .modal-head h2, #intro-title, .end-title {
+        font-size: 15px !important;
+        margin-bottom: 4px !important;
+      }
+      .modal-box p, .modal-card p, .choice-prompt, .end-desc, #intro-desc {
+        font-size: 11.5px !important;
+        line-height: 1.38 !important;
+        margin-bottom: 8px !important;
+      }
+      .choice-btn, .btn-primary, .btn-secondary, .primary-btn, .sec-btn {
+        padding: 7px 11px !important;
+        font-size: 11.5px !important;
+      }
+      #end-cutscene-canvas {
+        max-height: 92px !important;
+        width: auto !important;
+        margin: 0 auto 8px !important;
+      }
+    }
+</style>
 </head>
 
 <body>
