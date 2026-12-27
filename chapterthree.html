@@ -1358,6 +1358,19 @@
                 font-size: 0.66rem;
             }
         }
+
+        /* Unified phone safe-area & touch polish */
+        #top-hud { padding-top: max(3px, env(safe-area-inset-top)); }
+        .modal-box { -webkit-overflow-scrolling: touch; }
+        @media (max-width: 640px) {
+            #top-hud { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
+            #bottom-dock { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+            .icon-btn, .hint-btn, .home-btn { min-height: 32px; }
+        }
+        @media (orientation: landscape) and (max-height: 540px) {
+            #top-hud { padding-top: max(2px, env(safe-area-inset-top)); }
+            .modal-box { max-height: 92dvh; }
+        }
     </style>
 </head>
 
@@ -1598,7 +1611,7 @@
                 </p>
                 <div class="logic-note">
                     <strong>Next Chapter Ready — Ch. 4: Light in the Window:</strong> Abhik reaches Kalain at 1:00 AM with
-                    his saved gear (key, ticket, backpack, torch, and wrench). One upstairs window is glowing amber...
+                    his carried gear. One upstairs window is glowing amber...
                 </div>
                 <div class="endings-grid" id="endings-grid-good"></div>
                 <div class="modal-btn-stack">
@@ -2250,6 +2263,38 @@
                 });
             },
 
+            playInspectSfx(kind = 'soft') {
+                if (!this.ctx || this.settings.muted) return;
+                const now = this.ctx.currentTime;
+                const tone = (freq, endFreq, dur, type = 'sine', vol = 0.06) => {
+                    const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+                    o.type = type;
+                    o.frequency.setValueAtTime(freq, now);
+                    if (endFreq !== freq) o.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + dur);
+                    g.gain.setValueAtTime(0.001, now);
+                    g.gain.linearRampToValueAtTime(vol, now + 0.008);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+                    o.connect(g); g.connect(this.sfxGain);
+                    o.start(now); o.stop(now + dur + 0.01);
+                };
+                if (kind === 'metal') { tone(900, 620, 0.16, 'triangle', 0.068); tone(1440, 1180, 0.09, 'sine', 0.032); }
+                else if (kind === 'wood') { tone(240, 130, 0.09, 'triangle', 0.075); }
+                else if (kind === 'stone') { tone(350, 175, 0.08, 'square', 0.034); }
+                else if (kind === 'water') { tone(520, 880, 0.15, 'sine', 0.056); }
+                else if (kind === 'buzz') { tone(120, 110, 0.18, 'sawtooth', 0.028); }
+                else if (kind === 'glass') { tone(1320, 1180, 0.16, 'sine', 0.05); }
+                else if (kind === 'leaf' || kind === 'cloth') {
+                    const len = Math.floor(this.ctx.sampleRate * 0.13);
+                    const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+                    const d = buf.getChannelData(0);
+                    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.45));
+                    const src = this.ctx.createBufferSource(); src.buffer = buf;
+                    const f = this.ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = kind === 'leaf' ? 1900 : 1200; f.Q.value = 1.4;
+                    const g = this.ctx.createGain(); g.gain.value = 0.075;
+                    src.connect(f); f.connect(g); g.connect(this.sfxGain); src.start();
+                } else { tone(620, 510, 0.08, 'sine', 0.04); }
+            },
+
             startClinicECG() {
                 this.stopClinicECG();
                 this.applyModeAndVolumes();
@@ -2383,7 +2428,27 @@
                     return list.slice().sort((a, b) => score(b) - score(a))[0];
                 } catch (e) { return null; }
             },
-            speakBrowser(text, speaker, volume, lang = HMTE_CORE.getLang()) {
+            playSilentTap(vol = 0.6) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          const ctx = (typeof AudioEngine !== 'undefined' && AudioEngine.ctx) ? AudioEngine.ctx : (this._tapCtx || (this._tapCtx = new AC()));
+          if (ctx.state === 'suspended') ctx.resume();
+          const now = ctx.currentTime;
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(520, now);
+          o.frequency.exponentialRampToValueAtTime(240, now + 0.045);
+          const amp = Math.max(0.01, Math.min(0.12, (Number(vol) || 0.6) * 0.11));
+          g.gain.setValueAtTime(amp, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.055);
+        } catch (e) {}
+      },
+      speakBrowser(text, speaker, volume, lang = HMTE_CORE.getLang()) {
+        // Never use robotic browser Bengali TTS: keep new/unmapped Bengali lines silent with a soft tap
+        if (lang === 'bn') { this.playSilentTap(volume); return; }
                 if (!('speechSynthesis' in window)) return;
                 try {
                     window.speechSynthesis.cancel();
@@ -2622,7 +2687,178 @@
             "En Route: Silchar → Kalain": "পথে: শিলচর থেকে কালাইন",
             "Wait—I still have a bad feeling about handing over ₹500 half-asleep...": "দাঁড়াও—ঘুমঘোরে ৫০০ টাকার নোটটা দিয়ে ফেলার একটা খারাপ খটকা লাগছে এখনো...",
             "Wait... I remember that letter dated tomorrow in my Kalain room! Was tonight's detour a warning?!": "দাঁড়াও... কালাইনের ঘরে আগামীকালের তারিখের ওই চিঠিটা মনে পড়ছে! আজ রাতের এই ঘুরে আসাটা কি কোনো সতর্কবার্তা ছিলো?!",
-            "Funny feeling... saving that ₹10 coin matters more than ginger tea tonight!": "অদ্ভুত লাগছে... আজ রাতে আদা চায়ের চেয়ে ওই ১০ টাকার কয়েনটা বাঁচানো বেশি জরুরি!"
+            "Funny feeling... saving that ₹10 coin matters more than ginger tea tonight!": "অদ্ভুত লাগছে... আজ রাতে আদা চায়ের চেয়ে ওই ১০ টাকার কয়েনটা বাঁচানো বেশি জরুরি!",
+            "Abhik (25)": "অভিক (২৫)",
+            "VERY SLEEPY": "খুব ঘুম পাচ্ছে",
+            "ALERT": "সজাগ",
+            "Cold Water Splash!": "ঠান্ডা জলের ঝাপটা!",
+            "-30% SLEEPY": "-৩০% ঘুম কমলো",
+            "Water Tap": "জলের কল",
+            "-14% REFRESHED": "-১৪% সতেজ",
+            "Hot Ginger Chai!": "গরম আদা চা!",
+            "-55% • WIDE AWAKE": "-৫৫% • পুরো সজাগ",
+            "Ticket Counter": "টিকিট কাউন্টার",
+            "BLURRY RATE": "ঝাপসা ভাড়া",
+            "KALAIN ₹50": "কালাইন ৫০ টাকা",
+            "Kalain Ticket!": "কালাইন টিকিট!",
+            "BAY 2 • ₹50": "বে ২ • ৫০ টাকা",
+            "No Change for ₹500!": "৫০০ টাকার খুচরো নেই!",
+            "USE ₹50": "৫০ টাকা দাও",
+            "SECURED": "হাতে এসেছে",
+            "Waiting Bench": "অপেক্ষার বেঞ্চ",
+            "BAG HERE!": "ব্যাগ এখানে!",
+            "Almost Dozed Off!": "প্রায় ঘুমিয়ে পড়েছিলাম!",
+            "+8% SLEEPY": "+৮% ঘুম বাড়লো",
+            "Torch Dead (0/3)": "টর্চ বন্ধ (০/৩)",
+            "WAKE UP AT CHAI STALL": "চায়ের দোকানে জেগে ওঠো",
+            "BAY 1 · EXPRESS": "বে ১ · এক্সপ্রেস",
+            "BAY 2 · LOCAL": "বে ২ · লোকাল",
+            "BAY 3 · WET OIL": "বে ৩ · তেল পড়া",
+            "Chai / Water Tap!": "চা / জলের কল!",
+            "Chai Stall": "চায়ের দোকান",
+            "Ticket Counter (₹50)": "টিকিট কাউন্টার (৫০ টাকা)",
+            "Ticket Done ✓": "টিকিট নেওয়া ✓",
+            "Pick Up Bag!": "ব্যাগ তুলে নাও!",
+            "Board Kalain Bus →": "কালাইন বাসে ওঠো →",
+            "Terminus Signboard": "স্ট্যান্ডের সাইনবোর্ড",
+            "Night Departures": "রাতের শেষ বাস",
+            "The glowing blue LED board announcing the last night buses leaving Silchar Bus Stand.": "নীল আলোর বোর্ডে শিলচর বাস স্ট্যান্ড থেকে ছাড়া রাতের শেষ বাসগুলোর ঘোষণা চলছে।",
+            "Terminus Wall Clock": "স্ট্যান্ডের ঘড়ি",
+            "12:15 AM": "রাত ১২:১৫",
+            "A round station wall clock ticking toward midnight departure. Every second counts!": "গোল দেয়াল ঘড়িটা টিক-টিক করে ছাড়ার সময়ের দিকে এগোচ্ছে—প্রতিটা সেকেন্ড জরুরি!",
+            "Notice Board": "রুট চার্ট",
+            "Timetable": "সময়সূচি",
+            "A faded timetable listing night fares: Kalain fifty rupees, Badarpur eighty, Hailakandi ninety.": "পুরনো সময়সূচিতে রাতের ভাড়া লেখা: কালাইন ৫০ টাকা, বদরপুর ৮০, হাইলাকান্দি ৯০।",
+            "Fluorescent Tube Light": "টিউবলাইট",
+            "Flickering": "দপদপ করছে",
+            "A cold flickering tube light humming under the tin canopy, attracting tiny midnight moths.": "টিনের ছাউনির নিচে ঠান্ডা টিউবলাইটটা দপদপ করে জ্বলছে, পোকা উড়ছে চারপাশে।",
+            "Crescent Moon": "চাঁদ",
+            "Sky": "আকাশ",
+            "A pale crescent moon floating quietly behind the hazy Silchar rooftops.": "শিলচরের ঝাপসা ছাদের ওপরে একটা সরু চাঁদ চুপচাপ ভেসে আছে।",
+            "Night Clouds": "মেঘ",
+            "Weather": "আবহাওয়া",
+            "Low damp night clouds drifting slowly above the noisy bus terminus.": "কোলাহলপূর্ণ বাস স্ট্যান্ডের ওপরে ভেজা রাতের মেঘ ধীরে ভেসে যাচ্ছে।",
+            "Stars": "তারা",
+            "Stars.": "তারা।",
+            "Town Rooftops": "দূরের বাড়ি",
+            "Silchar": "শিলচর",
+            "Sleeping shops and darkened roofs lining the edge of the midnight bus stand.": "রাতের বাস স্ট্যান্ডের পাশে ঘুমন্ত দোকান আর অন্ধকার ছাদগুলো সারিবদ্ধ দাঁড়িয়ে আছে।",
+            "Overhead Wires": "বিদ্যুতের তার",
+            "Cables": "তার",
+            "Overhead cables swaying gently in the cool breeze between the concrete canopy beams.": "ঠান্ডা হাওয়ায় ছাউনির থামের মাঝে ঝুলে থাকা তারগুলো হালকা দুলছে।",
+            "Steel Pillar": "লোহার থাম",
+            "Structure": "থাম",
+            "A heavy painted steel pillar holding up the wide terminus roof against monsoon gusts.": "মজবুত রঙ করা লোহার থামটা বিশাল ছাউনিটাকে ধরে রেখেছে।",
+            "Fire Sand Bucket": "বালির বালতি",
+            "Safety": "নিরাপত্তা",
+            "A red iron bucket filled with dry sand for fuel fires—classic emergency gear at every Assam bus stand.": "তেলের আগুন নেভানোর জন্য শুকনো বালি ভরা লাল বালতি—প্রতিটা বাস স্ট্যান্ডেই থাকে।",
+            "Platform Dustbin": "ডাস্টবিন",
+            "Bin": "বিন",
+            "A dented municipal metal bin overflowing with torn paper tickets and crushed tea cups.": "ছেঁড়া টিকিট আর ভাঙা চায়ের কাপে ভরা টিনের ডাস্টবিন।",
+            "Waiting Passenger": "যাত্রী",
+            "Traveler": "পথিক",
+            "A sleepy passenger wrapped in a shawl waiting silently near the edge of the platform.": "চাদর মুড়ি দিয়ে একজন ঘুমন্ত যাত্রী প্ল্যাটফর্মের ধারে চুপচাপ অপেক্ষা করছে।",
+            "Hazard Cone": "সতর্কতা শঙ্কু",
+            "Caution": "সাবধান",
+            "A bright orange traffic cone placed right beside the slippery diesel spill behind Bay 3.": "৩ নম্বর বে-এর পেছনে পিচ্ছিল ডিজেল তেলের পাশে বসানো কমলা সতর্কতা শঙ্কু।",
+            "Diesel Oil Spill": "তেলের দাগ",
+            "Slippery!": "পিচ্ছিল!",
+            "A slick rainbow patch of leaked diesel fuel behind Bay 3. One careless step here means a nasty fall.": "৩ নম্বর বাসের পেছনে পড়া পিচ্ছিল ডিজেল তেল—পা দিলেই ভয়ানক পিছলে পড়ার ভয়।",
+            "Bay 1 Marker": "বে ১ চিহ্ন",
+            "Decoy Bay": "ভুল বাস",
+            "Bay 1 painted on the curb—home to the Badarpur express, not Kalain.": "প্ল্যাটফর্মে লেখা বে ১—এটা বদরপুর এক্সপ্রেসের জায়গা, কালাইনের নয়।",
+            "Bay 2 Marker": "বে ২ চিহ্ন",
+            "Right Bay": "সঠিক বাস",
+            "Bay 2 painted clearly by the platform—this is where the Silchar to Kalain local boards!": "প্ল্যাটফর্মে লেখা বে ২—এখান থেকেই শিলচর থেকে কালাইনের বাস ছাড়ে!",
+            "Bay 3 Marker": "বে ৩ চিহ্ন",
+            "Danger Bay": "বিপজ্জনক",
+            "Bay 3 painted near the dark oil slick—the Hailakandi bus is reversing here.": "তেলের দাগের পাশে লেখা বে ৩—হাইলাকান্দি বাসটা এখানে পিছাচ্ছে।",
+            "Yellow Tactile Line": "হলুদ দাগ",
+            "Curb": "ধার",
+            "Curb.": "ধার।",
+            "Rainwater Puddle": "জমা জল",
+            "Wet": "ভেজা",
+            "A shallow rainwater puddle reflecting the flickering tube lights and bright bus headlights.": "রাস্তার জমা জলে দপদপ করা টিউবলাইট আর বাসের হেডলাইটের আলো কাঁপছে।",
+            "Dry Fallen Leaves": "শুকনো পাতা",
+            "Leaves": "পাতা",
+            "Dry fallen leaves skittering softly across the damp bus stand concrete.": "ভেজা প্ল্যাটফর্মে শুকনো পাতা হাওয়ায় খসখস করে উড়ছে।",
+            "Concrete Platform": "প্ল্যাটফর্ম",
+            "Platform": "প্ল্যাটফর্ম",
+            "Platform.": "প্ল্যাটফর্ম।",
+            "Wet Asphalt": "ভেজা পিচ",
+            "Road": "রাস্তা",
+            "Wet asphalt.": "ভেজা রাস্তা।",
+            "Canopy Roof": "ছাউনি",
+            "Roof": "ছাদ",
+            "Roof.": "ছাদ।",
+            "Night Sky": "রাতের আকাশ",
+            "Night": "রাত",
+            "Night.": "রাত।",
+            "Clinic Window": "ক্লিনিকের জানালা",
+            "Moonlit": "চাঁদের আলো",
+            "A barred clinic window framing the pale night sky and drifting monsoon clouds.": "গ্রিল দেওয়া জানালা দিয়ে রাতের আকাশ আর ভাসমান মেঘ দেখা যাচ্ছে।",
+            "Ceiling Fan": "সিলিং ফ্যান",
+            "Whirring": "ঘুরছে",
+            "A wobbling clinic fan turning slowly overhead in the quiet midnight ward.": "নীরব ওয়ার্ডে মাথার ওপর পাখাটা আস্তে ঘুরছে।",
+            "ECG Monitor": "ইসিজি মনিটর",
+            "84 BPM": "৮৪ বিপিএম",
+            "The glowing heart monitor beeps steadily beside Abhik's bed.": "বিছানার পাশে মনিটরটা টিক-টিক করে অভিকের হৃৎস্পন্দন দেখাচ্ছে।",
+            "Sprained Ankle": "মচকানো গোড়ালি",
+            "Bandaged": "ব্যান্ডেজ",
+            "Abhik's sprained ankle wrapped tightly in white clinic bandages after slipping in Bay 3.": "৩ নম্বর বে-তে পিছলে পড়ার পর অভিকের পায়ে শক্ত সাদা ব্যান্ডেজ বাঁধা।",
+            "Mashi": "মাসি",
+            "Worried": "চিন্তিত",
+            "Mashi standing anxiously beside the clinic bed after getting the midnight call.": "মাঝরাতে খবর পেয়ে মাসি চিন্তিত হয়ে বিছানার পাশে দাঁড়িয়ে আছেন।",
+            "Eye Chart": "চার্ট",
+            "Clinic": "ক্লিনিক",
+            "Chart.": "চার্ট।",
+            "Medicine Cabinet": "ওষুধের আলমারি",
+            "Supplies": "ওষুধপত্র",
+            "A steel clinic cabinet stocked with gauze rolls, antiseptic, and splints.": "ওষুধের আলমারিতে গজ, অ্যান্টিসেপটিক আর ব্যান্ডেজ সাজানো।",
+            "Highway Sign": "রাস্তার সাইনবোর্ড",
+            "Stranded": "আটকে পড়া",
+            "A dark roadside sign reminding Abhik how far off course he ended up.": "অন্ধকার রাস্তার সাইনবোর্ডটা মনে করিয়ে দিচ্ছে অভিক কত দূরে ভুল জায়গায় এসেছে।",
+            "Departing Bus": "চলে যাওয়া বাস",
+            "Tail Lights": "লাল আলো",
+            "Twin red tail lights shrinking fast into the midnight fog.": "দুটো লাল আলো দ্রুত রাতের কুয়াশায় মিলিয়ে যাচ্ছে।",
+            "Stranded Abhik": "অভিক",
+            "Waving": "ডাকছে",
+            "Abhik waving frantically as the empty road grows quiet again.": "ফাঁকা রাস্তায় দাঁড়িয়ে অভিক হাত নেড়ে বাস থামানোর চেষ্টা করছে।",
+            "Forgotten Backpack": "ফেলে আসা ব্যাগ",
+            "Silchar Bench": "শিলচর বেঞ্চ",
+            "Abhik's lonely blue backpack sitting untouched on the quiet Silchar waiting bench.": "শিলচরের ফাঁকা বেঞ্চে অভিকের নীল ব্যাগটা একা পড়ে আছে।",
+            "Speeding Kalain Bus": "ছুটন্ত কালাইন বাস",
+            "5 km Out": "৫ কিমি দূরে",
+            "The blue Kalain bus rolling down the dark highway without Abhik's bag.": "ব্যাগ ছাড়াই নীল কালাইন বাস অন্ধকার হাইওয়ে ধরে ছুটছে।",
+            "₹450 Lost": "৪৫০ টাকা গেলো",
+            "The crisp grey ₹500 note Abhik accidentally handed over while half-asleep.": "ঘুমঘোরে ভুল করে দিয়ে ফেলা ৫০০ টাকার নোটটা।",
+            "Counter Grille": "কাউন্টারের গ্রিল",
+            "Locked": "বন্ধ",
+            "Cold iron bars separating the rushing crowd from the busy midnight clerk.": "ঠান্ডা লোহার গ্রিল ভিড় আর কেরানির মাঝখানে দাঁড়িয়ে আছে।",
+            "Midnight Crowd": "রাতের ভিড়",
+            "Rushing": "তাড়াহুড়ো",
+            "Impatient silhouettes pushing forward to grab the last tickets of the night.": "রাতের শেষ টিকিটের জন্য ধাক্কাধাক্কি করছে যাত্রীদের ছায়া।",
+            "Closed Sign": "বন্ধের বোর্ড",
+            "12:45 AM": "রাত ১২:৪৫",
+            "The glowing red board announcing the last bus left while Abhik slept.": "লাল আলোয় লেখা—অভিক ঘুমিয়ে থাকার মধ্যেই শেষ বাস চলে গেছে।",
+            "Empty Bench": "ফাঁকা বেঞ্চ",
+            "Sleeping": "ঘুম",
+            "The hard wooden bench where Abhik nodded off and woke up shivering alone.": "শক্ত কাঠের বেঞ্চ—এখানেই ঘুমিয়ে পড়ে অভিক একা জেগে উঠেছে।",
+            "Kalain Highway Sign": "কালাইন সাইনবোর্ড",
+            "2 KM Away": "২ কিমি বাকি",
+            "Passing green highway sign showing Kalain is just two kilometers ahead!": "সবুজ বোর্ডে দেখা যাচ্ছে কালাইন আর মাত্র ২ কিলোমিটার দূরে!",
+            "Baba's Call": "বাবার ফোন",
+            "Live Call": "কল চলছে",
+            "Baba calling just in time to warn Abhik about the storm-tripped fuse box.": "ঝড়ে ফিউজ উড়ে যাওয়ার খবর দিতে বাবা ঠিক সময়েই ফোন করেছেন।",
+            "Ticket Back Note": "টিকিটের পেছনের লেখা",
+            "2 → 4 → 1 → 3": "২ → ৪ → ১ → ৩",
+            "Baba's exact safe breaker sequence jotted in pencil on the back of the ₹50 Kalain ticket.": "৫০ টাকার কালাইন টিকিটের পেছনে পেন্সিলে লেখা বাবার নিরাপদ ফিউজ ক্রম।",
+            "Bus Window": "বাসের জানালা",
+            "Moonlit Valley": "চাঁদের আলো",
+            "Warm silhouettes of Barak Valley hills drifting smoothly past the midnight window.": "রাতের জানালার বাইরে বরাক উপত্যকার পাহাড় ধীরে সরে যাচ্ছে।",
+            "Grab Handle": "হ্যান্ডেল",
+            "Sway": "দুলছে",
+            "Handles.": "হ্যান্ডেল।"
         };
         function spTr(sp) { return HMTE_CORE.getLang() === 'bn' ? (BN_SPEAKERS[sp] || sp) : sp; }
         function tr(txt) {
@@ -2721,6 +2957,46 @@
             callouts: [],
             smokePuffs: [],
             steamPuffs: [],
+            tapRipples: [],
+            puddleRipples: [],
+            leafScatters: [],
+            splashDrops: [],
+            hoverProp: null,
+            sceneCallout: null,
+            batX: -120,
+            ambient: {
+                stars: Array.from({ length: 44 }, (_, i) => ({
+                    x: ((i * 89 + 37) % 1260) + 10,
+                    y: ((i * 41 + 108) % 118) + 102,
+                    r: (i % 5 === 0) ? 1.65 : (i % 3 === 0 ? 1.2 : 0.8),
+                    tw: i * 1.41
+                })),
+                clouds: [
+                    { x: 160, y: 128, w: 220, h: 28, spd: 4.5, a: 0.24 },
+                    { x: 660, y: 132, w: 270, h: 34, spd: 3.4, a: 0.28 },
+                    { x: 1120, y: 124, w: 190, h: 24, spd: 4.2, a: 0.2 }
+                ],
+                motes: Array.from({ length: 24 }, (_, i) => ({
+                    x: 90 + ((i * 73) % 1120),
+                    y: 120 + ((i * 57) % 340),
+                    vx: ((i % 2) ? 1 : -1) * (3 + (i % 3) * 2),
+                    vy: -2.5 - (i % 3) * 1.5,
+                    r: 1.0 + (i % 3) * 0.45,
+                    ph: i * 0.85
+                })),
+                rain: Array.from({ length: 38 }, (_, i) => ({
+                    x: (i * 53) % 1280,
+                    y: (i * 71) % 720,
+                    len: 12 + (i % 4) * 5,
+                    spd: 290 + (i % 5) * 40
+                })),
+                leaves: [
+                    { x: 1094, y: 632, rot: 0.35, s: 1.0, col: '#92400e' },
+                    { x: 1118, y: 646, rot: -0.5, s: 0.9, col: '#b45309' },
+                    { x: 1138, y: 636, rot: 1.05, s: 0.82, col: '#78350f' },
+                    { x: 1078, y: 648, rot: -0.2, s: 0.78, col: '#a16207' }
+                ]
+            },
             drag: { active: false, itemId: null, startX: 0, startY: 0, currX: 0, currY: 0, isDragging: false },
             abhik: { x: 425, y: 580, targetX: 425, targetY: 580, hidden: false }
         };
@@ -2782,9 +3058,52 @@
             state.callouts.push({
                 x: Math.max(120, Math.min(VW - 120, x)),
                 y: Math.max(85, y),
-                title, sub,
+                title: tr(title), sub: sub ? tr(sub) : '',
                 life: 2.5, maxLife: 2.5
             });
+        }
+
+        function spawnTapRipple(x, y, color = '#fbbf24') {
+            state.tapRipples.push({ x, y, r: 8, maxR: 48, life: 0.55, maxLife: 0.55, color });
+        }
+
+        function spawnWaterSplash(x, y, count = 12) {
+            for (let i = 0; i < count; i++) {
+                const ang = -Math.PI * 0.15 - Math.random() * Math.PI * 0.7;
+                const spd = 70 + Math.random() * 110;
+                state.splashDrops.push({
+                    x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+                    r: 2.2 + Math.random() * 2.2, life: 0.65 + Math.random() * 0.25
+                });
+            }
+        }
+
+        function inspectWorldProp(prop, tapX, tapY) {
+            const cx = prop.cx != null ? prop.cx : tapX;
+            const cy = prop.cy != null ? prop.cy : tapY;
+            spawnTapRipple(tapX, tapY, prop.rippleColor || '#fbbf24');
+            AudioEngine.playInspectSfx(prop.sfx || 'soft');
+            spawnCallout(cx, cy, prop.name, prop.sub || '');
+
+            if (prop.id === 'puddle1' || prop.id === 'puddle2' || prop.id === 'puddle3') {
+                state.puddleRipples.push({ x: tapX, y: tapY, r: 6, life: 1.25 });
+            } else if (prop.id === 'dryLeaves') {
+                state.ambient.leaves.forEach((lf, i) => {
+                    state.leafScatters.push({ x: lf.x, y: lf.y, vx: 32 + i * 18, vy: -58 - i * 8, rot: lf.rot, vr: (i % 2 ? 5.5 : -6), col: lf.col, life: 0.9 });
+                });
+            }
+
+            if (state.scene !== 'stand') {
+                const canReplace = !state.isTyping && state.dialogueQueue.length === 0 && !state.pendingEndAction;
+                if (canReplace) showDialogue(prop.speaker || 'Narrator', prop.desc);
+                else state.sceneCallout = { text: tr(prop.desc), life: 2.8, maxLife: 2.8 };
+                return;
+            }
+            if (state.dialogueQueue.length === 0 && !state.pendingEndAction) {
+                showDialogue(prop.speaker || 'Narrator', prop.desc);
+            } else {
+                state.sceneCallout = { text: tr(prop.desc), life: 2.6, maxLife: 2.6 };
+            }
         }
 
         function updateNextButton() {
@@ -3163,20 +3482,31 @@
                 }
             }
 
-            // Refresh the carry-over gear preview note with live remaining torch charges + wallet
+            // Refresh the carry-over gear preview note strictly matching carried items + wallet
             const goodLogicEl = dom.modalGood.querySelector('.logic-note');
             if (goodLogicEl) {
                 const bn = HMTE_CORE.getLang() === 'bn';
-                const carryTorch = state.torchCharges === 0
-                    ? (bn ? 'টর্চ (নতুন ব্যাটারি লাগবে)' : 'Torch (needs fresh battery)')
-                    : (bn ? `টর্চ (${state.torchCharges}/৩ বাকি)` : `Torch (${state.torchCharges}/3 left)`);
-                const walletParts = [];
-                if (keptNote500) walletParts.push(bn ? '💵 ৫০০ টাকা' : '💵 ₹500');
-                if (keptCoin10) walletParts.push(bn ? '🪙 ১০ টাকা (জমানো!)' : '🪙 ₹10 (Saved!)');
-                const walletStr = walletParts.length ? ` · ${walletParts.join(' · ')}` : '';
+                const carryParts = [
+                    bn ? '🔑 চাবি' : '🔑 Key',
+                    bn ? '🎫 টিকিট' : '🎫 Ticket',
+                    bn ? '🎒 ব্যাগ' : '🎒 Bag'
+                ];
+                if (state.inventory.includes('torch')) {
+                    carryParts.push(state.torchCharges === 0
+                        ? (bn ? '🔦 টর্চ (নতুন ব্যাটারি লাগবে)' : '🔦 Torch (needs fresh battery)')
+                        : (bn ? `🔦 টর্চ (${state.torchCharges}/৩ বাকি)` : `🔦 Torch (${state.torchCharges}/3 left)`));
+                }
+                if (state.inventory.includes('wrench')) {
+                    carryParts.push(bn ? '🔩 রেঞ্চ' : '🔩 Wrench');
+                }
+                if (keptNote500) carryParts.push(bn ? '💵 ৫০০ টাকা' : '💵 ₹500');
+                if (keptCoin10) carryParts.push(bn ? '🪙 ১০ টাকা (জমানো!)' : '🪙 ₹10 (Saved!)');
+                const noWrenchNote = state.inventory.includes('wrench') ? '' : (bn
+                    ? ' <em>(অধ্যায় ২-এ রেঞ্চ নাওনি — অধ্যায় ৪-এ খুঁজে নাও বা অধ্যায় ২ আবার খেলো!)</em>'
+                    : ' <em>(No wrench carried — find one in Ch. 4 or replay Ch. 2!)</em>');
                 goodLogicEl.innerHTML = bn
-                    ? `<strong>পরের অধ্যায় প্রস্তুত — অধ্যায় ৪: জানালার আলো:</strong> রাত ১টায় কালাইনে পৌঁছে দেখবে ওপরতলার একটা জানালায় হলুদ আলো জ্বলছে! সাথে যাচ্ছে: 🔑 চাবি · 🎫 টিকিট · 🎒 ব্যাগ · 🔦 ${carryTorch} · 🔩 রেঞ্চ${walletStr}।`
-                    : `<strong>Next Chapter Ready — Ch. 4: Light in the Window:</strong> Abhik arrives in Kalain at 1:00 AM to find one upstairs window glowing amber! Carrying over: 🔑 Key · 🎫 Ticket · 🎒 Bag · 🔦 ${carryTorch} · 🔩 Wrench${walletStr}.`;
+                    ? `<strong>পরের অধ্যায় প্রস্তুত — অধ্যায় ৪: জানালার আলো:</strong> রাত ১টায় কালাইনে পৌঁছে দেখবে ওপরতলার একটা জানালায় হলুদ আলো জ্বলছে! সাথে যাচ্ছে: ${carryParts.join(' · ')}।${noWrenchNote}`
+                    : `<strong>Next Chapter Ready — Ch. 4: Light in the Window:</strong> Abhik arrives in Kalain at 1:00 AM to find one upstairs window glowing amber! Carrying over: ${carryParts.join(' · ')}.${noWrenchNote}`;
             }
 
             const bnVic = HMTE_CORE.getLang() === 'bn';
@@ -3473,11 +3803,13 @@
                     state.splashedWater = true;
                     setSleepiness(state.sleepiness - 30);
                     AudioEngine.playSplashOrChai(false);
+                    spawnWaterSplash(ZONES.chai.x + 178, ZONES.chai.y + 174, 16);
                     spawnCallout(ZONES.chai.cx, 250, 'Cold Water Splash!', '-30% SLEEPY');
                     showDialogue('Chaiwala', "Cold water helps! Want hot Ginger Chai for ₹10? Drag your ₹10 Coin onto my stall—it'll keep you wide awake!");
                 } else {
                     setSleepiness(state.sleepiness - 14);
                     AudioEngine.playSplashOrChai(false);
+                    spawnWaterSplash(ZONES.chai.x + 178, ZONES.chai.y + 174, 10);
                     spawnCallout(ZONES.chai.cx, 250, 'Water Tap', '-14% REFRESHED');
                     showDialogue('Chaiwala', state.inventory.includes('coin10')
                         ? "Still feeling groggy? Give me that ₹10 Coin for strong Ginger Chai!"
@@ -3596,6 +3928,12 @@
             state.callouts = [];
             state.smokePuffs = [];
             state.steamPuffs = [];
+            state.tapRipples = [];
+            state.puddleRipples = [];
+            state.leafScatters = [];
+            state.splashDrops = [];
+            state.hoverProp = null;
+            state.sceneCallout = null;
             state.abhik = { x: 425, y: 580, targetX: 425, targetY: 580, hidden: false };
             canvas.style.filter = 'none';
 
@@ -3652,24 +3990,171 @@
             return null;
         }
 
+        const STAND_PROPS = [
+            { id: 'standSign',    name: 'Terminus Signboard',    sub: 'Night Departures', x1: 386,  y1: 16,  x2: 894,  y2: 68,  cx: 640,  cy: 78,  speaker: 'Narrator', sfx: 'buzz',  desc: "The glowing blue LED board announcing the last night buses leaving Silchar Bus Stand." },
+            { id: 'standClock',   name: 'Terminus Wall Clock',   sub: '12:15 AM',         x1: 238,  y1: 122, x2: 304,  y2: 196, cx: 270,  cy: 112, speaker: 'Narrator', sfx: 'metal', desc: "A round station wall clock ticking toward midnight departure. Every second counts!" },
+            { id: 'noticeBoard',  name: 'Notice Board',          sub: 'Timetable',        x1: 318,  y1: 158, x2: 446,  y2: 230, cx: 382,  cy: 148, speaker: 'Narrator', sfx: 'wood',  desc: "A faded timetable listing night fares: Kalain fifty rupees, Badarpur eighty, Hailakandi ninety." },
+            { id: 'tube1',        name: 'Fluorescent Tube Light', sub: 'Flickering',      x1: 140,  y1: 96,  x2: 240,  y2: 122, cx: 190,  cy: 132, speaker: 'Narrator', sfx: 'buzz',  desc: "A cold flickering tube light humming under the tin canopy, attracting tiny midnight moths." },
+            { id: 'tube2',        name: 'Fluorescent Tube Light', sub: 'Flickering',      x1: 440,  y1: 96,  x2: 540,  y2: 122, cx: 490,  cy: 132, speaker: 'Narrator', sfx: 'buzz',  desc: "A cold flickering tube light humming under the tin canopy, attracting tiny midnight moths." },
+            { id: 'tube3',        name: 'Fluorescent Tube Light', sub: 'Flickering',      x1: 760,  y1: 96,  x2: 860,  y2: 122, cx: 810,  cy: 132, speaker: 'Narrator', sfx: 'buzz',  desc: "A cold flickering tube light humming under the tin canopy, attracting tiny midnight moths." },
+            { id: 'tube4',        name: 'Fluorescent Tube Light', sub: 'Flickering',      x1: 1060, y1: 96,  x2: 1160, y2: 122, cx: 1110, cy: 132, speaker: 'Narrator', sfx: 'buzz',  desc: "A cold flickering tube light humming under the tin canopy, attracting tiny midnight moths." },
+            { id: 'moon',         name: 'Crescent Moon',         sub: 'Sky',              x1: 1002, y1: 110, x2: 1058, y2: 164, cx: 1030, cy: 102, speaker: 'Narrator', sfx: 'soft',  rippleColor: '#fef3c7', desc: "A pale crescent moon floating quietly behind the hazy Silchar rooftops." },
+            { id: 'clouds',       name: 'Night Clouds',          sub: 'Weather',          x1: 580,  y1: 110, x2: 752,  y2: 166, cx: 666,  cy: 106, speaker: 'Narrator', sfx: 'soft',  desc: "Low damp night clouds drifting slowly above the noisy bus terminus." },
+            { id: 'stars',        name: 'Stars',                 sub: 'Sky',              x1: 1110, y1: 118, x2: 1245, y2: 185, cx: null, cy: null, speaker: 'Narrator', sfx: 'soft', desc: "Stars." },
+            { id: 'skyline',      name: 'Town Rooftops',         sub: 'Silchar',          x1: 785,  y1: 176, x2: 970,  y2: 242, cx: 878,  cy: 168, speaker: 'Narrator', sfx: 'stone', desc: "Sleeping shops and darkened roofs lining the edge of the midnight bus stand." },
+            { id: 'cables',       name: 'Overhead Wires',        sub: 'Cables',           x1: 52,   y1: 132, x2: 226,  y2: 174, cx: 138,  cy: 126, speaker: 'Narrator', sfx: 'buzz',  desc: "Overhead cables swaying gently in the cool breeze between the concrete canopy beams." },
+            { id: 'pillarLeft',   name: 'Steel Pillar',          sub: 'Structure',        x1: 14,   y1: 106, x2: 46,   y2: 464, cx: 62,   cy: 210, speaker: 'Narrator', sfx: 'metal', desc: "A heavy painted steel pillar holding up the wide terminus roof against monsoon gusts." },
+            { id: 'pillarMid',    name: 'Steel Pillar',          sub: 'Structure',        x1: 482,  y1: 106, x2: 516,  y2: 464, cx: 500,  cy: 210, speaker: 'Narrator', sfx: 'metal', desc: "A heavy painted steel pillar holding up the wide terminus roof against monsoon gusts." },
+            { id: 'pillarRight',  name: 'Steel Pillar',          sub: 'Structure',        x1: 1238, y1: 106, x2: 1272, y2: 464, cx: 1222, cy: 210, speaker: 'Narrator', sfx: 'metal', desc: "A heavy painted steel pillar holding up the wide terminus roof against monsoon gusts." },
+            { id: 'fireBucket',   name: 'Fire Sand Bucket',      sub: 'Safety',           x1: 478,  y1: 492, x2: 518,  y2: 562, cx: 498,  cy: 478, speaker: 'Narrator', sfx: 'metal', desc: "A red iron bucket filled with dry sand for fuel fires—classic emergency gear at every Assam bus stand." },
+            { id: 'dustbin',      name: 'Platform Dustbin',      sub: 'Bin',              x1: 526,  y1: 506, x2: 570,  y2: 570, cx: 548,  cy: 494, speaker: 'Narrator', sfx: 'metal', desc: "A dented municipal metal bin overflowing with torn paper tickets and crushed tea cups." },
+            { id: 'passenger',    name: 'Waiting Passenger',     sub: 'Traveler',         x1: 50,   y1: 484, x2: 102,  y2: 580, cx: 76,   cy: 470, speaker: 'Narrator', sfx: 'cloth', desc: "A sleepy passenger wrapped in a shawl waiting silently near the edge of the platform." },
+            { id: 'trafficCone',  name: 'Hazard Cone',           sub: 'Caution',          x1: 1020, y1: 454, x2: 1058, y2: 492, cx: 1039, cy: 444, speaker: 'Narrator', sfx: 'soft',  desc: "A bright orange traffic cone placed right beside the slippery diesel spill behind Bay 3." },
+            { id: 'oilSpill',     name: 'Diesel Oil Spill',      sub: 'Slippery!',        x1: 1058, y1: 462, x2: 1196, y2: 490, cx: 1126, cy: 448, speaker: 'Narrator', sfx: 'water', rippleColor: '#c084fc', desc: "A slick rainbow patch of leaked diesel fuel behind Bay 3. One careless step here means a nasty fall." },
+            { id: 'baySign1',     name: 'Bay 1 Marker',          sub: 'Decoy Bay',        x1: 590,  y1: 476, x2: 682,  y2: 506, cx: 636,  cy: 468, speaker: 'Narrator', sfx: 'stone', desc: "Bay 1 painted on the curb—home to the Badarpur express, not Kalain." },
+            { id: 'baySign2',     name: 'Bay 2 Marker',          sub: 'Right Bay',        x1: 846,  y1: 476, x2: 938,  y2: 506, cx: 892,  cy: 468, speaker: 'Narrator', sfx: 'stone', desc: "Bay 2 painted clearly by the platform—this is where the Silchar to Kalain local boards!" },
+            { id: 'baySign3',     name: 'Bay 3 Marker',          sub: 'Danger Bay',       x1: 1092, y1: 476, x2: 1184, y2: 506, cx: 1138, cy: 468, speaker: 'Narrator', sfx: 'stone', desc: "Bay 3 painted near the dark oil slick—the Hailakandi bus is reversing here." },
+            { id: 'puddle1',      name: 'Rainwater Puddle',      sub: 'Wet',              x1: 245,  y1: 614, x2: 438,  y2: 660, cx: 342,  cy: 604, speaker: 'Narrator', sfx: 'water', rippleColor: '#7dd3fc', desc: "A shallow rainwater puddle reflecting the flickering tube lights and bright bus headlights." },
+            { id: 'puddle2',      name: 'Rainwater Puddle',      sub: 'Wet',              x1: 520,  y1: 626, x2: 762,  y2: 676, cx: 641,  cy: 614, speaker: 'Narrator', sfx: 'water', rippleColor: '#7dd3fc', desc: "A shallow rainwater puddle reflecting the flickering tube lights and bright bus headlights." },
+            { id: 'puddle3',      name: 'Rainwater Puddle',      sub: 'Wet',              x1: 804,  y1: 614, x2: 1018, y2: 658, cx: 911,  cy: 604, speaker: 'Narrator', sfx: 'water', rippleColor: '#7dd3fc', desc: "A shallow rainwater puddle reflecting the flickering tube lights and bright bus headlights." },
+            { id: 'dryLeaves',    name: 'Dry Fallen Leaves',     sub: 'Leaves',           x1: 1066, y1: 616, x2: 1158, y2: 666, cx: 1112, cy: 606, speaker: 'Narrator', sfx: 'leaf',  desc: "Dry fallen leaves skittering softly across the damp bus stand concrete." },
+            { id: 'platformEdge', name: 'Yellow Tactile Line',   sub: 'Curb',             x1: 0,    y1: 465, x2: 1280, y2: 482, cx: null, cy: null, speaker: 'Narrator', sfx: 'stone', desc: "Curb." },
+            { id: 'concreteSlab', name: 'Concrete Platform',     sub: 'Platform',         x1: 0,    y1: 482, x2: 1280, y2: 582, cx: null, cy: null, speaker: 'Narrator', sfx: 'stone', desc: "Platform." },
+            { id: 'asphalt',      name: 'Wet Asphalt',           sub: 'Road',             x1: 0,    y1: 582, x2: 1280, y2: 720, cx: null, cy: null, speaker: 'Narrator', sfx: 'stone', desc: "Wet asphalt." },
+            { id: 'roofCanopy',   name: 'Canopy Roof',           sub: 'Roof',             x1: 0,    y1: 54,  x2: 1280, y2: 102, cx: null, cy: null, speaker: 'Narrator', sfx: 'metal', desc: "Roof." },
+            { id: 'nightSky',     name: 'Night Sky',             sub: 'Night',            x1: 0,    y1: 102, x2: 1280, y2: 260, cx: null, cy: null, speaker: 'Narrator', sfx: 'soft',  desc: "Night." }
+        ];
+
+        const CUTSCENE_PROPS = {
+            clinic: [
+                { id: 'clWin',   name: 'Clinic Window',    sub: 'Moonlit',   x1: 136, y1: 116, x2: 354, y2: 314, cx: 245, cy: 108, speaker: 'Narrator', sfx: 'glass', desc: "A barred clinic window framing the pale night sky and drifting monsoon clouds." },
+                { id: 'clChart', name: 'Eye Chart',        sub: 'Clinic',    x1: 454, y1: 148, x2: 546, y2: 266, cx: 500, cy: 138, speaker: 'Narrator', sfx: 'cloth', desc: "Chart." },
+                { id: 'clFan',   name: 'Ceiling Fan',      sub: 'Whirring',  x1: 515, y1: 28,  x2: 765, y2: 108, cx: 640, cy: 108, speaker: 'Narrator', sfx: 'soft',  desc: "A wobbling clinic fan turning slowly overhead in the quiet midnight ward." },
+                { id: 'clECG',   name: 'ECG Monitor',      sub: '84 BPM',    x1: 696, y1: 164, x2: 896, y2: 298, cx: 795, cy: 154, speaker: 'Narrator', sfx: 'glass', desc: "The glowing heart monitor beeps steadily beside Abhik's bed." },
+                { id: 'clCab',   name: 'Medicine Cabinet', sub: 'Supplies',  x1: 1068, y1: 158, x2: 1218, y2: 348, cx: 1143, cy: 146, speaker: 'Narrator', sfx: 'metal', desc: "A steel clinic cabinet stocked with gauze rolls, antiseptic, and splints." },
+                { id: 'clAnkle', name: 'Sprained Ankle',   sub: 'Bandaged',  x1: 420, y1: 320, x2: 740, y2: 556, cx: 590, cy: 312, speaker: 'Narrator', sfx: 'cloth', desc: "Abhik's sprained ankle wrapped tightly in white clinic bandages after slipping in Bay 3." }
+            ],
+            stranded: [
+                { id: 'stSign', name: 'Highway Sign',   sub: 'Stranded',    x1: 125, y1: 245, x2: 345, y2: 320, cx: 235, cy: 234, speaker: 'Narrator', sfx: 'metal', desc: "A dark roadside sign reminding Abhik how far off course he ended up." },
+                { id: 'stAbhik', name: 'Stranded Abhik', sub: 'Waving',     x1: 375, y1: 445, x2: 475, y2: 605, cx: 420, cy: 432, speaker: 'Narrator', sfx: 'soft',  desc: "Abhik waving frantically as the empty road grows quiet again." },
+                { id: 'stBus',  name: 'Departing Bus',  sub: 'Tail Lights', x1: 640, y1: 320, x2: 1160, y2: 480, cx: 880, cy: 310, speaker: 'Narrator', sfx: 'metal', desc: "Twin red tail lights shrinking fast into the midnight fog." }
+            ],
+            lostbag: [
+                { id: 'lbBag', name: 'Forgotten Backpack',  sub: 'Silchar Bench', x1: 175, y1: 380, x2: 465, y2: 560, cx: 320, cy: 370, speaker: 'Narrator', sfx: 'cloth', desc: "Abhik's lonely blue backpack sitting untouched on the quiet Silchar waiting bench." },
+                { id: 'lbBus', name: 'Speeding Kalain Bus', sub: '5 km Out',      x1: 720, y1: 280, x2: 1140, y2: 500, cx: 940, cy: 270, speaker: 'Narrator', sfx: 'metal', desc: "The blue Kalain bus rolling down the dark highway without Abhik's bag." }
+            ],
+            counter_loss: [
+                { id: 'clNote',  name: '₹500 Note',      sub: '₹450 Lost', x1: 540, y1: 260, x2: 740, y2: 380, cx: 640, cy: 250, speaker: 'Narrator', sfx: 'cloth', desc: "The crisp grey ₹500 note Abhik accidentally handed over while half-asleep." },
+                { id: 'clGril',  name: 'Counter Grille', sub: 'Locked',    x1: 425, y1: 225, x2: 855, y2: 415, cx: 640, cy: 215, speaker: 'Narrator', sfx: 'metal', desc: "Cold iron bars separating the rushing crowd from the busy midnight clerk." },
+                { id: 'clCrowd', name: 'Midnight Crowd', sub: 'Rushing',   x1: 190, y1: 375, x2: 1090, y2: 560, cx: 300, cy: 365, speaker: 'Narrator', sfx: 'soft',  desc: "Impatient silhouettes pushing forward to grab the last tickets of the night." }
+            ],
+            nodded_off: [
+                { id: 'noSign',  name: 'Closed Sign', sub: '12:45 AM', x1: 486, y1: 146, x2: 794, y2: 222, cx: 640, cy: 135, speaker: 'Narrator', sfx: 'buzz', desc: "The glowing red board announcing the last bus left while Abhik slept." },
+                { id: 'noBench', name: 'Empty Bench', sub: 'Sleeping', x1: 435, y1: 350, x2: 845, y2: 485, cx: 640, cy: 340, speaker: 'Narrator', sfx: 'wood', desc: "The hard wooden bench where Abhik nodded off and woke up shivering alone." }
+            ],
+            kalain_ride: [
+                { id: 'krPhone',  name: "Baba's Call",        sub: 'Live Call',     x1: 686, y1: 286, x2: 848, y2: 356, cx: 767, cy: 274, speaker: 'Narrator', sfx: 'glass', desc: "Baba calling just in time to warn Abhik about the storm-tripped fuse box." },
+                { id: 'krTicket', name: 'Ticket Back Note',   sub: '2 → 4 → 1 → 3', x1: 874, y1: 272, x2: 1156, y2: 465, cx: 1015, cy: 258, speaker: 'Narrator', sfx: 'cloth', desc: "Baba's exact safe breaker sequence jotted in pencil on the back of the ₹50 Kalain ticket." },
+                { id: 'krHandle', name: 'Grab Handle',        sub: 'Sway',          x1: 205, y1: 90,  x2: 430, y2: 185, cx: 318, cy: 195, speaker: 'Narrator', sfx: 'metal', desc: "Handles." },
+                { id: 'krSign',   name: 'Kalain Highway Sign', sub: '2 KM Away',    x1: 120, y1: 265, x2: 1160, y2: 360, cx: 640, cy: 254, speaker: 'Narrator', sfx: 'metal', desc: "Passing green highway sign showing Kalain is just two kilometers ahead!" },
+                { id: 'krWin',    name: 'Bus Window',         sub: 'Moonlit Valley', x1: 120, y1: 90,  x2: 1160, y2: 470, cx: 640, cy: 122, speaker: 'Narrator', sfx: 'glass', desc: "Warm silhouettes of Barak Valley hills drifting smoothly past the midnight window." }
+            ]
+        };
+
+        function hitProp(list, vx, vy) {
+            for (const p of list) {
+                if (vx >= p.x1 && vx <= p.x2 && vy >= p.y1 && vy <= p.y2) return p;
+            }
+            return null;
+        }
+
+        function getCutscenePropList() {
+            if (state.scene === 'badarpur' || state.scene === 'crossing') return CUTSCENE_PROPS.stranded;
+            return CUTSCENE_PROPS[state.scene] || [];
+        }
+
         canvas.addEventListener('pointerdown', (e) => {
             AudioEngine.init();
-            if (!state.started || state.phase !== 'explore') return;
+            if (!state.started) return;
             const pt = clientToVirtual(e.clientX, e.clientY);
 
+            // Non-destructive touch-to-speak inside ALL 7 cutscenes
+            if (state.scene !== 'stand') {
+                if (state.scene === 'clinic') {
+                    const mx = state.clinic.visitorX;
+                    if (pt.x >= mx - 30 && pt.x <= mx + 30 && pt.y >= 385 && pt.y <= 575) {
+                        inspectWorldProp({ id: 'clMashi', name: 'Mashi', sub: 'Worried', cx: mx, cy: 372, speaker: 'Narrator', sfx: 'soft', desc: "Mashi standing anxiously beside the clinic bed after getting the midnight call." }, pt.x, pt.y);
+                        return;
+                    }
+                }
+                const cpList = getCutscenePropList().filter(p => (state.scene !== 'kalain_ride') || state.rideStep >= 1 || (p.id !== 'krPhone' && p.id !== 'krTicket'));
+                const cp = hitProp(cpList, pt.x, pt.y);
+                if (cp) inspectWorldProp(cp, pt.x, pt.y);
+                return;
+            }
+
+            if (state.phase !== 'explore') return;
+
+            // 1. Existing interactive gameplay ZONES (highest priority!)
             const zone = hitTestZone(pt.x, pt.y);
             if (zone) {
+                spawnTapRipple(pt.x, pt.y, zone === 'bus2' ? '#34d399' : zone === 'bus3' ? '#ef4444' : '#fbbf24');
                 handleZoneTap(zone);
                 return;
             }
 
+            // 2. Abhik
             if (Math.hypot(pt.x - state.abhik.x, pt.y - (state.abhik.y - 30)) <= 56) {
+                spawnTapRipple(state.abhik.x, state.abhik.y - 28, '#93c5fd');
+                AudioEngine.playInspectSfx('soft');
                 spawnCallout(state.abhik.x, state.abhik.y - 95, 'Abhik (25)', isDrowsy() ? 'VERY SLEEPY' : 'ALERT');
                 showDialogue('Abhik', isDrowsy()
                     ? "My eyelids feel like lead... I need cold water or hot chai before I make a costly mistake!"
                     : "Feeling much sharper now. Backpack, ₹50 ticket, and the Bay 2 Kalain bus!");
+                return;
             }
+
+            // 3. All specified touch-to-speak Bus Stand props (32 zones!)
+            const sp = hitProp(STAND_PROPS, pt.x, pt.y);
+            if (sp) inspectWorldProp(sp, pt.x, pt.y);
         });
+
+        canvas.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'touch' || !state.started || state.drag.active) return;
+            const pt = clientToVirtual(e.clientX, e.clientY);
+            let found = null;
+            if (state.scene !== 'stand') {
+                if (state.scene === 'clinic') {
+                    const mx = state.clinic.visitorX;
+                    if (pt.x >= mx - 30 && pt.x <= mx + 30 && pt.y >= 385 && pt.y <= 575) {
+                        found = { id: 'clMashi', name: 'Mashi', x: mx, y: 382 };
+                    }
+                }
+                if (!found) {
+                    const cpList = getCutscenePropList().filter(p => (state.scene !== 'kalain_ride') || state.rideStep >= 1 || (p.id !== 'krPhone' && p.id !== 'krTicket'));
+                    const cp = hitProp(cpList, pt.x, pt.y);
+                    if (cp) found = { id: cp.id, name: cp.name, x: cp.cx || pt.x, y: cp.cy || pt.y };
+                }
+            } else if (state.phase === 'explore') {
+                const z = hitTestZone(pt.x, pt.y);
+                if (z) {
+                    const zNames = { bag: 'Travel Backpack', chai: 'Chai Stall', counter: 'Ticket Counter', bench: 'Waiting Bench', bus1: 'Bay 1 Marker', bus2: 'Bay 2 Marker', bus3: 'Bay 3 Marker' };
+                    const zObj = ZONES[z];
+                    found = { id: z, name: zNames[z] || zObj.label, x: zObj.cx || zObj.x, y: (zObj.cy ? zObj.y : zObj.y - 36), key: true };
+                } else if (Math.hypot(pt.x - state.abhik.x, pt.y - (state.abhik.y - 30)) <= 56) {
+                    found = { id: 'abhik', name: 'Abhik (25)', x: state.abhik.x, y: state.abhik.y - 96, key: true };
+                } else {
+                    const sp = hitProp(STAND_PROPS, pt.x, pt.y);
+                    if (sp && !['asphalt', 'nightSky', 'roofCanopy', 'concreteSlab'].includes(sp.id)) {
+                        found = { id: sp.id, name: sp.name, x: sp.cx || pt.x, y: sp.cy || pt.y };
+                    }
+                }
+            }
+            state.hoverProp = found;
+            canvas.style.cursor = found ? 'pointer' : 'default';
+        });
+
+        canvas.addEventListener('pointerleave', () => { state.hoverProp = null; });
 
         window.addEventListener('pointermove', (e) => {
             if (!state.drag.active) return;
@@ -3704,97 +4189,165 @@
         });
 
         /* =========================================================================
-           9. CANVAS ARTWORK: SILCHAR BUS STAND, 3 BUSES, COUNTER, CHAI STALL, ABHIK
+           9. CANVAS ARTWORK: CINEMATIC SILCHAR BUS STAND, 3 ANIMATED BUSES & ABHIK
            ========================================================================= */
         function drawBusStandBackdrop(t) {
             const mode = AudioEngine.settings.mode;
-            // 1. Midnight Sky
+            // 1. Midnight Sky with distant amber town haze
             const sky = ctx.createLinearGradient(0, 0, 0, 310);
             if (mode === 'mild') {
-                sky.addColorStop(0, '#0f172a'); sky.addColorStop(1, '#1e293b');
+                sky.addColorStop(0, '#0c162c'); sky.addColorStop(0.65, '#1c2b47'); sky.addColorStop(1, '#313754');
             } else if (mode === 'extreme') {
-                sky.addColorStop(0, '#020308'); sky.addColorStop(1, '#0b0e1c');
+                sky.addColorStop(0, '#020308'); sky.addColorStop(0.65, '#090b18'); sky.addColorStop(1, '#1d1020');
             } else {
-                sky.addColorStop(0, '#050814'); sky.addColorStop(1, '#131a2f');
+                sky.addColorStop(0, '#040713'); sky.addColorStop(0.65, '#111830'); sky.addColorStop(1, '#22213b');
             }
             ctx.fillStyle = sky;
             ctx.fillRect(0, 0, VW, 310);
 
-            // Subtle Stars & Crescent Moon
-            ctx.fillStyle = 'rgba(226, 232, 240, 0.55)';
-            [[90, 125], [260, 145], [560, 122], [720, 138], [980, 120], [1190, 148]].forEach(([sx, sy]) => {
-                ctx.fillRect(sx, sy, 2, 2);
+            const townGlow = ctx.createRadialGradient(640, 290, 60, 640, 290, 640);
+            townGlow.addColorStop(0, mode === 'extreme' ? 'rgba(180, 60, 40, 0.14)' : 'rgba(56, 189, 248, 0.11)');
+            townGlow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+            ctx.fillStyle = townGlow; ctx.fillRect(0, 96, VW, 214);
+
+            // Twinkling Stars
+            state.ambient.stars.forEach(st => {
+                const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 2.0 + st.tw));
+                ctx.fillStyle = `rgba(226, 232, 240, ${tw * 0.75})`;
+                ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill();
             });
+
+            // Crescent Moon with soft lunar halo
             ctx.save();
+            const mh = ctx.createRadialGradient(1030, 136, 8, 1030, 136, 78);
+            mh.addColorStop(0, 'rgba(254, 243, 199, 0.28)'); mh.addColorStop(1, 'rgba(186, 230, 253, 0)');
+            ctx.fillStyle = mh; ctx.beginPath(); ctx.arc(1030, 136, 78, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#fef3c7';
-            ctx.beginPath(); ctx.arc(1030, 136, 18, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = mode === 'mild' ? '#131d31' : mode === 'extreme' ? '#04060d' : '#0b1123';
-            ctx.beginPath(); ctx.arc(1037, 132, 16, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(1030, 136, 19, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = mode === 'mild' ? '#13203a' : mode === 'extreme' ? '#04060d' : '#0b1225';
+            ctx.beginPath(); ctx.arc(1038, 131, 17, 0, Math.PI * 2); ctx.fill();
             ctx.restore();
 
-            // Distant Town Buildings Silhouette
+            // Drifting Night Clouds
+            state.ambient.clouds.forEach(c => {
+                ctx.fillStyle = mode === 'mild' ? `rgba(148, 163, 184, ${c.a * 0.5})` : `rgba(26, 32, 54, ${c.a + 0.25})`;
+                ctx.beginPath();
+                ctx.ellipse(c.x, c.y, c.w * 0.48, c.h * 0.54, 0, 0, Math.PI * 2);
+                ctx.ellipse(c.x - c.w * 0.25, c.y + 4, c.w * 0.28, c.h * 0.4, 0, 0, Math.PI * 2);
+                ctx.ellipse(c.x + c.w * 0.25, c.y + 3, c.w * 0.28, c.h * 0.42, 0, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Occasional distant gliding bat silhouette
+            if (state.batX > -60 && state.batX < VW + 60) {
+                const wing = Math.sin(t * 14) * 5;
+                const bx = state.batX, by = 148 + Math.sin(t * 3.0) * 7;
+                ctx.strokeStyle = '#070a14'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(bx - 11, by + wing); ctx.quadraticCurveTo(bx - 5, by - 4, bx, by);
+                ctx.quadraticCurveTo(bx + 5, by - 4, bx + 11, by + wing); ctx.stroke();
+            }
+
+            // Distant Town Buildings Silhouette with tiny warm windows
             ctx.fillStyle = '#0a0f1f';
-            ctx.fillRect(0, 210, 180, 100);
-            ctx.fillRect(210, 188, 150, 122);
-            ctx.fillRect(495, 198, 220, 112);
-            ctx.fillRect(790, 180, 175, 130);
-            ctx.fillRect(1080, 205, 200, 105);
+            [[0, 210, 180, 100], [210, 188, 150, 122], [495, 198, 220, 112], [790, 180, 175, 130], [1080, 205, 200, 105]]
+                .forEach(([bx, by, bw, bh]) => ctx.fillRect(bx, by, bw, bh));
+            [[822, 198], [860, 198], [912, 204], [540, 222], [654, 218], [1142, 228]].forEach(([wx, wy], i) => {
+                ctx.fillStyle = i % 2 === 0 ? 'rgba(251, 191, 36, 0.42)' : 'rgba(186, 230, 253, 0.25)';
+                ctx.fillRect(wx, wy, 12, 16);
+            });
 
-            // Terminus Overhead Canopy & Signboard
-            ctx.fillStyle = '#0f172a';
-            ctx.fillRect(0, 56, VW, 42);
-            ctx.fillStyle = '#1e293b';
-            ctx.fillRect(0, 94, VW, 10);
+            // Sagging Overhead Station Cables (left upper corner)
+            const wireSway = Math.sin(t * 1.5) * 2.5;
+            ctx.strokeStyle = '#070a14'; ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(36, 134); ctx.quadraticCurveTo(132, 168 + wireSway, 236, 146);
+            ctx.moveTo(36, 148); ctx.quadraticCurveTo(132, 180 + wireSway, 236, 158);
+            ctx.stroke();
 
-            // Overhead Sign
-            ctx.fillStyle = '#0c1930';
-            ctx.strokeStyle = '#38bdf8';
-            ctx.lineWidth = 2.5;
+            // Terminus Overhead Canopy, Steel Trusses & Fascia
+            ctx.fillStyle = '#0b1325'; ctx.fillRect(0, 56, VW, 42);
+            ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2;
+            for (let tx = 0; tx < VW; tx += 80) {
+                ctx.beginPath(); ctx.moveTo(tx, 58); ctx.lineTo(tx + 40, 94); ctx.lineTo(tx + 80, 58); ctx.stroke();
+            }
+            ctx.fillStyle = '#1e293b'; ctx.fillRect(0, 94, VW, 10);
+            ctx.fillStyle = '#334155'; ctx.fillRect(0, 54, VW, 4);
+
+            // Overhead Glowing LED Signboard with subtle scanline shimmer & indicator lights
+            ctx.fillStyle = '#091529';
+            ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6;
             ctx.beginPath(); ctx.roundRect(390, 20, 500, 44, 8); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = '#e0f2fe';
-            ctx.font = '900 18px system-ui';
-            ctx.textAlign = 'center';
+            const scanX = 398 + ((t * 95) % 440);
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.08)'; ctx.fillRect(scanX, 24, 44, 36);
+            // Pulsing corner LEDs
+            const ledOn = Math.sin(t * 4) > 0;
+            ctx.fillStyle = ledOn ? '#34d399' : '#065f46'; ctx.beginPath(); ctx.arc(408, 42, 4.5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = ledOn ? '#fbbf24' : '#78350f'; ctx.beginPath(); ctx.arc(872, 42, 4.5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#e0f2fe'; ctx.font = '900 17.5px system-ui'; ctx.textAlign = 'center';
             ctx.fillText('SILCHAR BUS STAND · NIGHT DEPARTURES', 640, 48);
 
-            // Flickering Fluorescent Tube Lights under Canopy
+            // Flickering Fluorescent Tube Lights under Canopy + orbiting tiny moths
             [190, 490, 810, 1110].forEach((lx, idx) => {
                 const power = idx === 1 ? state.lampPower : (0.85 + 0.15 * state.lampPower);
+                ctx.fillStyle = '#334155'; ctx.fillRect(lx - 48, 98, 96, 5);
                 ctx.fillStyle = `rgba(224, 242, 254, ${power})`;
                 ctx.fillRect(lx - 44, 102, 88, 6);
-                const glow = ctx.createRadialGradient(lx, 110, 10, lx, 220, 190);
-                glow.addColorStop(0, `rgba(186, 230, 253, ${0.22 * power})`);
+                const glow = ctx.createRadialGradient(lx, 110, 10, lx, 220, 195);
+                glow.addColorStop(0, `rgba(186, 230, 253, ${0.24 * power})`);
                 glow.addColorStop(1, 'rgba(186, 230, 253, 0)');
-                ctx.fillStyle = glow;
-                ctx.fillRect(lx - 180, 106, 360, 260);
+                ctx.fillStyle = glow; ctx.fillRect(lx - 185, 106, 370, 265);
+                // Tiny moths orbiting tube
+                if (power > 0.35) {
+                    const mx = lx + Math.cos(t * 2.6 + idx * 1.9) * 26;
+                    const my = 114 + Math.sin(t * 3.8 + idx) * 7;
+                    ctx.fillStyle = 'rgba(241, 245, 249, 0.7)';
+                    ctx.beginPath(); ctx.arc(mx, my, 1.8, 0, Math.PI * 2); ctx.fill();
+                }
             });
 
-            // Terminus Pillars
-            ctx.fillStyle = '#1e293b';
-            [28, 492, 1244].forEach(px => ctx.fillRect(px, 100, 18, 370));
+            // Terminus Steel Pillars with Yellow/Black Hazard Base Stripes
+            [28, 492, 1244].forEach(px => {
+                const pGrad = ctx.createLinearGradient(px, 0, px + 18, 0);
+                pGrad.addColorStop(0, '#334155'); pGrad.addColorStop(0.5, '#1e293b'); pGrad.addColorStop(1, '#0f172a');
+                ctx.fillStyle = pGrad; ctx.fillRect(px, 100, 18, 370);
+                // Hazard base stripes
+                for (let hy = 434; hy < 466; hy += 8) {
+                    ctx.fillStyle = ((hy / 8) % 2 === 0) ? '#eab308' : '#0f172a';
+                    ctx.fillRect(px, hy, 18, 4);
+                }
+            });
 
-            // Wet Bus Bay Asphalt
+            // Faded Route Timetable / Notice Board above Ticket Counter
+            ctx.save();
+            ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.roundRect(322, 162, 120, 64, 5); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#0c4a6e'; ctx.fillRect(326, 166, 112, 15);
+            ctx.fillStyle = '#bae6fd'; ctx.font = 'bold 8px system-ui'; ctx.textAlign = 'center';
+            ctx.fillText('NIGHT FARES', 382, 177);
+            ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 8px monospace'; ctx.textAlign = 'left';
+            ctx.fillText('KALAIN   ₹50', 332, 194);
+            ctx.fillText('BADARPUR ₹80', 332, 206);
+            ctx.fillText('HAILAK.  ₹90', 332, 218);
+            ctx.restore();
+
+            // Wet Bus Bay Asphalt with subtle lane sheen
             const road = ctx.createLinearGradient(0, 305, 0, VH);
-            road.addColorStop(0, '#131826');
-            road.addColorStop(0.55, '#0f1422');
-            road.addColorStop(1, '#080b14');
-            ctx.fillStyle = road;
-            ctx.fillRect(0, 305, VW, VH - 305);
+            road.addColorStop(0, '#141a2b'); road.addColorStop(0.55, '#0e1320'); road.addColorStop(1, '#070a12');
+            ctx.fillStyle = road; ctx.fillRect(0, 305, VW, VH - 305);
 
-            // Concrete Platform Strip & Yellow Tactile Edge Line
-            ctx.fillStyle = '#1f293b';
-            ctx.fillRect(0, 465, VW, 115);
-            ctx.fillStyle = '#eab308';
-            ctx.fillRect(0, 468, VW, 6);
-            ctx.fillStyle = '#334155';
-            ctx.fillRect(0, 578, VW, 8);
+            // Concrete Platform Strip, Slab Joints & Yellow Tactile Edge Line
+            ctx.fillStyle = '#1f293b'; ctx.fillRect(0, 465, VW, 115);
+            ctx.strokeStyle = 'rgba(15, 23, 42, 0.45)'; ctx.lineWidth = 1.5;
+            for (let sx = 0; sx < VW; sx += 90) {
+                ctx.beginPath(); ctx.moveTo(sx, 474); ctx.lineTo(sx - 18, 578); ctx.stroke();
+            }
+            ctx.fillStyle = '#eab308'; ctx.fillRect(0, 468, VW, 6);
+            ctx.fillStyle = '#334155'; ctx.fillRect(0, 578, VW, 8);
 
             // Painted Bay Lines & Labels
-            ctx.strokeStyle = 'rgba(226, 232, 240, 0.25)';
-            ctx.lineWidth = 3;
-            ctx.setLineDash([12, 10]);
-            [515, 760, 1018].forEach(bx => {
-                ctx.beginPath(); ctx.moveTo(bx, 310); ctx.lineTo(bx, 465); ctx.stroke();
-            });
+            ctx.strokeStyle = 'rgba(226, 232, 240, 0.25)'; ctx.lineWidth = 3; ctx.setLineDash([12, 10]);
+            [515, 760, 1018].forEach(bx => { ctx.beginPath(); ctx.moveTo(bx, 310); ctx.lineTo(bx, 465); ctx.stroke(); });
             ctx.setLineDash([]);
 
             [
@@ -3809,35 +4362,75 @@
                 ctx.fillText(b.label, b.x, 494);
             });
 
-            // Reflective Wet Puddles
-            [[340, 635, 95, 16], [640, 648, 120, 18], [910, 632, 105, 14]].forEach(([px, py, rx, ry]) => {
-                ctx.fillStyle = `rgba(56, 189, 248, ${0.07 * (0.7 + 0.3 * state.lampPower)})`;
+            // Sleepy Waiting Passenger Silhouette (far left platform edge)
+            ctx.save();
+            const pSway = Math.sin(t * 1.4) * 1.8;
+            ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(76, 574, 18, 5, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#293548'; ctx.beginPath(); ctx.roundRect(62 + pSway, 514, 28, 58, 9); ctx.fill();
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.moveTo(62 + pSway, 518); ctx.quadraticCurveTo(76, 536, 90 + pSway, 518); ctx.lineTo(92, 548); ctx.lineTo(60, 548); ctx.closePath(); ctx.fill(); // shawl
+            ctx.fillStyle = '#8b6246'; ctx.beginPath(); ctx.arc(76 + pSway, 502, 11, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(76 + pSway, 499, 11.5, Math.PI, Math.PI * 2); ctx.fill();
+            ctx.restore();
+
+            // Red Station Fire Sand Bucket (left of platform divider)
+            ctx.save();
+            ctx.fillStyle = '#991b1b'; ctx.strokeStyle = '#fca5a5'; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(486, 516); ctx.lineTo(510, 516); ctx.lineTo(506, 548); ctx.lineTo(490, 548); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#d6d3d1'; ctx.fillRect(488, 513, 20, 4); // sand fill
+            ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(498, 516, 12, Math.PI, 0); ctx.stroke();
+            ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 6.5px system-ui'; ctx.textAlign = 'center'; ctx.fillText('SAND', 498, 535);
+            ctx.restore();
+
+            // Green Platform Dustbin beside Fire Bucket
+            ctx.save();
+            ctx.fillStyle = '#0f4c3a'; ctx.beginPath(); ctx.moveTo(532, 518); ctx.lineTo(564, 518); ctx.lineTo(560, 564); ctx.lineTo(536, 564); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.arc(542, 515, 4.5, 0, Math.PI * 2); ctx.arc(554, 516, 4, 0, Math.PI * 2); ctx.fill(); // crumpled tickets
+            ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.roundRect(530, 514, 36, 6, 2); ctx.fill();
+            ctx.restore();
+
+            // Reflective Wet Puddles with animated shimmer & expanding tap ripples
+            [[340, 635, 95, 16], [640, 648, 120, 18], [910, 632, 105, 14]].forEach(([px, py, rx, ry], idx) => {
+                ctx.fillStyle = `rgba(14, 165, 233, ${0.09 * (0.7 + 0.3 * state.lampPower)})`;
                 ctx.beginPath(); ctx.ellipse(px, py, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = `rgba(186, 230, 253, ${0.18 * state.lampPower})`; ctx.lineWidth = 1.2;
+                ctx.beginPath(); ctx.ellipse(px + Math.sin(t * 2 + idx) * 6, py, rx * 0.45, ry * 0.38, 0, 0, Math.PI * 2); ctx.stroke();
+            });
+            state.puddleRipples.forEach(pr => {
+                ctx.strokeStyle = `rgba(125, 211, 252, ${pr.life * 0.65})`; ctx.lineWidth = 1.6;
+                ctx.beginPath(); ctx.ellipse(pr.x, pr.y, pr.r * 2.1, pr.r * 0.52, 0, 0, Math.PI * 2); ctx.stroke();
             });
 
-            // Diesel Oil Slick Hazard Patch behind Bay 3!
-            const oilGrad = ctx.createRadialGradient(1110, 456, 8, 1110, 456, 86);
-            oilGrad.addColorStop(0, 'rgba(30, 27, 75, 0.9)');
-            oilGrad.addColorStop(0.55, 'rgba(124, 58, 237, 0.28)');
-            oilGrad.addColorStop(0.85, 'rgba(16, 185, 129, 0.16)');
+            // Scattered Dry Leaves on right foreground asphalt
+            state.ambient.leaves.forEach(lf => {
+                ctx.save(); ctx.translate(lf.x, lf.y); ctx.rotate(lf.rot + Math.sin(t * 1.9 + lf.x) * 0.05); ctx.scale(lf.s, lf.s);
+                ctx.fillStyle = lf.col; ctx.beginPath(); ctx.ellipse(0, 0, 8, 3.6, 0, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+            });
+
+            // Diesel Oil Slick Hazard Patch behind Bay 3 (subtle iridescent pulse)
+            const oilPulse = 0.25 + 0.12 * Math.sin(t * 2.6);
+            const oilGrad = ctx.createRadialGradient(1110, 466, 8, 1110, 466, 88);
+            oilGrad.addColorStop(0, 'rgba(30, 27, 75, 0.92)');
+            oilGrad.addColorStop(0.55, `rgba(124, 58, 237, ${oilPulse})`);
+            oilGrad.addColorStop(0.85, 'rgba(16, 185, 129, 0.18)');
             oilGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
             ctx.fillStyle = oilGrad;
-            ctx.beginPath(); ctx.ellipse(1110, 458, 86, 22, -0.06, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = '#fca5a5';
-            ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center';
-            ctx.fillText('⚠ OIL SPILL', 1112, 463);
+            ctx.beginPath(); ctx.ellipse(1110, 466, 86, 20, -0.05, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center';
+            ctx.fillText('⚠ OIL SPILL', 1112, 471);
 
             // Orange Traffic Hazard Cone beside oil patch
             ctx.save();
-            ctx.translate(1038, 456);
-            ctx.fillStyle = '#0f172a'; ctx.fillRect(-10, 4, 20, 4);
+            ctx.translate(1039, 470);
+            ctx.fillStyle = '#0f172a'; ctx.fillRect(-11, 4, 22, 4);
             ctx.fillStyle = '#f97316';
-            ctx.beginPath(); ctx.moveTo(-8, 4); ctx.lineTo(0, -18); ctx.lineTo(8, 4); ctx.closePath(); ctx.fill();
-            ctx.fillStyle = '#f8fafc'; ctx.fillRect(-4.5, -8, 9, 4);
+            ctx.beginPath(); ctx.moveTo(-9, 4); ctx.lineTo(0, -20); ctx.lineTo(9, 4); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.fillRect(-5, -8, 10, 4);
             ctx.restore();
 
-            // Subtle Distant Terminus Clock (shows live urgency)
-            ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 3;
+            // Live Terminus Wall Clock (pulses red border when < 20s left!)
+            const urgent = state.started && state.timeLeft <= 20;
+            ctx.fillStyle = '#0f172a'; ctx.strokeStyle = urgent && Math.sin(t * 9) > 0 ? '#ef4444' : '#64748b'; ctx.lineWidth = 3;
             ctx.beginPath(); ctx.arc(270, 152, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
             ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
             ctx.beginPath(); ctx.moveTo(270, 152); ctx.lineTo(270, 134); ctx.stroke();
@@ -3845,7 +4438,7 @@
             ctx.beginPath();
             const ang = (state.timeLeft / Math.max(1, getModeCfg().startTime)) * Math.PI * 2 - Math.PI / 2;
             ctx.moveTo(270, 152); ctx.lineTo(270 + Math.cos(ang) * 16, 152 + Math.sin(ang) * 16); ctx.stroke();
-            ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center';
+            ctx.fillStyle = urgent ? '#fca5a5' : '#e2e8f0'; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center';
             ctx.fillText('12:15 AM', 270, 188);
         }
 
@@ -3854,62 +4447,63 @@
 
             // ---- CHAI & WATER TAP STALL (LEFT) ----
             const cs = ZONES.chai;
-            ctx.fillStyle = '#281f24';
-            ctx.fillRect(cs.x, cs.y + 18, cs.w, cs.h - 18);
-            // Tin Roof
+            ctx.fillStyle = '#281f24'; ctx.fillRect(cs.x, cs.y + 18, cs.w, cs.h - 18);
+            // Tin Roof with corrugation ribs
             ctx.fillStyle = '#475569';
             ctx.beginPath();
             ctx.moveTo(cs.x - 10, cs.y + 22); ctx.lineTo(cs.x + cs.w + 10, cs.y + 12);
             ctx.lineTo(cs.x + cs.w + 12, cs.y + 34); ctx.lineTo(cs.x - 12, cs.y + 38);
             ctx.closePath(); ctx.fill();
             // Sign
-            ctx.fillStyle = '#78350f';
-            ctx.fillRect(cs.x + 12, cs.y + 36, cs.w - 24, 24);
-            ctx.fillStyle = '#fef08a';
-            ctx.font = '900 11px system-ui'; ctx.textAlign = 'center';
+            ctx.fillStyle = '#78350f'; ctx.fillRect(cs.x + 12, cs.y + 36, cs.w - 24, 24);
+            ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.4; ctx.strokeRect(cs.x + 12, cs.y + 36, cs.w - 24, 24);
+            ctx.fillStyle = '#fef08a'; ctx.font = '900 11px system-ui'; ctx.textAlign = 'center';
             ctx.fillText('CHAI ₹10 · WATER TAP', cs.cx, cs.y + 52);
 
-            // Warm hanging tungsten bulb
-            const bulbGlow = ctx.createRadialGradient(cs.cx, cs.y + 72, 4, cs.cx, cs.y + 115, 95);
-            bulbGlow.addColorStop(0, 'rgba(253, 224, 71, 0.42)');
+            // Swaying hanging tungsten bulb + orbiting moths
+            const bulbSway = Math.sin(t * 2.1) * 3;
+            const bulbGlow = ctx.createRadialGradient(cs.cx + bulbSway, cs.y + 72, 4, cs.cx, cs.y + 115, 98);
+            bulbGlow.addColorStop(0, 'rgba(253, 224, 71, 0.44)');
             bulbGlow.addColorStop(1, 'rgba(253, 224, 71, 0)');
-            ctx.fillStyle = bulbGlow;
-            ctx.fillRect(cs.x, cs.y + 60, cs.w, 130);
-            ctx.fillStyle = '#fef08a';
-            ctx.beginPath(); ctx.arc(cs.cx, cs.y + 74, 6, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = bulbGlow; ctx.fillRect(cs.x, cs.y + 60, cs.w, 130);
+            ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(cs.cx, cs.y + 60); ctx.lineTo(cs.cx + bulbSway, cs.y + 72); ctx.stroke();
+            ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(cs.cx + bulbSway, cs.y + 74, 6, 0, Math.PI * 2); ctx.fill();
 
-            // Chaiwala silhouette
-            ctx.fillStyle = '#1f2937';
-            ctx.beginPath(); ctx.roundRect(cs.cx - 22, cs.y + 104, 44, 52, 10); ctx.fill();
-            ctx.fillStyle = '#c48a64';
-            ctx.beginPath(); ctx.arc(cs.cx, cs.y + 92, 14, 0, Math.PI * 2); ctx.fill();
+            // Hanging banana bunch (classic tea stall!)
+            ctx.fillStyle = '#eab308';
+            ctx.beginPath(); ctx.ellipse(cs.x + 28, cs.y + 92, 4, 11, -0.3, 0, Math.PI * 2);
+            ctx.ellipse(cs.x + 34, cs.y + 94, 4, 11, 0, 0, Math.PI * 2);
+            ctx.ellipse(cs.x + 40, cs.y + 92, 4, 10, 0.3, 0, Math.PI * 2); ctx.fill();
 
-            // Wooden Counter + Steaming Copper Kettle + Glasses
-            ctx.fillStyle = '#78350f';
-            ctx.fillRect(cs.x + 6, cs.y + 148, cs.w - 12, 62);
-            ctx.fillStyle = '#92400e';
-            ctx.fillRect(cs.x + 2, cs.y + 142, cs.w - 4, 12);
+            // Chaiwala with subtle stirring arm animation & shoulder towel
+            ctx.fillStyle = '#1f2937'; ctx.beginPath(); ctx.roundRect(cs.cx - 22, cs.y + 104, 44, 52, 10); ctx.fill();
+            ctx.fillStyle = '#cbd5e1'; ctx.fillRect(cs.cx + 10, cs.y + 105, 8, 28); // towel
+            ctx.fillStyle = '#c48a64'; ctx.beginPath(); ctx.arc(cs.cx, cs.y + 92 + Math.sin(t * 2.5) * 1.2, 14, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(cs.cx, cs.y + 87 + Math.sin(t * 2.5) * 1.2, 14, Math.PI, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#c48a64'; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.moveTo(cs.cx - 18, cs.y + 124); ctx.lineTo(cs.cx - 32 + Math.sin(t * 5) * 5, cs.y + 132); ctx.stroke();
 
+            // Wooden Counter + Copper Kettle + Glasses + Biscuit Jar
+            ctx.fillStyle = '#78350f'; ctx.fillRect(cs.x + 6, cs.y + 148, cs.w - 12, 62);
+            ctx.fillStyle = '#92400e'; ctx.fillRect(cs.x + 2, cs.y + 142, cs.w - 4, 12);
             // Copper Kettle
-            ctx.fillStyle = '#d97706';
-            ctx.beginPath(); ctx.arc(cs.x + 62, cs.y + 132, 14, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = '#fbbf24';
-            ctx.fillRect(cs.x + 56, cs.y + 116, 12, 6);
-            // Glasses
+            ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.arc(cs.x + 62, cs.y + 132, 14, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#fbbf24'; ctx.fillRect(cs.x + 56, cs.y + 116, 12, 6);
+            // Glasses & Glass Snack Jar
             ctx.fillStyle = '#fde68a';
-            ctx.fillRect(cs.x + 98, cs.y + 130, 8, 12);
-            ctx.fillRect(cs.x + 112, cs.y + 130, 8, 12);
+            ctx.fillRect(cs.x + 98, cs.y + 130, 8, 12); ctx.fillRect(cs.x + 112, cs.y + 130, 8, 12);
+            ctx.fillStyle = 'rgba(186, 230, 253, 0.38)'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.roundRect(cs.x + 130, cs.y + 122, 18, 22, 3); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#d97706'; ctx.fillRect(cs.x + 133, cs.y + 130, 12, 11);
 
-            // Cold Water Tap & Steel Bucket (Right Edge of Stall)
+            // Cold Water Tap & Steel Bucket (Right Edge of Stall) + animated ripple
             ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
             ctx.beginPath(); ctx.moveTo(cs.x + 158, cs.y + 158); ctx.lineTo(cs.x + 178, cs.y + 158); ctx.lineTo(cs.x + 178, cs.y + 168); ctx.stroke();
             const dripY = cs.y + 170 + ((t * 75) % 24);
-            ctx.fillStyle = '#38bdf8';
-            ctx.beginPath(); ctx.arc(cs.x + 178, dripY, 2.6, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = '#64748b';
-            ctx.beginPath(); ctx.roundRect(cs.x + 162, cs.y + 188, 32, 24, 3); ctx.fill();
-            ctx.fillStyle = '#38bdf8';
-            ctx.fillRect(cs.x + 166, cs.y + 191, 24, 5);
+            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(cs.x + 178, dripY, 2.6, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.roundRect(cs.x + 162, cs.y + 188, 32, 24, 3); ctx.fill();
+            ctx.fillStyle = '#38bdf8'; ctx.fillRect(cs.x + 166, cs.y + 191, 24, 5);
 
             // Steam wisps above kettle
             state.steamPuffs.forEach(p => {
@@ -3919,32 +4513,27 @@
 
             // ---- TICKET COUNTER (CENTER-LEFT) ----
             const tc = ZONES.counter;
-            ctx.fillStyle = '#1e293b';
-            ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+            ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
             ctx.beginPath(); ctx.roundRect(tc.x, tc.y, tc.w, tc.h, 8); ctx.fill(); ctx.stroke();
-
-            // Overhead Sign
-            ctx.fillStyle = '#0c4a6e';
-            ctx.fillRect(tc.x + 14, tc.y + 12, tc.w - 28, 32);
-            ctx.fillStyle = '#e0f2fe';
-            ctx.font = '900 13px system-ui'; ctx.textAlign = 'center';
+            ctx.fillStyle = '#0c4a6e'; ctx.fillRect(tc.x + 14, tc.y + 12, tc.w - 28, 32);
+            ctx.fillStyle = '#e0f2fe'; ctx.font = '900 13px system-ui'; ctx.textAlign = 'center';
             ctx.fillText(drowsy ? 'T?CKETS · K?LAIN ₹??' : 'TICKETS · KALAIN ₹50', tc.cx, tc.y + 33);
 
-            // Lit Counter Window + Clerk + Iron Grille
+            // Lit Counter Window + Clerk (gentle stamping bob) + Ticket stack + Iron Grille
             const winX = tc.x + 30, winY = tc.y + 62, winW = tc.w - 60, winH = 92;
-            ctx.fillStyle = '#3a2e1f';
-            ctx.fillRect(winX, winY, winW, winH);
+            ctx.fillStyle = '#3a2e1f'; ctx.fillRect(winX, winY, winW, winH);
             const deskGlow = ctx.createRadialGradient(tc.cx, winY + 55, 6, tc.cx, winY + 55, 85);
-            deskGlow.addColorStop(0, 'rgba(251, 191, 36, 0.36)');
-            deskGlow.addColorStop(1, 'rgba(251, 191, 36, 0)');
-            ctx.fillStyle = deskGlow;
-            ctx.fillRect(winX, winY, winW, winH);
+            deskGlow.addColorStop(0, 'rgba(251, 191, 36, 0.38)'); deskGlow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+            ctx.fillStyle = deskGlow; ctx.fillRect(winX, winY, winW, winH);
 
-            // Clerk silhouette
-            ctx.fillStyle = '#0f172a';
-            ctx.beginPath(); ctx.roundRect(tc.cx - 22, winY + 46, 44, 46, 10); ctx.fill();
-            ctx.fillStyle = '#b9835c';
-            ctx.beginPath(); ctx.arc(tc.cx, winY + 33, 14, 0, Math.PI * 2); ctx.fill();
+            const cBob = Math.sin(t * 3.2) * 1.4;
+            ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect(tc.cx - 22, winY + 46 + cBob, 44, 46, 10); ctx.fill();
+            ctx.fillStyle = '#b9835c'; ctx.beginPath(); ctx.arc(tc.cx, winY + 33 + cBob, 14, 0, Math.PI * 2); ctx.fill();
+            // Spectacles glint on clerk
+            ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.2;
+            ctx.strokeRect(tc.cx - 8, winY + 29 + cBob, 6, 4); ctx.strokeRect(tc.cx + 2, winY + 29 + cBob, 6, 4);
+            // Tiny pink ticket stub stack on desk
+            ctx.fillStyle = '#fda4af'; ctx.fillRect(winX + 18, winY + 78, 22, 10);
             // Iron grille bars
             ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
             for (let gx = winX + 18; gx < winX + winW; gx += 22) {
@@ -3955,33 +4544,27 @@
             // Fare plaque
             ctx.fillStyle = state.hasTicket ? '#064e3b' : '#451a03';
             ctx.beginPath(); ctx.roundRect(tc.x + 42, tc.y + 168, tc.w - 84, 28, 6); ctx.fill();
-            ctx.fillStyle = state.hasTicket ? '#6ee7b7' : '#fde68a';
-            ctx.font = 'bold 11.5px system-ui';
+            ctx.fillStyle = state.hasTicket ? '#6ee7b7' : '#fde68a'; ctx.font = 'bold 11.5px system-ui';
             ctx.fillText(state.hasTicket ? '✓ TICKET ISSUED' : (drowsy ? 'FARE: ₹5?0?' : 'EXACT FARE: ₹50'), tc.cx, tc.y + 186);
 
             // ---- WAITING BENCH & TRAVEL BACKPACK ----
             const bn = ZONES.bench;
+            ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.beginPath(); ctx.ellipse(bn.cx, bn.y + 88, bn.w * 0.48, 8, 0, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#334155';
-            ctx.fillRect(bn.x + 14, bn.y + 52, 12, 36);
-            ctx.fillRect(bn.x + bn.w - 26, bn.y + 52, 12, 36);
-            ctx.fillStyle = '#7c2d12';
-            ctx.beginPath(); ctx.roundRect(bn.x, bn.y + 16, bn.w, 16, 4); ctx.fill();
-            ctx.fillStyle = '#9a3412';
-            ctx.beginPath(); ctx.roundRect(bn.x - 4, bn.y + 42, bn.w + 8, 14, 4); ctx.fill();
+            ctx.fillRect(bn.x + 14, bn.y + 52, 12, 36); ctx.fillRect(bn.x + bn.w - 26, bn.y + 52, 12, 36);
+            ctx.fillStyle = '#7c2d12'; ctx.beginPath(); ctx.roundRect(bn.x, bn.y + 16, bn.w, 16, 4); ctx.fill();
+            ctx.fillStyle = '#9a3412'; ctx.beginPath(); ctx.roundRect(bn.x - 4, bn.y + 42, bn.w + 8, 14, 4); ctx.fill();
 
-            // Travel Backpack sitting on bench until picked up
             if (!state.hasBag) {
                 const bx = ZONES.bag.x, by = ZONES.bag.y;
-                ctx.save();
-                ctx.translate(bx, by);
+                ctx.save(); ctx.translate(bx, by);
                 ctx.fillStyle = '#1e3a8a'; ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 2;
                 ctx.beginPath(); ctx.roundRect(-20, -24, 40, 44, 9); ctx.fill(); ctx.stroke();
                 ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 3;
                 ctx.beginPath(); ctx.moveTo(-10, -24); ctx.arc(0, -24, 10, Math.PI, 0); ctx.stroke();
-                ctx.fillStyle = '#172554';
-                ctx.beginPath(); ctx.roundRect(-13, -4, 26, 18, 4); ctx.fill();
-                ctx.fillStyle = '#38bdf8';
-                ctx.fillRect(19, -2, 6, 18); // water bottle side pocket
+                ctx.fillStyle = '#172554'; ctx.beginPath(); ctx.roundRect(-13, -4, 26, 18, 4); ctx.fill();
+                ctx.fillStyle = '#fde047'; ctx.fillRect(-5, -12, 10, 4); // brass tag glint
+                ctx.fillStyle = '#38bdf8'; ctx.fillRect(19, -2, 6, 18);
                 ctx.restore();
             }
         }
@@ -3992,68 +4575,72 @@
             const dy = y + driveY;
             const drowsy = isDrowsy();
 
-            ctx.save();
-            ctx.translate(dx, dy);
-
-            // Soft ground shadow
+            ctx.save(); ctx.translate(dx, dy);
             ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
             ctx.beginPath(); ctx.ellipse(w / 2, h - 2, w * 0.48, 13, 0, 0, Math.PI * 2); ctx.fill();
 
-            // Subtle idling engine vibrate
-            const vib = Math.sin(t * 24 + (isBay2 ? 1.5 : 0)) * (state.phase === 'explore' ? 0.9 : 0);
+            const vib = Math.sin(t * 24 + (isBay2 ? 1.5 : 0)) * (state.phase === 'explore' ? 0.95 : 0);
             ctx.translate(0, vib);
 
-            // Ready glow for Bay 2 when checklist ready
             if (glowReady) {
                 ctx.save();
-                ctx.shadowColor = '#10b981'; ctx.shadowBlur = 20;
+                ctx.shadowColor = '#10b981'; ctx.shadowBlur = 22 + Math.sin(t * 6) * 6;
                 ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3;
                 ctx.beginPath(); ctx.roundRect(4, 4, w - 8, h - 22, 16); ctx.stroke();
                 ctx.restore();
             }
 
+            // Roof luggage rack & strapped tarpaulin bundles
+            ctx.fillStyle = roofCol; ctx.beginPath(); ctx.roundRect(14, 2, w - 28, 14, 6); ctx.fill();
+            ctx.fillStyle = '#334155'; ctx.fillRect(28, -5, 48, 9);
+            ctx.fillStyle = '#78350f'; ctx.fillRect(88, -4, 34, 8);
+            // Glowing amber roof marker lights
+            ctx.fillStyle = '#fbbf24';
+            ctx.beginPath(); ctx.arc(20, 9, 2.5, 0, Math.PI * 2); ctx.arc(w - 20, 9, 2.5, 0, Math.PI * 2); ctx.fill();
+
             // Main Bus Body
-            ctx.fillStyle = bodyCol;
-            ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2;
+            ctx.fillStyle = bodyCol; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2;
             ctx.beginPath(); ctx.roundRect(6, 10, w - 12, h - 30, 14); ctx.fill(); ctx.stroke();
-
-            // Roof & luggage rack
-            ctx.fillStyle = roofCol;
-            ctx.beginPath(); ctx.roundRect(14, 2, w - 28, 14, 6); ctx.fill();
-
-            // Side Accent Stripe
-            ctx.fillStyle = stripeCol;
-            ctx.fillRect(8, h * 0.56, w - 16, 16);
+            ctx.fillStyle = stripeCol; ctx.fillRect(8, h * 0.56, w - 16, 16);
 
             // Destination LED / Painted Board
             ctx.fillStyle = '#090f1f';
-            ctx.strokeStyle = isBay2 ? '#34d399' : isBay3 ? '#f59e0b' : '#f87171';
-            ctx.lineWidth = 2;
+            ctx.strokeStyle = isBay2 ? '#34d399' : isBay3 ? '#f59e0b' : '#f87171'; ctx.lineWidth = 2;
             ctx.beginPath(); ctx.roundRect(22, 20, w - 44, 30, 5); ctx.fill(); ctx.stroke();
-
             ctx.fillStyle = isBay2 ? '#6ee7b7' : isBay3 ? '#fde68a' : '#fca5a5';
             ctx.font = '900 10.5px system-ui'; ctx.textAlign = 'center';
             ctx.fillText(boardTitle, w / 2, 39);
 
-            // Passenger Windows (warm lit interior)
-            const winCount = 3;
-            const winW = (w - 64) / winCount;
+            // Passenger Windows with subtle warm light & silhouettes + moving wiper!
+            const winCount = 3, winW = (w - 64) / winCount;
             for (let i = 0; i < winCount; i++) {
-                ctx.fillStyle = 'rgba(253, 224, 71, 0.25)';
-                ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
-                ctx.beginPath(); ctx.roundRect(20 + i * (winW + 10), 58, winW, 42, 4); ctx.fill(); ctx.stroke();
+                const wx = 20 + i * (winW + 10);
+                ctx.fillStyle = 'rgba(253, 224, 71, 0.25)'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.roundRect(wx, 58, winW, 42, 4); ctx.fill(); ctx.stroke();
+                if (i < 2) {
+                    ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
+                    ctx.beginPath(); ctx.arc(wx + winW * 0.5, 76, 6.5, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillRect(wx + winW * 0.5 - 8, 83, 16, 15);
+                }
             }
+            // Gently sweeping front wiper
+            const wiperAng = Math.sin(t * 2.2 + (isBay2 ? 0 : 1)) * 0.55 - 0.6;
+            ctx.save(); ctx.translate(w - 28, 96); ctx.rotate(wiperAng);
+            ctx.strokeStyle = 'rgba(15, 23, 42, 0.72)'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -24); ctx.stroke(); ctx.restore();
 
-            // Boarding Door on left side of bus front
-            ctx.fillStyle = '#0f172a';
-            ctx.fillRect(w - 34, 58, 22, h - 82);
+            // Boarding Door
+            ctx.fillStyle = '#0f172a'; ctx.fillRect(w - 34, 58, 22, h - 82);
 
-            // Tires
+            // Rotating Tires with spokes
+            const spin = Math.abs(driveOffset) * 0.12;
             [50, w - 58].forEach(tx => {
-                ctx.fillStyle = '#020617';
-                ctx.beginPath(); ctx.arc(tx, h - 18, 19, 0, Math.PI * 2); ctx.fill();
-                ctx.fillStyle = '#94a3b8';
-                ctx.beginPath(); ctx.arc(tx, h - 18, 8, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#020617'; ctx.beginPath(); ctx.arc(tx, h - 18, 19, 0, Math.PI * 2); ctx.fill();
+                ctx.save(); ctx.translate(tx, h - 18); ctx.rotate(spin);
+                ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.arc(0, 0, 8.5, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.moveTo(-7, 0); ctx.lineTo(7, 0); ctx.moveTo(0, -7); ctx.lineTo(0, 7); ctx.stroke();
+                ctx.restore();
             });
 
             // Headlights or Reversing Beacons
@@ -4064,37 +4651,30 @@
                 ctx.fillStyle = blink ? '#ef4444' : '#450a0a';
                 ctx.beginPath(); ctx.arc(w - 16, h - 42, 7, 0, Math.PI * 2); ctx.fill();
                 if (blink) {
-                    const rev = ctx.createRadialGradient(16, h - 42, 6, -30, h - 20, 95);
-                    rev.addColorStop(0, 'rgba(251, 191, 36, 0.35)');
-                    rev.addColorStop(1, 'rgba(251, 191, 36, 0)');
-                    ctx.fillStyle = rev;
-                    ctx.beginPath(); ctx.arc(16, h - 42, 95, 0, Math.PI * 2); ctx.fill();
+                    const rev = ctx.createRadialGradient(16, h - 42, 6, -30, h - 20, 98);
+                    rev.addColorStop(0, 'rgba(251, 191, 36, 0.38)'); rev.addColorStop(1, 'rgba(251, 191, 36, 0)');
+                    ctx.fillStyle = rev; ctx.beginPath(); ctx.arc(16, h - 42, 98, 0, Math.PI * 2); ctx.fill();
                 }
             } else {
-                const beam = ctx.createLinearGradient(w - 8, h - 40, w + 85, h - 20);
-                beam.addColorStop(0, 'rgba(254, 249, 195, 0.48)');
-                beam.addColorStop(1, 'rgba(254, 249, 195, 0)');
+                const beam = ctx.createLinearGradient(w - 8, h - 40, w + 90, h - 20);
+                beam.addColorStop(0, 'rgba(254, 249, 195, 0.52)'); beam.addColorStop(1, 'rgba(254, 249, 195, 0)');
                 ctx.fillStyle = beam;
-                ctx.beginPath(); ctx.moveTo(w - 8, h - 48); ctx.lineTo(w + 85, h - 72); ctx.lineTo(w + 85, h - 8); ctx.lineTo(w - 8, h - 32); ctx.closePath(); ctx.fill();
-                ctx.fillStyle = '#fef08a';
-                ctx.beginPath(); ctx.arc(w - 10, h - 42, 6, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.moveTo(w - 8, h - 48); ctx.lineTo(w + 90, h - 74); ctx.lineTo(w + 90, h - 6); ctx.lineTo(w - 8, h - 32); ctx.closePath(); ctx.fill();
+                ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(w - 10, h - 42, 6, 0, Math.PI * 2); ctx.fill();
             }
 
-            // Small Conductor Badge Sub-label below windshield
             ctx.fillStyle = 'rgba(10, 14, 28, 0.85)';
             ctx.beginPath(); ctx.roundRect(w / 2 - 58, h - 46, 116, 18, 5); ctx.fill();
             ctx.fillStyle = isBay2 ? '#6ee7b7' : isBay3 ? '#fca5a5' : '#cbd5e1';
             ctx.font = 'bold 9.5px system-ui'; ctx.textAlign = 'center';
             ctx.fillText(drowsy && !isBay3 ? '???' : boardSub, w / 2, h - 33);
 
-            // Waving Conductor Silhouette beside Bay 1 / Bay 2 boarding door
+            // Animated Waving Conductor
             if (conductorText && Math.abs(driveOffset) < 6) {
-                ctx.save();
-                ctx.translate(w - 10, h - 54);
+                ctx.save(); ctx.translate(w - 10, h - 54);
                 ctx.fillStyle = isBay2 ? '#0284c7' : '#991b1b';
                 ctx.beginPath(); ctx.roundRect(-8, -14, 16, 28, 5); ctx.fill();
-                ctx.fillStyle = '#c48a64';
-                ctx.beginPath(); ctx.arc(0, -22, 7.5, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#c48a64'; ctx.beginPath(); ctx.arc(0, -22, 7.5, 0, Math.PI * 2); ctx.fill();
                 ctx.strokeStyle = '#c48a64'; ctx.lineWidth = 3;
                 ctx.beginPath(); ctx.moveTo(-7, -10); ctx.lineTo(-15, -24 + Math.sin(t * 7) * 5); ctx.stroke();
                 ctx.fillStyle = 'rgba(9, 13, 24, 0.9)';
@@ -4105,7 +4685,6 @@
                 ctx.fillText(conductorText, 0, -36.5);
                 ctx.restore();
             }
-
             ctx.restore();
         }
 
@@ -4113,108 +4692,126 @@
             if (state.abhik.hidden) return;
             const a = state.abhik;
             const drowsy = isDrowsy();
-            ctx.save();
-            ctx.translate(a.x, a.y);
+            ctx.save(); ctx.translate(a.x, a.y);
 
             const breathe = Math.sin(t * 2.8) * 1.5;
             const walkSwing = (Math.abs(a.targetX - a.x) > 3 || Math.abs(a.targetY - a.y) > 3) ? Math.sin(t * 11) * 13 : 0;
             const slouch = drowsy ? 5 : 0;
+            const blinking = drowsy ? (t % 3.1) > 2.75 : (t % 4.6) > 4.44;
 
-            // Ground shadow
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.52)';
             ctx.beginPath(); ctx.ellipse(0, 48, 28, 8, 0, 0, Math.PI * 2); ctx.fill();
 
-            // Travel Backpack worn visually once secured!
             if (state.hasBag) {
                 ctx.fillStyle = '#1e3a8a'; ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 1.6;
                 ctx.beginPath(); ctx.roundRect(-29, -42 + breathe + slouch, 18, 38, 6); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = '#38bdf8'; ctx.fillRect(-31, -22 + breathe + slouch, 4, 14);
             }
 
-            // Jeans & Sneakers
-            ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 11; ctx.lineCap = 'round';
+            ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 11.5; ctx.lineCap = 'round';
             ctx.beginPath(); ctx.moveTo(-4, 6); ctx.lineTo(-6 - walkSwing, 42); ctx.stroke();
             ctx.beginPath(); ctx.moveTo(6, 6); ctx.lineTo(8 + walkSwing, 42); ctx.stroke();
-            ctx.fillStyle = '#cbd5e1';
-            ctx.fillRect(-10 - walkSwing, 40, 16, 7);
-            ctx.fillRect(4 + walkSwing, 40, 16, 7);
+            ctx.fillStyle = '#e2e8f0';
+            ctx.beginPath(); ctx.roundRect(-12 - walkSwing, 39, 18, 7, 3); ctx.fill();
+            ctx.beginPath(); ctx.roundRect(2 + walkSwing, 39, 18, 7, 3); ctx.fill();
 
-            // Dark Zip Jacket over Grey Tee
-            ctx.fillStyle = '#161d2f';
-            ctx.beginPath(); ctx.roundRect(-15, -48 + breathe + slouch, 30, 56, 8); ctx.fill();
-            ctx.fillStyle = '#64748b';
-            ctx.fillRect(-4, -46 + breathe + slouch, 10, 48);
+            ctx.fillStyle = '#1a2338';
+            ctx.beginPath(); ctx.roundRect(-16, -48 + breathe + slouch, 32, 56, 8); ctx.fill();
+            ctx.fillStyle = '#64748b'; ctx.fillRect(-3, -46 + breathe + slouch, 11, 48);
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.34)'; ctx.lineWidth = 1.8;
+            ctx.beginPath(); ctx.moveTo(15, -44 + breathe + slouch); ctx.lineTo(15, 4 + breathe + slouch); ctx.stroke();
 
-            // Head, Curly Hair, Mustache/Goatee
-            ctx.fillStyle = '#d89d76';
-            ctx.beginPath(); ctx.arc(2, -64 + breathe + slouch, 15, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#e2aa82'; ctx.beginPath(); ctx.arc(2, -65 + breathe + slouch, 16, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#0d101b';
-            ctx.beginPath(); ctx.arc(1, -69 + breathe + slouch, 15.5, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
+            ctx.beginPath(); ctx.arc(0, -70 + breathe + slouch, 16.5, Math.PI * 0.85, Math.PI * 2.15); ctx.fill();
+            ctx.beginPath(); ctx.arc(-6, -80 + breathe + slouch, 5, 0, Math.PI * 2); ctx.arc(4, -82 + breathe + slouch, 5.5, 0, Math.PI * 2); ctx.arc(11, -78 + breathe + slouch, 4.5, 0, Math.PI * 2); ctx.fill();
 
-            // Eye blinks heavier when drowsy
-            const eyeH = drowsy ? 1.5 : 2.3;
-            ctx.fillStyle = '#0f172a';
-            ctx.fillRect(7, -65 + breathe + slouch, 4.5, eyeH);
+            if (blinking) {
+                ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.moveTo(6, -65 + breathe + slouch); ctx.lineTo(12, -65 + breathe + slouch); ctx.stroke();
+            } else {
+                const eyeH = drowsy ? 1.6 : 2.5;
+                ctx.fillStyle = '#0f172a'; ctx.fillRect(7, -65 + breathe + slouch, 4.5, eyeH);
+            }
             ctx.fillStyle = '#141724';
-            ctx.fillRect(5, -58 + breathe + slouch, 8, 2.5);
-            ctx.fillRect(6, -53 + breathe + slouch, 6, 3);
+            ctx.fillRect(5, -59 + breathe + slouch, 8, 2.4);
+            ctx.fillRect(6, -54 + breathe + slouch, 6, 2.6);
 
-            // Arm (+ tiny steaming chai glow if refreshed)
-            ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 8.5;
-            ctx.beginPath(); ctx.moveTo(6, -38 + breathe + slouch);
-            ctx.lineTo(20, -18 + breathe + slouch); ctx.stroke();
-            if (state.drankChai) {
-                ctx.fillStyle = '#fef08a';
-                ctx.fillRect(19, -24 + breathe + slouch, 7, 10);
+            // Floating Zzz when very sleepy
+            if (state.sleepiness >= 72 && state.phase === 'explore') {
+                const zOff = (t * 22) % 24;
+                ctx.fillStyle = `rgba(186, 230, 253, ${1 - zOff / 26})`;
+                ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+                ctx.fillText('z', 22 + zOff * 0.4, -76 - zOff);
             }
 
+            ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 8.5; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(6, -38 + breathe + slouch); ctx.lineTo(20, -18 + breathe + slouch); ctx.stroke();
+            if (state.drankChai) {
+                ctx.fillStyle = '#fef08a'; ctx.fillRect(19, -24 + breathe + slouch, 8, 10);
+                ctx.fillStyle = 'rgba(241, 245, 249, 0.55)';
+                ctx.beginPath(); ctx.arc(23, -28 - ((t * 14) % 10) + breathe + slouch, 2.5, 0, Math.PI * 2); ctx.fill();
+            }
             ctx.restore();
         }
 
-        function drawHotspotsAndOverlays(t) {
+        function drawStandEffects(t) {
             const pulse = 0.5 + 0.5 * Math.sin(t * 4.2);
 
-            // Visual Hotspot Rings & Labels when Hints Enabled
+            // Subtle ambient mist drizzle (moody in horror/extreme)
+            if (AudioEngine.settings.fx) {
+                ctx.save();
+                ctx.strokeStyle = AudioEngine.settings.mode === 'extreme' ? 'rgba(148, 163, 184, 0.2)' : 'rgba(186, 230, 253, 0.12)';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                state.ambient.rain.forEach(r => {
+                    ctx.moveTo(r.x, r.y); ctx.lineTo(r.x - 4, r.y + r.len);
+                });
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // Subtle discovery glints on key inspectable props when Hints ON
             if (AudioEngine.settings.hints && state.started && state.phase === 'explore') {
+                [[270, 152], [382, 194], [498, 532], [548, 540], [1039, 464], [1112, 466], [342, 636], [640, 648]].forEach(([gx, gy], idx) => {
+                    const a = 0.24 + 0.35 * (0.5 + 0.5 * Math.sin(t * 3.0 + idx));
+                    ctx.fillStyle = `rgba(253, 224, 71, ${a})`;
+                    ctx.beginPath(); ctx.arc(gx, gy, 3, 0, Math.PI * 2); ctx.fill();
+                });
+
                 const ringList = [
                     { x: ZONES.chai.cx, y: ZONES.chai.y + 4, label: isDrowsy() ? 'Chai / Water Tap!' : 'Chai Stall', col: isDrowsy() ? '#fde047' : '#94a3b8' },
                     { x: ZONES.counter.cx, y: ZONES.counter.y - 4, label: !state.hasTicket ? 'Ticket Counter (₹50)' : 'Ticket Done ✓', col: !state.hasTicket ? '#38bdf8' : '#34d399' }
                 ];
-                if (!state.hasBag) {
-                    ringList.push({ x: ZONES.bag.x, y: ZONES.bag.y - 12, label: 'Pick Up Bag!', col: '#60a5fa' });
-                }
-                if (state.hasBag && state.hasTicket && !isDrowsy()) {
-                    ringList.push({ x: ZONES.bus2.cx, y: ZONES.bus2.y - 8, label: 'Board Kalain Bus →', col: '#34d399' });
-                }
+                if (!state.hasBag) ringList.push({ x: ZONES.bag.x, y: ZONES.bag.y - 12, label: 'Pick Up Bag!', col: '#60a5fa' });
+                if (state.hasBag && state.hasTicket && !isDrowsy()) ringList.push({ x: ZONES.bus2.cx, y: ZONES.bus2.y - 8, label: 'Board Kalain Bus →', col: '#34d399' });
 
                 ringList.forEach(h => {
+                    const lbl = tr(h.label);
                     ctx.save();
-                    ctx.font = 'bold 11px system-ui';
-                    const tw = ctx.measureText(h.label).width + 16;
-                    ctx.fillStyle = 'rgba(8, 12, 24, 0.88)';
-                    ctx.strokeStyle = h.col;
-                    ctx.lineWidth = 1.6;
+                    ctx.font = "bold 11px system-ui, 'Noto Serif Bengali', 'Hind Siliguri', sans-serif";
+                    const tw = ctx.measureText(lbl).width + 16;
+                    ctx.fillStyle = 'rgba(8, 12, 24, 0.9)'; ctx.strokeStyle = h.col; ctx.lineWidth = 1.6;
                     ctx.beginPath(); ctx.roundRect(h.x - tw / 2, h.y - 12, tw, 20, 6); ctx.fill(); ctx.stroke();
                     ctx.fillStyle = h.col; ctx.textAlign = 'center';
-                    ctx.fillText(h.label, h.x, h.y + 2);
+                    ctx.fillText(lbl, h.x, h.y + 2);
                     ctx.restore();
                 });
 
                 if (!state.hasBag) {
                     ctx.save();
-                    ctx.strokeStyle = `rgba(96, 165, 250, ${0.4 + pulse * 0.5})`; ctx.lineWidth = 2.5;
+                    ctx.strokeStyle = `rgba(96, 165, 250, ${0.42 + pulse * 0.5})`; ctx.lineWidth = 2.5;
                     ctx.beginPath(); ctx.arc(ZONES.bag.x, ZONES.bag.y, 30 + pulse * 5, 0, Math.PI * 2); ctx.stroke();
                     ctx.restore();
                 }
             }
 
-            // Drop-zone highlight when dragging or item selected
             if ((state.drag.isDragging || state.selectedItem) && state.phase === 'explore') {
                 const activeItem = state.drag.isDragging ? state.drag.itemId : state.selectedItem;
                 const targets = activeItem === 'coin10' ? ['chai']
                     : (activeItem === 'note50' || activeItem === 'note500') ? ['counter']
                         : activeItem === 'ticket' ? ['bus1', 'bus2']
                             : ['chai', 'counter', 'bus2'];
-
                 targets.forEach(key => {
                     const z = ZONES[key];
                     ctx.save();
@@ -4222,79 +4819,40 @@
                     ctx.fillStyle = 'rgba(251, 191, 36, 0.08)';
                     ctx.lineWidth = 3; ctx.setLineDash([10, 7]);
                     ctx.beginPath(); ctx.roundRect(z.x, z.y, z.w, z.h, 12); ctx.fill(); ctx.stroke();
-                    ctx.setLineDash([]);
-                    ctx.restore();
+                    ctx.setLineDash([]); ctx.restore();
                 });
             }
 
-            // Exhaust Smoke Puffs
+            // Exhaust smoke, water splash droplets, fluttering leaves & floating motes
             state.smokePuffs.forEach(p => {
                 ctx.fillStyle = `rgba(148, 163, 184, ${p.alpha})`;
                 ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
             });
-
-            // Floating Callouts
-            state.callouts.forEach(c => {
-                const alpha = Math.min(1, c.life * 1.4);
-                const floatY = c.y - (c.maxLife - c.life) * 14;
-                ctx.save(); ctx.globalAlpha = alpha;
-                ctx.font = 'bold 13px system-ui';
-                const w = Math.max(125, ctx.measureText(c.title).width + 28);
-                const h = c.sub ? 38 : 26;
-                ctx.fillStyle = 'rgba(10, 14, 28, 0.94)';
-                ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.8;
-                ctx.beginPath(); ctx.roundRect(c.x - w / 2, floatY - h / 2, w, h, 9); ctx.fill(); ctx.stroke();
-                ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
-                ctx.fillText(c.title, c.x, floatY - (c.sub ? 2 : -4));
-                if (c.sub) {
-                    ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 10px system-ui';
-                    ctx.fillText(c.sub, c.x, floatY + 12);
-                }
+            state.splashDrops.forEach(d => {
+                ctx.fillStyle = `rgba(125, 211, 252, ${Math.min(1, d.life * 1.4)})`;
+                ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+            });
+            state.leafScatters.forEach(lf => {
+                ctx.save(); ctx.translate(lf.x, lf.y); ctx.rotate(lf.rot); ctx.globalAlpha = Math.max(0, lf.life);
+                ctx.fillStyle = lf.col; ctx.beginPath(); ctx.ellipse(0, 0, 8, 3.6, 0, 0, Math.PI * 2); ctx.fill();
                 ctx.restore();
             });
+            state.ambient.motes.forEach(m => {
+                const a = (0.14 + 0.3 * (0.5 + 0.5 * Math.sin(t * 2 + m.ph))) * state.lampPower;
+                ctx.fillStyle = `rgba(224, 242, 254, ${a})`;
+                ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill();
+            });
 
-            // Drag Ghost (mini colored icon + label)
-            if (state.drag.active && state.drag.isDragging) {
-                const pt = clientToVirtual(state.drag.currX, state.drag.currY);
-                const id = state.drag.itemId;
-                const item = ITEMS[id];
-                const label = (isDrowsy() && id === 'note500') ? '₹50?' : id === 'note500' ? '₹500' : id === 'note50' ? '₹50' : id === 'coin10' ? '₹10' : id === 'ticket' ? 'TICKET' : id === 'torch' ? 'TORCH' : 'BAG';
-                ctx.save(); ctx.translate(pt.x, pt.y);
-                ctx.fillStyle = 'rgba(15, 20, 38, 0.94)';
-                ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
-                ctx.beginPath(); ctx.arc(0, 0, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-                if (id === 'note500' || id === 'note50') {
-                    ctx.fillStyle = id === 'note50' ? '#0ea5e9' : (isDrowsy() ? '#4f6b82' : '#64748b');
-                    ctx.beginPath(); ctx.roundRect(-20, -14, 40, 20, 3); ctx.fill();
-                } else if (id === 'coin10') {
-                    ctx.fillStyle = '#f59e0b';
-                    ctx.beginPath(); ctx.arc(0, -5, 11, 0, Math.PI * 2); ctx.fill();
-                } else if (id === 'ticket') {
-                    ctx.fillStyle = '#10b981';
-                    ctx.beginPath(); ctx.roundRect(-20, -13, 40, 18, 3); ctx.fill();
-                } else if (id === 'torch') {
-                    ctx.fillStyle = '#10b981';
-                    ctx.beginPath(); ctx.roundRect(-16, -12, 22, 10, 2); ctx.fill();
-                    ctx.fillStyle = '#fde047';
-                    ctx.beginPath(); ctx.moveTo(6, -11); ctx.lineTo(20, -19); ctx.lineTo(20, 5); ctx.lineTo(6, -3); ctx.closePath(); ctx.fill();
-                } else if (id === 'backpack') {
-                    ctx.fillStyle = '#1e3a8a';
-                    ctx.beginPath(); ctx.roundRect(-12, -16, 24, 24, 5); ctx.fill();
-                }
-                ctx.fillStyle = '#fde68a'; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center';
-                ctx.fillText(label, 0, 19);
-                ctx.restore();
-            }
             // Volumetric carry-over torch beam from Ch. 2
             if (state.torchAim && state.torchAim.active && state.torchAim.timer > 0) {
                 ctx.save();
                 const sx = state.abhik.x + 18, sy = state.abhik.y - 26;
                 const tx = state.torchAim.x, ty = state.torchAim.y;
                 const ang = Math.atan2(ty - sy, tx - sx);
-                const dist = Math.hypot(tx - sx, ty - sy) + 70;
+                const dist = Math.hypot(tx - sx, ty - sy) + 75;
                 const grad = ctx.createRadialGradient(sx, sy, 8, sx, sy, dist);
-                grad.addColorStop(0, 'rgba(254, 240, 138, 0.5)');
-                grad.addColorStop(0.65, 'rgba(254, 240, 138, 0.16)');
+                grad.addColorStop(0, 'rgba(254, 240, 138, 0.55)');
+                grad.addColorStop(0.65, 'rgba(254, 240, 138, 0.18)');
                 grad.addColorStop(1, 'rgba(254, 240, 138, 0)');
                 ctx.fillStyle = grad;
                 ctx.beginPath(); ctx.moveTo(sx, sy); ctx.arc(sx, sy, dist, ang - 0.22, ang + 0.22); ctx.closePath(); ctx.fill();
@@ -4302,22 +4860,146 @@
             }
         }
 
+        function drawOverlaysAndCallouts() {
+            // Expanding tap ripples (above darkness/eyelids!)
+            state.tapRipples.forEach(rp => {
+                const a = Math.max(0, rp.life / rp.maxLife);
+                ctx.save(); ctx.strokeStyle = rp.color; ctx.globalAlpha = a * 0.88; ctx.lineWidth = 2.4;
+                ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+            });
+
+            // Desktop subtle hover preview pill
+            if (state.hoverProp && !state.drag.active && state.started) {
+                const h = state.hoverProp;
+                const lbl = tr(h.name);
+                ctx.save();
+                ctx.font = "bold 11.5px system-ui, 'Noto Serif Bengali', 'Hind Siliguri', sans-serif";
+                const w = Math.max(76, ctx.measureText(lbl).width + 20);
+                const hx = Math.max(w / 2 + 12, Math.min(VW - w / 2 - 12, h.x));
+                const hy = Math.max(26, h.y - 16);
+                ctx.fillStyle = 'rgba(10, 14, 28, 0.84)';
+                ctx.strokeStyle = h.key ? 'rgba(251, 191, 36, 0.88)' : 'rgba(148, 163, 184, 0.65)';
+                ctx.lineWidth = 1.4;
+                ctx.beginPath(); ctx.roundRect(hx - w / 2, hy - 12, w, 24, 999); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = h.key ? '#fef08a' : '#e2e8f0'; ctx.textAlign = 'center';
+                ctx.fillText(lbl, hx, hy + 4);
+                ctx.restore();
+            }
+
+            // Floating Localized World Callouts
+            state.callouts.forEach(c => {
+                const alpha = Math.min(1, c.life * 1.4);
+                const floatY = c.y - (c.maxLife - c.life) * 14;
+                ctx.save(); ctx.globalAlpha = alpha;
+                ctx.font = "bold 13px system-ui, 'Noto Serif Bengali', 'Hind Siliguri', sans-serif";
+                const w = Math.max(125, ctx.measureText(c.title).width + 28, c.sub ? ctx.measureText(c.sub).width + 28 : 0);
+                const h = c.sub ? 39 : 27;
+                ctx.fillStyle = 'rgba(10, 14, 28, 0.94)';
+                ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.8;
+                ctx.beginPath(); ctx.roundRect(c.x - w / 2, floatY - h / 2, w, h, 9); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
+                ctx.fillText(c.title, c.x, floatY - (c.sub ? 2 : -4));
+                if (c.sub) {
+                    ctx.fillStyle = '#fbbf24'; ctx.font = "bold 10px system-ui, 'Noto Serif Bengali', 'Hind Siliguri', sans-serif";
+                    ctx.fillText(c.sub, c.x, floatY + 12);
+                }
+                ctx.restore();
+            });
+
+            // Non-destructive micro-caption banner during queued dialogue / cutscenes
+            if (state.sceneCallout && state.sceneCallout.life > 0) {
+                const sc = state.sceneCallout;
+                const a = Math.min(1, sc.life * 1.4);
+                ctx.save(); ctx.globalAlpha = a;
+                ctx.font = "600 12.5px system-ui, 'Noto Serif Bengali', 'Hind Siliguri', sans-serif";
+                const txt = sc.text.length > 96 ? sc.text.slice(0, 93) + '…' : sc.text;
+                const w = Math.min(VW - 48, ctx.measureText(txt).width + 32);
+                ctx.fillStyle = 'rgba(9, 13, 24, 0.92)';
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.7)'; ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.roundRect((VW - w) / 2, 18, w, 30, 999); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = '#e0f2fe'; ctx.textAlign = 'center';
+                ctx.fillText(txt, VW / 2, 37);
+                ctx.restore();
+            }
+
+            // Drag Ghost
+            if (state.drag.active && state.drag.isDragging) {
+                const pt = clientToVirtual(state.drag.currX, state.drag.currY);
+                const id = state.drag.itemId;
+                const label = (isDrowsy() && id === 'note500') ? '₹50?' : id === 'note500' ? '₹500' : id === 'note50' ? '₹50' : id === 'coin10' ? '₹10' : id === 'ticket' ? 'TICKET' : id === 'torch' ? 'TORCH' : 'BAG';
+                ctx.save(); ctx.translate(pt.x, pt.y);
+                ctx.fillStyle = 'rgba(15, 20, 38, 0.94)'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.arc(0, 0, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                if (id === 'note500' || id === 'note50') {
+                    ctx.fillStyle = id === 'note50' ? '#0ea5e9' : (isDrowsy() ? '#4f6b82' : '#64748b');
+                    ctx.beginPath(); ctx.roundRect(-20, -14, 40, 20, 3); ctx.fill();
+                } else if (id === 'coin10') {
+                    ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(0, -5, 11, 0, Math.PI * 2); ctx.fill();
+                } else if (id === 'ticket') {
+                    ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.roundRect(-20, -13, 40, 18, 3); ctx.fill();
+                } else if (id === 'torch') {
+                    ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.roundRect(-16, -12, 22, 10, 2); ctx.fill();
+                    ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.moveTo(6, -11); ctx.lineTo(20, -19); ctx.lineTo(20, 5); ctx.lineTo(6, -3); ctx.closePath(); ctx.fill();
+                } else if (id === 'backpack') {
+                    ctx.fillStyle = '#1e3a8a'; ctx.beginPath(); ctx.roundRect(-12, -16, 24, 24, 5); ctx.fill();
+                }
+                ctx.fillStyle = '#fde68a'; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center';
+                ctx.fillText(label, 0, 19);
+                ctx.restore();
+            }
+        }
+
         function drawClinicCutscene(t) {
             const wall = ctx.createLinearGradient(0, 0, 0, 520);
-            wall.addColorStop(0, '#0f2027'); wall.addColorStop(1, '#1a333b');
+            wall.addColorStop(0, '#0f222a'); wall.addColorStop(1, '#18343e');
             ctx.fillStyle = wall; ctx.fillRect(0, 0, VW, 520);
-            ctx.fillStyle = '#13242b'; ctx.fillRect(0, 520, VW, 200);
+            ctx.fillStyle = '#1f3e49'; ctx.fillRect(0, 360, VW, 156);
+            ctx.fillStyle = '#2d5360'; ctx.fillRect(0, 355, VW, 7);
+            ctx.fillStyle = '#12242c'; ctx.fillRect(0, 520, VW, 200);
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.1)'; ctx.lineWidth = 1.5;
+            for (let fx = 0; fx < VW; fx += 80) { ctx.beginPath(); ctx.moveTo(fx, 520); ctx.lineTo(fx - 42, 720); ctx.stroke(); }
             ctx.fillStyle = '#2c4c57'; ctx.fillRect(0, 514, VW, 8);
-            ctx.fillStyle = '#09111f'; ctx.fillRect(140, 120, 210, 190);
+
+            // Barred moonlit window + cloud drift + moonlight floor shaft
+            ctx.fillStyle = '#070f1d'; ctx.fillRect(140, 120, 210, 190);
             ctx.fillStyle = '#fef3c7'; ctx.beginPath(); ctx.arc(285, 175, 22, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#0a1426'; ctx.beginPath(); ctx.arc(294, 169, 19, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.18)';
+            ctx.beginPath(); ctx.ellipse(205 + Math.sin(t * 0.25) * 14, 212, 46, 12, 0, 0, Math.PI * 2); ctx.fill();
             ctx.strokeStyle = '#334e59'; ctx.lineWidth = 6; ctx.strokeRect(140, 120, 210, 190);
+            ctx.strokeStyle = '#1e2f38'; ctx.lineWidth = 2;
+            for (let bx = 175; bx < 345; bx += 35) { ctx.beginPath(); ctx.moveTo(bx, 120); ctx.lineTo(bx, 310); ctx.stroke(); }
+            ctx.fillStyle = 'rgba(186, 230, 253, 0.06)';
+            ctx.beginPath(); ctx.moveTo(140, 310); ctx.lineTo(350, 310); ctx.lineTo(540, 720); ctx.lineTo(220, 720); ctx.closePath(); ctx.fill();
+
+            // Eye chart
+            ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+            ctx.fillRect(458, 152, 84, 110); ctx.strokeRect(458, 152, 84, 110);
+            ctx.fillStyle = '#0f172a'; ctx.textAlign = 'center';
+            ctx.font = 'bold 26px system-ui'; ctx.fillText('E', 500, 184);
+            ctx.font = 'bold 17px system-ui'; ctx.fillText('F  P', 500, 208);
+            ctx.font = 'bold 12px system-ui'; ctx.fillText('T O Z', 500, 228);
+
             // Ceiling fan
-            ctx.save(); ctx.translate(640, 72);
-            ctx.fillStyle = '#475569'; ctx.fillRect(-4, -72, 8, 72);
-            const bladeW = Math.cos(t * 4.5) * 110;
+            ctx.save(); ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.beginPath(); ctx.ellipse(640, 72, 120, 14, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.translate(640, 72); ctx.fillStyle = '#475569'; ctx.fillRect(-4, -72, 8, 72);
+            const bladeW = Math.cos(t * 4.5) * 112;
             ctx.fillStyle = '#94a3b8'; ctx.fillRect(-Math.abs(bladeW), -4, Math.abs(bladeW) * 2, 8);
             ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-            // Live ECG monitor
+
+            // Medicine cabinet
+            ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.roundRect(1072, 162, 140, 182, 6); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = 'rgba(186, 230, 253, 0.16)'; ctx.fillRect(1082, 174, 120, 156);
+            ctx.fillStyle = '#475569'; ctx.fillRect(1082, 228, 120, 5); ctx.fillRect(1082, 282, 120, 5);
+            ctx.fillStyle = '#38bdf8'; ctx.fillRect(1096, 198, 16, 30);
+            ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.roundRect(1148, 204, 34, 24, 5); ctx.fill();
+            ctx.fillStyle = '#ef4444'; ctx.fillRect(1162, 209, 6, 14); ctx.fillRect(1158, 213, 14, 6);
+
+            // Glowing ECG monitor + green glow
+            const eg = ctx.createRadialGradient(795, 230, 16, 795, 230, 130);
+            eg.addColorStop(0, 'rgba(16, 185, 129, 0.22)'); eg.addColorStop(1, 'rgba(16, 185, 129, 0)');
+            ctx.fillStyle = eg; ctx.beginPath(); ctx.arc(795, 230, 130, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 4;
             ctx.beginPath(); ctx.roundRect(700, 170, 190, 120, 10); ctx.fill(); ctx.stroke();
             ctx.fillStyle = '#05140e'; ctx.fillRect(712, 182, 166, 96);
@@ -4331,21 +5013,28 @@
             ctx.stroke(); ctx.restore();
             ctx.fillStyle = state.clinic.ecgPulse > 0.3 ? '#34d399' : '#065f46';
             ctx.font = 'bold 12px monospace'; ctx.textAlign = 'left'; ctx.fillText('HR 84 BPM', 722, 200);
+            ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 10px monospace'; ctx.fillText('SpO2 98%', 814, 200);
+
             // Clinic bed + bandaged ankle
             ctx.fillStyle = '#334155'; ctx.fillRect(420, 420, 320, 140);
             ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.roundRect(430, 410, 300, 62, 10); ctx.fill();
             ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.roundRect(442, 370, 75, 45, 12); ctx.fill();
             ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(475, 385, 95, 55, 12); ctx.fill();
-            ctx.fillStyle = '#d89d76'; ctx.beginPath(); ctx.arc(500, 355, 22, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#e2aa82'; ctx.beginPath(); ctx.arc(500, 355, 22, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#0d101b'; ctx.beginPath(); ctx.arc(498, 349, 22, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
+            ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(509, 354, 2.4, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#0284c7'; ctx.beginPath(); ctx.roundRect(535, 412, 160, 56, 8); ctx.fill();
             ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.roundRect(675, 405, 50, 24, 8); ctx.fill();
             ctx.fillStyle = '#ef4444'; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center'; ctx.fillText('SPRAIN', 700, 421);
-            // Mashi visiting worried
-            ctx.save(); ctx.translate(state.clinic.visitorX, 475);
+
+            // Mashi visiting worried with shawl & breathing
+            ctx.save(); ctx.translate(state.clinic.visitorX, 475 + Math.sin(t * 2.2) * 1.5);
             ctx.fillStyle = '#9333ea'; ctx.beginPath(); ctx.roundRect(-20, -45, 40, 98, 12); ctx.fill();
+            ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.moveTo(-16, -42); ctx.quadraticCurveTo(0, -18, 16, -40); ctx.stroke();
             ctx.fillStyle = '#f3c6a5'; ctx.beginPath(); ctx.arc(0, -68, 18, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#1e1b2e'; ctx.beginPath(); ctx.arc(2, -72, 19, Math.PI * 0.85, Math.PI * 2.15); ctx.fill();
+            ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(-6, -68, 2.2, 0, Math.PI * 2); ctx.fill();
             ctx.restore();
         }
 
@@ -4353,6 +5042,14 @@
             const sky = ctx.createLinearGradient(0, 0, 0, 460);
             sky.addColorStop(0, '#02040a'); sky.addColorStop(1, '#10182b');
             ctx.fillStyle = sky; ctx.fillRect(0, 0, VW, 460);
+            state.ambient.stars.slice(0, 24).forEach(st => {
+                ctx.fillStyle = `rgba(226, 232, 240, ${0.35 + 0.45 * Math.sin(t * 2 + st.tw)})`;
+                ctx.fillRect(st.x, st.y - 80, st.r * 1.2, st.r * 1.2);
+            });
+            // Distant hill ridge & fog band
+            ctx.fillStyle = '#060c18'; ctx.beginPath(); ctx.moveTo(0, 460);
+            for (let x = 0; x <= VW; x += 100) ctx.lineTo(x, 385 + Math.sin(x * 0.015) * 28);
+            ctx.lineTo(VW, 460); ctx.closePath(); ctx.fill();
             ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 460, VW, 260);
             ctx.fillStyle = 'rgba(226,232,240,0.28)';
             for (let x = 20; x < VW; x += 120) ctx.fillRect(x, 560, 62, 6);
@@ -4362,64 +5059,74 @@
             ctx.beginPath(); ctx.roundRect(130, 250, 210, 64, 8); ctx.fill(); ctx.stroke();
             ctx.fillStyle = '#fca5a5'; ctx.font = '900 18px system-ui'; ctx.textAlign = 'center';
             ctx.fillText(signTitle, 235, 288);
-            // Receding bus tail lights shrinking into fog
+            // Receding bus tail lights shrinking into fog with soft mist glow
             const d = Math.min(1, state.cutsceneClock * 0.35);
             const bx = 660 + d * 420, by = 455 - d * 35, sc = 1 - d * 0.58;
             ctx.save(); ctx.translate(bx, by); ctx.scale(sc, sc);
             ctx.fillStyle = busColor; ctx.beginPath(); ctx.roundRect(-80, -85, 160, 85, 10); ctx.fill();
-            ctx.fillStyle = '#ef4444'; ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 16;
+            ctx.fillStyle = '#ef4444'; ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 18;
             ctx.beginPath(); ctx.arc(-58, -22, 8, 0, Math.PI * 2); ctx.arc(58, -22, 8, 0, Math.PI * 2); ctx.fill();
             ctx.restore();
+            // Drifting fog band
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.08)';
+            ctx.beginPath(); ctx.ellipse(((t * 28) % (VW + 300)) - 150, 445, 240, 32, 0, 0, Math.PI * 2); ctx.fill();
             // Abhik stranded waving
             ctx.save(); ctx.translate(420, 535);
             ctx.fillStyle = '#161d2f'; ctx.beginPath(); ctx.roundRect(-18, -50, 36, 62, 8); ctx.fill();
             ctx.fillStyle = '#1e293b'; ctx.fillRect(-14, 12, 10, 44); ctx.fillRect(4, 12, 10, 44);
-            ctx.fillStyle = '#d89d76'; ctx.beginPath(); ctx.arc(0, -68, 16, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#e2aa82'; ctx.beginPath(); ctx.arc(0, -68, 16, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#0d101b'; ctx.beginPath(); ctx.arc(0, -73, 16, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
-            ctx.strokeStyle = '#d89d76'; ctx.lineWidth = 6;
+            ctx.strokeStyle = '#e2aa82'; ctx.lineWidth = 6; ctx.lineCap = 'round';
             ctx.beginPath(); ctx.moveTo(16, -42); ctx.lineTo(36, -68 + Math.sin(t * 9) * 10); ctx.stroke();
             ctx.restore();
         }
 
         function drawLostBagCutscene(t) {
-            // Left: lonely backpack on Silchar bench
             ctx.fillStyle = '#080c18'; ctx.fillRect(0, 0, VW / 2, VH);
             ctx.fillStyle = '#1e293b'; ctx.fillRect(0, 465, VW / 2, 255);
             const glow = ctx.createRadialGradient(320, 120, 10, 320, 360, 260);
-            glow.addColorStop(0, 'rgba(186, 230, 253, 0.25)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
+            glow.addColorStop(0, `rgba(186, 230, 253, ${0.22 + 0.08 * state.lampPower})`); glow.addColorStop(1, 'rgba(0,0,0,0)');
             ctx.fillStyle = glow; ctx.fillRect(0, 0, VW / 2, VH);
             ctx.fillStyle = '#7c2d12'; ctx.beginPath(); ctx.roundRect(190, 468, 260, 24, 6); ctx.fill();
             ctx.fillStyle = '#1e3a8a'; ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 3;
             ctx.beginPath(); ctx.roundRect(285, 398, 70, 78, 14); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#fde047'; ctx.fillRect(310, 424, 20, 5);
             ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 18px system-ui'; ctx.textAlign = 'center';
             ctx.fillText('LEFT BEHIND AT SILCHAR', 320, 560);
-            // Right: Kalain bus speeding away
+            // Right: Kalain bus speeding away with parallax road streaks!
             ctx.fillStyle = '#050814'; ctx.fillRect(VW / 2, 0, VW / 2, VH);
+            ctx.fillStyle = 'rgba(226, 232, 240, 0.22)';
+            for (let i = 0; i < 6; i++) {
+                const lx = VW / 2 + (((-t * 280 + i * 120) % 640) + 640) % 640;
+                ctx.fillRect(lx, 492, 48, 5);
+            }
             ctx.strokeStyle = '#334155'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(VW / 2, 0); ctx.lineTo(VW / 2, VH); ctx.stroke();
             ctx.fillStyle = '#0c4a6e'; ctx.beginPath(); ctx.roundRect(750 + Math.sin(t * 20) * 1.5, 310, 340, 160, 16); ctx.fill();
             ctx.fillStyle = '#fde68a'; ctx.fillRect(790, 340, 90, 55); ctx.fillRect(900, 340, 90, 55);
+            ctx.fillStyle = '#ef4444'; ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 12;
+            ctx.beginPath(); ctx.arc(1078, 435, 8, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
             ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 18px system-ui'; ctx.fillText('5 KM OUT — NO BAG!', 960, 560);
         }
 
         function drawCounterLossCutscene(t) {
             ctx.fillStyle = '#0a0e1b'; ctx.fillRect(0, 0, VW, VH);
+            const spG = ctx.createRadialGradient(640, 290, 40, 640, 320, 390);
+            spG.addColorStop(0, 'rgba(245, 158, 11, 0.2)'); spG.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = spG; ctx.fillRect(0, 0, VW, VH);
             ctx.fillStyle = '#1e293b'; ctx.fillRect(360, 170, 560, 320);
             ctx.fillStyle = '#451a03'; ctx.fillRect(430, 230, 420, 180);
             ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
-            for (let gx = 460; gx < 840; gx += 38) {
-                ctx.beginPath(); ctx.moveTo(gx, 230); ctx.lineTo(gx, 410); ctx.stroke();
-            }
-            // Crisp ₹500 note behind grille
-            ctx.save(); ctx.translate(640, 320 + Math.sin(t * 3) * 6); ctx.rotate(-0.12);
+            for (let gx = 460; gx < 840; gx += 38) { ctx.beginPath(); ctx.moveTo(gx, 230); ctx.lineTo(gx, 410); ctx.stroke(); }
+            ctx.save(); ctx.translate(640, 320 + Math.sin(t * 3) * 7); ctx.rotate(-0.12 + Math.sin(t * 1.8) * 0.04);
             ctx.fillStyle = '#64748b'; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 3;
             ctx.beginPath(); ctx.roundRect(-80, -38, 160, 76, 8); ctx.fill(); ctx.stroke();
             ctx.fillStyle = '#0f172a'; ctx.font = '900 32px system-ui'; ctx.textAlign = 'center';
             ctx.fillText('₹500', 0, 12); ctx.restore();
-            // Crowd silhouettes
             ctx.fillStyle = '#03050a';
-            [[250, 480], [340, 460], [930, 465], [1030, 485]].forEach(([cx, cy]) => {
-                ctx.beginPath(); ctx.arc(cx, cy - 60, 34, 0, Math.PI * 2); ctx.fill();
-                ctx.beginPath(); ctx.roundRect(cx - 46, cy - 26, 92, 160, 20); ctx.fill();
+            [[250, 480], [340, 460], [930, 465], [1030, 485]].forEach(([cx, cy], i) => {
+                const sway = Math.sin(t * 3.4 + i) * 6;
+                ctx.beginPath(); ctx.arc(cx + sway, cy - 60, 34, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.roundRect(cx - 46 + sway, cy - 26, 92, 160, 20); ctx.fill();
             });
             ctx.fillStyle = '#fca5a5'; ctx.font = '900 22px system-ui'; ctx.textAlign = 'center';
             ctx.fillText('₹450 LOST IN THE MIDNIGHT RUSH', 640, 585);
@@ -4433,36 +5140,51 @@
             ctx.fillStyle = Math.sin(t * 4) > 0 ? '#fca5a5' : '#7f1d1d';
             ctx.font = '900 24px monospace'; ctx.textAlign = 'center';
             ctx.fillText('12:45 AM · CLOSED', 640, 193);
-            // Empty bench with waking Abhik
             ctx.fillStyle = '#7c2d12'; ctx.beginPath(); ctx.roundRect(440, 445, 400, 28, 8); ctx.fill();
-            ctx.save(); ctx.translate(640, 425);
+            ctx.save(); ctx.translate(640 + Math.sin(t * 28) * 0.8, 425);
             ctx.fillStyle = '#161d2f'; ctx.beginPath(); ctx.roundRect(-24, -42, 48, 62, 10); ctx.fill();
-            ctx.fillStyle = '#d89d76'; ctx.beginPath(); ctx.arc(0, -64, 18, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#e2aa82'; ctx.beginPath(); ctx.arc(0, -64, 18, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#0d101b'; ctx.beginPath(); ctx.arc(0, -69, 18, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
+            const z = (t * 20) % 26;
+            ctx.fillStyle = `rgba(148, 163, 184, ${1 - z / 28})`; ctx.font = 'bold 14px system-ui';
+            ctx.fillText('Z', 24 + z * 0.5, -76 - z);
             ctx.restore();
             ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 18px system-ui';
             ctx.fillText('EMPTY BAY 2 · LAST KALAIN BUS GONE', 640, 580);
         }
 
         function drawKalainRideCutscene(t) {
-            // Cozy moving bus cabin looking out at moonlit Barak Valley
             ctx.fillStyle = '#082f49'; ctx.fillRect(0, 0, VW, VH);
-            // Large panoramic bus window
+            // Soft ceiling cabin glow strip
+            ctx.fillStyle = 'rgba(254, 240, 138, 0.25)'; ctx.fillRect(140, 34, 1000, 10);
+
+            // Large panoramic bus window with parallax Barak Valley night scenery
             ctx.save();
             ctx.beginPath(); ctx.roundRect(120, 90, 1040, 380, 24); ctx.clip();
             const sky = ctx.createLinearGradient(0, 90, 0, 470);
-            sky.addColorStop(0, '#07142b'); sky.addColorStop(1, '#1e3a5f');
+            sky.addColorStop(0, '#061229'); sky.addColorStop(1, '#1e3a5f');
             ctx.fillStyle = sky; ctx.fillRect(120, 90, 1040, 380);
-            // Moon & stars
+            state.ambient.stars.slice(0, 22).forEach(st => {
+                ctx.fillStyle = `rgba(226, 232, 240, ${0.4 + 0.45 * Math.sin(t * 2 + st.tw)})`;
+                ctx.fillRect(120 + (st.x % 1020), 100 + (st.y % 150), 2, 2);
+            });
             ctx.fillStyle = '#fef3c7'; ctx.beginPath(); ctx.arc(980, 175, 32, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#0d2240'; ctx.beginPath(); ctx.arc(992, 168, 29, 0, Math.PI * 2); ctx.fill();
-            // Scrolling trees & roadside hills
+            // Far misty hills (slow parallax)
+            const hScroll = (t * 48) % 360;
+            ctx.fillStyle = '#082032'; ctx.beginPath(); ctx.moveTo(120, 360);
+            for (let x = 120 - hScroll; x < 1380; x += 180) { ctx.quadraticCurveTo(x + 90, 270, x + 180, 360); }
+            ctx.lineTo(1280, 470); ctx.lineTo(120, 470); ctx.closePath(); ctx.fill();
+            // Fast scrolling roadside trees
             const scroll = (t * 220) % 260;
             ctx.fillStyle = '#061a24'; ctx.fillRect(120, 355, 1040, 120);
             for (let x = 120 - scroll; x < 1280; x += 130) {
-                ctx.fillStyle = '#0b2c33';
-                ctx.beginPath(); ctx.arc(x, 345, 58, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#0b2c33'; ctx.beginPath(); ctx.arc(x, 345, 58, 0, Math.PI * 2); ctx.fill();
             }
+            // Passing utility poles
+            const pScroll = (t * 360) % 440;
+            ctx.fillStyle = '#050a14';
+            for (let x = 120 - pScroll; x < 1280; x += 440) { ctx.fillRect(x, 120, 8, 350); }
             // Passing green KALAIN 2 KM highway sign
             const sx = 1260 - ((t * 140) % 1380);
             ctx.fillStyle = '#065f46'; ctx.strokeStyle = '#a7f3d0'; ctx.lineWidth = 3;
@@ -4472,39 +5194,51 @@
             ctx.restore();
             ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 6;
             ctx.beginPath(); ctx.roundRect(120, 90, 1040, 380, 24); ctx.stroke();
-            // Abhik relaxed in Seat 14 with backpack safely on lap!
+
+            // Swaying overhead grab handles
+            [240, 330, 410].forEach((hx, idx) => {
+                ctx.save(); ctx.translate(hx, 94); ctx.rotate(Math.sin(t * 2.8 + idx * 0.7) * 0.16);
+                ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 44); ctx.stroke();
+                ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 3.5;
+                ctx.beginPath(); ctx.arc(0, 58, 13, 0, Math.PI * 2); ctx.stroke();
+                ctx.restore();
+            });
+
+            // Abhik relaxed in Seat 14 with blinking eyes & backpack safe on lap
             ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect(450, 360, 160, 280, 20); ctx.fill();
             ctx.save(); ctx.translate(560, 480 + Math.sin(t * 9) * 1.5);
             ctx.fillStyle = '#161d2f'; ctx.beginPath(); ctx.roundRect(-24, -46, 52, 82, 14); ctx.fill();
-            ctx.fillStyle = '#d89d76'; ctx.beginPath(); ctx.arc(6, -68, 22, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#e2aa82'; ctx.beginPath(); ctx.arc(6, -68, 22, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#0d101b'; ctx.beginPath(); ctx.arc(4, -74, 22, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
+            if ((t % 4.5) > 4.35) {
+                ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.2;
+                ctx.beginPath(); ctx.moveTo(12, -68); ctx.lineTo(19, -68); ctx.stroke();
+            } else {
+                ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(16, -68, 2.5, 0, Math.PI * 2); ctx.fill();
+            }
             ctx.strokeStyle = '#141724'; ctx.lineWidth = 3;
-            ctx.beginPath(); ctx.arc(14, -62, 6, 0.15, Math.PI - 0.15); ctx.stroke(); // gentle smile!
-            // Travel Backpack safe on lap
+            ctx.beginPath(); ctx.arc(14, -62, 6, 0.15, Math.PI - 0.15); ctx.stroke();
             ctx.fillStyle = '#1e3a8a'; ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 2.5;
             ctx.beginPath(); ctx.roundRect(8, 10, 62, 72, 10); ctx.fill(); ctx.stroke();
             ctx.restore();
-            // Show Baba's phone call & zoomed-in Back of ₹50 Kalain Ticket when rideStep >= 1!
+
+            // Baba's phone call with animated ring pulse + zoomed-in Back of ₹50 Kalain Ticket
             if (state.rideStep >= 1) {
-                // Glowing phone held near Abhik
                 ctx.save();
                 ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
-                ctx.beginPath(); ctx.roundRect(690, 290, 155, 62, 12); ctx.fill(); ctx.stroke();
+                ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 10 + Math.sin(t * 7) * 6;
+                ctx.beginPath(); ctx.roundRect(690, 290, 155, 62, 12); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
                 ctx.fillStyle = '#7dd3fc'; ctx.font = '800 13px system-ui'; ctx.textAlign = 'center';
                 ctx.fillText('📞 CALLING: BABA', 767, 316);
                 ctx.fillStyle = '#fde68a'; ctx.font = '700 12px system-ui';
                 ctx.fillText('Kalain Fuse Order', 767, 338);
                 ctx.restore();
 
-                // Zoomed-in Back of ₹50 Kalain Bus Ticket card
-                ctx.save();
-                ctx.translate(880, 285);
-                ctx.rotate(-0.04);
+                ctx.save(); ctx.translate(880, 285); ctx.rotate(-0.04);
                 ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#b45309'; ctx.lineWidth = 4;
                 ctx.beginPath(); ctx.roundRect(0, 0, 270, 175, 12); ctx.fill(); ctx.stroke();
-                ctx.setLineDash([6, 4]);
-                ctx.beginPath(); ctx.moveTo(14, 38); ctx.lineTo(256, 38); ctx.stroke();
-                ctx.setLineDash([]);
+                ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(14, 38); ctx.lineTo(256, 38); ctx.stroke(); ctx.setLineDash([]);
                 ctx.fillStyle = '#92400e'; ctx.font = '800 12px system-ui'; ctx.textAlign = 'center';
                 ctx.fillText('SILCHAR → KALAIN · ₹50 (BACK)', 135, 25);
                 ctx.fillStyle = '#334155'; ctx.font = 'italic 700 14px system-ui';
@@ -4518,7 +5252,7 @@
                 ctx.restore();
             }
             ctx.fillStyle = '#6ee7b7'; ctx.font = '900 24px system-ui'; ctx.textAlign = 'center';
-            ctx.fillText(state.rideStep >= 1 ? 'BABA\'S CALL • FUSE CODE WRITTEN ON TICKET BACK' : 'SAFE RIDE HOME • SEAT 14 · ₹50 TICKET', 640, 635);
+            ctx.fillText(state.rideStep >= 1 ? "BABA'S CALL • FUSE CODE WRITTEN ON TICKET BACK" : 'SAFE RIDE HOME • SEAT 14 · ₹50 TICKET', 640, 635);
         }
 
         function drawDrowsyEyelids() {
@@ -4650,6 +5384,46 @@
                 if (p.alpha <= 0) state.steamPuffs.splice(i, 1);
             }
 
+            // Drifting clouds, rain, dust motes, bat, puddle ripples, leaves, splashes & UI overlays
+            state.ambient.clouds.forEach(c => {
+                c.x += c.spd * dt;
+                if (c.x - c.w * 0.5 > VW + 30) c.x = -c.w * 0.5 - 20;
+            });
+            state.ambient.motes.forEach(m => {
+                m.x += m.vx * dt; m.y += m.vy * dt;
+                if (m.x < 60 || m.x > 1230) m.vx *= -1;
+                if (m.y < 106) m.y = 450;
+            });
+            state.ambient.rain.forEach(r => {
+                r.y += r.spd * dt; r.x -= 48 * dt;
+                if (r.y > VH + 20) { r.y = -20; r.x = (r.x + 1280 + Math.random() * 140) % 1280; }
+                if (r.x < -10) r.x += 1300;
+            });
+            state.batX += 46 * dt;
+            if (state.batX > VW + 260) state.batX = -320;
+            for (let i = state.puddleRipples.length - 1; i >= 0; i--) {
+                const pr = state.puddleRipples[i]; pr.r += 24 * dt; pr.life -= dt;
+                if (pr.life <= 0) state.puddleRipples.splice(i, 1);
+            }
+            for (let i = state.leafScatters.length - 1; i >= 0; i--) {
+                const lf = state.leafScatters[i];
+                lf.x += lf.vx * dt; lf.y += lf.vy * dt; lf.vy += 120 * dt; lf.rot += lf.vr * dt; lf.life -= dt;
+                if (lf.life <= 0) state.leafScatters.splice(i, 1);
+            }
+            for (let i = state.splashDrops.length - 1; i >= 0; i--) {
+                const d = state.splashDrops[i];
+                d.x += d.vx * dt; d.y += d.vy * dt; d.vy += 320 * dt; d.life -= dt;
+                if (d.life <= 0) state.splashDrops.splice(i, 1);
+            }
+            for (let i = state.tapRipples.length - 1; i >= 0; i--) {
+                const rp = state.tapRipples[i]; rp.r += (rp.maxR - rp.r) * Math.min(1, dt * 8); rp.life -= dt;
+                if (rp.life <= 0) state.tapRipples.splice(i, 1);
+            }
+            if (state.sceneCallout) {
+                state.sceneCallout.life -= dt;
+                if (state.sceneCallout.life <= 0) state.sceneCallout = null;
+            }
+
             // Smooth Abhik walking
             const dxA = state.abhik.targetX - state.abhik.x;
             const dyA = state.abhik.targetY - state.abhik.y;
@@ -4740,7 +5514,7 @@
                 }, t);
 
                 drawAbhik(t);
-                drawHotspotsAndOverlays(t);
+                drawStandEffects(t);
                 drawDrowsyEyelids();
 
                 // Flicker darkness veil
@@ -4748,6 +5522,11 @@
                     ctx.fillStyle = `rgba(3, 6, 15, ${(1 - state.lampPower) * (mode === 'extreme' ? 0.6 : 0.36)})`;
                     ctx.fillRect(0, 0, VW, VH);
                 }
+
+                // Soft atmospheric vignette
+                const vig = ctx.createRadialGradient(VW / 2, VH / 2, 360, VW / 2, VH / 2, 830);
+                vig.addColorStop(0, 'rgba(0,0,0,0)'); vig.addColorStop(1, 'rgba(2, 4, 12, 0.42)');
+                ctx.fillStyle = vig; ctx.fillRect(0, 0, VW, VH);
             } else if (state.scene === 'clinic') {
                 drawClinicCutscene(t);
             } else if (state.scene === 'badarpur') {
@@ -4763,6 +5542,9 @@
             } else if (state.scene === 'kalain_ride') {
                 drawKalainRideCutscene(t);
             }
+
+            // Render callouts, hover pill, tap ripples & captions ABOVE eyelids/flicker/cutscenes!
+            drawOverlaysAndCallouts();
 
             // Danger red vignette flash
             if (state.redFlash > 0) {
@@ -5126,16 +5908,27 @@
             st('#modal-good .modal-title', bn ? 'নিরাপদে কালাইন বাড়ি ফেরা!' : 'Safe Ride Home to Kalain!');
             const goodLogic = document.querySelector('#modal-good .logic-note');
             if (goodLogic) {
-                const carryTorch = state.torchCharges === 0
-                    ? (bn ? 'টর্চ (নতুন ব্যাটারি লাগবে)' : 'Torch (needs fresh battery)')
-                    : (bn ? `টর্চ (${state.torchCharges}/৩ বাকি)` : `Torch (${state.torchCharges}/3 left)`);
-                const walletParts = [];
-                if (state.inventory.includes('note500')) walletParts.push(bn ? '💵 ৫০০ টাকা' : '💵 ₹500');
-                if (state.inventory.includes('coin10')) walletParts.push(bn ? '🪙 ১০ টাকা (জমানো!)' : '🪙 ₹10 (Saved!)');
-                const walletStr = walletParts.length ? ` · ${walletParts.join(' · ')}` : '';
+                const carryParts = [
+                    bn ? '🔑 চাবি' : '🔑 Key',
+                    bn ? '🎫 টিকিট' : '🎫 Ticket',
+                    bn ? '🎒 ব্যাগ' : '🎒 Bag'
+                ];
+                if (state.inventory.includes('torch')) {
+                    carryParts.push(state.torchCharges === 0
+                        ? (bn ? '🔦 টর্চ (নতুন ব্যাটারি লাগবে)' : '🔦 Torch (needs fresh battery)')
+                        : (bn ? `🔦 টর্চ (${state.torchCharges}/৩ বাকি)` : `🔦 Torch (${state.torchCharges}/3 left)`));
+                }
+                if (state.inventory.includes('wrench')) {
+                    carryParts.push(bn ? '🔩 রেঞ্চ' : '🔩 Wrench');
+                }
+                if (state.inventory.includes('note500')) carryParts.push(bn ? '💵 ৫০০ টাকা' : '💵 ₹500');
+                if (state.inventory.includes('coin10')) carryParts.push(bn ? '🪙 ১০ টাকা (জমানো!)' : '🪙 ₹10 (Saved!)');
+                const noWrenchNote = state.inventory.includes('wrench') ? '' : (bn
+                    ? ' <em>(অধ্যায় ২-এ রেঞ্চ নাওনি — অধ্যায় ৪-এ খুঁজে নাও বা অধ্যায় ২ আবার খেলো!)</em>'
+                    : ' <em>(No wrench carried — find one in Ch. 4 or replay Ch. 2!)</em>');
                 goodLogic.innerHTML = bn
-                    ? `<strong>পরের অধ্যায় প্রস্তুত — অধ্যায় ৪: জানালার আলো:</strong> রাত ১টায় কালাইনে পৌঁছে দেখবে ওপরতলার একটা জানালায় হলুদ আলো জ্বলছে! সাথে যাচ্ছে: 🔑 চাবি · 🎫 টিকিট · 🎒 ব্যাগ · 🔦 ${carryTorch} · 🔩 রেঞ্চ${walletStr}।`
-                    : `<strong>Next Chapter Ready — Ch. 4: Light in the Window:</strong> Abhik arrives in Kalain at 1:00 AM to find one upstairs window glowing amber! Carrying over: 🔑 Key · 🎫 Ticket · 🎒 Bag · 🔦 ${carryTorch} · 🔩 Wrench${walletStr}.`;
+                    ? `<strong>পরের অধ্যায় প্রস্তুত — অধ্যায় ৪: জানালার আলো:</strong> রাত ১টায় কালাইনে পৌঁছে দেখবে ওপরতলার একটা জানালায় হলুদ আলো জ্বলছে! সাথে যাচ্ছে: ${carryParts.join(' · ')}।${noWrenchNote}`
+                    : `<strong>Next Chapter Ready — Ch. 4: Light in the Window:</strong> Abhik arrives in Kalain at 1:00 AM to find one upstairs window glowing amber! Carrying over: ${carryParts.join(' · ')}.${noWrenchNote}`;
             }
             if (dom.introKicker) {
                 const mLabel = bn ? HMTE_CORE.MODE_LABELS_BN[AudioEngine.settings.mode] : getModeCfg().label;

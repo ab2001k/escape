@@ -248,36 +248,55 @@
       display: none; align-items: center; justify-content: center; padding: 16px;
       background: rgba(2, 4, 12, 0.82); backdrop-filter: blur(8px);
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open { display: flex; background: rgba(4, 7, 16, 0.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
     .modal-card {
-      max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto;
-      padding: 20px; border-radius: 18px;
-      background: var(--glass-card); border: 1px solid rgba(251, 191, 36, 0.3);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+      position: relative; overflow: hidden;
+      max-width: 500px; width: 100%; max-height: 88vh; overflow-y: auto;
+      padding: 22px 22px 20px; border-radius: 20px;
+      background: linear-gradient(168deg, rgba(20, 28, 48, 0.97) 0%, rgba(10, 15, 29, 0.99) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.26);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .modal-card::before {
+      content: ''; position: absolute; top: 0; left: 22px; right: 22px; height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.75), transparent);
+      pointer-events: none;
     }
     .modal-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     }
-    .modal-head h2 { font-size: 17px; font-weight: 800; color: #fef3c7; }
+    .modal-head h2 { font-size: 17.5px; font-weight: 800; letter-spacing: -0.01em; color: #fef3c7; }
     .close-btn {
-      width: 32px; height: 32px; border-radius: 9px;
-      border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(30, 41, 59, 0.7);
-      color: #e2e8f0; font-size: 14px; font-weight: 800; cursor: pointer;
+      width: 34px; height: 34px; border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.22); background: rgba(30, 41, 59, 0.65);
+      color: #cbd5e1; font-size: 14px; font-weight: 800; cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
     }
-    .choice-prompt { font-size: 13.5px; line-height: 1.55; color: #e2e8f0; margin-bottom: 14px; }
-    .choice-list { display: flex; flex-direction: column; gap: 9px; }
+    .close-btn:hover { background: rgba(51, 65, 85, 0.85); border-color: rgba(251, 191, 36, 0.5); color: #fff; }
+    .close-btn:active { transform: scale(0.93); }
+    .choice-prompt { font-size: 13.5px; line-height: 1.6; color: #cbd5e1; margin-bottom: 16px; }
+    .choice-list { display: flex; flex-direction: column; gap: 10px; }
     .choice-btn {
-      width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(20, 29, 49, 0.86);
+      position: relative; width: 100%; text-align: left; padding: 13px 16px; border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: linear-gradient(180deg, rgba(26, 36, 60, 0.88), rgba(17, 24, 42, 0.92));
       color: #f8fafc; font-size: 13.5px; font-weight: 700; cursor: pointer;
-      transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
     }
-    .choice-btn:hover { border-color: rgba(251, 191, 36, 0.65); background: rgba(35, 48, 78, 0.94); }
-    .choice-btn:active { transform: scale(0.99); }
-    .choice-btn small { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 500; color: #94a3b8; }
-    .choice-btn.secret-choice { border-color: rgba(250, 204, 21, 0.6); background: rgba(250, 204, 21, 0.12); color: #fef08a; }
-    .choice-btn.danger-choice { border-color: rgba(239, 68, 68, 0.45); }
+    .choice-btn:hover {
+      border-color: rgba(251, 191, 36, 0.68);
+      background: linear-gradient(180deg, rgba(38, 52, 84, 0.95), rgba(24, 34, 58, 0.96));
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(251, 191, 36, 0.16);
+    }
+    .choice-btn:active { transform: scale(0.985); }
+    .choice-btn small { display: block; margin-top: 4px; font-size: 11.5px; font-weight: 500; color: #94a3b8; line-height: 1.4; }
+    .choice-btn.secret-choice { border-color: rgba(250, 204, 21, 0.58); background: linear-gradient(180deg, rgba(161, 98, 7, 0.28), rgba(113, 63, 18, 0.22)); color: #fef08a; }
+    .choice-btn.secret-choice:hover { border-color: rgba(250, 204, 21, 0.9); box-shadow: 0 8px 24px rgba(245, 158, 11, 0.22); }
+    .choice-btn.danger-choice { border-color: rgba(239, 68, 68, 0.42); }
+    .choice-btn.danger-choice:hover { border-color: rgba(248, 113, 113, 0.78); }
 
     /* SETTINGS CONTROLS */
     .setting-row {
@@ -352,15 +371,82 @@
 
     /* TOAST */
     #toast {
-      position: fixed; left: 50%; top: 58px; z-index: 90;
-      transform: translate(-50%, -18px); opacity: 0; pointer-events: none;
-      padding: 9px 15px; border-radius: 11px; max-width: min(92vw, 520px);
-      background: rgba(12, 18, 34, 0.96); border: 1px solid rgba(251, 191, 36, 0.55);
-      color: #fef3c7; font-size: 12.5px; font-weight: 700; text-align: center;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
-      transition: opacity 0.22s ease, transform 0.22s ease;
+      position: fixed; left: 50%; top: 60px; z-index: 90;
+      transform: translate(-50%, -14px) scale(0.97); opacity: 0; pointer-events: none;
+      padding: 9px 18px; border-radius: 999px; max-width: min(90vw, 500px);
+      background: linear-gradient(180deg, rgba(18, 25, 44, 0.96), rgba(10, 15, 28, 0.98));
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(251, 191, 36, 0.48);
+      color: #fef3c7; font-size: 12.5px; font-weight: 700; text-align: center; letter-spacing: 0.01em;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), 0 0 18px rgba(245, 158, 11, 0.14);
+      transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+    #toast.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+
+    /* CHAPTER 6 VISUAL & TOUCH-TO-SAY POLISH */
+    .hud-btn, .primary-btn, .sec-btn, .choice-btn, .inv-item, #btn-next, .stage-step {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
+    .hud-btn:active, .primary-btn:active, .sec-btn:active, .choice-btn:active, .inv-item:active, #btn-next:active {
+      transform: scale(0.95);
+    }
+    .stage-step.active {
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+      transform: scale(1.04);
+    }
+    .modal-backdrop.open .modal-card {
+      animation: ch6ModalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes ch6ModalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    #object-name-chip {
+      position: fixed;
+      top: 58px;
+      left: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(8, 12, 24, 0.90);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(251, 191, 36, 0.58);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.58), 0 0 14px rgba(245, 158, 11, 0.24);
+      color: #fef3c7;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      z-index: 48;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-6px) scale(0.96);
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: min(300px, calc(100vw - 24px));
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #object-name-chip.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .obj-chip-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fbbf24;
+      box-shadow: 0 0 8px #fbbf24;
+      flex-shrink: 0;
+    }
+    html[lang="bn"] #object-name-chip {
+      font-family: 'Noto Serif Bengali', 'Hind Siliguri', 'Nirmala UI', serif;
+      font-size: 13px;
+    }
+    @media (max-height: 520px) {
+      #object-name-chip { top: 44px; left: 8px; padding: 4px 10px; font-size: 11px; }
+    }
 
     @media (max-width: 640px) {
       .chapter-badge { display: none; }
@@ -373,12 +459,33 @@
       #dialogue-strip { padding: 7px 10px; }
       #inventory-dock { padding: 4px 8px; }
     }
+
+    /* Unified phone safe-area, scroll & landscape polish */
+    .modal-box, .modal-card {
+      max-height: 92dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    @media (max-width: 640px) {
+      .icon-btn, .hint-btn, .home-btn { min-height: 32px; }
+      #dialogue-strip { gap: 6px; }
+      .modal-box, .modal-card { padding: 14px; border-radius: 15px; }
+    }
+    @media (orientation: landscape) and (max-height: 540px) {
+      #top-hud { padding-top: max(3px, env(safe-area-inset-top)); padding-bottom: 3px; }
+      #stage-bar { display: none; }
+      #dialogue-strip { padding: 5px 10px; }
+      #inventory-dock { padding: 4px max(8px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }
+      .modal-backdrop { padding: 8px; }
+      .modal-box, .modal-card { padding: 12px 14px; }
+    }
   </style>
 </head>
 <body>
   <div id="app-shell">
     <div id="stage-wrap">
       <canvas id="game-canvas" width="1280" height="720"></canvas>
+      <div id="object-name-chip" aria-live="polite"><span class="obj-chip-dot"></span><span id="object-name-text"></span></div>
     </div>
 
     <header id="top-hud">
@@ -704,7 +811,7 @@
         const s = this.getSave();
         const done = new Set(s.completedChapters || []);
         done.add(num);
-        return this.setSave({ completedChapters: Array.from(done).sort((a, b) => a - b), lastChapter: num });
+        return this.setSave({ completedChapters: Array.from(done).sort(), lastChapter: num });
       },
       recordEnding(chKey, endId) {
         const s = this.getSave();
@@ -1064,7 +1171,27 @@
         }
         this._speakBrowser(cleanText, lang, prof, cfg.master);
       },
+      playSilentTap(vol = 0.6) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          const ctx = (typeof AudioEngine !== 'undefined' && AudioEngine.ctx) ? AudioEngine.ctx : (this._tapCtx || (this._tapCtx = new AC()));
+          if (ctx.state === 'suspended') ctx.resume();
+          const now = ctx.currentTime;
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(520, now);
+          o.frequency.exponentialRampToValueAtTime(240, now + 0.045);
+          const amp = Math.max(0.01, Math.min(0.12, (Number(vol) || 0.6) * 0.11));
+          g.gain.setValueAtTime(amp, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.055);
+        } catch (e) {}
+      },
       _speakBrowser(text, lang, prof, vol) {
+        // Never use robotic browser Bengali TTS: keep new/unmapped Bengali lines silent with a soft tap
+        if (lang === 'bn') { this.playSilentTap(vol); return; }
         if (!('speechSynthesis' in window)) return;
         try {
           const u = new SpeechSynthesisUtterance(text);
@@ -1141,6 +1268,12 @@
       flashT: 0,
       flashColor: '#ef4444',
       hoverId: null,
+      hoverProp: null,
+      hoverAlpha: 0,
+      torchCurX: 640,
+      torchCurY: 360,
+      ripples: [],
+      callouts: [],
       priorFlags: {}
     };
 
@@ -1368,10 +1501,14 @@
         return hs;
       }
       if (state.stage === 2) {
-        return [
+        const hs2 = [
           { id: 'bench', x: 350, y: 505, r: 74, label: state.phoneCharged ? 'Call Mashi 📞' : 'Charge Phone (Free)', labelBn: state.phoneCharged ? 'মাসিকে কল করো 📞' : 'ফোন চার্জ (ফ্রি)' },
           { id: 'rafiq', x: 920, y: 445, r: 80, label: "Rafiq's Inverter (₹10)", labelBn: 'রফিক দার ইনভার্টার (₹১০)' }
         ];
+        if (!state.phoneCharged) {
+          hs2.push({ id: 'back_room', x: 112, y: 505, r: 58, label: '◀ Back to Room', labelBn: '◀ ঘরে ফিরে যাও' });
+        }
+        return hs2;
       }
       if (state.stage === 3) {
         return [
@@ -1474,16 +1611,15 @@
                 onPick: () => {
                   state.answeredCall = true;
                   state.caughtScammerEarly = true;
+                  state.battery = 2;
                   addPanic(-8);
+                  updateHUD();
                   AudioEngine.playSfx('success');
                   queueDialogue([
                     { speaker: 'Caller', text: '"Uh... Mimi? No, Kitty! Stop wasting time and send the money!" *Click!* The scammer panicked and hung up!' },
                     { speaker: 'Abhik', text: 'Ha! Mashi\'s cat is MINTI! That caller was a total scammer. Still, let me charge my phone and call Mashi\'s real number to be 100% sure.' }
                   ], () => {
-                    state.stage = 2;
-                    state.battery = 2;
-                    updateHUD();
-                    say('Narrator', 'Outside, dusk mist curls down the Kalain lane. My phone is nearly dead at 2%. I can combine my Power Bank + USB Cable, or ask Rafiq Da at his tea-and-inverter shop.');
+                    showToast(bn ? '🎒 পাওয়ার ব্যাংক, কেবল ও টর্চ নিয়ে "বাইরে যাও ▶" ট্যাপ করো!' : '🎒 Grab Power Bank, Cable & Torch, then tap "Step Outside ▶"!');
                   });
                 }
               });
@@ -1493,14 +1629,13 @@
               sub: bn ? 'টাকা বা ওটিপি না পাঠিয়ে নিরাপদ থাকো' : 'Refuse to pay under pressure',
               onPick: () => {
                 state.answeredCall = true;
+                state.battery = 2;
                 addPanic(-4);
+                updateHUD();
                 queueDialogue([
                   { speaker: 'Abhik', text: 'I hung up without sending a rupee. My hands are shaking, and the screen flashes 2% battery. I must step outside, charge the phone, and call Mashi\'s saved number.' }
                 ], () => {
-                  state.stage = 2;
-                  state.battery = 2;
-                  updateHUD();
-                  say('Narrator', 'Outside, dusk mist curls down the Kalain lane. My phone is nearly dead at 2%. I can combine my Power Bank + USB Cable, or ask Rafiq Da at his tea-and-inverter shop.');
+                  showToast(bn ? '🎒 পাওয়ার ব্যাংক, কেবল ও টর্চ নিয়ে "বাইরে যাও ▶" ট্যাপ করো!' : '🎒 Grab Power Bank, Cable & Torch, then tap "Step Outside ▶"!');
                 });
               }
             });
@@ -1526,6 +1661,13 @@
       }
 
       if (state.stage === 2) {
+        if (hsId === 'back_room') {
+          state.stage = 1;
+          updateHUD();
+          AudioEngine.playSfx('click');
+          showToast(bn ? '🏠 ঘরে ফিরে এলে — প্রয়োজনীয় জিনিসগুলো নিয়ে নাও!' : '🏠 Back inside your room — grab any items you missed!');
+          return;
+        }
         if (hsId === 'bench') {
           if (!state.phoneCharged) {
             if (state.inventory.includes('powerbank') && state.inventory.includes('cable')) {
@@ -1594,7 +1736,6 @@
                     state.phoneCharged = true;
                     state.paidRafiq = true;
                     state.battery = 65;
-                    HMTE_CORE.setStoryFlags({ hasCoin10: false, ch6PaidRafiq: true });
                     AudioEngine.playSfx('charge');
                     addPanic(-5);
                     updateHUD();
@@ -1643,6 +1784,10 @@
           if (!state.checkedBrick && state.inventory.includes('torch')) {
             say('Abhik', 'It\'s pitch foggy — I should select my Torch from the pocket and inspect the paths before walking blindly!');
             return;
+          }
+          if (!state.checkedBrick && !state.inventory.includes('torch')) {
+            addPanic(10);
+            if (state.panic >= 100) return;
           }
           AudioEngine.playSfx('bell');
           queueDialogue([
@@ -1834,17 +1979,134 @@
     }
 
     /* =========================================================================
-       10. CANVAS 2D ATMOSPHERIC RENDERER (1280×720)
+       10. RICH CANVAS 2D RENDERER, OBJECT INSPECTOR & TOUCH-TO-SAY (1280×720)
        ========================================================================= */
     const canvas = document.getElementById('game-canvas');
     const ctx = canvas.getContext('2d');
 
+    let objChipTimer = null;
+    function showObjectNameChip(enName, bnName, speakIt = false) {
+      const bn = HMTE_CORE.getLang() === 'bn';
+      const label = bn ? (bnName || enName) : enName;
+      const chip = document.getElementById('object-name-chip');
+      const txt = document.getElementById('object-name-text');
+      if (chip && txt) {
+        txt.textContent = label;
+        chip.classList.add('visible');
+        clearTimeout(objChipTimer);
+        objChipTimer = setTimeout(() => chip.classList.remove('visible'), 2600);
+      }
+      if (!speakIt) return;
+      const s = HMTE_CORE.getAudioSettings();
+      if (!s || s.muted) return;
+      // CRITICAL: Browser Bengali TTS is permanently disabled — soft tap only!
+      if (bn) {
+        PiperTTS.playSilentTap(s.master);
+        return;
+      }
+      if (!s.voice) return;
+      if (PiperTTS.audioEl && !PiperTTS.audioEl.paused) return;
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(enName);
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const chosen = voices.find(v => /en[-_]IN/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+        if (chosen) { u.voice = chosen; u.lang = chosen.lang; } else { u.lang = 'en-IN'; }
+        u.volume = Math.max(0, Math.min(1, s.master * 0.92));
+        u.rate = 1.02;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function spawnRipple(x, y, color = '#fbbf24') {
+      state.ripples.push({ x, y, r: 8, maxR: 52, life: 0.45, maxLife: 0.45, color });
+    }
+
+    function spawnCallout(x, y, title, sub = '') {
+      state.callouts.push({
+        x: Math.max(120, Math.min(1160, x)),
+        y: Math.max(70, y),
+        title, sub, life: 2.1, maxLife: 2.1
+      });
+    }
+
+    function getScenicProps() {
+      if (state.stage === 1) {
+        return [
+          { id: 'lamp1', en: 'Warm Study Lamp', bn: 'পড়ার টেবিল ল্যাম্প', x: 182, y: 392, hit: (x, y) => Math.hypot(x - 182, y - 392) <= 52 },
+          { id: 'clock1', en: 'Wall Clock (5:45 PM)', bn: 'দেয়াল ঘড়ি (বিকেল ৫:৪৫)', x: 345, y: 195, hit: (x, y) => Math.hypot(x - 345, y - 195) <= 44 },
+          { id: 'win1', en: 'Dusk Window (Kalain)', bn: 'সন্ধ্যার জানালা (কালাইন)', x: 640, y: 215, hit: (x, y) => x >= 490 && x <= 790 && y >= 110 && y <= 325 },
+          { id: 'cal1', en: 'Wall Calendar', bn: 'দেয়াল ক্যালেন্ডার', x: 892, y: 210, hit: (x, y) => x >= 850 && x <= 935 && y >= 160 && y <= 262 },
+          { id: 'books1', en: 'Study Books', bn: 'পড়ার বই', x: 978, y: 335, hit: (x, y) => x >= 942 && x <= 1012 && y >= 295 && y <= 368 },
+          { id: 'bed1', en: 'Bed & Cotton Quilt', bn: 'বিছানা ও কাঁথা', x: 625, y: 540, hit: (x, y) => x >= 535 && x <= 885 && y >= 455 && y <= 618 }
+        ];
+      }
+      if (state.stage === 2) {
+        return [
+          { id: 'light2', en: 'Sodium Streetlight', bn: 'রাস্তার সোডিয়াম বাতি', x: 350, y: 200, hit: (x, y) => Math.hypot(x - 350, y - 200) <= 55 },
+          { id: 'kettle2', en: 'Boiling Tea Kettle', bn: 'ফুটন্ত চায়ের কেটলি', x: 815, y: 420, hit: (x, y) => Math.hypot(x - 815, y - 420) <= 46 },
+          { id: 'jars2', en: 'Biscuit Jar & Tea Cups', bn: 'বিস্কুটের বয়াম ও চায়ের কাপ', x: 1035, y: 418, hit: (x, y) => Math.hypot(x - 1035, y - 418) <= 46 },
+          { id: 'wires2', en: 'Overhead Power Lines', bn: 'বিদ্যুতের তার', x: 580, y: 150, hit: (x, y) => x >= 240 && x <= 920 && y >= 110 && y <= 185 },
+          { id: 'houses2', en: 'Kalain Village Houses', bn: 'কালাইনের বাড়িঘর', x: 590, y: 390, hit: (x, y) => x >= 470 && x <= 730 && y >= 315 && y <= 490 }
+        ];
+      }
+      if (state.stage === 3) {
+        return [
+          { id: 'temple3', en: 'Distant Kalain Temple', bn: 'দূরের কালাইন মন্দির', x: 928, y: 315, hit: (x, y) => x >= 870 && x <= 990 && y >= 235 && y <= 365 },
+          { id: 'reeds3', en: 'Canal Reeds & Grass', bn: 'খালের পাড়ের কাশবন', x: 135, y: 465, hit: (x, y) => (x <= 220 || x >= 1090) && y >= 380 && y <= 560 },
+          { id: 'canal3', en: 'Kalain Canal Water', bn: 'কালাইন খালের জল', x: 640, y: 575, hit: (x, y) => x >= 490 && x <= 800 && y >= 455 && y <= 710 },
+          { id: 'fog3', en: 'Heavy Evening Fog', bn: 'সন্ধ্যার ঘন কুয়াশা', x: 640, y: 330, hit: (x, y) => y >= 250 && y <= 415 }
+        ];
+      }
+      return [
+        { id: 'bell4', en: 'Brass Temple Bell', bn: 'মন্দিরের পিতলের ঘণ্টা', x: 460, y: 245, hit: (x, y) => Math.hypot(x - 460, y - 245) <= 48 },
+        { id: 'minti4', en: 'Minti the Cat', bn: 'বিড়াল মিন্টি', x: 612, y: 535, hit: (x, y) => Math.hypot(x - 612, y - 535) <= 46 },
+        { id: 'diyas4', en: 'Lit Earthen Diyas', bn: 'জ্বলন্ত মাটির প্রদীপ', x: 355, y: 520, hit: (x, y) => x >= 260 && x <= 665 && y >= 498 && y <= 555 },
+        { id: 'banyan4', en: 'Sacred Banyan Tree', bn: 'মন্দিরের বটগাছ', x: 115, y: 310, hit: (x, y) => x <= 235 && y >= 40 && y <= 540 },
+        { id: 'arch4', en: 'Temple Arch & Marigolds', bn: 'মন্দিরের তোরণ ও গাঁদা ফুল', x: 460, y: 175, hit: (x, y) => x >= 255 && x <= 665 && y >= 90 && y <= 225 }
+      ];
+    }
+
+    function hitScenicProp(pt) {
+      return getScenicProps().find(p => p.hit(pt.x, pt.y)) || null;
+    }
+
+    const CH6_STARS = Array.from({ length: 34 }, (_, i) => ({
+      x: ((i * 193 + 37) % 1240) + 20,
+      y: ((i * 71 + 17) % 210) + 14,
+      r: (i % 3 === 0) ? 1.7 : 1.0,
+      ph: i * 1.19
+    }));
+
+    let lastFrameTime = performance.now();
     function drawScene(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
+      lastFrameTime = now;
       const time = now / 1000;
       const W = 1280, H = 720;
+
+      // Smooth exponential torch easing & hover fade
+      const ease = 1 - Math.exp(-dt * 14);
+      if (state.pointer) {
+        state.torchCurX += (state.pointer.x - state.torchCurX) * ease;
+        state.torchCurY += (state.pointer.y - state.torchCurY) * ease;
+      }
+      const targetHov = (state.hoverProp && !state.hoverId) ? 1 : 0;
+      state.hoverAlpha += (targetHov - state.hoverAlpha) * (1 - Math.exp(-dt * 12));
+
+      for (let i = state.ripples.length - 1; i >= 0; i--) {
+        state.ripples[i].life -= dt;
+        if (state.ripples[i].life <= 0) state.ripples.splice(i, 1);
+      }
+      for (let i = state.callouts.length - 1; i >= 0; i--) {
+        state.callouts[i].life -= dt;
+        if (state.callouts[i].life <= 0) state.callouts.splice(i, 1);
+      }
+
       ctx.save();
       if (state.shakeT > 0 && HMTE_CORE.getAudioSettings().fx) {
-        state.shakeT = Math.max(0, state.shakeT - 0.016);
+        state.shakeT = Math.max(0, state.shakeT - dt);
         ctx.translate((Math.random() - 0.5) * 14, (Math.random() - 0.5) * 10);
       }
 
@@ -1853,14 +2115,20 @@
       else if (state.stage === 3) drawStage3Canal(time, W, H);
       else drawStage4Temple(time, W, H);
 
+      // Subtle atmospheric edge vignette
+      const edgeVig = ctx.createRadialGradient(W / 2, H / 2, 340, W / 2, H / 2, 780);
+      edgeVig.addColorStop(0, 'rgba(0,0,0,0)');
+      edgeVig.addColorStop(1, 'rgba(2,4,10,0.42)');
+      ctx.fillStyle = edgeVig; ctx.fillRect(0, 0, W, H);
+
       const showRings = HMTE_CORE.getAudioSettings().hints;
       const bn = HMTE_CORE.getLang() === 'bn';
       getHotspots().forEach(hs => {
         const hovered = state.hoverId === hs.id;
         if (showRings || hovered) {
-          const pulse = 1 + 0.08 * Math.sin(time * 4.2);
+          const pulse = 1 + 0.06 * Math.sin(time * 4.2);
           ctx.save();
-          ctx.strokeStyle = hovered ? '#fbbf24' : 'rgba(251,191,36,0.58)';
+          ctx.strokeStyle = hovered ? '#fef08a' : 'rgba(251,191,36,0.58)';
           ctx.lineWidth = hovered ? 3.2 : 2;
           ctx.setLineDash(hovered ? [] : [7, 6]);
           ctx.beginPath();
@@ -1868,18 +2136,102 @@
           ctx.stroke();
           ctx.setLineDash([]);
           const lbl = bn ? hs.labelBn : hs.label;
-          ctx.font = 'bold 15px "Inter", "Hind Siliguri", sans-serif';
-          const tw = ctx.measureText(lbl).width + 20;
-          ctx.fillStyle = 'rgba(7, 11, 22, 0.88)';
-          ctx.strokeStyle = hovered ? '#fbbf24' : 'rgba(251,191,36,0.45)';
-          ctx.lineWidth = 1.4;
-          roundRect(ctx, hs.x - tw / 2, hs.y - hs.r - 34, tw, 28, 9);
+          ctx.font = bn ? '700 13.5px "Hind Siliguri", "Noto Serif Bengali", sans-serif' : '700 13px "Inter", system-ui, sans-serif';
+          const tw = Math.max(84, ctx.measureText(lbl).width + 26);
+          const lx = Math.max(tw / 2 + 14, Math.min(W - tw / 2 - 14, hs.x));
+          const ly = Math.max(52, hs.y - hs.r - 38);
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.58)';
+          ctx.shadowBlur = 14;
+          ctx.shadowOffsetY = 4;
+          const pillGrad = ctx.createLinearGradient(0, ly, 0, ly + 28);
+          pillGrad.addColorStop(0, hovered ? 'rgba(28, 38, 64, 0.96)' : 'rgba(13, 19, 36, 0.92)');
+          pillGrad.addColorStop(1, 'rgba(8, 12, 24, 0.96)');
+          ctx.fillStyle = pillGrad;
+          ctx.strokeStyle = hovered ? 'rgba(251, 191, 36, 0.92)' : 'rgba(251, 191, 36, 0.45)';
+          ctx.lineWidth = hovered ? 1.5 : 1.15;
+          roundRect(ctx, lx - tw / 2, ly, tw, 28, 14);
           ctx.fill(); ctx.stroke();
+          // Pointer caret
+          ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+          ctx.beginPath();
+          ctx.moveTo(lx - 5, ly + 27.5); ctx.lineTo(lx + 5, ly + 27.5); ctx.lineTo(lx, ly + 33);
+          ctx.closePath(); ctx.fill();
           ctx.fillStyle = hovered ? '#fef3c7' : '#e2e8f0';
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(lbl, hs.x, hs.y - hs.r - 20);
+          ctx.fillText(lbl, lx, ly + 14.5);
           ctx.restore();
         }
+      });
+
+      // Sleek hover pill tooltip for scenic inspectable objects
+      if (state.hoverProp && !state.hoverId && state.hoverAlpha > 0.05) {
+        const p = state.hoverProp;
+        const lbl = bn ? (p.bn || p.en) : p.en;
+        ctx.save();
+        ctx.globalAlpha = state.hoverAlpha;
+        ctx.font = bn ? '700 13px "Hind Siliguri", "Noto Serif Bengali", sans-serif' : '700 12.5px "Inter", system-ui, sans-serif';
+        const tw = Math.max(88, ctx.measureText(lbl).width + 26);
+        const tx = Math.max(tw / 2 + 16, Math.min(W - tw / 2 - 16, p.x));
+        const ty = Math.max(54, p.y - 46);
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+        ctx.shadowBlur = 12;
+        ctx.shadowOffsetY = 4;
+        const tipGrad = ctx.createLinearGradient(0, ty - 14, 0, ty + 14);
+        tipGrad.addColorStop(0, 'rgba(18, 28, 50, 0.95)');
+        tipGrad.addColorStop(1, 'rgba(9, 14, 28, 0.97)');
+        ctx.fillStyle = tipGrad;
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.55)';
+        ctx.lineWidth = 1.2;
+        roundRect(ctx, tx - tw / 2, ty - 14, tw, 28, 14);
+        ctx.fill(); ctx.stroke();
+        ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+        ctx.beginPath();
+        ctx.moveTo(tx - 4.5, ty + 13.5); ctx.lineTo(tx + 4.5, ty + 13.5); ctx.lineTo(tx, ty + 18.5);
+        ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#e0f2fe';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(lbl, tx, ty + 0.5);
+        ctx.restore();
+      }
+
+      // Tactile tap ripples
+      state.ripples.forEach(rp => {
+        const p = 1 - rp.life / rp.maxLife;
+        const rr = rp.r + (rp.maxR - rp.r) * (1 - Math.pow(1 - p, 3));
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, (1 - p) * 0.78);
+        ctx.strokeStyle = rp.color;
+        ctx.lineWidth = 2.6 * (1 - p * 0.5);
+        ctx.beginPath(); ctx.arc(rp.x, rp.y, rr, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      });
+
+      // Sleek floating inspect callouts
+      state.callouts.forEach(c => {
+        const a = Math.min(1, c.life * 1.4);
+        const fy = Math.max(56, c.y - (c.maxLife - c.life) * 14);
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.font = bn ? '700 13px "Hind Siliguri", "Noto Serif Bengali", sans-serif' : '700 12.5px "Inter", system-ui, sans-serif';
+        const w = Math.max(108, ctx.measureText(c.title).width + 28);
+        const h = c.sub ? 38 : 30;
+        const cx = Math.max(w / 2 + 14, Math.min(W - w / 2 - 14, c.x));
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+        ctx.shadowBlur = 14;
+        ctx.shadowOffsetY = 4;
+        const cg = ctx.createLinearGradient(0, fy - h / 2, 0, fy + h / 2);
+        cg.addColorStop(0, 'rgba(20, 29, 52, 0.96)');
+        cg.addColorStop(1, 'rgba(10, 15, 29, 0.98)');
+        ctx.fillStyle = cg;
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.62)';
+        ctx.lineWidth = 1.25;
+        roundRect(ctx, cx - w / 2, fy - h / 2, w, h, h / 2);
+        ctx.fill(); ctx.stroke();
+        ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+        ctx.fillStyle = '#f8fafc'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(c.title, cx, c.sub ? fy - 6 : fy + 0.5);
+        if (c.sub) { ctx.fillStyle = '#7dd3fc'; ctx.font = '600 10.5px "Inter", system-ui, sans-serif'; ctx.fillText(c.sub, cx, fy + 9); }
+        ctx.restore();
       });
 
       if (state.panic > 35) {
@@ -1891,7 +2243,7 @@
       }
 
       if (state.flashT > 0) {
-        state.flashT = Math.max(0, state.flashT - 0.02);
+        state.flashT = Math.max(0, state.flashT - dt * 1.2);
         ctx.fillStyle = `rgba(239,68,68,${state.flashT * 0.6})`;
         ctx.fillRect(0, 0, W, H);
       }
@@ -1901,172 +2253,588 @@
     }
 
     function roundRect(c, x, y, w, h, r) {
+      const rr = Math.max(0, Math.min(r, w / 2, h / 2));
       c.beginPath();
-      c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
-      c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-      c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
-      c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y);
+      c.moveTo(x + rr, y); c.lineTo(x + w - rr, y); c.quadraticCurveTo(x + w, y, x + w, y + rr);
+      c.lineTo(x + w, y + h - rr); c.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+      c.lineTo(x + rr, y + h); c.quadraticCurveTo(x, y + h, x, y + h - rr);
+      c.lineTo(x, y + rr); c.quadraticCurveTo(x, y, x + rr, y);
       c.closePath();
     }
 
     function drawStage1Room(time, W, H) {
-      const bg = ctx.createLinearGradient(0, 0, 0, H);
-      bg.addColorStop(0, '#131629'); bg.addColorStop(0.65, '#1e1b2e'); bg.addColorStop(1, '#0e101c');
-      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#18141c'; ctx.fillRect(0, 520, W, 200);
-      const wg = ctx.createLinearGradient(0, 110, 0, 340);
-      wg.addColorStop(0, '#312e81'); wg.addColorStop(0.55, '#9a3412'); wg.addColorStop(1, '#1e1b4b');
+      // Cozy Kalain bedroom at dusk
+      const bg = ctx.createLinearGradient(0, 0, 0, 520);
+      bg.addColorStop(0, '#14172b'); bg.addColorStop(0.65, '#211c32'); bg.addColorStop(1, '#1a1526');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, 520);
+      // Skirting board & classic red-oxide floor
+      ctx.fillStyle = '#2d1c1e'; ctx.fillRect(0, 508, W, 14);
+      const fl = ctx.createLinearGradient(0, 520, 0, H);
+      fl.addColorStop(0, '#361b1c'); fl.addColorStop(1, '#1c0e10');
+      ctx.fillStyle = fl; ctx.fillRect(0, 520, W, 200);
+
+      // Dusk Window with sunset sky, distant palm/temple silhouette, flying birds & curtains
+      const wg = ctx.createLinearGradient(0, 110, 0, 320);
+      wg.addColorStop(0, '#1e1b4b'); wg.addColorStop(0.48, '#7c2d12'); wg.addColorStop(0.78, '#d97706'); wg.addColorStop(1, '#291528');
       ctx.fillStyle = wg; ctx.fillRect(490, 110, 300, 210);
-      ctx.strokeStyle = '#334155'; ctx.lineWidth = 10; ctx.strokeRect(490, 110, 300, 210);
-      ctx.beginPath(); ctx.moveTo(640, 110); ctx.lineTo(640, 320); ctx.moveTo(490, 215); ctx.lineTo(790, 215); ctx.stroke();
-
-      const lg = ctx.createRadialGradient(250, 360, 14, 250, 410, 260);
-      lg.addColorStop(0, 'rgba(251,191,36,0.34)'); lg.addColorStop(1, 'rgba(251,191,36,0)');
-      ctx.fillStyle = lg; ctx.fillRect(0, 150, 550, 500);
-
-      ctx.fillStyle = '#451a03'; roundRect(ctx, 140, 465, 360, 22, 6); ctx.fill();
-      ctx.fillStyle = '#3b1505'; ctx.fillRect(160, 487, 320, 140);
-      ctx.strokeStyle = '#78350f'; ctx.lineWidth = 3; ctx.strokeRect(365, 502, 100, 52);
-      ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(415, 528, 5, 0, Math.PI * 2); ctx.fill();
-
-      if (!state.photoTaken) {
-        ctx.fillStyle = '#b45309'; roundRect(ctx, 212, 426, 76, 39, 6); ctx.fill();
-        ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 2; ctx.stroke();
-        ctx.fillStyle = '#fef3c7'; ctx.fillRect(224, 434, 52, 22);
+      // Distant dusk treeline & Kalain temple spire through window
+      ctx.fillStyle = '#181024';
+      ctx.beginPath();
+      ctx.moveTo(490, 320); ctx.lineTo(490, 275); ctx.quadraticCurveTo(560, 252, 620, 278);
+      ctx.lineTo(665, 278); ctx.lineTo(682, 238); ctx.lineTo(700, 278);
+      ctx.quadraticCurveTo(745, 260, 790, 276); ctx.lineTo(790, 320); ctx.closePath(); ctx.fill();
+      // Gently gliding dusk birds
+      ctx.strokeStyle = '#1e1b4b'; ctx.lineWidth = 2;
+      for (let b = 0; b < 3; b++) {
+        const bx = 520 + ((time * 16 + b * 68) % 240);
+        const by = 165 + b * 14 + Math.sin(time * 4 + b) * 4;
+        ctx.beginPath(); ctx.moveTo(bx - 7, by + 2); ctx.quadraticCurveTo(bx - 3, by - 4, bx, by);
+        ctx.quadraticCurveTo(bx + 3, by - 4, bx + 7, by + 2); ctx.stroke();
       }
+      // Iron window grill & wooden frame
+      ctx.strokeStyle = 'rgba(30, 41, 59, 0.72)'; ctx.lineWidth = 3;
+      for (let gx = 540; gx < 780; gx += 50) { ctx.beginPath(); ctx.moveTo(gx, 110); ctx.lineTo(gx, 320); ctx.stroke(); }
+      ctx.strokeStyle = '#3f2818'; ctx.lineWidth = 10; ctx.strokeRect(490, 110, 300, 210);
+      ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(640, 110); ctx.lineTo(640, 320); ctx.moveTo(490, 215); ctx.lineTo(790, 215); ctx.stroke();
+      // Swaying side curtains
+      const cSway = Math.sin(time * 1.4) * 5;
+      ctx.fillStyle = 'rgba(71, 85, 105, 0.42)';
+      ctx.beginPath(); ctx.moveTo(490, 110); ctx.lineTo(542, 110); ctx.quadraticCurveTo(532 + cSway, 215, 524 + cSway, 320); ctx.lineTo(490, 320); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(790, 110); ctx.lineTo(738, 110); ctx.quadraticCurveTo(748 - cSway, 215, 756 - cSway, 320); ctx.lineTo(790, 320); ctx.closePath(); ctx.fill();
+      // Wooden window sill
+      ctx.fillStyle = '#5c3c24'; roundRect(ctx, 476, 316, 328, 14, 4); ctx.fill();
 
-      ctx.fillStyle = '#1e293b'; roundRect(ctx, 540, 460, 340, 145, 16); ctx.fill();
-      ctx.fillStyle = '#334155'; roundRect(ctx, 560, 472, 95, 42, 12); ctx.fill();
-      const vib = state.answeredCall ? 0 : Math.sin(time * 38) * 3.5;
-      ctx.save();
-      ctx.translate(700 + vib, 492);
-      ctx.fillStyle = '#090d16'; ctx.strokeStyle = state.answeredCall ? '#10b981' : '#ef4444'; ctx.lineWidth = 3;
-      roundRect(ctx, -26, -42, 52, 84, 9); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = state.answeredCall ? '#064e3b' : '#7f1d1d';
-      ctx.fillRect(-20, -32, 40, 62);
-      ctx.fillStyle = '#fef2f2'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(state.answeredCall ? '2%' : 'CALL', 0, 2);
+      // Wall Clock (5:45 PM) on left wall
+      ctx.save(); ctx.translate(345, 195);
+      ctx.fillStyle = '#291c14'; ctx.strokeStyle = '#b45309'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(0, 0, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(0, 0, 27, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(6, 13); ctx.stroke(); // 5:45 hour
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-19, 0); ctx.stroke(); // :45 minute
       ctx.restore();
 
-      ctx.fillStyle = '#451a03'; roundRect(ctx, 940, 360, 190, 16, 4); ctx.fill();
-      if (!state.cableTaken) {
-        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.moveTo(1000, 355); ctx.bezierCurveTo(1010, 315, 1055, 360, 1065, 325); ctx.stroke();
+      // Wall Calendar on right wall
+      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+      roundRect(ctx, 856, 166, 72, 86, 5); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#dc2626'; ctx.fillRect(856, 166, 72, 22);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('KALAIN', 892, 181);
+      ctx.fillStyle = '#1e293b'; ctx.font = '900 22px sans-serif';
+      ctx.fillText('27', 892, 220);
+
+      // Warm Study Lamp on left edge of desk + volumetric glow
+      const lg = ctx.createRadialGradient(195, 385, 12, 240, 425, 290);
+      lg.addColorStop(0, 'rgba(254, 240, 138, 0.44)'); lg.addColorStop(0.5, 'rgba(251, 191, 36, 0.16)'); lg.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      ctx.fillStyle = lg; ctx.fillRect(0, 160, 560, 480);
+      // Lamp base, brass stem & pleated shade
+      ctx.fillStyle = '#92400e'; ctx.beginPath(); ctx.ellipse(182, 463, 24, 7, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#d97706'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(182, 462); ctx.lineTo(182, 405); ctx.stroke();
+      ctx.fillStyle = '#fef08a'; ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(164, 376); ctx.lineTo(200, 376); ctx.lineTo(212, 408); ctx.lineTo(152, 408); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      // Detailed Wooden Study Desk & Pull-Out Drawer
+      ctx.fillStyle = 'rgba(0,0,0,0.42)';
+      ctx.beginPath(); ctx.ellipse(320, 628, 195, 16, 0, 0, Math.PI * 2); ctx.fill();
+      const deskTop = ctx.createLinearGradient(140, 462, 500, 488);
+      deskTop.addColorStop(0, '#633517'); deskTop.addColorStop(1, '#42200a');
+      ctx.fillStyle = deskTop; roundRect(ctx, 136, 462, 368, 24, 6); ctx.fill();
+      ctx.fillStyle = '#381909'; ctx.fillRect(156, 486, 328, 140);
+      // Left cabinet & right clearly recognizable Drawer (Power Bank inside!)
+      ctx.strokeStyle = '#5c2d14'; ctx.lineWidth = 2.5;
+      ctx.strokeRect(172, 502, 175, 110);
+      ctx.fillStyle = state.powerbankTaken ? '#2c1306' : '#4a230d';
+      roundRect(ctx, 365, 502, 108, 56, 4); ctx.fill();
+      ctx.strokeStyle = state.powerbankTaken ? '#6b3416' : '#f59e0b'; ctx.lineWidth = 2.6; ctx.stroke();
+      // Drawer brass handle
+      ctx.fillStyle = '#fbbf24'; roundRect(ctx, 404, 526, 30, 8, 4); ctx.fill();
+      if (!state.powerbankTaken) {
+        // Subtle cyan LED glint peeking from slightly ajar drawer!
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(374, 496, 56, 8);
+        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(386, 500, 2.5, 0, Math.PI * 2); ctx.arc(395, 500, 2.5, 0, Math.PI * 2); ctx.fill();
       }
-      ctx.fillStyle = '#64748b'; ctx.fillRect(1055, 495, 12, 10);
+
+      // Mashi's Keepsake Photo Box on desk (clearly showing peeking photo & clasp!)
+      if (!state.photoTaken) {
+        ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(214, 458, 82, 7);
+        const bgBox = ctx.createLinearGradient(212, 420, 292, 462);
+        bgBox.addColorStop(0, '#c2590c'); bgBox.addColorStop(1, '#8a3908');
+        ctx.fillStyle = bgBox; roundRect(ctx, 212, 424, 80, 38, 6); ctx.fill();
+        ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 2; ctx.stroke();
+        // Peeking sepia photo Polaroid on top
+        ctx.save(); ctx.translate(252, 426); ctx.rotate(-0.12);
+        ctx.fillStyle = '#fef3c7'; ctx.fillRect(-24, -14, 48, 28);
+        ctx.fillStyle = '#475569'; ctx.fillRect(-20, -11, 40, 18);
+        // Tiny Minti cat silhouette on photo!
+        ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(8, -1, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        // Brass box clasp
+        ctx.fillStyle = '#fbbf24'; ctx.fillRect(246, 440, 12, 8);
+      }
+
+      // Wooden Bed with Headboard, Pillow, Patterned Quilt & Ringing Smartphone
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.beginPath(); ctx.ellipse(710, 616, 185, 16, 0, 0, Math.PI * 2); ctx.fill();
+      // Bed headboard
+      ctx.fillStyle = '#4a2511'; roundRect(ctx, 535, 396, 22, 212, 6); ctx.fill();
+      ctx.fillStyle = '#3b1c0b'; ctx.fillRect(545, 595, 330, 16);
+      // Mattress & teal/navy quilt
+      ctx.fillStyle = '#1e293b'; roundRect(ctx, 552, 458, 332, 142, 14); ctx.fill();
+      ctx.fillStyle = '#0f3d56'; roundRect(ctx, 632, 462, 250, 134, 12); ctx.fill();
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(645, 505); ctx.lineTo(870, 505); ctx.moveTo(645, 548); ctx.lineTo(870, 548); ctx.stroke();
+      // Plump pillow
+      ctx.fillStyle = '#cbd5e1'; roundRect(ctx, 560, 468, 92, 46, 14); ctx.fill();
+      ctx.fillStyle = '#94a3b8'; roundRect(ctx, 568, 502, 76, 8, 4); ctx.fill();
+
+      // Ringing Smartphone on bed (animated ring waves + crisp UI)
+      const vib = state.answeredCall ? 0 : Math.sin(time * 42) * 3.8;
+      ctx.save();
+      ctx.translate(700 + vib, 492);
+      if (!state.answeredCall) {
+        const rp = (time * 1.8) % 1;
+        ctx.strokeStyle = `rgba(239, 68, 68, ${(0.85 * (1 - rp)).toFixed(2)})`;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(0, 0, 38 + rp * 34, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.fillStyle = '#090d16'; ctx.strokeStyle = state.answeredCall ? '#10b981' : '#ef4444'; ctx.lineWidth = 3.2;
+      roundRect(ctx, -28, -44, 56, 88, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = state.answeredCall ? '#064e3b' : '#7f1d1d';
+      roundRect(ctx, -22, -34, 44, 66, 5); ctx.fill();
+      // Phone battery bar & caller icon
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(6, -30, 12, 5);
+      ctx.fillStyle = '#fef2f2'; ctx.font = '900 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(state.answeredCall ? '2%' : 'CALL', 0, -4);
+      ctx.fillStyle = state.answeredCall ? '#34d399' : '#22c55e';
+      ctx.beginPath(); ctx.arc(-9, 18, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath(); ctx.arc(9, 18, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Wall Shelf with Books & Coiled USB Charging Cable
+      ctx.fillStyle = '#3b1d0c'; ctx.fillRect(956, 374, 10, 26); ctx.fillRect(1106, 374, 10, 26);
+      ctx.fillStyle = '#5c2f15'; roundRect(ctx, 936, 358, 198, 18, 4); ctx.fill();
+      // Stacked Books on left of shelf
+      ctx.fillStyle = '#1d4ed8'; ctx.fillRect(950, 314, 16, 44);
+      ctx.fillStyle = '#b91c1c'; ctx.fillRect(968, 322, 15, 36);
+      ctx.fillStyle = '#047857'; ctx.fillRect(985, 318, 16, 40);
+      // Coiled USB Cable (clearly visible plugs!)
+      if (!state.cableTaken) {
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4.5; ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(1018, 355); ctx.bezierCurveTo(1012, 312, 1062, 312, 1054, 354);
+        ctx.moveTo(1030, 355); ctx.bezierCurveTo(1036, 322, 1084, 322, 1076, 356);
+        ctx.stroke();
+        // Metallic USB plugs
+        ctx.fillStyle = '#e2e8f0'; ctx.fillRect(1013, 350, 10, 12); ctx.fillRect(1071, 350, 10, 12);
+      }
+
+      // Wall Hook & Detailed Beam Torch
+      ctx.fillStyle = '#475569'; roundRect(ctx, 1046, 488, 28, 22, 4); ctx.fill();
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(1060, 506, 6, 0, Math.PI); ctx.stroke();
       if (!state.torchTaken) {
-        ctx.fillStyle = '#d97706'; roundRect(ctx, 1030, 512, 60, 22, 6); ctx.fill();
-        ctx.fillStyle = '#fef08a'; ctx.fillRect(1084, 515, 8, 16);
+        // Hanging wrist strap
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(1060, 508); ctx.lineTo(1034, 522); ctx.stroke();
+        // Torch body (amber/black grip + flared lens head)
+        ctx.fillStyle = '#d97706'; roundRect(ctx, 1028, 512, 54, 22, 6); ctx.fill();
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(1042, 514, 20, 18); // grip
+        ctx.fillStyle = '#ef4444'; ctx.fillRect(1049, 509, 8, 4); // red button
+        ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.moveTo(1078, 510); ctx.lineTo(1092, 506); ctx.lineTo(1092, 540); ctx.lineTo(1078, 536); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#fef08a'; ctx.fillRect(1090, 509, 5, 28);
       }
     }
 
     function drawStage2Lane(time, W, H) {
-      const bg = ctx.createLinearGradient(0, 0, 0, H);
-      bg.addColorStop(0, '#090d1e'); bg.addColorStop(0.6, '#171d36'); bg.addColorStop(1, '#0b0f1c');
-      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#111827'; ctx.fillRect(0, 495, W, 225);
-      const cg = ctx.createRadialGradient(350, 210, 10, 350, 440, 290);
-      cg.addColorStop(0, 'rgba(251,191,36,0.42)'); cg.addColorStop(1, 'rgba(251,191,36,0)');
-      ctx.fillStyle = cg; ctx.fillRect(50, 180, 620, 480);
-      ctx.fillStyle = '#334155'; ctx.fillRect(215, 180, 14, 340);
-      ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(350, 200, 12, 0, Math.PI * 2); ctx.fill();
+      // Kalain twilight sky + twinkling stars
+      const bg = ctx.createLinearGradient(0, 0, 0, 500);
+      bg.addColorStop(0, '#070b1a'); bg.addColorStop(0.55, '#131b35'); bg.addColorStop(1, '#1c1f34');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, 500);
+      CH6_STARS.forEach(s => {
+        const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(time * 1.9 + s.ph));
+        ctx.fillStyle = `rgba(226, 232, 240, ${a.toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+      });
 
-      ctx.fillStyle = '#475569'; roundRect(ctx, 250, 495, 210, 24, 6); ctx.fill();
+      // Distant Kalain houses & treeline silhouette
+      ctx.fillStyle = '#0e1424';
+      ctx.fillRect(480, 385, 130, 110);
+      ctx.beginPath(); ctx.moveTo(470, 385); ctx.lineTo(545, 342); ctx.lineTo(620, 385); ctx.closePath(); ctx.fill();
+      ctx.fillRect(625, 405, 105, 90);
+      ctx.fillStyle = 'rgba(251, 191, 36, 0.55)'; ctx.fillRect(515, 415, 22, 24); ctx.fillRect(665, 430, 18, 20);
+
+      // Overhead sagging power wires
+      ctx.strokeStyle = 'rgba(71, 85, 105, 0.65)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, 130); ctx.quadraticCurveTo(360, 185, 760, 145); ctx.quadraticCurveTo(1020, 175, W, 128); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, 148); ctx.quadraticCurveTo(360, 204, 760, 162); ctx.quadraticCurveTo(1020, 192, W, 146); ctx.stroke();
+
+      // Asphalt lane & gravel shoulder
+      const road = ctx.createLinearGradient(0, 492, 0, H);
+      road.addColorStop(0, '#171f2e'); road.addColorStop(1, '#0b101b');
+      ctx.fillStyle = road; ctx.fillRect(0, 492, W, 228);
+      ctx.fillStyle = '#252f42'; ctx.fillRect(0, 490, W, 8);
+
+      // Connected Sodium Streetlight Pole + Curved Arm + Volumetric Cone + Moths!
+      const cg = ctx.createRadialGradient(350, 205, 12, 350, 440, 310);
+      cg.addColorStop(0, 'rgba(254, 240, 138, 0.45)'); cg.addColorStop(0.5, 'rgba(251, 191, 36, 0.14)'); cg.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      ctx.fillStyle = cg; ctx.fillRect(40, 170, 620, 500);
+      // Pole & curved mounting arm connecting directly to lamp head at (350, 200)
+      ctx.fillStyle = '#334155'; ctx.fillRect(214, 172, 16, 344);
+      ctx.fillStyle = '#475569'; roundRect(ctx, 204, 500, 36, 20, 4); ctx.fill();
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(222, 180); ctx.quadraticCurveTo(270, 162, 348, 196); ctx.stroke();
+      // Lamp hood & glowing bulb
+      ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.ellipse(350, 194, 22, 8, 0, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(350, 200, 11, 0, Math.PI * 2); ctx.fill();
+      // Fluttering moths around bulb
+      for (let m = 0; m < 4; m++) {
+        const mx = 350 + Math.cos(time * 2.8 + m * 1.6) * (24 + m * 8);
+        const my = 212 + Math.sin(time * 3.5 + m * 2.1) * 14;
+        ctx.fillStyle = 'rgba(254, 249, 195, 0.7)'; ctx.beginPath(); ctx.arc(mx, my, 2, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Concrete Para Bench + Phone Charging Station
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.beginPath(); ctx.ellipse(355, 558, 120, 13, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#334155'; ctx.fillRect(272, 518, 22, 38); ctx.fillRect(416, 518, 22, 38);
+      ctx.fillStyle = '#64748b'; roundRect(ctx, 248, 495, 214, 24, 6); ctx.fill();
+      ctx.fillStyle = '#94a3b8'; ctx.fillRect(254, 497, 202, 5);
+      // Smartphone on bench (shows power bank & cable when charged!)
+      if (state.phoneCharged) {
+        ctx.fillStyle = '#1e293b'; roundRect(ctx, 268, 474, 44, 20, 5); ctx.fill();
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(312, 484); ctx.quadraticCurveTo(320, 502, 330, 494); ctx.stroke();
+      }
       ctx.fillStyle = '#0f172a'; ctx.strokeStyle = state.phoneCharged ? '#10b981' : '#38bdf8'; ctx.lineWidth = 3;
-      roundRect(ctx, 325, 445, 50, 74, 8); ctx.fill(); ctx.stroke();
+      roundRect(ctx, 325, 442, 52, 76, 8); ctx.fill(); ctx.stroke();
       ctx.fillStyle = state.phoneCharged ? '#6ee7b7' : '#7dd3fc';
-      ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(state.phoneCharged ? '65%' : '2%', 350, 487);
+      ctx.font = '900 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(state.phoneCharged ? '⚡65%' : '2%', 351, 484);
 
-      ctx.fillStyle = '#291c14'; roundRect(ctx, 760, 230, 330, 290, 10); ctx.fill();
-      ctx.fillStyle = '#7c2d12'; ctx.fillRect(750, 215, 350, 36);
-      ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText("RAFIQ'S TEA & INVERTER", 925, 240);
-      const sg = ctx.createRadialGradient(925, 360, 20, 925, 390, 175);
-      sg.addColorStop(0, 'rgba(245,158,11,0.36)'); sg.addColorStop(1, 'rgba(245,158,11,0)');
-      ctx.fillStyle = sg; ctx.fillRect(760, 250, 330, 270);
-      ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.5;
-      roundRect(ctx, 875, 415, 96, 60, 8); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc(952, 432, 5, 0, Math.PI * 2); ctx.fill();
+      // Rafiq's Tea & Inverter Stall (richly detailed!)
+      ctx.fillStyle = 'rgba(0,0,0,0.48)';
+      ctx.beginPath(); ctx.ellipse(925, 526, 185, 16, 0, 0, Math.PI * 2); ctx.fill();
+      // Wooden shop body
+      ctx.fillStyle = '#291c14'; roundRect(ctx, 758, 232, 334, 288, 10); ctx.fill();
+      // Warm interior glow + hanging shop bulb
+      const sg = ctx.createRadialGradient(925, 340, 16, 925, 385, 185);
+      sg.addColorStop(0, 'rgba(251, 191, 36, 0.44)'); sg.addColorStop(1, 'rgba(245, 158, 11, 0)');
+      ctx.fillStyle = sg; ctx.fillRect(768, 250, 314, 260);
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(925, 250); ctx.lineTo(925, 288); ctx.stroke();
+      ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(925, 294, 8, 0, Math.PI * 2); ctx.fill();
+
+      // Friendly Rafiq Da silhouette behind counter
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath(); ctx.arc(925, 346, 20, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#334155'; roundRect(ctx, 892, 368, 66, 54, 14); ctx.fill();
+
+      // Shop wooden counter ledge
+      ctx.fillStyle = '#5c3419'; roundRect(ctx, 748, 422, 354, 18, 5); ctx.fill();
+      ctx.fillStyle = '#3b2110'; ctx.fillRect(758, 440, 334, 80);
+
+      // Boiling Tea Kettle + Animated Steam on left of counter
+      ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.roundRect(796, 396, 36, 26, 8); ctx.fill();
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(814, 396, 12, Math.PI, 0); ctx.stroke();
+      for (let st = 0; st < 3; st++) {
+        const sy = 388 - ((time * 24 + st * 14) % 34);
+        const sx = 814 + Math.sin(time * 3 + st) * 5;
+        ctx.fillStyle = `rgba(226, 232, 240, ${(0.38 * (1 - (388 - sy) / 34)).toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(sx, sy, 5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Glass Biscuit Jar & Clay Tea Cups on right of counter
+      ctx.fillStyle = 'rgba(226, 232, 240, 0.25)'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+      roundRect(ctx, 1020, 386, 28, 36, 6); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.arc(1034, 408, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#b45309'; ctx.fillRect(1056, 408, 12, 14); ctx.fillRect(1072, 408, 12, 14);
+
+      // Inverter Box + Heavy Battery clearly labeled on front shelf!
+      ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.6;
+      roundRect(ctx, 872, 412, 104, 64, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc(956, 430, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '800 10px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('INVERTER 220V', 918, 433);
+      // 3-pin socket icon
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(896, 444, 46, 22);
+      ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(919, 450, 2.4, 0, Math.PI * 2); ctx.arc(911, 459, 2.4, 0, Math.PI * 2); ctx.arc(927, 459, 2.4, 0, Math.PI * 2); ctx.fill();
+
+      // Awning Signboard on top
+      ctx.fillStyle = '#7c2d12'; roundRect(ctx, 744, 210, 362, 40, 6); ctx.fill();
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#fef3c7'; ctx.font = '900 19px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText("RAFIQ'S TEA & INVERTER", 925, 236);
     }
 
     function drawStage3Canal(time, W, H) {
-      const bg = ctx.createLinearGradient(0, 0, 0, H);
-      bg.addColorStop(0, '#070c18'); bg.addColorStop(0.55, '#132033'); bg.addColorStop(1, '#081826');
-      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#0c273b'; ctx.fillRect(0, 450, W, 270);
-      ctx.fillStyle = '#713f12';
+      // Misty twilight sky
+      const bg = ctx.createLinearGradient(0, 0, 0, 440);
+      bg.addColorStop(0, '#060a16'); bg.addColorStop(0.55, '#122036'); bg.addColorStop(1, '#192a3e');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, 440);
+      CH6_STARS.forEach(s => {
+        const a = 0.2 + 0.4 * (0.5 + 0.5 * Math.sin(time * 1.6 + s.ph));
+        ctx.fillStyle = `rgba(226, 232, 240, ${a.toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Far Bank Horizon & Recognizable Glowing Kalain Temple Silhouette!
+      ctx.fillStyle = '#0d1a24';
+      ctx.beginPath();
+      ctx.moveTo(0, 420); ctx.quadraticCurveTo(320, 360, 640, 395); ctx.quadraticCurveTo(960, 345, W, 405);
+      ctx.lineTo(W, 455); ctx.lineTo(0, 455); ctx.closePath(); ctx.fill();
+
+      // Distant Kalain Temple Shikhara + Warm Glow
+      const tg = ctx.createRadialGradient(928, 325, 10, 928, 325, 135);
+      tg.addColorStop(0, 'rgba(254, 240, 138, 0.52)'); tg.addColorStop(0.5, 'rgba(245, 158, 11, 0.16)'); tg.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      ctx.fillStyle = tg; ctx.beginPath(); ctx.arc(928, 325, 135, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#3b1d12';
+      ctx.fillRect(894, 308, 68, 56);
+      ctx.beginPath(); ctx.moveTo(884, 308); ctx.lineTo(928, 254); ctx.lineTo(972, 308); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(928, 250, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fde047'; ctx.fillRect(919, 336, 18, 28);
+
+      // Deep Kalain Canal Water with animated current ripples
+      const wat = ctx.createLinearGradient(0, 440, 0, H);
+      wat.addColorStop(0, '#0a2538'); wat.addColorStop(0.6, '#071b2b'); wat.addColorStop(1, '#04101b');
+      ctx.fillStyle = wat; ctx.fillRect(0, 440, W, 280);
+      for (let r = 0; r < 6; r++) {
+        const rx = ((time * 24 + r * 220) % (W + 160)) - 80;
+        const ry = 478 + r * 36;
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.16)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx + 65, ry); ctx.stroke();
+      }
+
+      // Grassy Near Banks & Swaying Canal Reeds
+      ctx.fillStyle = '#11221b';
+      ctx.beginPath(); ctx.moveTo(0, 520); ctx.quadraticCurveTo(180, 500, 290, 720); ctx.lineTo(0, 720); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(W, 515); ctx.quadraticCurveTo(1110, 495, 1020, 720); ctx.lineTo(W, 720); ctx.closePath(); ctx.fill();
+      const sway = Math.sin(time * 1.5) * 6;
+      ctx.strokeStyle = '#1c3a2b'; ctx.lineWidth = 3.5;
+      [60, 88, 120, 152, 1140, 1175, 1210].forEach((rx, i) => {
+        ctx.beginPath(); ctx.moveTo(rx, 540); ctx.quadraticCurveTo(rx + sway, 465, rx + sway * 1.5, 415 + (i % 3) * 18); ctx.stroke();
+      });
+
+      // LEFT: Realistic Old Bamboo Footbridge (Stilts + Handrails + Planks + Rotten Break!)
+      ctx.strokeStyle = '#573415'; ctx.lineWidth = 6;
+      // Vertical bamboo stilts into canal
+      [262, 345, 430, 505].forEach((sx, i) => {
+        ctx.beginPath(); ctx.moveTo(sx, 455 + i * 24); ctx.lineTo(sx, 575 + i * 24); ctx.stroke();
+        // Handrail posts
+        ctx.beginPath(); ctx.moveTo(sx, 455 + i * 24); ctx.lineTo(sx, 406 + i * 24); ctx.stroke();
+      });
+      // Bamboo handrail pole
+      ctx.strokeStyle = '#854d0e'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(252, 412); ctx.lineTo(515, 482); ctx.stroke();
+      // Footbridge cross-planks
       for (let i = 0; i < 8; i++) {
-        if (state.checkedBridge && i === 4) continue;
-        ctx.fillRect(250 + i * 32, 465 + i * 7, 26, 12);
+        const px = 250 + i * 32, py = 462 + i * 8;
+        if (state.checkedBridge && i === 4) {
+          // Clearly snapped rotten plank gap!
+          ctx.fillStyle = '#451a03';
+          ctx.save(); ctx.translate(px, py); ctx.rotate(0.45); ctx.fillRect(0, 0, 14, 10); ctx.restore();
+          continue;
+        }
+        ctx.fillStyle = (i === 4) ? '#5c2d0c' : '#92400e';
+        roundRect(ctx, px, py, 27, 13, 3); ctx.fill();
+        ctx.strokeStyle = '#451a03'; ctx.lineWidth = 1.5; ctx.stroke();
       }
       if (state.checkedBridge) {
-        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.arc(390, 495, 28, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.arc(390, 496, 30, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#fca5a5'; ctx.font = '900 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(HMTE_CORE.getLang() === 'bn' ? 'ভাঙা!' : 'ROTTEN!', 390, 540);
       }
-      ctx.fillStyle = '#475569';
-      ctx.beginPath(); ctx.moveTo(820, 720); ctx.lineTo(885, 360); ctx.lineTo(965, 360); ctx.lineTo(1045, 720); ctx.closePath(); ctx.fill();
-      if (state.checkedBrick) {
-        ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 5;
-        ctx.beginPath(); ctx.moveTo(828, 710); ctx.lineTo(888, 368); ctx.moveTo(1036, 710); ctx.lineTo(960, 368); ctx.stroke();
+
+      // RIGHT: Raised Perspective Red-Brick Path leading straight to the Temple!
+      const brickGrad = ctx.createLinearGradient(925, 360, 925, 720);
+      brickGrad.addColorStop(0, '#573630'); brickGrad.addColorStop(0.55, '#6b3e35'); brickGrad.addColorStop(1, '#4a2b25');
+      ctx.fillStyle = brickGrad;
+      ctx.beginPath(); ctx.moveTo(815, 720); ctx.lineTo(885, 360); ctx.lineTo(965, 360); ctx.lineTo(1050, 720); ctx.closePath(); ctx.fill();
+      // Perspective brick course lines
+      ctx.strokeStyle = 'rgba(20, 12, 10, 0.42)'; ctx.lineWidth = 2;
+      for (let r = 1; r <= 9; r++) {
+        const frac = r / 10;
+        const y = 360 + frac * 360;
+        const xl = 885 - frac * 70;
+        const xr = 965 + frac * 85;
+        ctx.beginPath(); ctx.moveTo(xl, y); ctx.lineTo(xr, y); ctx.stroke();
       }
+      // Whitewashed safety curb lines (glows crisp once checked with torch!)
+      ctx.strokeStyle = state.checkedBrick ? '#f8fafc' : 'rgba(226, 232, 240, 0.25)';
+      ctx.lineWidth = state.checkedBrick ? 5.5 : 2.5;
+      ctx.beginPath();
+      ctx.moveTo(824, 712); ctx.lineTo(888, 366);
+      ctx.moveTo(1041, 712); ctx.lineTo(961, 366);
+      ctx.stroke();
+
+      // Layered drifting evening fog banks
       for (let i = 0; i < 6; i++) {
-        const fx = ((time * (18 + i * 5) + i * 240) % (W + 300)) - 150;
-        ctx.fillStyle = 'rgba(203, 213, 225, 0.08)';
-        ctx.beginPath(); ctx.ellipse(fx, 360 + i * 44, 210, 38, 0, 0, Math.PI * 2); ctx.fill();
+        const fx = ((time * (16 + i * 4.5) + i * 240) % (W + 340)) - 170;
+        ctx.fillStyle = 'rgba(203, 213, 225, 0.085)';
+        ctx.beginPath(); ctx.ellipse(fx, 355 + i * 44, 225, 40, 0, 0, Math.PI * 2); ctx.fill();
       }
-      const tg = ctx.createRadialGradient(930, 320, 8, 930, 320, 120);
-      tg.addColorStop(0, 'rgba(251,191,36,0.45)'); tg.addColorStop(1, 'rgba(251,191,36,0)');
-      ctx.fillStyle = tg; ctx.fillRect(800, 200, 260, 240);
+
       // Drifting dusk fireflies
-      for (let i = 0; i < 12; i++) {
+      for (let i = 0; i < 14; i++) {
         const fx = (i * 113 + Math.sin(time * 0.9 + i) * 45 + 1280) % 1280;
         const fy = 260 + (i * 37) % 210 + Math.cos(time * 1.4 + i) * 14;
         ctx.fillStyle = `rgba(253, 224, 71, ${0.28 + 0.35 * Math.sin(time * 3 + i)})`;
         ctx.beginPath(); ctx.arc(fx, fy, 2.5, 0, Math.PI * 2); ctx.fill();
       }
-      // Interactive Torch Spotlight cone when Torch is selected!
-      if (state.selectedItem === 'torch' && state.pointer) {
-        const px = state.pointer.x, py = state.pointer.y;
-        const beam = ctx.createRadialGradient(px, py, 16, px, py, 210);
-        beam.addColorStop(0, 'rgba(254, 240, 138, 0.38)');
+
+      // Smoothly eased Interactive Torch Spotlight cone when Torch is selected!
+      if (state.selectedItem === 'torch') {
+        const px = state.torchCurX, py = state.torchCurY;
+        const beam = ctx.createRadialGradient(px, py, 16, px, py, 220);
+        beam.addColorStop(0, 'rgba(254, 240, 138, 0.42)');
         beam.addColorStop(0.55, 'rgba(251, 191, 36, 0.14)');
         beam.addColorStop(1, 'rgba(251, 191, 36, 0)');
         ctx.fillStyle = beam;
-        ctx.beginPath(); ctx.arc(px, py, 210, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(px, py, 220, 0, Math.PI * 2); ctx.fill();
       }
     }
 
     function drawStage4Temple(time, W, H) {
-      const bg = ctx.createLinearGradient(0, 0, 0, H);
-      bg.addColorStop(0, '#1e1b4b'); bg.addColorStop(0.55, '#431407'); bg.addColorStop(1, '#1c1917');
-      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#292524'; ctx.fillRect(0, 510, W, 210);
-      ctx.fillStyle = '#78350f'; roundRect(ctx, 250, 160, 420, 360, 16); ctx.fill();
-      ctx.fillStyle = '#1c1917';
-      ctx.beginPath(); ctx.arc(460, 330, 110, Math.PI, 0); ctx.lineTo(570, 520); ctx.lineTo(350, 520); ctx.fill();
+      // Warm devotional evening sky over Kalain Temple
+      const bg = ctx.createLinearGradient(0, 0, 0, 520);
+      bg.addColorStop(0, '#17153b'); bg.addColorStop(0.55, '#4c1d0b'); bg.addColorStop(1, '#291512');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, 520);
+      CH6_STARS.forEach(s => {
+        if (s.y > 160) return;
+        const a = 0.2 + 0.5 * (0.5 + 0.5 * Math.sin(time * 1.8 + s.ph));
+        ctx.fillStyle = `rgba(254, 243, 199, ${a.toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Temple courtyard stone floor
+      const fl = ctx.createLinearGradient(0, 510, 0, H);
+      fl.addColorStop(0, '#332c2a'); fl.addColorStop(1, '#1c1817');
+      ctx.fillStyle = fl; ctx.fillRect(0, 510, W, 210);
+
+      // Sacred Banyan Tree on left with hanging aerial roots
+      ctx.fillStyle = '#1f1612'; ctx.fillRect(35, 220, 68, 300);
+      ctx.fillStyle = '#0f2419';
+      ctx.beginPath(); ctx.arc(85, 160, 115, 0, Math.PI * 2); ctx.arc(175, 140, 75, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#3f2e21'; ctx.lineWidth = 3;
+      [125, 155, 185].forEach((rx, i) => {
+        const rs = Math.sin(time * 1.1 + i) * 4;
+        ctx.beginPath(); ctx.moveTo(rx, 210); ctx.quadraticCurveTo(rx + rs, 320, rx + rs * 1.4, 430 + i * 20); ctx.stroke();
+      });
+
+      // Kalain Temple Structure (Stepped Shikhara + Brass Kalash + Carved Pillars)
+      ctx.fillStyle = '#92400e';
+      ctx.beginPath(); ctx.moveTo(270, 165); ctx.lineTo(460, 68); ctx.lineTo(650, 165); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#b45309'; ctx.fillRect(250, 158, 420, 18);
+      // Brass Kalash finial
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath(); ctx.arc(460, 58, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.fillRect(458, 38, 4, 14);
+      // Main terracotta temple facade & stone pillars
+      ctx.fillStyle = '#78350f'; roundRect(ctx, 250, 170, 420, 345, 12); ctx.fill();
+      ctx.fillStyle = '#9a4716'; ctx.fillRect(268, 180, 34, 335); ctx.fillRect(618, 180, 34, 335);
+      // Inner sanctum archway with warm glow
+      const sg = ctx.createRadialGradient(460, 360, 20, 460, 380, 160);
+      sg.addColorStop(0, 'rgba(251, 191, 36, 0.34)'); sg.addColorStop(1, 'rgba(28, 25, 23, 0.96)');
+      ctx.fillStyle = sg;
+      ctx.beginPath(); ctx.arc(460, 330, 114, Math.PI, 0); ctx.lineTo(574, 515); ctx.lineTo(346, 515); ctx.fill();
+
+      // Marigold Toran Garland across the temple archway
+      for (let m = 0; m <= 12; m++) {
+        const mx = 290 + m * 28.5;
+        const my = 186 + Math.sin((m / 12) * Math.PI) * 26;
+        ctx.fillStyle = (m % 2 === 0) ? '#f59e0b' : '#ea580c';
+        ctx.beginPath(); ctx.arc(mx, my, 7.5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Hanging Brass Temple Bell with gentle swing
+      const bellSwing = Math.sin(time * 1.8) * 0.06;
+      ctx.save(); ctx.translate(460, 212); ctx.rotate(bellSwing);
+      ctx.strokeStyle = '#92400e'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(0, -34); ctx.lineTo(0, 12); ctx.stroke();
       ctx.fillStyle = '#f59e0b';
-      ctx.beginPath(); ctx.moveTo(460, 220); ctx.lineTo(442, 265); ctx.lineTo(478, 265); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(0, 10); ctx.quadraticCurveTo(-18, 22, -22, 54); ctx.lineTo(22, 54); ctx.quadraticCurveTo(18, 22, 0, 10); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(0, 56, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Stone Steps + Flickering Earthen Diyas
+      ctx.fillStyle = '#57534e'; ctx.fillRect(230, 510, 460, 18); ctx.fillRect(212, 528, 496, 18);
       for (let i = 0; i < 6; i++) {
         const dx = 285 + i * 70;
         const r = 18 + Math.sin(time * 7 + i) * 3;
-        ctx.fillStyle = 'rgba(251,191,36,0.28)'; ctx.beginPath(); ctx.arc(dx, 512, r, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(dx, 512, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(251, 191, 36, 0.28)'; ctx.beginPath(); ctx.arc(dx, 508, r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#9a3412'; ctx.beginPath(); ctx.arc(dx, 514, 9, 0, Math.PI); ctx.fill();
+        ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.ellipse(dx, 506, 3.8, 6.5, 0, 0, Math.PI * 2); ctx.fill();
       }
-      ctx.fillStyle = '#e5ab83'; ctx.beginPath(); ctx.arc(460, 408, 24, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#0f766e'; roundRect(ctx, 430, 434, 60, 86, 14); ctx.fill();
-      ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
-      roundRect(ctx, 825, 315, 190, 175, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('CYBER CRIME', 920, 358);
-      ctx.fillStyle = '#fde047'; ctx.font = 'bold 34px sans-serif';
-      ctx.fillText('1930', 920, 412);
-      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 13px sans-serif';
-      ctx.fillText('REPORT UPI / OTP SCAMS', 920, 452);
+
+      // Expressive Mashi Portrait (Saree, Hair Bun, Bindi, Blinking Eyes, Puja Thali!)
+      const mBob = Math.sin(time * 2.0) * 1.5;
+      const mBlink = (time % 4.5) > 4.35;
+      ctx.save(); ctx.translate(460, 462 + mBob);
+      // Hair bun & head
+      ctx.fillStyle = '#1f2937'; ctx.beginPath(); ctx.arc(16, -58, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#e5ab83'; ctx.beginPath(); ctx.arc(0, -54, 24, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#1f2937'; ctx.beginPath(); ctx.arc(0, -60, 24, Math.PI, 0); ctx.fill();
+      // Red bindi, blinking eyes & gentle smile
+      ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(0, -56, 2.8, 0, Math.PI * 2); ctx.fill();
+      if (!mBlink) {
+        ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(-8, -51, 2.3, 0, Math.PI * 2); ctx.arc(8, -51, 2.3, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(-11, -51); ctx.lineTo(-5, -51); ctx.moveTo(5, -51); ctx.lineTo(11, -51); ctx.stroke();
+      }
+      ctx.strokeStyle = '#7c2d12'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(0, -44, 6, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+      // Traditional teal & cream Bengali Saree with red border
+      ctx.fillStyle = '#0f766e'; roundRect(ctx, -32, -28, 64, 88, 16); ctx.fill();
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(-26, -24); ctx.lineTo(24, 46); ctx.stroke();
+      // Brass Puja Thali with lit diya in Mashi's hands
+      ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.ellipse(28, 14, 18, 5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.ellipse(28, 6, 3.5, 6, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Minti the Cat sitting peacefully by the temple steps!
+      const cTail = Math.sin(time * 2.5) * 9;
+      ctx.save(); ctx.translate(612, 535);
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 4.5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(14, 6); ctx.quadraticCurveTo(30, -2, 26 + cTail, -18); ctx.stroke();
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath(); ctx.ellipse(0, 0, 16, 18, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(0, -22, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-9, -29); ctx.lineTo(-7, -40); ctx.lineTo(-1, -30); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(9, -29); ctx.lineTo(7, -40); ctx.lineTo(1, -30); ctx.fill();
+      ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(-4, -23, 2, 0, Math.PI * 2); ctx.arc(4, -23, 2, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Grounded 1930 Cyber Crime Helpline Notice Board (with iron signpost legs & top lamp!)
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.beginPath(); ctx.ellipse(920, 562, 110, 12, 0, 0, Math.PI * 2); ctx.fill();
+      // Twin iron signpost legs planted in ground
+      ctx.fillStyle = '#475569'; ctx.fillRect(852, 486, 12, 76); ctx.fillRect(976, 486, 12, 76);
+      // Board body & subtle top light
+      const bGlow = ctx.createRadialGradient(920, 315, 8, 920, 385, 130);
+      bGlow.addColorStop(0, 'rgba(56, 189, 248, 0.24)'); bGlow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      ctx.fillStyle = bGlow; ctx.fillRect(790, 290, 260, 220);
+      ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+      roundRect(ctx, 822, 314, 196, 178, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(826, 318, 188, 34);
+      ctx.fillStyle = '#7dd3fc'; ctx.font = '800 14px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('🛡️ CYBER CRIME HELPLINE', 920, 340);
+      ctx.fillStyle = '#fde047'; ctx.font = '900 38px sans-serif';
+      ctx.fillText('1930', 920, 405);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 12.5px sans-serif';
+      ctx.fillText('REPORT UPI / OTP SCAMS', 920, 444);
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText('24×7 NATIONAL HELPLINE', 920, 468);
     }
 
     /* =========================================================================
-       11. CANVAS POINTER + DRAG & DROP
+       11. CANVAS POINTER + TOUCH-TO-SAY + DRAG & DROP
        ========================================================================= */
     function canvasPoint(ev) {
       const rect = canvas.getBoundingClientRect();
@@ -2086,13 +2854,33 @@
       state.pointer = pt;
       const hit = hitHotspot(pt);
       state.hoverId = hit ? hit.id : null;
-      canvas.style.cursor = hit ? 'pointer' : 'default';
+      state.hoverProp = hit ? null : hitScenicProp(pt);
+      canvas.style.cursor = (hit || state.hoverProp) ? 'pointer' : 'default';
+    });
+
+    canvas.addEventListener('pointerleave', () => {
+      state.hoverId = null;
+      state.hoverProp = null;
     });
 
     canvas.addEventListener('pointerdown', (ev) => {
       AudioEngine.init();
-      const hit = hitHotspot(canvasPoint(ev));
-      if (hit) handleHotspotClick(hit.id);
+      const pt = canvasPoint(ev);
+      state.pointer = pt;
+      spawnRipple(pt.x, pt.y);
+      const hit = hitHotspot(pt);
+      if (hit) {
+        showObjectNameChip(hit.label, hit.labelBn, false);
+        handleHotspotClick(hit.id);
+        return;
+      }
+      const prop = hitScenicProp(pt);
+      if (prop && state.started && !state.ended) {
+        const bn = HMTE_CORE.getLang() === 'bn';
+        spawnRipple(prop.x, prop.y, '#38bdf8');
+        spawnCallout(prop.x, prop.y - 26, bn ? prop.bn : prop.en, bn ? 'বস্তু' : 'OBJECT');
+        showObjectNameChip(prop.en, prop.bn, true);
+      }
     });
 
     let draggingId = null;

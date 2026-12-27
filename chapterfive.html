@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#04060d" />
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'><defs><radialGradient%20id='g'%20cx='50%'%20cy='32%'%20r='65%'><stop%20offset='0%'%20stop-color='%23fbbf24'%20stop-opacity='0.48'/><stop%20offset='100%'%20stop-color='%230b1021'%20stop-opacity='0'/></radialGradient></defs><rect%20width='64'%20height='64'%20rx='16'%20fill='%230b1021'/><rect%20width='64'%20height='64'%20rx='16'%20fill='url(%23g)'/><rect%20x='2.5'%20y='2.5'%20width='59'%20height='59'%20rx='14'%20fill='none'%20stroke='%23f59e0b'%20stroke-width='2.5'/><circle%20cx='51'%20cy='14'%20r='6'%20fill='%23fde047'%20opacity='0.35'/><circle%20cx='51'%20cy='14'%20r='3.2'%20fill='%23fef08a'/><path%20d='M13%2060%20C15%2047%2022%2043%2032%2043%20C42%2043%2049%2047%2051%2060%20Z'%20fill='%231e293b'/><path%20d='M27%2044%20L32%2053%20L37%2044%20Z'%20fill='%2364748b'/><circle%20cx='32'%20cy='31'%20r='16'%20fill='%23e5ab83'/><path%20d='M15%2030%20C13%2015%2025%2010%2034%2011%20C43%2010%2051%2017%2049%2030%20C45%2022%2039%2021%2032%2023%20C25%2020%2019%2023%2015%2030%20Z'%20fill='%23111827'/><circle%20cx='24'%20cy='15'%20r='5'%20fill='%23111827'/><circle%20cx='34'%20cy='13'%20r='5.5'%20fill='%23111827'/><circle%20cx='42'%20cy='16'%20r='4.5'%20fill='%23111827'/><ellipse%20cx='21.5'%20cy='36.5'%20rx='3.2'%20ry='2'%20fill='%23fb7185'%20opacity='0.55'/><ellipse%20cx='42.5'%20cy='36.5'%20rx='3.2'%20ry='2'%20fill='%23fb7185'%20opacity='0.55'/><circle%20cx='25.5'%20cy='32'%20r='4'%20fill='%230f172a'/><circle%20cx='38.5'%20cy='32'%20r='4'%20fill='%230f172a'/><circle%20cx='26.8'%20cy='30.6'%20r='1.5'%20fill='%23ffffff'/><circle%20cx='39.8'%20cy='30.6'%20r='1.5'%20fill='%23ffffff'/><ellipse%20cx='32'%20cy='38.5'%20rx='2.6'%20ry='2.1'%20fill='%237c2d12'/><path%20d='M47%2022%20Q50.5%2027%2047%2029.5%20Q43.5%2027%2047%2022%20Z'%20fill='%2338bdf8'/></svg>" />
   <title>Help me to escape! — Chapter 5: The Letter Dated Tomorrow</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
   <style>
     /* =========================================================================
        1. DESIGN TOKENS & BASE RESET (Mobile-First Dark Glassmorphism)
@@ -39,7 +43,8 @@
       -webkit-user-select: none;
     }
 
-    html, body {
+    html,
+    body {
       width: 100%;
       height: 100%;
       overflow: hidden;
@@ -86,7 +91,10 @@
       overflow-x: auto;
       scrollbar-width: none;
     }
-    .hud-left::-webkit-scrollbar { display: none; }
+
+    .hud-left::-webkit-scrollbar {
+      display: none;
+    }
 
     .home-btn {
       display: inline-flex;
@@ -105,8 +113,17 @@
       flex-shrink: 0;
       transition: all 0.16s ease;
     }
-    .home-btn:hover { background: rgba(245, 158, 11, 0.2); border-color: var(--amber-bright); color: var(--amber-bright); }
-    .home-btn svg { width: 14px; height: 14px; }
+
+    .home-btn:hover {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: var(--amber-bright);
+      color: var(--amber-bright);
+    }
+
+    .home-btn svg {
+      width: 14px;
+      height: 14px;
+    }
 
     .chapter-badge {
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(245, 158, 11, 0.08));
@@ -137,6 +154,7 @@
       font-variant-numeric: tabular-nums;
       transition: all 0.3s ease;
     }
+
     .clock-pill.urgent {
       border-color: var(--danger);
       background: rgba(239, 68, 68, 0.22);
@@ -167,7 +185,10 @@
       white-space: nowrap;
       transition: all 0.16s ease;
     }
-    .lang-btn:hover { background: rgba(56, 189, 248, 0.3); }
+
+    .lang-btn:hover {
+      background: rgba(56, 189, 248, 0.3);
+    }
 
     .hint-btn {
       display: inline-flex;
@@ -184,7 +205,12 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .hint-btn.empty { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+
+    .hint-btn.empty {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
 
     .icon-btn {
       display: inline-flex;
@@ -199,9 +225,20 @@
       cursor: pointer;
       transition: all 0.16s ease;
     }
-    .icon-btn:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(251, 191, 36, 0.45); }
-    .icon-btn:active { transform: scale(0.92); }
-    .icon-btn svg { width: 15px; height: 15px; }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+    }
 
     /* Sleek Stage Travel Bar */
     #travel-bar {
@@ -216,7 +253,10 @@
       z-index: 24;
       flex-shrink: 0;
     }
-    #travel-bar::-webkit-scrollbar { display: none; }
+
+    #travel-bar::-webkit-scrollbar {
+      display: none;
+    }
 
     .travel-tab {
       display: inline-flex;
@@ -233,12 +273,14 @@
       white-space: nowrap;
       transition: all 0.16s ease;
     }
+
     .travel-tab.active {
       background: rgba(245, 158, 11, 0.22);
       border-color: var(--amber-bright);
       color: #fef3c7;
       box-shadow: 0 0 10px rgba(245, 158, 11, 0.28);
     }
+
     .travel-tab.locked {
       opacity: 0.42;
       cursor: not-allowed;
@@ -269,57 +311,122 @@
       top: 10px;
       left: 10px;
       right: 10px;
-      max-width: 390px;
+      max-width: 300px;
       background: rgba(7, 10, 20, 0.90);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      border-radius: 15px;
-      padding: 12px 14px;
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      border-radius: 13px;
+      padding: 10px 12px;
       z-index: 20;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72);
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
-    #intro-card.hidden { opacity: 0; transform: translateY(-10px); pointer-events: none; }
+
+    #intro-card.hidden {
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+    }
 
     .intro-kicker {
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--amber-bright);
+      margin-bottom: 2px;
+    }
+
+    .intro-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #ffffff;
       margin-bottom: 3px;
     }
-    .intro-title { font-size: 1.02rem; font-weight: 800; color: #ffffff; margin-bottom: 5px; }
-    .intro-desc { font-size: 0.74rem; line-height: 1.44; color: #cbd5e1; margin-bottom: 9px; }
-    .bn-sub { display: block; color: #fde68a; font-size: 0.73rem; margin-top: 3px; line-height: 1.42; }
+
+    .intro-desc {
+      font-size: 0.7rem;
+      line-height: 1.38;
+      color: #cbd5e1;
+      margin-bottom: 7px;
+    }
+
+    .bn-sub {
+      display: block;
+      color: #fde68a;
+      font-size: 0.71rem;
+      margin-top: 2px;
+      line-height: 1.38;
+    }
 
     .branch-box {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      padding: 8px;
-      margin-bottom: 10px;
+      border-radius: 9px;
+      padding: 6px 8px;
+      margin-bottom: 8px;
     }
-    .branch-title { font-size: 0.66rem; font-weight: 800; color: #7dd3fc; text-transform: uppercase; margin-bottom: 6px; }
-    .branch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+    .branch-title {
+      font-size: 0.6rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .branch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
     .branch-opt {
-      padding: 7px 6px;
-      border-radius: 8px;
+      padding: 5px 6px;
+      border-radius: 7px;
       border: 1.5px solid rgba(255, 255, 255, 0.14);
       background: rgba(15, 23, 42, 0.75);
       color: #cbd5e1;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      text-align: left;
+      text-align: center;
       cursor: pointer;
-      line-height: 1.3;
+      line-height: 1.25;
       transition: all 0.16s ease;
     }
+
     .branch-opt.active {
       border-color: var(--amber-bright);
       background: rgba(245, 158, 11, 0.2);
       color: #fffbeb;
+    }
+
+    .branch-locked-pill {
+      display: none;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: 7px;
+      padding: 4px 8px;
+      text-align: center;
+    }
+
+    .inv-qty-badge {
+      position: absolute;
+      top: 2px;
+      right: 3px;
+      background: #f59e0b;
+      color: #0f172a;
+      font-size: 0.58rem;
+      font-weight: 900;
+      line-height: 1;
+      padding: 2px 4px;
+      border-radius: 999px;
+      border: 1px solid #fef08a;
+      pointer-events: none;
     }
 
     /* Floating Banyan Shadow Dial Control (Stage 4) */
@@ -339,8 +446,18 @@
       gap: 4px;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7);
     }
-    #shadow-dial-bar.show { display: flex; }
-    .shadow-dial-head { display: flex; justify-content: space-between; font-size: 0.7rem; font-weight: 800; color: #fde68a; }
+
+    #shadow-dial-bar.show {
+      display: flex;
+    }
+
+    .shadow-dial-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #fde68a;
+    }
 
     .btn-primary {
       width: 100%;
@@ -356,8 +473,14 @@
       box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
       transition: transform 0.14s ease, filter 0.14s ease;
     }
-    .btn-primary:hover { filter: brightness(1.08); }
-    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
 
     .btn-secondary {
       width: 100%;
@@ -371,10 +494,23 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .btn-secondary:hover { background: rgba(255, 255, 255, 0.15); border-color: var(--amber-bright); }
 
-    .modal-btn-stack { display: flex; flex-direction: column; gap: 8px; }
-    .modal-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--amber-bright);
+    }
+
+    .modal-btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
 
     /* =========================================================================
        5. SLIM BOTTOM HUD DOCK (Bilingual Click-Next Dialogue + Inventory)
@@ -417,13 +553,45 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
-    #speaker-badge.speaker-abhik { background: rgba(59, 130, 246, 0.2); border-color: rgba(96, 165, 250, 0.45); color: #93c5fd; }
-    #speaker-badge.speaker-guddi { background: rgba(236, 72, 153, 0.22); border-color: rgba(244, 114, 182, 0.5); color: #f9a8d4; }
-    #speaker-badge.speaker-npc { background: rgba(249, 115, 22, 0.22); border-color: rgba(251, 146, 60, 0.5); color: #fdba74; }
-    #speaker-badge.speaker-hint { background: rgba(16, 185, 129, 0.2); border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
 
-    #dialogue-text { font-size: 0.77rem; line-height: 1.36; color: #e2e8f0; flex: 1; min-width: 0; }
-    #dialogue-text .bn-line { display: block; color: #fde68a; font-size: 0.74rem; margin-top: 2px; }
+    #speaker-badge.speaker-abhik {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: rgba(96, 165, 250, 0.45);
+      color: #93c5fd;
+    }
+
+    #speaker-badge.speaker-guddi {
+      background: rgba(236, 72, 153, 0.22);
+      border-color: rgba(244, 114, 182, 0.5);
+      color: #f9a8d4;
+    }
+
+    #speaker-badge.speaker-npc {
+      background: rgba(249, 115, 22, 0.22);
+      border-color: rgba(251, 146, 60, 0.5);
+      color: #fdba74;
+    }
+
+    #speaker-badge.speaker-hint {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+    }
+
+    #dialogue-text {
+      font-size: 0.77rem;
+      line-height: 1.36;
+      color: #e2e8f0;
+      flex: 1;
+      min-width: 0;
+    }
+
+    #dialogue-text .bn-line {
+      display: block;
+      color: #fde68a;
+      font-size: 0.74rem;
+      margin-top: 2px;
+    }
 
     #btn-next {
       display: inline-flex;
@@ -441,6 +609,7 @@
       flex-shrink: 0;
       transition: all 0.18s ease;
     }
+
     #btn-next.waiting {
       background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
       border-color: #fef3c7;
@@ -448,7 +617,18 @@
       box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
       animation: nextPulse 1.3s infinite ease-in-out;
     }
-    @keyframes nextPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+    @keyframes nextPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.05);
+      }
+    }
 
     #inventory-dock {
       display: flex;
@@ -459,13 +639,37 @@
       padding: 5px 4px;
       scrollbar-width: none;
     }
-    #inventory-dock::-webkit-scrollbar { display: none; }
 
-    .inv-meta { display: flex; flex-direction: column; flex-shrink: 0; padding-right: 4px; }
-    .inv-title { font-size: 0.63rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
-    .inv-hint { font-size: 0.57rem; color: #64748b; }
+    #inventory-dock::-webkit-scrollbar {
+      display: none;
+    }
 
-    #inventory-cards { display: flex; align-items: center; gap: 7px; flex: 1; padding: 2px 4px; }
+    .inv-meta {
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      padding-right: 4px;
+    }
+
+    .inv-title {
+      font-size: 0.63rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .inv-hint {
+      font-size: 0.57rem;
+      color: #64748b;
+    }
+
+    #inventory-cards {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex: 1;
+      padding: 2px 4px;
+    }
 
     .inv-card {
       display: flex;
@@ -481,18 +685,41 @@
       transition: all 0.16s ease;
       white-space: nowrap;
     }
-    .inv-card:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(251, 191, 36, 0.55); }
+
+    .inv-card:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(251, 191, 36, 0.55);
+    }
+
     .inv-card.selected {
       background: rgba(245, 158, 11, 0.24);
       border-color: var(--amber-bright);
       animation: selectedItemGlow 1.3s ease-in-out infinite;
     }
+
     @keyframes selectedItemGlow {
-      0%, 100% { box-shadow: 0 0 6px rgba(245, 158, 11, 0.55); }
-      50% { box-shadow: 0 0 14px 2px rgba(251, 191, 36, 0.85); }
+
+      0%,
+      100% {
+        box-shadow: 0 0 6px rgba(245, 158, 11, 0.55);
+      }
+
+      50% {
+        box-shadow: 0 0 14px 2px rgba(251, 191, 36, 0.85);
+      }
     }
-    .inv-card svg { width: 24px; height: 22px; flex-shrink: 0; }
-    .inv-card-name { font-size: 0.69rem; font-weight: 700; color: #f8fafc; }
+
+    .inv-card svg {
+      width: 24px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .inv-card-name {
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
 
     /* =========================================================================
        6. MODALS (Warm Letter, Wash Glasses, Payphone, Almanac, Settings, Endings)
@@ -512,7 +739,11 @@
       pointer-events: none;
       transition: opacity 0.25s ease;
     }
-    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
 
     .modal-box {
       width: 100%;
@@ -525,16 +756,63 @@
       padding: 18px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.86);
     }
-    .modal-box.danger { border-color: rgba(239, 68, 68, 0.55); background: linear-gradient(160deg, #271016 0%, #0e0a12 100%); text-align: center; }
-    .modal-box.victory { border-color: rgba(16, 185, 129, 0.55); background: linear-gradient(160deg, #0d2420 0%, #0b101f 100%); text-align: center; }
-    .modal-box.secret { border-color: rgba(250, 204, 21, 0.72); background: linear-gradient(160deg, #2b2108 0%, #0d101f 100%); text-align: center; }
 
-    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .modal-title { font-size: 1.05rem; font-weight: 800; color: #ffffff; }
-    .modal-tag { display: inline-block; font-size: 0.64rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
-    .danger .modal-tag { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
-    .victory .modal-tag { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
-    .secret .modal-tag { background: rgba(250, 204, 21, 0.24); color: #fef08a; }
+    .modal-box.danger {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: linear-gradient(160deg, #271016 0%, #0e0a12 100%);
+      text-align: center;
+    }
+
+    .modal-box.victory {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: linear-gradient(160deg, #0d2420 0%, #0b101f 100%);
+      text-align: center;
+    }
+
+    .modal-box.secret {
+      border-color: rgba(250, 204, 21, 0.72);
+      background: linear-gradient(160deg, #2b2108 0%, #0d101f 100%);
+      text-align: center;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .modal-tag {
+      display: inline-block;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .danger .modal-tag {
+      background: rgba(239, 68, 68, 0.22);
+      color: #fca5a5;
+    }
+
+    .victory .modal-tag {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+    }
+
+    .secret .modal-tag {
+      background: rgba(250, 204, 21, 0.24);
+      color: #fef08a;
+    }
 
     .cutscene-wrap {
       width: 100%;
@@ -545,9 +823,19 @@
       background: #050811;
       margin-bottom: 11px;
     }
-    .cutscene-wrap canvas { display: block; width: 100%; height: 100%; }
 
-    .modal-body-text { font-size: 0.81rem; line-height: 1.46; color: #cbd5e1; margin-bottom: 10px; }
+    .cutscene-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .modal-body-text {
+      font-size: 0.81rem;
+      line-height: 1.46;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
 
     .logic-note {
       background: rgba(255, 255, 255, 0.05);
@@ -560,12 +848,34 @@
       margin-bottom: 11px;
       line-height: 1.42;
     }
-    .danger .logic-note { border-left-color: var(--danger); }
-    .victory .logic-note { border-left-color: var(--safe); }
-    .secret .logic-note { border-left-color: var(--gold); }
 
-    .endings-summary { font-size: 0.69rem; font-weight: 800; color: var(--amber-bright); margin-bottom: 6px; text-transform: uppercase; }
-    .endings-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 12px; }
+    .danger .logic-note {
+      border-left-color: var(--danger);
+    }
+
+    .victory .logic-note {
+      border-left-color: var(--safe);
+    }
+
+    .secret .logic-note {
+      border-left-color: var(--gold);
+    }
+
+    .endings-summary {
+      font-size: 0.69rem;
+      font-weight: 800;
+      color: var(--amber-bright);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .endings-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
     .ending-chip {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -577,9 +887,24 @@
       text-align: center;
       line-height: 1.25;
     }
-    .ending-chip.unlocked { border-color: rgba(16, 185, 129, 0.55); color: #6ee7b7; background: rgba(16, 185, 129, 0.14); }
-    .ending-chip.unlocked-bad { border-color: rgba(239, 68, 68, 0.55); color: #fca5a5; background: rgba(239, 68, 68, 0.14); }
-    .ending-chip.unlocked-secret { border-color: rgba(250, 204, 21, 0.7); color: #fef08a; background: rgba(250, 204, 21, 0.18); }
+
+    .ending-chip.unlocked {
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    .ending-chip.unlocked-bad {
+      border-color: rgba(239, 68, 68, 0.55);
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+    }
+
+    .ending-chip.unlocked-secret {
+      border-color: rgba(250, 204, 21, 0.7);
+      color: #fef08a;
+      background: rgba(250, 204, 21, 0.18);
+    }
 
     /* Interactive Mini-Game Panels */
     .puzzle-box {
@@ -592,8 +917,23 @@
     }
 
     /* Warm Letter Progress */
-    .heat-track { width: 100%; height: 14px; background: #1e293b; border-radius: 999px; overflow: hidden; margin: 10px 0; border: 1px solid #475569; }
-    .heat-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f59e0b, #ef4444); transition: width 0.12s linear; }
+    .heat-track {
+      width: 100%;
+      height: 14px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0;
+      border: 1px solid #475569;
+    }
+
+    .heat-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+      transition: width 0.12s linear;
+    }
+
     .letter-parchment {
       background: linear-gradient(135deg, #fef9c3, #f3e2b3);
       color: #292524;
@@ -605,6 +945,7 @@
       line-height: 1.44;
       margin-bottom: 10px;
     }
+
     .secret-ink {
       margin-top: 8px;
       padding-top: 8px;
@@ -616,7 +957,13 @@
     }
 
     /* Wash 6 Tea Glasses Grid */
-    .glasses-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+    .glasses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+
     .glass-btn {
       padding: 12px 6px;
       border-radius: 12px;
@@ -628,6 +975,7 @@
       cursor: pointer;
       transition: all 0.18s ease;
     }
+
     .glass-btn.clean {
       background: rgba(16, 185, 129, 0.18);
       border-color: #34d399;
@@ -649,7 +997,14 @@
       margin-bottom: 10px;
       min-height: 44px;
     }
-    .keypad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px; }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
     .key-btn {
       padding: 10px;
       border-radius: 10px;
@@ -660,7 +1015,11 @@
       font-weight: 900;
       cursor: pointer;
     }
-    .key-btn:active { background: rgba(245, 158, 11, 0.35); transform: scale(0.95); }
+
+    .key-btn:active {
+      background: rgba(245, 158, 11, 0.35);
+      transform: scale(0.95);
+    }
 
     #ch6-toast {
       display: none;
@@ -673,63 +1032,299 @@
       font-weight: 700;
       margin-bottom: 10px;
     }
-    #ch6-toast.show { display: block; }
+
+    #ch6-toast.show {
+      display: block;
+    }
 
     /* Settings Controls */
-    .setting-group { margin-bottom: 12px; }
-    .setting-label { display: flex; justify-content: space-between; font-size: 0.74rem; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
-    .mode-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .mode-pill {
-      padding: 7px 5px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.05); color: #cbd5e1; font-size: 0.7rem; font-weight: 700; cursor: pointer; text-align: center;
+    .setting-group {
+      margin-bottom: 12px;
     }
-    .mode-pill.active { background: rgba(245, 158, 11, 0.22); border-color: var(--amber-bright); color: var(--amber-bright); }
-    input[type="range"] { width: 100%; accent-color: var(--amber); cursor: pointer; }
-    .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, 0.07); font-size: 0.78rem; color: #e2e8f0; }
-    .switch-btn { width: 42px; height: 22px; border-radius: 999px; border: none; background: rgba(255, 255, 255, 0.16); position: relative; cursor: pointer; transition: background 0.2s ease; }
-    .switch-btn::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; transition: transform 0.2s ease; }
-    .switch-btn.on { background: var(--amber); }
-    .switch-btn.on::after { transform: translateX(20px); }
-    .switch-btn.danger-on { background: var(--danger); }
-    .switch-btn.danger-on::after { transform: translateX(20px); }
 
-    .fs-btn { display: inline-flex; }
-    .fs-btn.fs-active { border-color: var(--amber-bright); color: var(--amber-bright); background: rgba(245, 158, 11, 0.22); }
+    .setting-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .mode-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .mode-pill {
+      padding: 7px 5px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .mode-pill.active {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--amber-bright);
+      color: var(--amber-bright);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--amber);
+      cursor: pointer;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.78rem;
+      color: #e2e8f0;
+    }
+
+    .switch-btn {
+      width: 42px;
+      height: 22px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .switch-btn::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.2s ease;
+    }
+
+    .switch-btn.on {
+      background: var(--amber);
+    }
+
+    .switch-btn.on::after {
+      transform: translateX(20px);
+    }
+
+    .switch-btn.danger-on {
+      background: var(--danger);
+    }
+
+    .switch-btn.danger-on::after {
+      transform: translateX(20px);
+    }
+
+    .fs-btn {
+      display: inline-flex;
+    }
+
+    .fs-btn.fs-active {
+      border-color: var(--amber-bright);
+      color: var(--amber-bright);
+      background: rgba(245, 158, 11, 0.22);
+    }
 
     #toast {
-      position: fixed; top: 54px; left: 50%; transform: translateX(-50%) translateY(-10px);
-      background: rgba(11, 16, 32, 0.96); border: 1px solid rgba(56, 189, 248, 0.65);
-      color: #e0f2fe; padding: 8px 14px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.65); z-index: 90; opacity: 0; pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease; max-width: 92vw; text-align: center;
+      position: fixed;
+      top: 54px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(11, 16, 32, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      color: #e0f2fe;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      max-width: 92vw;
+      text-align: center;
     }
-    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .danger .btn-primary { background: linear-gradient(135deg, #f87171 0%, #dc2626 100%); color: #ffffff; }
-    .victory .btn-primary { background: linear-gradient(135deg, #34d399 0%, #059669 100%); color: #022c22; }
-    .secret .btn-primary { background: linear-gradient(135deg, #fde047 0%, #eab308 100%); color: #1c1917; }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .danger .btn-primary {
+      background: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
+      color: #ffffff;
+    }
+
+    .victory .btn-primary {
+      background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+      color: #022c22;
+    }
+
+    .secret .btn-primary {
+      background: linear-gradient(135deg, #fde047 0%, #eab308 100%);
+      color: #1c1917;
+    }
 
     @media (max-height: 520px) {
-      #top-hud { padding: 3px 8px; }
-      #travel-bar { padding: 2px 8px; }
-      .travel-tab { padding: 2px 8px; font-size: 0.62rem; }
-      #bottom-dock { padding: 3px 8px 4px; gap: 3px; }
-      #dialogue-strip { min-height: 36px; padding: 4px 8px; }
+      #top-hud {
+        padding: 3px 8px;
+      }
+
+      #travel-bar {
+        padding: 2px 8px;
+      }
+
+      .travel-tab {
+        padding: 2px 8px;
+        font-size: 0.62rem;
+      }
+
+      #bottom-dock {
+        padding: 3px 8px 4px;
+        gap: 3px;
+      }
+
+      #dialogue-strip {
+        min-height: 36px;
+        padding: 4px 8px;
+      }
+
+      #dialogue-text {
+        font-size: 0.71rem;
+      }
+
+      #inventory-dock {
+        min-height: 38px;
+        padding: 3px 2px;
+      }
+
+      .inv-card {
+        min-height: 32px;
+        padding: 2px 6px;
+      }
+
+      .inv-card-name {
+        font-size: 0.62rem;
+      }
+    }
+    /* ================= CHAPTER 5 VISUAL & UI POLISH ================= */
+    .home-btn, .hint-btn, .icon-btn, .travel-tab, .btn-primary, .btn-secondary, #btn-next, .inv-card, .mode-pill {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
+    .home-btn:active, .hint-btn:active, .icon-btn:active, .travel-tab:active, .btn-primary:active, .btn-secondary:active, #btn-next:active {
+      transform: scale(0.95);
+    }
+    .travel-tab.active {
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.38);
+      transform: translateY(-1px);
+    }
+    .modal-backdrop .modal-box {
+      transform: scale(0.94) translateY(12px);
+      opacity: 0;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    .modal-backdrop.open .modal-box {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+    #shadow-dial-bar.show {
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 16px rgba(251, 191, 36, 0.22);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .modal-backdrop .modal-box { transition: none; }
+    }
+
+    /* Unified phone safe-area, compact portrait/landscape & PCO payphone polish */
+    #top-hud {
+      padding-top: max(4px, env(safe-area-inset-top));
+      padding-left: max(8px, env(safe-area-inset-left));
+      padding-right: max(8px, env(safe-area-inset-right));
+    }
+    #travel-bar {
+      padding-left: max(8px, env(safe-area-inset-left));
+      padding-right: max(8px, env(safe-area-inset-right));
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    #travel-bar::-webkit-scrollbar { display: none; }
+    #bottom-dock {
+      padding-left: max(8px, env(safe-area-inset-left));
+      padding-right: max(8px, env(safe-area-inset-right));
+      padding-bottom: max(5px, env(safe-area-inset-bottom));
+    }
+    .modal-box { -webkit-overflow-scrolling: touch; }
+    #modal-phone .modal-box {
+      max-width: min(360px, 94vw);
+      border-color: rgba(250, 204, 21, 0.55);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(254, 240, 138, 0.2);
+    }
+    .payphone-lcd {
+      background: linear-gradient(180deg, #052e1e 0%, #031c13 100%);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.72), 0 0 12px rgba(16, 185, 129, 0.16);
+      text-shadow: 0 0 8px rgba(52, 211, 153, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .key-btn {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(148, 163, 184, 0.06) 100%);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      min-height: 44px;
+      touch-action: manipulation;
+    }
+    @media (max-width: 640px) {
+      #hud-ch-badge { display: none; }
+      .travel-tab { flex-shrink: 0; white-space: nowrap; padding: 4px 10px; font-size: 0.68rem; }
+      #intro-card { max-width: min(292px, calc(100vw - 20px)); }
+      .icon-btn, .hint-btn, .home-btn { min-height: 32px; }
+      #modal-phone .modal-box { padding: 14px; }
+      #shadow-dial-bar { width: min(94%, 360px); padding: 7px 10px; }
+    }
+    @media (orientation: landscape) and (max-height: 540px) {
+      #top-hud { padding-top: max(2px, env(safe-area-inset-top)); padding-bottom: 2px; gap: 4px; }
+      #travel-bar { padding-top: 2px; padding-bottom: 2px; }
+      .travel-tab { padding: 2px 8px; font-size: 0.62rem; flex-shrink: 0; white-space: nowrap; }
+      #bottom-dock { padding-top: 3px; padding-bottom: max(3px, env(safe-area-inset-bottom)); gap: 3px; }
+      #dialogue-strip { min-height: 34px; padding: 4px 8px; }
       #dialogue-text { font-size: 0.71rem; }
-      #inventory-dock { min-height: 38px; padding: 3px 2px; }
+      #inventory-dock { min-height: 36px; padding: 3px 2px; }
       .inv-card { min-height: 32px; padding: 2px 6px; }
       .inv-card-name { font-size: 0.62rem; }
+      .modal-backdrop { padding: 8px; }
+      .modal-box { padding: 12px 14px; max-height: 92dvh; }
+      .keypad-grid { gap: 5px; margin-bottom: 8px; }
+      .key-btn { min-height: 36px; padding: 6px; font-size: 0.92rem; }
     }
   </style>
 </head>
+
 <body>
   <div id="app">
     <!-- ==================== SLIM TOP HUD BAR ==================== -->
     <header id="top-hud">
       <div class="hud-left">
         <a class="home-btn" id="link-home" href="index.html" title="Back to Home">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
           </svg>
           <span id="hud-home-txt">Home</span>
         </a>
@@ -743,17 +1338,28 @@
         <button class="hint-btn" id="btn-hint-quota" type="button" title="Shared Hint Quota (3 per hour)">
           <span>💡</span><span id="hint-count-text">3/3</span>
         </button>
-        <button class="icon-btn fs-btn" id="btn-fullscreen" type="button" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        <button class="icon-btn fs-btn" id="btn-fullscreen" type="button" title="Toggle Fullscreen"
+          aria-label="Toggle Fullscreen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 3 21 3 21 9" />
+            <polyline points="9 21 3 21 3 15" />
+            <line x1="21" y1="3" x2="14" y2="10" />
+            <line x1="3" y1="21" x2="10" y2="14" />
+          </svg>
         </button>
         <button class="icon-btn" id="btn-settings" type="button" title="Audio &amp; Horror Settings">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
           </svg>
         </button>
         <button class="icon-btn" id="btn-restart" title="Restart Chapter 5">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10" />
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
           </svg>
         </button>
       </div>
@@ -771,25 +1377,22 @@
     <main id="stage-wrap">
       <canvas id="game-canvas"></canvas>
 
-      <!-- Intro Card with Chapter 3 Coin Choice Branch -->
+      <!-- Compact Intro Card -->
       <div id="intro-card">
-        <div class="intro-kicker" id="intro-kicker">Chapter 5 • Kalain • Before 5:00 PM Bell</div>
+        <div class="intro-kicker" id="intro-kicker">Ch. 5 • Kalain</div>
         <h1 class="intro-title" id="intro-title">The Letter Dated Tomorrow</h1>
         <p class="intro-desc" id="intro-desc"></p>
 
-        <div class="branch-box">
-          <div class="branch-title" id="branch-title">Chapter 3 Carryover Choice (₹10 Coin)</div>
-          <div class="branch-grid">
-            <button class="branch-opt active" id="opt-saved-coin" type="button">
-              🪙 Saved ₹10 Coin<br><span style="color:#6ee7b7;font-size:0.62rem;">Skipped Ch.3 Tea • Secret Ending Ready</span>
-            </button>
-            <button class="branch-opt" id="opt-drank-tea" type="button">
-              ☕ Drank Ch.3 Tea<br><span style="color:#fde68a;font-size:0.62rem;">₹0 • Wash Glasses at Bazaar</span>
-            </button>
+        <div class="branch-box" id="branch-box">
+          <div class="branch-title" id="branch-title">Ch. 3 Coin</div>
+          <div class="branch-grid" id="branch-grid">
+            <button class="branch-opt active" id="opt-saved-coin" type="button">🪙 Have ₹10</button>
+            <button class="branch-opt" id="opt-drank-tea" type="button">☕ No ₹10</button>
           </div>
+          <div class="branch-locked-pill" id="branch-locked-pill"></div>
         </div>
 
-        <button class="btn-primary" id="btn-begin">Tap to Begin / শুরু করো</button>
+        <button class="btn-primary" id="btn-begin">Start</button>
       </div>
 
       <!-- Stage 4 Interactive Sun & Shadow Sightline Dial -->
@@ -798,7 +1401,7 @@
           <span id="shadow-dial-label">☀️ Sun &amp; Shadow Sightline</span>
           <span id="shadow-dial-time">2:00 PM</span>
         </div>
-        <input type="range" id="rng-shadow" min="0" max="3" step="1" value="0" />
+        <input type="range" id="rng-shadow" min="0" max="3" step="0.01" value="0" />
       </div>
     </main>
 
@@ -831,8 +1434,11 @@
           <div class="secret-ink" id="secret-ink-reveal"></div>
         </div>
         <div class="puzzle-box">
-          <div style="font-size:0.74rem; color:#fde68a; font-weight:700;" id="warm-hint-txt">Hold the button gently to warm the invisible lemon-juice ink (don't scorch it!)</div>
-          <div class="heat-track"><div class="heat-fill" id="heat-fill"></div></div>
+          <div style="font-size:0.74rem; color:#fde68a; font-weight:700;" id="warm-hint-txt">Hold the button gently to
+            warm the invisible lemon-juice ink (don't scorch it!)</div>
+          <div class="heat-track">
+            <div class="heat-fill" id="heat-fill"></div>
+          </div>
           <button class="btn-primary" id="btn-hold-flame" type="button">🔥 Hold Near Stove Flame</button>
         </div>
       </div>
@@ -846,7 +1452,8 @@
           <button class="icon-btn" data-close="modal-wash">✕</button>
         </div>
         <div class="puzzle-box">
-          <p class="modal-body-text" id="wash-desc">Tap each soapy glass to scrub and rinse it sparkling clean! Earns ₹10 Coin (+35 mins).</p>
+          <p class="modal-body-text" id="wash-desc">Tap each soapy glass to scrub and rinse it sparkling clean! Earns
+            ₹10 Coin (+35 mins).</p>
           <div class="glasses-grid" id="glasses-grid"></div>
           <div id="wash-progress" style="font-size:0.76rem; font-weight:800; color:#6ee7b7;">Cleaned: 0 / 6</div>
         </div>
@@ -863,14 +1470,19 @@
         <div class="puzzle-box">
           <div class="payphone-lcd" id="phone-lcd">INSERT ₹10 COIN</div>
           <div style="display:flex; gap:6px; margin-bottom:10px;">
-            <button class="btn-secondary" id="btn-insert-coin" style="border-color:#fbbf24; color:#fde68a;">🪙 Insert ₹10 Coin</button>
+            <button class="btn-secondary" id="btn-insert-coin" style="border-color:#fbbf24; color:#fde68a;">🪙 Insert
+              ₹10 Coin</button>
             <button class="btn-secondary" id="btn-clear-dial" style="max-width:90px;">Clear</button>
           </div>
           <div class="keypad-grid" id="keypad-grid">
-            <button class="key-btn" data-k="1">1</button><button class="key-btn" data-k="2">2</button><button class="key-btn" data-k="3">3</button>
-            <button class="key-btn" data-k="4">4</button><button class="key-btn" data-k="5">5</button><button class="key-btn" data-k="6">6</button>
-            <button class="key-btn" data-k="7">7</button><button class="key-btn" data-k="8">8</button><button class="key-btn" data-k="9">9</button>
-            <button class="key-btn" data-k="*">*</button><button class="key-btn" data-k="0">0</button><button class="key-btn" data-k="#">#</button>
+            <button class="key-btn" data-k="1">1</button><button class="key-btn" data-k="2">2</button><button
+              class="key-btn" data-k="3">3</button>
+            <button class="key-btn" data-k="4">4</button><button class="key-btn" data-k="5">5</button><button
+              class="key-btn" data-k="6">6</button>
+            <button class="key-btn" data-k="7">7</button><button class="key-btn" data-k="8">8</button><button
+              class="key-btn" data-k="9">9</button>
+            <button class="key-btn" data-k="*">*</button><button class="key-btn" data-k="0">0</button><button
+              class="key-btn" data-k="#">#</button>
           </div>
           <button class="btn-primary" id="btn-call-now">📞 Dial Number</button>
         </div>
@@ -928,7 +1540,8 @@
           <input type="range" id="rng-sfx" min="0" max="100" value="90" />
         </div>
         <div class="setting-group">
-          <div class="setting-label"><span id="lbl-heartbeat">Dynamic Heartbeat</span><span id="val-heartbeat">80%</span></div>
+          <div class="setting-label"><span id="lbl-heartbeat">Dynamic Heartbeat</span><span
+              id="val-heartbeat">80%</span></div>
           <input type="range" id="rng-heartbeat" min="0" max="100" value="80" />
         </div>
         <div class="setting-group">
@@ -938,7 +1551,8 @@
           <span id="lbl-voice">Narrator Voice (TTS)</span>
           <button class="switch-btn" id="tog-voice" type="button"></button>
         </div>
-        <div class="setting-group" id="voice-engine-panel" style="margin-top:4px; padding:8px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08);">
+        <div class="setting-group" id="voice-engine-panel"
+          style="margin-top:4px; padding:8px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08);">
           <div class="setting-label" style="margin-bottom:5px;">
             <span id="lbl-voice-engine">Voice Engine</span>
             <span id="voice-status" style="color:#94a3b8; font-weight:600; font-size:0.65rem;">Static MP3</span>
@@ -947,10 +1561,13 @@
             <button class="mode-pill active" type="button" data-engine="static">Static MP3</button>
             <button class="mode-pill" type="button" data-engine="browser">Browser</button>
           </div>
-          <button class="btn-secondary" id="btn-test-voice" type="button" style="margin-top:6px; padding:6px 10px; font-size:0.72rem;">🎙️ Test Voice</button>
+          <button class="btn-secondary" id="btn-test-voice" type="button"
+            style="margin-top:6px; padding:6px 10px; font-size:0.72rem;">🎙️ Test Voice</button>
           <div class="mode-pills" id="voice-cast-test" style="grid-template-columns:1fr 1fr; margin-top:5px;">
-            <button class="mode-pill" id="btn-test-male" type="button" style="font-size:0.66rem; padding:5px 4px;">♂ Male Voice</button>
-            <button class="mode-pill" id="btn-test-female" type="button" style="font-size:0.66rem; padding:5px 4px;">♀ Female Voice</button>
+            <button class="mode-pill" id="btn-test-male" type="button" style="font-size:0.66rem; padding:5px 4px;">♂
+              Male Voice</button>
+            <button class="mode-pill" id="btn-test-female" type="button" style="font-size:0.66rem; padding:5px 4px;">♀
+              Female Voice</button>
           </div>
         </div>
         <div class="toggle-row">
@@ -1072,9 +1689,9 @@
           storyFlags: {}
         };
         let parsed = null;
-        try { const raw = localStorage.getItem(this.SAVE_KEY); if (raw) parsed = JSON.parse(raw); } catch (e) {}
+        try { const raw = localStorage.getItem(this.SAVE_KEY); if (raw) parsed = JSON.parse(raw); } catch (e) { }
         if (!parsed || typeof parsed !== 'object') {
-          try { const craw = this._readCookie(this.COOKIE_KEY); if (craw) parsed = JSON.parse(craw); } catch (e) {}
+          try { const craw = this._readCookie(this.COOKIE_KEY); if (craw) parsed = JSON.parse(craw); } catch (e) { }
         }
         if (parsed && typeof parsed === 'object') {
           const merged = Object.assign(base, parsed);
@@ -1110,7 +1727,7 @@
           };
         }
         if (patch && patch.storyFlags) next.storyFlags = Object.assign({}, current.storyFlags, patch.storyFlags);
-        try { localStorage.setItem(this.SAVE_KEY, JSON.stringify(next)); } catch (e) {}
+        try { localStorage.setItem(this.SAVE_KEY, JSON.stringify(next)); } catch (e) { }
         this._writeCookie(this.COOKIE_KEY, next);
         return next;
       },
@@ -1157,7 +1774,7 @@
             url.searchParams.set('lang', this.getLang());
             history.replaceState(null, '', url);
           }
-        } catch (e) {}
+        } catch (e) { }
       },
       getLang() {
         const fromUrl = new URLSearchParams(window.location.search).get('lang');
@@ -1175,7 +1792,7 @@
             url.searchParams.set('mode', this.getMode());
             history.replaceState(null, '', url);
           }
-        } catch (e) {}
+        } catch (e) { }
         return clean;
       },
       getMode() {
@@ -1208,10 +1825,10 @@
       getHintTimestamps() {
         const now = Date.now();
         let list = [];
-        try { const raw = localStorage.getItem(this.HINTS_KEY); if (raw) list = JSON.parse(raw); } catch (e) {}
+        try { const raw = localStorage.getItem(this.HINTS_KEY); if (raw) list = JSON.parse(raw); } catch (e) { }
         if (!Array.isArray(list)) list = [];
         const valid = list.filter(ts => typeof ts === 'number' && (now - ts) < this.HINT_WINDOW_MS);
-        if (valid.length !== list.length) try { localStorage.setItem(this.HINTS_KEY, JSON.stringify(valid)); } catch (e) {}
+        if (valid.length !== list.length) try { localStorage.setItem(this.HINTS_KEY, JSON.stringify(valid)); } catch (e) { }
         return valid;
       },
       getHintStatus() {
@@ -1225,7 +1842,7 @@
         if (st.remaining <= 0) return { ok: false, ...st };
         const valid = this.getHintTimestamps();
         valid.push(Date.now());
-        try { localStorage.setItem(this.HINTS_KEY, JSON.stringify(valid)); } catch (e) {}
+        try { localStorage.setItem(this.HINTS_KEY, JSON.stringify(valid)); } catch (e) { }
         return { ok: true, ...this.getHintStatus() };
       },
       formatMMSS(ms) {
@@ -1237,7 +1854,7 @@
         const nextFile = this.NEXT_CHAPTER_FILE;
         this.setSave({ currentChapter: nextFile, lastChapter: nextFile });
         let shellParent = null;
-        try { if (window.parent && window.parent !== window && window.parent.__HMTE_SHELL) shellParent = window.parent.__HMTE_SHELL; } catch (e) {}
+        try { if (window.parent && window.parent !== window && window.parent.__HMTE_SHELL) shellParent = window.parent.__HMTE_SHELL; } catch (e) { }
         const targetUrl = this.withModeUrl(nextFile);
         if (shellParent) {
           shellParent.navigate(targetUrl);
@@ -1254,9 +1871,9 @@
        2. MODE CONFIG, LANGUAGE HELPERS & INVENTORY ITEMS
        ========================================================================= */
     const MODE_CONFIG = {
-      mild:    { label: 'Mild Tension', tickSec: 7.0, travelCost: 8,  wrongDigPenalty: 18, ambMult: 0.55, droneHz: 82.4 },
-      horror:  { label: 'Horror',       tickSec: 5.0, travelCost: 10, wrongDigPenalty: 25, ambMult: 1.00, droneHz: 65.4 },
-      extreme: { label: 'Extreme',      tickSec: 3.5, travelCost: 12, wrongDigPenalty: 35, ambMult: 1.35, droneHz: 46.2 }
+      mild: { label: 'Mild Tension', tickSec: 7.0, travelCost: 8, wrongDigPenalty: 18, ambMult: 0.55, droneHz: 82.4 },
+      horror: { label: 'Horror', tickSec: 5.0, travelCost: 10, wrongDigPenalty: 25, ambMult: 1.00, droneHz: 65.4 },
+      extreme: { label: 'Extreme', tickSec: 3.5, travelCost: 12, wrongDigPenalty: 35, ambMult: 1.35, droneHz: 46.2 }
     };
     const getModeCfg = () => MODE_CONFIG[AudioEngine.settings.mode] || MODE_CONFIG.horror;
 
@@ -1310,13 +1927,13 @@
     const PiperTTS = {
       audioEl: null, reqId: 0,
       SPEAKER_PROFILES: {
-        Narrator:   { gender: 'female', rate: 0.95, pitch: 0.98, bnSid: 12 },
-        Hint:       { gender: 'female', rate: 1.00, pitch: 1.04, bnSid: 12 },
-        Guddi:      { gender: 'female', rate: 1.03, pitch: 1.18, bnSid: 12 },
-        Abhik:      { gender: 'male',   rate: 1.01, pitch: 0.96, bnSid: 9 },
-        'Bishu Da': { gender: 'male',   rate: 1.04, pitch: 0.92, bnSid: 5 },
-        Haridas:    { gender: 'male',   rate: 0.96, pitch: 0.88, bnSid: 13 },
-        'Nitai Da': { gender: 'male',   rate: 0.92, pitch: 0.85, bnSid: 0 }
+        Narrator: { gender: 'female', rate: 0.95, pitch: 0.98, bnSid: 12 },
+        Hint: { gender: 'female', rate: 1.00, pitch: 1.04, bnSid: 12 },
+        Guddi: { gender: 'female', rate: 1.03, pitch: 1.18, bnSid: 12 },
+        Abhik: { gender: 'male', rate: 1.01, pitch: 0.96, bnSid: 9 },
+        'Bishu Da': { gender: 'male', rate: 1.04, pitch: 0.92, bnSid: 5 },
+        Haridas: { gender: 'male', rate: 0.96, pitch: 0.88, bnSid: 13 },
+        'Nitai Da': { gender: 'male', rate: 0.92, pitch: 0.85, bnSid: 0 }
       },
       getProfile(speaker) { return this.SPEAKER_PROFILES[speaker] || { gender: 'female', rate: 0.98, pitch: 1.00, bnSid: 12 }; },
       cleanText(text, lang = HMTE_CORE.getLang()) {
@@ -1332,24 +1949,33 @@
       setStatus(msg) { const el = document.getElementById('voice-status'); if (el) el.textContent = msg; },
       stop() {
         this.reqId++;
-        if (this.audioEl) { try { this.audioEl.pause(); } catch (e) {} this.audioEl = null; }
-        try { window.speechSynthesis?.cancel(); } catch (e) {}
+        if (this.audioEl) { try { this.audioEl.pause(); } catch (e) { } this.audioEl = null; }
+        try { window.speechSynthesis?.cancel(); } catch (e) { }
       },
       getStaticCount() {
         const m = window.HMTE_AUDIO_MANIFEST;
         return (m && typeof m === 'object') ? Object.keys(m).length : 0;
       },
-      getStaticUrl(cleaned, speaker, lang = HMTE_CORE.getLang()) {
+      getStaticUrl(cleaned, speaker, lang = HMTE_CORE.getLang(), rawText = '') {
         const m = window.HMTE_AUDIO_MANIFEST;
         if (!m || typeof m !== 'object') return null;
         const g = this.getProfile(speaker).gender;
         const role = (speaker === 'Narrator' || speaker === 'Hint' || speaker === 'Letter') ? 'narrator' : (speaker === 'Abhik') ? 'abhik' : (speaker === 'Guddi') ? 'guddi' : (speaker === 'Mashi' || speaker === 'Mashi (Call)') ? 'mashi' : (speaker === 'Baba' || speaker === 'Haridas' || speaker === 'Nitai Da') ? 'elder' : (speaker === 'Caller') ? 'caller' : 'staff';
         const rBase = `${lang}|${role}|`;
         const base = `${lang}|${g}|`;
-        if (m[rBase + cleaned]) return m[rBase + cleaned];
-        if (m[base + cleaned]) return m[base + cleaned];
-        const stripped = cleaned.replace(/\s*\((?:\d+\/\d+\s+left|বাকি\s*[\d০-৯]+\/[\d০-৯]+)\)\s*$/i, '').trim();
-        if (stripped !== cleaned && (m[rBase + stripped] || m[base + stripped])) return m[rBase + stripped] || m[base + stripped];
+        // Match raw text too so manifest keys with literal ₹ / -> connect cleanly
+        const raw = String(rawText || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        for (const cand of [raw, cleaned]) {
+          if (!cand) continue;
+          if (m[rBase + cand]) return m[rBase + cand];
+          if (m[base + cand]) return m[base + cand];
+          const stripped = cand.replace(/\s*\((?:\d+\/\d+\s+left|বাকি\s*[\d০-৯]+\/[\d০-৯]+)\)\s*$/i, '').trim();
+          if (stripped !== cand && (m[rBase + stripped] || m[base + stripped])) return m[rBase + stripped] || m[base + stripped];
+        }
+        // Connect shortened Settings test-voice phrase to its baked Narrator MP3
+        if (lang === 'en' && cleaned === 'The ancient Banyan Tree towers over the field.') {
+          return m['en|narrator|The ancient Banyan Tree towers over the field. Use the Shadow Sightline Dial below to check where the 4:00 PM branch shadow points!'] || null;
+        }
         return null;
       },
       pickBrowserVoice(speaker, lang = HMTE_CORE.getLang()) {
@@ -1365,7 +1991,27 @@
           return list.slice().sort((a, b) => score(b) - score(a))[0];
         } catch (e) { return null; }
       },
+      playSilentTap(vol = 0.6) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          const ctx = (typeof AudioEngine !== 'undefined' && AudioEngine.ctx) ? AudioEngine.ctx : (this._tapCtx || (this._tapCtx = new AC()));
+          if (ctx.state === 'suspended') ctx.resume();
+          const now = ctx.currentTime;
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(520, now);
+          o.frequency.exponentialRampToValueAtTime(240, now + 0.045);
+          const amp = Math.max(0.01, Math.min(0.12, (Number(vol) || 0.6) * 0.11));
+          g.gain.setValueAtTime(amp, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.055);
+        } catch (e) { }
+      },
       speakBrowser(text, speaker, volume, lang = HMTE_CORE.getLang()) {
+        // Never use robotic browser Bengali TTS: keep new/unmapped Bengali lines silent with a soft tap
+        if (lang === 'bn') { this.playSilentTap(volume); return; }
         if (!('speechSynthesis' in window)) return;
         try {
           window.speechSynthesis.cancel();
@@ -1376,7 +2022,7 @@
           u.volume = Math.max(0, Math.min(1, volume));
           u.rate = prof.rate; u.pitch = prof.pitch;
           window.speechSynthesis.speak(u);
-        } catch (e) {}
+        } catch (e) { }
       },
       async speak(text, speaker, settings) {
         if (!settings || settings.muted || !settings.voice) return;
@@ -1384,7 +2030,7 @@
         const lang = HMTE_CORE.getLang(), myReq = this.reqId, cleaned = this.cleanText(text, lang);
         if (!cleaned) return;
         if (settings.voiceEngine === 'static') {
-          const staticUrl = this.getStaticUrl(cleaned, speaker, lang);
+          const staticUrl = this.getStaticUrl(cleaned, speaker, lang, text);
           if (staticUrl) {
             try {
               const audio = new Audio(staticUrl);
@@ -1400,7 +2046,7 @@
         this.speakBrowser(cleaned, speaker, settings.master, lang);
       }
     };
-    try { window.speechSynthesis?.getVoices?.(); if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = () => { try { window.speechSynthesis.getVoices(); } catch (e) {} }; } catch (e) {}
+    try { window.speechSynthesis?.getVoices?.(); if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = () => { try { window.speechSynthesis.getVoices(); } catch (e) { } }; } catch (e) { }
 
     const AudioEngine = {
       ctx: null, masterGain: null, ambienceGain: null, sfxGain: null, droneOsc: null, started: false, birdTimer: null, hbTimer: null,
@@ -1556,6 +2202,35 @@
         });
       },
 
+      playInspectSfx(kind = 'soft') {
+        if (!this.ctx || this.settings.muted) return;
+        const now = this.ctx.currentTime;
+        const tone = (f, ef, dur, type = 'sine', vol = 0.06) => {
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = type; o.frequency.setValueAtTime(f, now);
+          if (ef !== f) o.frequency.exponentialRampToValueAtTime(Math.max(40, ef), now + dur);
+          g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(vol, now + 0.008);
+          g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          o.connect(g); g.connect(this.sfxGain); o.start(now); o.stop(now + dur + 0.01);
+        };
+        if (kind === 'metal') { tone(880, 620, 0.15, 'triangle', 0.065); tone(1420, 1180, 0.09, 'sine', 0.03); }
+        else if (kind === 'wood') { tone(240, 130, 0.09, 'triangle', 0.075); }
+        else if (kind === 'stone') { tone(350, 175, 0.08, 'square', 0.032); }
+        else if (kind === 'water') { tone(520, 860, 0.14, 'sine', 0.055); }
+        else if (kind === 'glass') { tone(1320, 1180, 0.16, 'sine', 0.05); }
+        else if (kind === 'bell') { tone(784, 780, 0.25, 'sine', 0.055); }
+        else if (kind === 'leaf' || kind === 'cloth') {
+          const len = Math.floor(this.ctx.sampleRate * 0.12);
+          const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.45));
+          const src = this.ctx.createBufferSource(); src.buffer = buf;
+          const f = this.ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = kind === 'leaf' ? 1850 : 1200; f.Q.value = 1.4;
+          const g = this.ctx.createGain(); g.gain.value = 0.07;
+          src.connect(f); f.connect(g); g.connect(this.sfxGain); src.start();
+        } else { tone(620, 510, 0.08, 'sine', 0.04); }
+      },
+
       speak(text, speaker = 'Narrator') {
         PiperTTS.speak(text, speaker, this.settings);
       }
@@ -1572,8 +2247,8 @@
     function detectUpstreamCoin() {
       const f = HMTE_CORE.getStoryFlags();
       if (f.ch4CoinUsed) return false;
-      if (typeof f.hasCoin10 === 'boolean') return f.hasCoin10;
       if (f.ch3DrankChai || f.ch3SpentCoinOnChai) return false;
+      if (typeof f.hasCoin10 === 'boolean') return f.hasCoin10;
       return true;
     }
 
@@ -1582,6 +2257,8 @@
       stage: 1, // 1: Home, 2: Bazaar, 3: PCO, 4: Banyan
       minutes: 810, // 1:30 PM (810) -> 5:00 PM (1020)
       savedCh3Coin: detectUpstreamCoin(),
+      coinCount: detectUpstreamCoin() ? 1 : 0,
+      bishuCoinEarned: false,
       originalCoinUnspent: true,
       inventory: [],
       selectedItem: null,
@@ -1601,13 +2278,59 @@
       calledGuddi: false,
       almanacRead: false,
       trowelCollected: false,
-      shadowHourIdx: 0, // 0: 2:00 PM, 1: 3:00 PM, 2: 4:00 PM, 3: 4:45 PM
+      shadowHourIdx: 0, // Continuous 0.0 (2:00 PM) -> 1.0 (3:00 PM) -> 2.0 (4:00 PM) -> 3.0 (4:45 PM)
+      shadowSmooth: 0,
+      shadowCurX: 360,
+      shadowCurY: 470,
+      compassAngleCur: -2.4,
+      hoverAlpha: 0,
       wrongDigs: 0,
       endingActive: null, // 'bell' | 'wrong_dig' | 'box' | 'secret'
       pendingEndAction: null,
       endings: Object.assign({ bell: false, wrong_dig: false, box: false, secret: false }, HMTE_CORE.getChapterEndings('ch5')),
       shakeTime: 0,
       callouts: [],
+      tapRipples: [],
+      digParticles: [],
+      hoverProp: null,
+      sceneCallout: null,
+      ambient: {
+        banyanLeaves: Array.from({ length: 14 }, (_, i) => ({
+          x: 340 + ((i * 59) % 620),
+          y: 120 + ((i * 47) % 340),
+          vx: 14 + (i % 4) * 5,
+          vy: 12 + (i % 3) * 4,
+          rot: i * 0.7,
+          rSpd: (i % 2 ? 1 : -1) * (1.2 + (i % 3) * 0.4),
+          sz: 4.5 + (i % 3) * 1.4,
+          ph: i * 1.1
+        })),
+        clouds: [
+          { x: 180, y: 84, w: 220, h: 36, spd: 8.5 },
+          { x: 640, y: 68, w: 290, h: 42, spd: 6.2 },
+          { x: 1080, y: 112, w: 210, h: 32, spd: 7.4 }
+        ],
+        motes: Array.from({ length: 22 }, (_, i) => ({
+          x: 110 + ((i * 67) % 1080),
+          y: 90 + ((i * 53) % 520),
+          vx: ((i % 2) ? 1 : -1) * (4 + (i % 3) * 2),
+          vy: -3 - (i % 3) * 1.6,
+          r: 1.2 + (i % 3) * 0.55,
+          ph: i * 0.9
+        })),
+        petals: Array.from({ length: 12 }, (_, i) => ({
+          x: 920 + ((i * 37) % 300),
+          y: 120 + ((i * 49) % 440),
+          vx: -14 - (i % 3) * 6,
+          vy: 18 + (i % 4) * 5,
+          ph: i * 1.1
+        })),
+        birds: [
+          { x: 960, y: 120, spd: -22, ph: 0.2 },
+          { x: 1015, y: 108, spd: -20, ph: 1.6 },
+          { x: 1052, y: 132, spd: -24, ph: 2.9 }
+        ]
+      },
       dialogueQueue: [], currentBeat: null,
       drag: { active: false, itemId: null, startX: 0, startY: 0, currX: 0, currY: 0, isDragging: false }
     };
@@ -1663,9 +2386,27 @@
       }
     }
 
-    function spawnCallout(x, y, en, bn) {
+    function spawnCallout(x, y, en, bn, subEn = '', subBn = '') {
       const title = LANG === 'bn' ? bn : en;
-      state.callouts.push({ x: Math.max(120, Math.min(VW - 120, x)), y: Math.max(70, y), title, sub: '', life: 2.3, maxLife: 2.3 });
+      const sub = LANG === 'bn' ? subBn : subEn;
+      state.callouts.push({ x: Math.max(120, Math.min(VW - 120, x)), y: Math.max(70, y), title, sub, life: 2.35, maxLife: 2.35 });
+    }
+
+    function spawnTapRipple(x, y, color = '#fbbf24') {
+      state.tapRipples.push({ x, y, r: 8, maxR: 48, life: 0.55, maxLife: 0.55, color });
+    }
+
+    function inspectWorldProp(prop, tapX, tapY) {
+      const cx = prop.cx != null ? prop.cx : tapX;
+      const cy = prop.cy != null ? prop.cy : tapY;
+      spawnTapRipple(tapX, tapY, prop.rippleColor || '#fbbf24');
+      AudioEngine.playInspectSfx(prop.sfx || 'soft');
+      spawnCallout(cx, cy, prop.en, prop.bn, prop.subEn || '', prop.subBn || '');
+      if (state.dialogueQueue.length === 0 && !state.pendingEndAction) {
+        say(prop.speaker || 'Narrator', prop.descEn, prop.descBn);
+      } else {
+        state.sceneCallout = { text: L(prop.descEn, prop.descBn), life: 2.6, maxLife: 2.6 };
+      }
     }
 
     function saveSelectedPick(id) { HMTE_CORE.setStoryFlags({ ch5Pick: id || '' }); }
@@ -1764,10 +2505,10 @@
       document.getElementById('tab-2').textContent = bn ? '🛒 হাট' : '🛒 Bazaar';
       document.getElementById('tab-3').textContent = bn ? '☎️ পি.সি.ও.' : '☎️ PCO Booth';
       document.getElementById('tab-4').textContent = bn ? '🌳 বটগাছ' : '🌳 Banyan Tree';
-      document.getElementById('intro-kicker').textContent = bn ? 'অধ্যায় ৫ • কালাইন • বিকেল ৫টার ঘণ্টার আগে' : 'Chapter 5 • Kalain • Before 5:00 PM Bell';
+      document.getElementById('intro-kicker').textContent = bn ? 'অধ্যায় ৫ • কালাইন' : 'Ch. 5 • Kalain';
       document.getElementById('intro-title').textContent = bn ? 'আগামীকালের চিঠি' : 'The Letter Dated Tomorrow';
-      document.getElementById('branch-title').textContent = bn ? 'পূর্ববর্তী অধ্যায়ের সংরক্ষিত কয়েন (১০ টাকা)' : 'Carry-Over Wallet Status (₹10 Coin)';
-      document.getElementById('btn-begin').textContent = bn ? 'শুরু করো' : 'Tap to Begin';
+      document.getElementById('branch-title').textContent = bn ? 'অধ্যায় ৩-এর কয়েন' : 'Ch. 3 Coin';
+      document.getElementById('btn-begin').textContent = bn ? 'শুরু করো' : 'Start';
       document.getElementById('inv-title').textContent = bn ? 'পকেট' : 'Pocket';
       document.getElementById('inv-hint').textContent = bn ? 'টেনে বা ট্যাপ করে ব্যবহার করো' : 'Drag / Tap';
       document.getElementById('shadow-dial-label').textContent = bn ? '☀️ রোদ ও ছায়ার দিক' : '☀️ Sun & Shadow Sightline';
@@ -1795,9 +2536,9 @@
       document.querySelectorAll('#voice-engine-pills .mode-pill[data-engine="static"]').forEach(b => b.textContent = bn ? 'স্ট্যাটিক MP3' : 'Static MP3');
       document.querySelectorAll('#voice-engine-pills .mode-pill[data-engine="browser"]').forEach(b => b.textContent = bn ? 'ব্রাউজার' : 'Browser');
 
-      document.getElementById('intro-desc').innerHTML = Lhtml(
-        `"Before the evening bell, find what waits under the old banyan. Bring ten rupees." After checking the back gate at dawn, Abhik finds a second note on the kitchen table—solve the riddle before the 5:00 PM Temple Bell!`,
-        `"সন্ধ্যের ঘণ্টা বাজার আগেই পুরনো বটগাছের তলায় অপেক্ষা করা জিনিসটা খুঁজে নিও। সঙ্গে দশটা টাকা রেখো কিন্তু।" ভোরে পেছনের গেট দেখে আসার পর রান্নাঘরের টেবিলে আরেকটা চিঠি পেলো অভিক—বিকেল ৫টার ঘণ্টার আগেই রহস্যটা ভেদ করো!`
+      document.getElementById('intro-desc').textContent = L(
+        'Solve the banyan riddle before the 5:00 PM bell.',
+        'বিকেল ৫টার ঘণ্টার আগে বটতলার রহস্যটা সমাধান করো।'
       );
       document.getElementById('warm-base-text').innerHTML = Lhtml(
         `"Before the evening bell, find what waits under the old banyan. Bring ten rupees."`,
@@ -1816,6 +2557,7 @@
         dom.speakerBadge.textContent = spTr(state.currentBeat.speaker);
         dom.dialogueText.textContent = L(state.currentBeat.en, state.currentBeat.bn);
       }
+      if (typeof syncBranchUI === 'function') syncBranchUI();
       renderInventory();
       updateNextButton();
       syncAudioSettingsUI();
@@ -1832,7 +2574,13 @@
         if (!it) return;
         const card = document.createElement('div');
         card.className = 'inv-card' + (state.selectedItem === id ? ' selected' : '');
-        card.innerHTML = `${it.svg}<span class="inv-card-name">${LANG === 'bn' ? it.bn : it.en}</span>`;
+        card.style.position = 'relative';
+        const isMultiCoin = (id === 'coin10' && state.coinCount > 1);
+        const qtyBadge = isMultiCoin ? `<span class="inv-qty-badge">×${state.coinCount}</span>` : '';
+        const labelText = isMultiCoin
+          ? (LANG === 'bn' ? `${it.bn} ×${state.coinCount}` : `${it.en} ×${state.coinCount}`)
+          : (LANG === 'bn' ? it.bn : it.en);
+        card.innerHTML = `${it.svg}${qtyBadge}<span class="inv-card-name">${labelText}</span>`;
         card.addEventListener('pointerdown', e => {
           if (!state.started || state.endingActive) return;
           e.preventDefault();
@@ -1915,6 +2663,11 @@
 
     // Mini-Game 2: Wash 6 Tea Glasses for Bishu Da
     function openWashModal() {
+      if (state.bishuCoinEarned) {
+        spawnCallout(385, 400, 'Sparkling Clean', 'সব গ্লাস পরিষ্কার!');
+        say('Bishu Da', "You already washed all 6 glasses today and earned your ₹10 coin!", "আজ ৬টা গ্লাসই তো ঝকঝকে করে ধুয়ে ১০ টাকা নিয়ে নিয়েছো!");
+        return;
+      }
       const grid = document.getElementById('glasses-grid');
       grid.innerHTML = '';
       state.washedGlasses = 0;
@@ -1924,19 +2677,23 @@
         b.className = 'glass-btn';
         b.textContent = LANG === 'bn' ? `🥛 নোংরা গ্লাস #${i + 1}` : `🥛 Dirty Glass #${i + 1}`;
         b.addEventListener('click', () => {
+          if (b.disabled || state.bishuCoinEarned) return;
+          b.disabled = true;
           AudioEngine.playSplashScrub();
           b.classList.add('clean');
           b.textContent = LANG === 'bn' ? `✨ ঝকঝকে #${i + 1}` : `✨ Sparkling #${i + 1}`;
           state.washedGlasses++;
           document.getElementById('wash-progress').textContent = LANG === 'bn' ? `পরিষ্কার: ${state.washedGlasses} / ৬` : `Cleaned: ${state.washedGlasses} / 6`;
-          if (state.washedGlasses >= 6) {
+          if (state.washedGlasses === 6) {
+            state.bishuCoinEarned = true;
             setTimeout(() => {
               closeModal('modal-wash');
+              state.coinCount++;
               if (!state.inventory.includes('coin10')) state.inventory.push('coin10');
-              HMTE_CORE.setStoryFlags({ hasCoin10: true });
               AudioEngine.playCoinDrop();
               advanceTime(35);
               renderInventory();
+              spawnCallout(385, 390, state.coinCount > 1 ? `+₹10 Coin! (×${state.coinCount})` : '+₹10 Coin!', state.coinCount > 1 ? `+১০ টাকা! (×${state.coinCount})` : '+১০ টাকা!');
               say('Bishu Da', "Shabash, Abhik! Sparkling clean! Here's your hard-earned ₹10 coin!", "সাবাশ অভিক! গ্লাসগুলো ঝকঝকে হয়ে গেছে! এই নাও তোমার কষ্টের ১০ টাকার কয়েন!");
             }, 350);
           }
@@ -1954,15 +2711,17 @@
     }
     document.getElementById('btn-insert-coin').addEventListener('click', () => {
       if (state.coinInsertedInPhone) return;
-      if (!state.inventory.includes('coin10')) {
+      if (state.coinCount <= 0 || !state.inventory.includes('coin10')) {
         say('Abhik', "I don't have a ₹10 coin! I need to help Bishu Da wash tea glasses at the Bazaar first.", "আমার কাছে ১০ টাকার কয়েন নেই! আগে হাটে গিয়ে বিশুদার চায়ের গ্লাস ধুয়ে টাকা রোজগার করতে হবে।");
         closeModal('modal-phone');
         return;
       }
-      state.inventory = state.inventory.filter(i => i !== 'coin10');
+      state.coinCount = Math.max(0, state.coinCount - 1);
+      if (state.coinCount === 0) {
+        state.inventory = state.inventory.filter(i => i !== 'coin10');
+        state.originalCoinUnspent = false;
+      }
       state.coinInsertedInPhone = true;
-      state.originalCoinUnspent = false;
-      HMTE_CORE.setStoryFlags({ hasCoin10: false });
       AudioEngine.playCoinDrop();
       renderInventory();
       refreshPhoneLCD();
@@ -1984,7 +2743,7 @@
         state.minutes = Math.max(810, state.minutes - 15);
         dom.clockPill.textContent = `🕐 ${formatGameTime(state.minutes)}`;
         queueDialogue([
-          { speaker: 'Guddi', en: "Hello? Abhik Dada! Haha, you warmed the lemon-juice ink! I knew you'd figure it out!", bn: "হ্যালো? অভিকদা! হাহা, পাতিলেবুর গোপন লেখাটা ঠিক ধরে ফেলেছো দেখছি!" },
+          { speaker: 'Guddi', en: "Hello? Abhik Dada! Haha, you warmed the lemon-juice ink! I knew you'd figure it out!", bn: "হ্যালো? অভিক! হাহা, পাতিলেবুর গোপন লেখাটা ঠিক ধরে ফেলেছো দেখছি!" },
           { speaker: 'Guddi', en: "Hurry to the Old Banyan before the 5 PM bell! Dig at the East Knotted Root with the faded red thread—right where the 4:00 PM branch shadow points! (Shortcut: -15 mins!)", bn: "বিকেল ৫টার ঘণ্টা বাজার আগেই বটগাছের তলায় যাও! পূবের লাল সুতো বাঁধা গাঁটওয়ালা শিকড়টায়—ঠিক বিকেল ৪টের ছায়া যেখানে পড়ে, ওখানেই খুঁড়ো!" }
         ], true);
       } else {
@@ -1994,12 +2753,28 @@
       }
     });
 
-    // Stage 4 Shadow Dial
+    // Stage 4 Smooth Continuous Shadow Dial
     const SHADOW_TIMES = ['2:00 PM (NW)', '3:00 PM (NE)', '4:00 PM (DUE EAST ✓)', '4:45 PM (SE)'];
+    function formatShadowDialLabel(val) {
+      const v = Math.max(0, Math.min(3, val));
+      if (Math.abs(v - 2) < 0.08) return SHADOW_TIMES[2];
+      const totalMin = v <= 2 ? (120 + v * 60) : (240 + (v - 2) * 45);
+      const h = Math.floor(totalMin / 60), m = Math.round(totalMin % 60);
+      const hh = m === 60 ? h + 1 : h, mm = m === 60 ? 0 : m;
+      const dir = v < 0.55 ? 'NW' : v < 1.55 ? 'NE' : v < 2.25 ? 'EAST' : 'SE';
+      return `${hh}:${String(mm).padStart(2, '0')} PM (${dir})`;
+    }
+    let _lastShadowTickBucket = 0;
     dom.rngShadow.addEventListener('input', () => {
-      state.shadowHourIdx = Number(dom.rngShadow.value);
-      dom.shadowDialTime.textContent = SHADOW_TIMES[state.shadowHourIdx];
-      AudioEngine.playClick(820 + state.shadowHourIdx * 120);
+      let v = Number(dom.rngShadow.value);
+      if (Math.abs(v - 2) < 0.05) v = 2;
+      state.shadowHourIdx = v;
+      dom.shadowDialTime.textContent = formatShadowDialLabel(v);
+      const bucket = Math.round(v * 4);
+      if (bucket !== _lastShadowTickBucket) {
+        _lastShadowTickBucket = bucket;
+        AudioEngine.playClick(Math.abs(v - 2) < 0.08 ? 1120 : (820 + v * 95));
+      }
     });
 
     /* =========================================================================
@@ -2033,7 +2808,8 @@
         HMTE_CORE.setStoryFlags({
           ch5Cleared: true,
           ch5PhotoBoxFound: true, discoveredItems: Object.assign({}, HMTE_CORE.getStoryFlags().discoveredItems || {}, { photoBox: true }),
-          ch5CalledGuddi: Boolean(state.calledGuddi)
+          ch5CalledGuddi: Boolean(state.calledGuddi),
+          hasCoin10: state.coinCount > 0
         });
         beats = [
           { speaker: 'Abhik', en: "I found it! An old tin box buried right under the eastern knotted root—full of childhood photos of Guddi, Mashi, and her cat Minti!", bn: "পেয়ে গেছি! পূবের গাঁটওয়ালা শিকড়ের নিচে পুরনো টিনের বাক্স—ভেতরে গুড্ডি, মাসি আর মাসির বিড়াল মিন্টির ছোটবেলার ছবি!" },
@@ -2141,7 +2917,9 @@
       state.minutes = 810;
       state.inventory = [];
       if (flags.hasNote500 !== false) state.inventory.push('note500');
-      if (state.savedCh3Coin) state.inventory.push('coin10');
+      state.coinCount = state.savedCh3Coin ? 1 : 0;
+      state.bishuCoinEarned = false;
+      if (state.coinCount > 0) state.inventory.push('coin10');
       state.originalCoinUnspent = state.savedCh3Coin;
       state.selectedItem = null;
       restoreSelectedPick();
@@ -2149,6 +2927,7 @@
       state.lemonsCollected = false;
       state.letterWarmed = false;
       state.warmProgress = 0;
+      state.holdingFlame = false;
       state.washedGlasses = 0;
       state.tradedSingara = false;
       state.tradedGlasses = false;
@@ -2160,10 +2939,20 @@
       state.almanacRead = false;
       state.trowelCollected = false;
       state.shadowHourIdx = 0;
+      state.shadowSmooth = 0;
+      _lastShadowTickBucket = 0;
+      state.shadowCurX = 360;
+      state.shadowCurY = 470;
+      state.compassAngleCur = -2.4;
+      state.hoverAlpha = 0;
       state.wrongDigs = 0;
       state.endingActive = null;
       state.pendingEndAction = null;
       state.callouts = [];
+      state.tapRipples = [];
+      state.digParticles = [];
+      state.hoverProp = null;
+      state.sceneCallout = null;
 
       dom.clockPill.textContent = '🕐 1:30 PM';
       dom.clockPill.classList.remove('urgent');
@@ -2295,9 +3084,39 @@
       return false;
     }
 
+    function spawnDigBurst(x, y, golden = false) {
+      for (let i = 0; i < 18; i++) {
+        const ang = -Math.PI * (0.15 + Math.random() * 0.7);
+        const spd = 65 + Math.random() * 145;
+        state.digParticles.push({
+          x: x + (Math.random() - 0.5) * 24,
+          y: y + (Math.random() - 0.5) * 10,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          r: 2.5 + Math.random() * 3.8,
+          col: golden && i % 3 === 0 ? '#facc15' : (i % 2 === 0 ? '#5c2d0e' : '#3f220e'),
+          life: 0.65 + Math.random() * 0.35,
+          maxLife: 1.0
+        });
+      }
+    }
+
     function handleBanyanDig(vx, vy) {
       if (Math.hypot(vx - 980, vy - 530) <= 82) {
+        if (!state.letterWarmed && !state.calledGuddi && !state.almanacRead) {
+          AudioEngine.playClick(520);
+          spawnCallout(980, 480, 'Warm Letter First!', 'আগে চিঠিটা গরম করো!');
+          showToast(LANG === 'bn' ? '🔥 আগে রান্নাঘরের উনুনে চিঠিটা গরম করে ধাঁধাটা পড়ো!' : '🔥 Warm the Letter over the Kitchen Stove first to read the riddle!');
+          return true;
+        }
+        if (Math.abs(state.shadowSmooth - 2) >= 0.16) {
+          AudioEngine.playClick(580);
+          spawnCallout(980, 480, 'Align 4:00 PM Shadow!', 'আগে বিকেল ৪:০০ টার ছায়া মেলাও!');
+          showToast(LANG === 'bn' ? '🧭 নিচের ছায়ার স্লাইডার বিকেল ৪:০০ টায় সেট করে তারপর মাটি খুঁড়ো!' : '🧭 Slide the Shadow Dial to 4:00 PM first to line up the branch shadow!');
+          return true;
+        }
         AudioEngine.playDigSoil();
+        spawnDigBurst(980, 526, true);
         state.selectedItem = null; saveSelectedPick(''); renderInventory();
         if (state.savedCh3Coin && state.originalCoinUnspent && !state.calledGuddi) {
           triggerEnding('secret');
@@ -2310,6 +3129,7 @@
       for (const [wx, wy] of wrongs) {
         if (Math.hypot(vx - wx, vy - wy) <= 78) {
           AudioEngine.playDigSoil();
+          spawnDigBurst(wx, wy, false);
           state.wrongDigs++;
           if (state.wrongDigs >= 2) {
             triggerEnding('wrong_dig');
@@ -2326,16 +3146,81 @@
       return false;
     }
 
+    const STAGE_PROPS = {
+      1: [
+        { id: 'kWindow', en: 'Kitchen Window', bn: 'রান্নাঘরের জানালা', subEn: 'Afternoon', subBn: 'দুপুরের রোদ', x1: 128, y1: 96, x2: 332, y2: 282, cx: 230, cy: 86, sfx: 'glass', descEn: "Warm afternoon sunlight pours through the barred kitchen window, swaying the neem leaves outside.", descBn: "গ্রিল দেওয়া জানালা দিয়ে দুপুরের মিষ্টি রোদ আসছে—বাইরে নিম পাতা দুলছে।" },
+        { id: 'kChilli', en: 'Dried Chillies', bn: 'শুকনো লঙ্কা', subEn: 'Kitchen', subBn: 'রান্নাঘর', x1: 420, y1: 86, x2: 492, y2: 190, cx: 456, cy: 76, sfx: 'leaf', descEn: "A tied string of sun-dried red chillies and garlic hanging near the stove.", descBn: "উনুনের পাশে ঝোলানো শুকনো লাল লঙ্কা আর রসুনের মালা।" },
+        { id: 'kUtensils', en: 'Brass Ladles', bn: 'হাতা-খুন্তি', subEn: 'Rack', subBn: 'র‍্যাক', x1: 496, y1: 162, x2: 598, y2: 262, cx: 546, cy: 152, sfx: 'metal', descEn: "A neat wall rail holding Mashi's brass ladle, slotted spoon, and tea strainer.", descBn: "দেয়ালের হুকে মাসির পিতলের হাতা, খুন্তি আর চা-ছাঁকনি ঝুলছে।" },
+        { id: 'kClock', en: 'Wall Clock', bn: 'দেয়াল ঘড়ি', subEn: 'Afternoon', subBn: 'সময়', x1: 822, y1: 92, x2: 902, y2: 174, cx: 862, cy: 82, sfx: 'metal', descEn: "The round kitchen clock ticks steadily toward the 5:00 PM temple bell.", descBn: "গোল দেয়াল ঘড়িটা টিক-টিক করে বিকেল ৫টার মন্দিরের ঘণ্টার দিকে এগোচ্ছে।" },
+        { id: 'kSpiceRack', en: 'Spice Jars', bn: 'মশলার কৌটো', subEn: 'Haldi • Mirch', subBn: 'হলুদ • মরিচ', x1: 936, y1: 170, x2: 1122, y2: 258, cx: 1028, cy: 160, sfx: 'glass', descEn: "Glass jars lined up neatly with turmeric, red chili powder, and coarse kitchen salt.", descBn: "কাঁচের কৌটোয় হলুদ, শুকনো মরিচ আর নুন সাজানো আছে।" },
+        { id: 'kDishRack', en: 'Steel Dish Rack', bn: 'থালা-বাসনের তাক', subEn: 'Utensils', subBn: 'বাসনপত্র', x1: 106, y1: 300, x2: 236, y2: 422, cx: 170, cy: 290, sfx: 'metal', descEn: "Shining stainless steel plates and tumblers drying on the side shelf.", descBn: "তাকের ওপর ঝকঝকে স্টিলের থালা আর গ্লাস শুকোচ্ছে।" },
+        { id: 'kCylinder', en: 'Gas Cylinder', bn: 'গ্যাস সিলিন্ডার', subEn: 'LPG', subBn: 'এলপিজি', x1: 528, y1: 512, x2: 616, y2: 668, cx: 572, cy: 498, sfx: 'metal', descEn: "A red household LPG gas cylinder feeding the kitchen stove flame.", descBn: "লাল গ্যাস সিলিন্ডারটা থেকে উনুনে আগুন জ্বলছে।" },
+        { id: 'kPlates', en: 'Ceramic Plates', bn: 'চিনামাটির প্লেট', subEn: 'Shelf', subBn: 'তাক', x1: 924, y1: 348, x2: 1110, y2: 424, cx: 1018, cy: 338, sfx: 'glass', descEn: "Painted porcelain plates neatly stacked beneath the wooden lemon shelf.", descBn: "কাঠের তাকের নিচে নকশা করা চিনামাটির প্লেটগুলো রাখা।" },
+        { id: 'kCounter', en: 'Kitchen Counter', bn: 'রান্নাঘরের টেবিল', subEn: 'Counter', subBn: 'টেবিল', x1: 175, y1: 438, x2: 1105, y2: 642, cx: null, cy: null, sfx: 'stone', descEn: "Counter.", descBn: "টেবিল।" },
+        { id: 'kFloor', en: 'Tiled Floor', bn: 'মেঝে', subEn: 'Tiles', subBn: 'টাইলস', x1: 0, y1: 642, x2: 1280, y2: 720, cx: null, cy: null, sfx: 'stone', descEn: "Tiles.", descBn: "টাইলস।" },
+        { id: 'kWall', en: 'Kitchen Wall', bn: 'দেয়াল', subEn: 'Wall', subBn: 'দেয়াল', x1: 0, y1: 0, x2: 1280, y2: 438, cx: null, cy: null, sfx: 'stone', descEn: "Wall.", descBn: "দেয়াল।" }
+      ],
+      2: [
+        { id: 'bBunting', en: 'Festival Bunting', bn: 'হাটের পতাকা', subEn: 'Bazaar', subBn: 'হাট', x1: 0, y1: 124, x2: 1280, y2: 204, cx: 640, cy: 118, sfx: 'cloth', descEn: "Colorful paper bunting fluttering softly across Kalain's lively weekly bazaar.", descBn: "কালাইনের সাপ্তাহিক হাটের ওপরে রঙিন কাগজের পতাকা হাওয়ায় উড়ছে।" },
+        { id: 'bCycle', en: 'Parked Bicycle', bn: 'সাইকেল', subEn: 'Road', subBn: 'রাস্তা', x1: 14, y1: 388, x2: 106, y2: 516, cx: 64, cy: 376, sfx: 'metal', descEn: "An old steel bicycle leaning beside Bishu Da's tea stall after a long village ride.", descBn: "বিশুদার চায়ের দোকানের পাশে একটা পুরনো স্টিলের সাইকেল দাঁড় করানো।" },
+        { id: 'bTree', en: 'Gulmohar Tree', bn: 'কৃষ্ণচূড়া গাছ', subEn: 'Shade', subBn: 'ছায়া', x1: 930, y1: 54, x2: 1265, y2: 274, cx: 1096, cy: 126, sfx: 'leaf', descEn: "A blooming krishnachura tree shading Nitai Da's bench with bright orange blossoms.", descBn: "নিতাইদার বেঞ্চের ওপর কমলা ফুলে ভরা কৃষ্ণচূড়া গাছটা ছায়া দিচ্ছে।" },
+        { id: 'bPetals', en: 'Fallen Petals', bn: 'ঝরা ফুল', subEn: 'Petals', subBn: 'পাপড়ি', x1: 880, y1: 530, x2: 1140, y2: 608, cx: 1010, cy: 520, sfx: 'leaf', descEn: "Petals.", descBn: "ফুলের পাপড়ি।" },
+        { id: 'bHills', en: 'Distant Hills', bn: 'দূরের পাহাড়', subEn: 'Barak', subBn: 'বরাক', x1: 420, y1: 158, x2: 880, y2: 222, cx: 650, cy: 150, sfx: 'soft', descEn: "Hazy green hills framing the sunny afternoon horizon behind Kalain.", descBn: "কালাইনের পেছনে রোদে ঝলমলে সবুজ পাহাড়ের সারি।" },
+        { id: 'bClouds', en: 'Afternoon Clouds', bn: 'মেঘ', subEn: 'Clouds', subBn: 'মেঘ', x1: 120, y1: 42, x2: 430, y2: 124, cx: 275, cy: 42, sfx: 'soft', descEn: "Clouds.", descBn: "মেঘ।" },
+        { id: 'bRoad', en: 'Dusty Bazaar Lane', bn: 'হাটের রাস্তা', subEn: 'Ground', subBn: 'মাটি', x1: 0, y1: 515, x2: 1280, y2: 720, cx: null, cy: null, sfx: 'stone', descEn: "Ground.", descBn: "মাটি।" },
+        { id: 'bSky', en: 'Afternoon Sky', bn: 'আকাশ', subEn: 'Sky', subBn: 'আকাশ', x1: 0, y1: 0, x2: 1280, y2: 220, cx: null, cy: null, sfx: 'soft', descEn: "Sky.", descBn: "আকাশ।" }
+      ],
+      3: [
+        { id: 'pSignPost', en: 'Crossroads Sign', bn: 'রাস্তার সাইনবোর্ড', subEn: 'Directions', subBn: 'দিকনির্দেশ', x1: 112, y1: 280, x2: 298, y2: 468, cx: 205, cy: 268, sfx: 'wood', descEn: "Weathered wooden signpost pointing left toward the Bazaar and right toward the Old Banyan field.", descBn: "কাঠের সাইনবোর্ডটা বাঁ দিকে হাট আর ডান দিকে পুরনো বটগাছের পথ দেখাচ্ছে।" },
+        { id: 'pPole', en: 'Electric Pole', bn: 'বিদ্যুতের খুঁটি', subEn: 'Utility', subBn: 'বিদ্যুৎ', x1: 988, y1: 98, x2: 1044, y2: 482, cx: 1016, cy: 132, sfx: 'stone', descEn: "A concrete roadside utility pole carrying overhead cables past the quiet crossroads.", descBn: "রাস্তার ধারের কংক্রিট খুঁটিতে তারগুলো টানা আছে।" },
+        { id: 'pWires', en: 'Overhead Cables', bn: 'বিদ্যুতের তার', subEn: 'Wires', subBn: 'তার', x1: 230, y1: 102, x2: 1010, y2: 162, cx: 640, cy: 102, sfx: 'metal', descEn: "Wires.", descBn: "তার।" },
+        { id: 'pPot', en: 'Marigold Pot', bn: 'গাঁদা ফুলের টব', subEn: 'Plant', subBn: 'গাছ', x1: 842, y1: 472, x2: 912, y2: 568, cx: 878, cy: 462, sfx: 'leaf', descEn: "A cheerful terracotta pot bursting with bright marigold flowers right beside the booth.", descBn: "বুথের পাশে মাটির টবে উজ্জ্বল গাঁদা ফুল ফুটে আছে।" },
+        { id: 'pBike', en: 'Cycle', bn: 'সাইকেল', subEn: 'Parked', subBn: 'দাঁড়ানো', x1: 292, y1: 422, x2: 416, y2: 530, cx: 354, cy: 412, sfx: 'metal', descEn: "A parked bicycle leaning quietly near the yellow telephone cabin.", descBn: "হলুদ টেলিফোন বুথের কাছে একটা সাইকেল রাখা।" },
+        { id: 'pCurb', en: 'Concrete Step', bn: 'পাকা সিঁড়ি', subEn: 'Base', subBn: 'ভিত্তি', x1: 432, y1: 576, x2: 852, y2: 616, cx: 642, cy: 568, sfx: 'stone', descEn: "Step.", descBn: "সিঁড়ি।" },
+        { id: 'pFields', en: 'Paddy Fields', bn: 'ধানের ক্ষেত', subEn: 'Kalain', subBn: 'কালাইন', x1: 0, y1: 344, x2: 460, y2: 428, cx: 220, cy: 334, sfx: 'leaf', descEn: "Lush sunlit paddy fields swaying warmly across the quiet outskirts of Kalain.", descBn: "কালাইনের ধারে রোদে ঝলমলে সবুজ ধানের ক্ষেত হাওয়ায় দুলছে।" },
+        { id: 'pFieldsR', en: 'Roadside Bushes', bn: 'ঝোপঝাড়', subEn: 'Green', subBn: 'সবুজ', x1: 822, y1: 344, x2: 1280, y2: 428, cx: 1080, cy: 334, sfx: 'leaf', descEn: "Bushes.", descBn: "ঝোপ।" },
+        { id: 'pClouds', en: 'Afternoon Clouds', bn: 'মেঘ', subEn: 'Clouds', subBn: 'মেঘ', x1: 120, y1: 42, x2: 430, y2: 124, cx: 275, cy: 42, sfx: 'soft', descEn: "Clouds.", descBn: "মেঘ।" },
+        { id: 'pRoad', en: 'Village Road', bn: 'রাস্তা', subEn: 'Road', subBn: 'রাস্তা', x1: 0, y1: 612, x2: 1280, y2: 720, cx: null, cy: null, sfx: 'stone', descEn: "Road.", descBn: "রাস্তা।" },
+        { id: 'pSky', en: 'Afternoon Sky', bn: 'আকাশ', subEn: 'Sky', subBn: 'আকাশ', x1: 0, y1: 0, x2: 1280, y2: 344, cx: null, cy: null, sfx: 'soft', descEn: "Sky.", descBn: "আকাশ।" }
+      ],
+      4: [
+        { id: 'tTemple', en: 'Kalain Temple', bn: 'কালাইন মন্দির', subEn: '5 PM Bell', subBn: '৫টার ঘণ্টা', x1: 126, y1: 242, x2: 264, y2: 424, cx: 195, cy: 232, sfx: 'bell', descEn: "The distant Kalain temple spire with its fluttering saffron flag—when the 5:00 PM bell tolls here, time runs out!", descBn: "দূরে গেরুয়া পতাকা উড়ছে কালাইন মন্দিরের চূড়ায়—বিকেল ৫টায় এখানে ঘণ্টা বাজলেই সময় শেষ!" },
+        { id: 'tShrine', en: 'West Shrine', bn: 'পশ্চিমের তুলসীমঞ্চ', subEn: 'Decoy', subBn: 'সতর্কতা', x1: 254, y1: 472, x2: 326, y2: 552, cx: 290, cy: 462, sfx: 'stone', descEn: "A small clay shrine on the west side. Doesn't match the 4:00 PM shadow pointing due East.", descBn: "পশ্চিম দিকের ছোট মাটির মঞ্চ—বিকেল ৪টার ছায়া কিন্তু পূব দিকে পড়ে।" },
+        { id: 'tStone', en: 'North Stone', bn: 'উত্তরের পাথর', subEn: 'Mossy', subBn: 'শ্যাওলা', x1: 478, y1: 410, x2: 562, y2: 468, cx: 520, cy: 400, sfx: 'stone', descEn: "A mossy boulder resting north of the trunk—not where the 4:00 PM shadow falls.", descBn: "গাছের উত্তরে শ্যাওলা ধরা পাথর—বিকেল ৪টার ছায়া ওদিকে যায় না।" },
+        { id: 'tMud', en: 'South Mud Hollow', bn: 'দক্ষিণের কাদা', subEn: 'Damp', subBn: 'ভেজা', x1: 584, y1: 580, x2: 696, y2: 642, cx: 640, cy: 570, sfx: 'water', descEn: "A damp muddy hollow south of the roots. Best to follow the riddle's eastern shadow!", descBn: "শিকড়ের দক্ষিণে ভেজা কাদার গর্ত—ধাঁধা অনুযায়ী পূব দিকটাই ঠিক!" },
+        { id: 'tBasket', en: 'Cane Basket', bn: 'বেতের ঝুড়ি', subEn: 'Basket', subBn: 'ঝুড়ি', x1: 1066, y1: 476, x2: 1144, y2: 550, cx: 1105, cy: 464, sfx: 'wood', descEn: "An old woven cane basket resting quietly in the sunlit grass.", descBn: "ঘাসের ওপর একটা পুরনো বেতের ঝুড়ি রাখা আছে।" },
+        { id: 'tFlowers', en: 'Wildflowers', bn: 'বুনো ফুল', subEn: 'Flowers', subBn: 'ফুল', x1: 332, y1: 578, x2: 404, y2: 636, cx: 368, cy: 568, sfx: 'leaf', descEn: "Wildflowers.", descBn: "বুনো ফুল।" },
+        { id: 'tCompass', en: 'Field Compass', bn: 'দিকনির্দেশ কম্পাস', subEn: 'W · N · E · S', subBn: 'পশ্চিম · পূর্ব', x1: 1126, y1: 298, x2: 1244, y2: 416, cx: 1185, cy: 288, sfx: 'metal', descEn: "The afternoon sun sinks in the West—so the 4:00 PM banyan shadow stretches straight East!", descBn: "বিকেলের সূর্য পশ্চিমে নামে—তাই ৪টার বটগাছের ছায়া সোজা পূব দিকে যায়!" },
+        { id: 'tTrunk', en: 'Banyan Trunk', bn: 'বটগাছের গুঁড়ি', subEn: 'Ancient', subBn: 'পুরনো', x1: 552, y1: 248, x2: 726, y2: 482, cx: 640, cy: 290, sfx: 'wood', descEn: "A massive ancient banyan trunk draped with swaying aerial prop roots.", descBn: "বিশাল পুরনো বটগাছের গুঁড়ি থেকে ঝুরি নেমে এসেছে।" },
+        { id: 'tCanopy', en: 'Banyan Canopy', bn: 'বটগাছের ডালপালা', subEn: 'Leaves', subBn: 'পাতা', x1: 280, y1: 36, x2: 980, y2: 262, cx: 640, cy: 96, sfx: 'leaf', descEn: "Thick layered banyan branches whispering softly in the golden afternoon breeze.", descBn: "বিকেলের মিষ্টি হাওয়ায় বটগাছের ঘন ডালপালা দুলছে।" },
+        { id: 'tBirds', en: 'Dusk Birds', bn: 'পাখি', subEn: 'Birds', subBn: 'পাখি', x1: 920, y1: 88, x2: 1140, y2: 162, cx: 1020, cy: 86, sfx: 'soft', descEn: "Birds.", descBn: "পাখি।" },
+        { id: 'tGrass', en: 'Sunlit Field Grass', bn: 'ঘাস', subEn: 'Grass', subBn: 'ঘাস', x1: 0, y1: 416, x2: 1280, y2: 720, cx: null, cy: null, sfx: 'leaf', descEn: "Grass.", descBn: "ঘাস।" },
+        { id: 'tSky', en: 'Afternoon Sky', bn: 'আকাশ', subEn: 'Sky', subBn: 'আকাশ', x1: 0, y1: 0, x2: 1280, y2: 416, cx: null, cy: null, sfx: 'soft', descEn: "Sky.", descBn: "আকাশ।" }
+      ]
+    };
+
+    function hitStageProp(stageNum, vx, vy) {
+      const list = STAGE_PROPS[stageNum] || [];
+      for (const p of list) {
+        if (vx >= p.x1 && vx <= p.x2 && vy >= p.y1 && vy <= p.y2) return p;
+      }
+      return null;
+    }
+
     canvas.addEventListener('pointerdown', e => {
       AudioEngine.init();
       if (!state.started || state.endingActive) return;
       const pt = clientToVirtual(e.clientX, e.clientY);
 
-      if (state.selectedItem && applyItemAt(state.selectedItem, pt.x, pt.y)) return;
+      if (state.selectedItem && applyItemAt(state.selectedItem, pt.x, pt.y)) {
+        spawnTapRipple(pt.x, pt.y, '#34d399');
+        return;
+      }
 
       // STAGE 1: Home Kitchen
       if (state.stage === 1) {
         if (!state.letterCollected && Math.hypot(pt.x - 760, pt.y - 475) <= 65) {
+          spawnTapRipple(760, 475, '#fbbf24');
           state.letterCollected = true; state.inventory.push('letter');
           AudioEngine.playClick(950); renderInventory();
           spawnCallout(760, 430, 'Letter Dated Tomorrow', 'আগামীকালের চিঠি');
@@ -2343,6 +3228,7 @@
           return;
         }
         if (!state.lemonsCollected && Math.hypot(pt.x - 1015, pt.y - 310) <= 65) {
+          spawnTapRipple(1015, 310, '#84cc16');
           state.lemonsCollected = true; state.inventory.push('lemons');
           AudioEngine.playClick(980); renderInventory();
           spawnCallout(1015, 260, 'Garden Lemons', 'বাগানের পাতিলেবু');
@@ -2350,6 +3236,7 @@
           return;
         }
         if (pt.x >= 240 && pt.x <= 510 && pt.y >= 310 && pt.y <= 520) {
+          spawnTapRipple(pt.x, pt.y, '#f59e0b');
           if (state.letterCollected) openModal('modal-warm');
           else {
             spawnCallout(375, 330, 'Gas Stove Flame', 'উনুনের আগুন');
@@ -2358,6 +3245,7 @@
           return;
         }
         if (pt.x >= 600 && pt.x <= 780 && pt.y >= 150 && pt.y <= 290) {
+          spawnTapRipple(pt.x, pt.y, '#fbbf24');
           spawnCallout(690, 145, 'Wall Calendar', 'বিকেল ৪:০০ টার ছায়া পূবে');
           say('Narrator', "Wall Calendar Note: '4 PM Afternoon Sun in the West -> Shadows point due East.'", "দেওয়াল ক্যালেন্ডারের নোট: 'বিকেল ৪টেয় সূর্য পশ্চিমে—ছায়া সোজা পূব দিকে পড়ে।'");
           return;
@@ -2367,25 +3255,29 @@
       // STAGE 2: Weekly Bazaar
       if (state.stage === 2) {
         if (pt.x >= 325 && pt.x <= 445 && pt.y >= 410 && pt.y <= 515) {
-          if (!state.inventory.includes('coin10') && !state.coinInsertedInPhone) {
+          spawnTapRipple(pt.x, pt.y, '#38bdf8');
+          if (!state.bishuCoinEarned) {
             openWashModal();
           } else {
-            spawnCallout(385, 400, 'Tea Glasses', 'কয়েন ইতিমধ্যেই আছে');
+            spawnCallout(385, 400, 'Sparkling Clean', 'সব গ্লাস পরিষ্কার');
             say('Bishu Da', "You already have a ₹10 coin, Abhik! Go solve your mystery before 5 PM!", "তোমার কাছে তো ১০ টাকা আছেই অভিক! যাও, ৫টার আগেই কাজ সারো!");
           }
           return;
         }
         if (pt.x >= 110 && pt.x <= 420 && pt.y >= 220 && pt.y <= 540) {
+          spawnTapRipple(pt.x, pt.y, '#fb923c');
           spawnCallout(265, 220, 'Bishu Da (Chaiwala)', 'বিশুদার চায়ের দোকান');
           say('Bishu Da', state.tradedSingara ? "Enjoy the hot Singara & Jilipi!" : "Got any fresh Garden Lemons? I'll trade hot Singara & Jilipi! Need ₹10? Tap my dirty tea glasses to help wash them!", state.tradedSingara ? "গরম সিঙ্গারা-জিলিপি কেমন লাগলো?" : "বাগানের পাতিলেবু আছে নাকি ভাই? দিলে গরম সিঙ্গারা-জিলিপি দেবো! আর ১০ টাকা লাগলে গ্লাসগুলো ধুয়ে সাহায্য করো!");
           return;
         }
         if (pt.x >= 470 && pt.x <= 820 && pt.y >= 220 && pt.y <= 540) {
+          spawnTapRipple(pt.x, pt.y, '#38bdf8');
           spawnCallout(645, 220, 'Haridas (Antiques)', 'হরিদাসের দোকান');
           say('Haridas', state.tradedGlasses ? "Nitai Da will be thrilled to get his glasses back!" : "I fixed Nitai Da's Reading Glasses, but I'm too hungry to walk over—bring me hot Singara & Jilipi!", state.tradedGlasses ? "নিতাইদা চশমাটা পেলে খুব খুশি হবে!" : "নিতাইদার চশমাটা সারিয়ে রেখেছি, কিন্তু খুব খিদে পেয়েছে—গরম সিঙ্গারা-জিলিপি এনে দেবে?");
           return;
         }
         if (pt.x >= 860 && pt.x <= 1180 && pt.y >= 280 && pt.y <= 580) {
+          spawnTapRipple(pt.x, pt.y, '#fbbf24');
           spawnCallout(1020, 280, 'Nitai Da (PCO Caretaker)', 'নিতাইদা');
           say('Nitai Da', state.gotPcoKey ? "Use that PCO Key at the yellow crossroads booth!" : "Can't read a single line without my Reading Glasses... bring them from Haridas and I'll give you the PCO Booth Key!", state.gotPcoKey ? "মোড়ের হলুদ পি.সি.ও. বুথে চাবিটা লাগাও!" : "চশমা ছাড়া খবরের কাগজ পড়তেই পারছি না... হরিদাসের কাছ থেকে চশমাটা এনে দিলে পি.সি.ও.-র চাবি দেবো!");
           return;
@@ -2395,23 +3287,36 @@
       // STAGE 3: Yellow PCO Booth
       if (state.stage === 3) {
         if (!state.pcoUnlocked && pt.x >= 460 && pt.x <= 820 && vyCheck(pt.y, 170, 600)) {
+          spawnTapRipple(pt.x, pt.y, '#facc15');
           spawnCallout(640, 220, 'Locked PCO Booth', 'তালা দেওয়া বুথ');
           say('Abhik', "The yellow PCO booth is padlocked. I need the PCO Booth Key from Nitai Da at the Bazaar!", "হলুদ পি.সি.ও. বুথে তালা দেওয়া। হাটের নিতাইদার কাছ থেকে চাবি আনতে হবে!");
           return;
         }
         if (state.pcoUnlocked) {
           if (pt.x >= 490 && pt.x <= 650 && pt.y >= 270 && pt.y <= 470) {
-            refreshPhoneLCD(); openModal('modal-phone'); return;
+            spawnTapRipple(pt.x, pt.y, '#ef4444'); refreshPhoneLCD(); openModal('modal-phone'); return;
           }
           if (pt.x >= 680 && pt.x <= 810 && pt.y >= 240 && pt.y <= 430) {
-            state.almanacRead = true; AudioEngine.playClick(950); openModal('modal-almanac'); return;
+            spawnTapRipple(pt.x, pt.y, '#fef3c7'); state.almanacRead = true; AudioEngine.playClick(950); openModal('modal-almanac'); return;
           }
         }
       }
 
       // STAGE 4: Old Banyan Tree
       if (state.stage === 4) {
+        // Interactive Brass Field Compass: tap to cycle sun/shadow time smoothly!
+        if (Math.hypot(pt.x - 1185, pt.y - 356) <= 50) {
+          const nextIdx = (Math.round(state.shadowHourIdx) + 1) % 4;
+          state.shadowHourIdx = nextIdx;
+          dom.rngShadow.value = String(nextIdx);
+          dom.shadowDialTime.textContent = formatShadowDialLabel(nextIdx);
+          AudioEngine.playClick(nextIdx === 2 ? 1120 : (820 + nextIdx * 110));
+          spawnTapRipple(1185, 356, nextIdx === 2 ? '#34d399' : '#fbbf24');
+          spawnCallout(1135, 296, SHADOW_TIMES[nextIdx], LANG === 'bn' ? 'ছায়ার দিক' : 'Shadow Angle');
+          return;
+        }
         if (!state.trowelCollected && Math.hypot(pt.x - 420, pt.y - 545) <= 65) {
+          spawnTapRipple(420, 545, '#fbbf24');
           state.trowelCollected = true; state.inventory.push('trowel');
           AudioEngine.playClick(980); renderInventory();
           spawnCallout(420, 500, 'Garden Trowel', 'খুরপি');
@@ -2419,12 +3324,53 @@
           return;
         }
         if (Math.hypot(pt.x - 980, pt.y - 530) <= 82) {
+          spawnTapRipple(980, 530, '#34d399');
           if (state.trowelCollected) handleBanyanDig(pt.x, pt.y);
           else { spawnCallout(980, 480, 'East Knotted Root', 'লাল সুতো বাঁধা শিকড়'); say('Abhik', "A faded red thread is tied on this eastern knotted root! I need the Garden Trowel leaning by the trunk to dig here.", "পূবের এই গাঁটওয়ালা শিকড়ে বিবর্ণ লাল সুতো বাঁধা! গাছের গোড়া থেকে খুরপিটা নিয়ে এখানে খুঁড়তে হবে।"); }
           return;
         }
       }
+
+      // Touch-to-Speak Environmental Props across all 4 stages!
+      const sp = hitStageProp(state.stage, pt.x, pt.y);
+      if (sp) inspectWorldProp(sp, pt.x, pt.y);
     });
+
+    canvas.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch' || !state.started || state.endingActive || state.drag.active) return;
+      const pt = clientToVirtual(e.clientX, e.clientY);
+      let found = null;
+      if (state.stage === 1) {
+        if (!state.letterCollected && Math.hypot(pt.x - 760, pt.y - 475) <= 60) found = { en: 'Letter Dated Tomorrow', bn: 'আগামীকালের চিঠি', x: 760, y: 425, key: true };
+        else if (!state.lemonsCollected && Math.hypot(pt.x - 1015, pt.y - 310) <= 60) found = { en: 'Garden Lemons', bn: 'বাগানের পাতিলেবু', x: 1015, y: 260, key: true };
+        else if (pt.x >= 240 && pt.x <= 510 && pt.y >= 310 && pt.y <= 520) found = { en: 'Gas Stove Flame', bn: 'উনুন', x: 375, y: 332, key: true };
+        else if (pt.x >= 600 && pt.x <= 780 && pt.y >= 150 && pt.y <= 290) found = { en: 'Wall Calendar', bn: 'ক্যালেন্ডার', x: 690, y: 142, key: true };
+      } else if (state.stage === 2) {
+        if (pt.x >= 325 && pt.x <= 445 && pt.y >= 410 && pt.y <= 515) found = { en: 'Tea Glasses', bn: 'চায়ের গ্লাস', x: 385, y: 398, key: true };
+        else if (pt.x >= 110 && pt.x <= 420 && pt.y >= 220 && pt.y <= 540) found = { en: 'Bishu Da', bn: 'বিশুদা', x: 265, y: 210, key: true };
+        else if (pt.x >= 470 && pt.x <= 820 && pt.y >= 220 && pt.y <= 540) found = { en: 'Haridas', bn: 'হরিদাস', x: 645, y: 210, key: true };
+        else if (pt.x >= 860 && pt.x <= 1180 && pt.y >= 280 && pt.y <= 580) found = { en: 'Nitai Da', bn: 'নিতাইদা', x: 1020, y: 270, key: true };
+      } else if (state.stage === 3) {
+        if (!state.pcoUnlocked && pt.x >= 460 && pt.x <= 820 && vyCheck(pt.y, 170, 600)) found = { en: 'Locked PCO Booth', bn: 'তালাবদ্ধ পি.সি.ও.', x: 640, y: 158, key: true };
+        else if (state.pcoUnlocked && pt.x >= 490 && pt.x <= 650 && pt.y >= 270 && pt.y <= 470) found = { en: 'Payphone', bn: 'পে-ফোন', x: 570, y: 262, key: true };
+        else if (state.pcoUnlocked && pt.x >= 680 && pt.x <= 810 && pt.y >= 240 && pt.y <= 430) found = { en: 'Sunset Almanac', bn: 'সূর্যাস্ত পঞ্জিকা', x: 740, y: 235, key: true };
+      } else if (state.stage === 4) {
+        if (Math.hypot(pt.x - 1185, pt.y - 356) <= 50) found = { en: 'Brass Compass (Tap)', bn: 'কম্পাস (ট্যাপ করো)', x: 1165, y: 294, key: true };
+        else if (!state.trowelCollected && Math.hypot(pt.x - 420, pt.y - 545) <= 60) found = { en: 'Garden Trowel', bn: 'খুরপি', x: 420, y: 494, key: true };
+        else if (Math.hypot(pt.x - 980, pt.y - 530) <= 78) found = { en: 'East Knotted Root', bn: 'পূবের শিকড়', x: 980, y: 472, key: true };
+        else if (Math.hypot(pt.x - 290, pt.y - 515) <= 62) found = { en: 'West Tulsi Shrine', bn: 'পশ্চিমের তুলসী মঞ্চ', x: 290, y: 454 };
+        else if (Math.hypot(pt.x - 520, pt.y - 440) <= 56) found = { en: 'North Mossy Stone', bn: 'উত্তরের শ্যাওলা পাথর', x: 520, y: 396 };
+        else if (Math.hypot(pt.x - 640, pt.y - 610) <= 62) found = { en: 'South Mud Puddle', bn: 'দক্ষিণের কাদা জল', x: 640, y: 564 };
+      }
+      if (!found) {
+        const sp = hitStageProp(state.stage, pt.x, pt.y);
+        if (sp && sp.cx != null) found = { en: sp.en, bn: sp.bn, x: sp.cx, y: sp.cy };
+      }
+      state.hoverProp = found;
+      canvas.style.cursor = found ? 'pointer' : 'default';
+    });
+
+    canvas.addEventListener('pointerleave', () => { state.hoverProp = null; });
 
     function vyCheck(y, a, b) { return y >= a && y <= b; }
 
@@ -2452,185 +3398,988 @@
     });
 
     /* =========================================================================
-       9. CANVAS RENDERERS (DYNAMIC SKY + 4 STAGES + 4 ENDING CUTSCENES)
+       9. PRECISION CANVAS RENDERERS (DYNAMIC SUN, CAST SHADOWS & 4 RICH STAGES)
        ========================================================================= */
-    function drawDynamicSky() {
-      const p = Math.max(0, Math.min(1, (state.minutes - 810) / 210)); // 0 (1:30 PM) -> 1 (5:00 PM)
-      const sky = ctx.createLinearGradient(0, 0, 0, 420);
-      if (p < 0.55) {
-        sky.addColorStop(0, '#1d4ed8'); sky.addColorStop(0.6, '#38bdf8'); sky.addColorStop(1, '#fde68a');
-      } else if (p < 0.85) {
-        sky.addColorStop(0, '#312e81'); sky.addColorStop(0.55, '#c2410c'); sky.addColorStop(1, '#fbbf24');
-      } else {
-        sky.addColorStop(0, '#0f172a'); sky.addColorStop(0.6, '#4c1d95'); sky.addColorStop(1, '#ea580c');
-      }
-      ctx.fillStyle = sky; ctx.fillRect(0, 0, VW, 420);
-
-      // Moving Afternoon Sun
-      const sunX = 880 - p * 680;
-      const sunY = 95 + p * 235;
-      const glow = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, 110);
-      glow.addColorStop(0, 'rgba(254, 240, 138, 0.95)');
-      glow.addColorStop(1, 'rgba(251, 191, 36, 0)');
-      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(sunX, sunY, 110, 0, Math.PI * 2); ctx.fill();
+    function lerpRgb(c1, c2, t) {
+      const k = Math.max(0, Math.min(1, t));
+      const r = Math.round(c1[0] + (c2[0] - c1[0]) * k);
+      const g = Math.round(c1[1] + (c2[1] - c1[1]) * k);
+      const b = Math.round(c1[2] + (c2[2] - c1[2]) * k);
+      return `rgb(${r},${g},${b})`;
     }
 
-    function drawHotspotRing(x, y, label, t) {
-      if (!AudioEngine.settings.hints) return;
-      const p = 0.5 + 0.5 * Math.sin(t * 4);
+    function getSunProgress() {
+      return Math.max(0, Math.min(1, (state.minutes - 810) / 210)); // 0 (1:30 PM) -> 1 (5:00 PM)
+    }
+
+    // Casts a realistic directional ground shadow driven by sun progress p
+    function drawCastShadow(cx, groundY, w, h, p, alpha = 0.34) {
+      const dir = (p - 0.32) * 1.35; // shifts smoothly from slight left to long eastwards
+      const len = w * (0.48 + Math.abs(dir) * 0.65);
+      ctx.save();
+      ctx.fillStyle = `rgba(5, 8, 18, ${alpha.toFixed(2)})`;
+      ctx.beginPath();
+      ctx.ellipse(cx + dir * 48, groundY + 4, Math.max(20, len), Math.max(8, h), 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawDynamicSky() {
+      const t = performance.now() / 1000;
+      const p = getSunProgress();
+
+      // Smooth continuous 3-stop sky interpolation (Midday -> Golden Hour -> 5 PM Dusk)
+      let topC, midC, botC;
+      if (p < 0.6) {
+        const k = p / 0.6;
+        topC = lerpRgb([24, 78, 206], [49, 46, 129], k);
+        midC = lerpRgb([56, 189, 248], [217, 119, 6], k);
+        botC = lerpRgb([254, 240, 138], [251, 191, 36], k);
+      } else {
+        const k = (p - 0.6) / 0.4;
+        topC = lerpRgb([49, 46, 129], [15, 23, 42], k);
+        midC = lerpRgb([217, 119, 6], [109, 40, 217], k);
+        botC = lerpRgb([251, 191, 36], [234, 88, 12], k);
+      }
+      const sky = ctx.createLinearGradient(0, 0, 0, 420);
+      sky.addColorStop(0, topC);
+      sky.addColorStop(0.56, midC);
+      sky.addColorStop(1, botC);
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, VW, 420);
+
+      // Moving Afternoon Sun with layered atmospheric halo & soft sunbeams
+      const sunX = 880 - p * 680;
+      const sunY = 92 + p * 232;
+      const outer = ctx.createRadialGradient(sunX, sunY, 16, sunX, sunY, 210);
+      outer.addColorStop(0, 'rgba(254, 249, 195, 0.96)');
+      outer.addColorStop(0.22, 'rgba(251, 191, 36, 0.48)');
+      outer.addColorStop(0.55, 'rgba(249, 115, 22, 0.14)');
+      outer.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      ctx.fillStyle = outer;
+      ctx.beginPath(); ctx.arc(sunX, sunY, 210, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fefce8';
+      ctx.beginPath(); ctx.arc(sunX, sunY, 26, 0, Math.PI * 2); ctx.fill();
+
+      // Softly rim-lit drifting clouds
+      state.ambient.clouds.forEach(c => {
+        const cloudCol = p < 0.55 ? 'rgba(255, 255, 255, 0.46)' : p < 0.85 ? 'rgba(253, 186, 116, 0.38)' : 'rgba(196, 181, 253, 0.24)';
+        const underCol = p < 0.55 ? 'rgba(148, 163, 184, 0.22)' : 'rgba(67, 20, 7, 0.20)';
+        ctx.fillStyle = underCol;
+        ctx.beginPath(); ctx.ellipse(c.x, c.y + 8, c.w * 0.46, c.h * 0.42, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = cloudCol;
+        ctx.beginPath();
+        ctx.ellipse(c.x, c.y, c.w * 0.48, c.h * 0.54, 0, 0, Math.PI * 2);
+        ctx.ellipse(c.x - c.w * 0.24, c.y + 5, c.w * 0.28, c.h * 0.4, 0, 0, Math.PI * 2);
+        ctx.ellipse(c.x + c.w * 0.24, c.y + 4, c.w * 0.3, c.h * 0.42, 0, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Distant gliding birds
+      state.ambient.birds.forEach(b => {
+        const wing = Math.sin(t * 7 + b.ph) * 4.5;
+        ctx.strokeStyle = p > 0.78 ? 'rgba(15, 23, 42, 0.78)' : 'rgba(30, 41, 59, 0.52)';
+        ctx.lineWidth = 2; ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(b.x - 9, b.y + wing); ctx.quadraticCurveTo(b.x - 4, b.y - 3, b.x, b.y);
+        ctx.quadraticCurveTo(b.x + 4, b.y - 3, b.x + 9, b.y + wing);
+        ctx.stroke();
+      });
+    }
+
+    function drawHotspotRing(x, y, label, t, highlight = false) {
+      if (!AudioEngine.settings.hints && !highlight) return;
+      const p = 0.5 + 0.5 * Math.sin(t * 4.2);
       ctx.save(); ctx.translate(x, y);
-      ctx.strokeStyle = `rgba(251, 191, 36, ${0.4 + p * 0.55})`; ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.arc(0, 0, 26 + p * 5, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = 'rgba(10, 14, 28, 0.88)';
-      const w = Math.max(82, label.length * 7 + 16);
-      ctx.beginPath(); ctx.roundRect(-w / 2, -46, w, 20, 6); ctx.fill();
-      ctx.fillStyle = '#fde68a'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
-      ctx.fillText(label, 0, -32);
+      ctx.strokeStyle = highlight ? `rgba(52, 211, 153, ${0.6 + p * 0.4})` : `rgba(251, 191, 36, ${0.42 + p * 0.54})`;
+      ctx.lineWidth = highlight ? 3.2 : 2.2;
+      ctx.beginPath(); ctx.arc(0, 0, (highlight ? 32 : 26) + p * 6, 0, Math.PI * 2); ctx.stroke();
+      ctx.font = "bold 11.5px system-ui, 'Noto Serif Bengali', 'Hind Siliguri', sans-serif";
+      const w = Math.max(82, ctx.measureText(label).width + 20);
+      ctx.fillStyle = 'rgba(10, 14, 28, 0.92)';
+      ctx.strokeStyle = highlight ? 'rgba(52, 211, 153, 0.85)' : 'rgba(251, 191, 36, 0.58)';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.roundRect(-w / 2, -48, w, 21, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = highlight ? '#a7f3d0' : '#fde68a'; ctx.textAlign = 'center';
+      ctx.fillText(label, 0, -33.5);
+      ctx.restore();
+    }
+
+    function drawDetailedBicycle(x, y, col, p) {
+      drawCastShadow(x, y + 38, 62, 10, p, 0.32);
+      ctx.save(); ctx.translate(x, y);
+      ctx.strokeStyle = col; ctx.lineWidth = 3;
+      // Wheels + spokes
+      [-28, 28].forEach(wx => {
+        ctx.beginPath(); ctx.arc(wx, 20, 21, 0, Math.PI * 2); ctx.stroke();
+        ctx.save(); ctx.strokeStyle = 'rgba(203, 213, 225, 0.35)'; ctx.lineWidth = 1;
+        for (let a = 0; a < 4; a++) {
+          const ang = a * Math.PI / 4;
+          ctx.beginPath(); ctx.moveTo(wx - Math.cos(ang) * 19, 20 - Math.sin(ang) * 19);
+          ctx.lineTo(wx + Math.cos(ang) * 19, 20 + Math.sin(ang) * 19); ctx.stroke();
+        }
+        ctx.restore();
+      });
+      // Frame, seat & handlebars
+      ctx.strokeStyle = col; ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(-28, 20); ctx.lineTo(-8, -10); ctx.lineTo(18, -10); ctx.lineTo(28, 20);
+      ctx.moveTo(-8, -10); ctx.lineTo(2, 20); ctx.lineTo(-28, 20);
+      ctx.moveTo(18, -10); ctx.lineTo(20, -22); ctx.lineTo(10, -24);
+      ctx.stroke();
+      ctx.fillStyle = '#451a03'; ctx.fillRect(-16, -15, 16, 5); // saddle
       ctx.restore();
     }
 
     function drawStage1Kitchen(t) {
-      ctx.fillStyle = '#262030'; ctx.fillRect(0, 0, VW, VH);
-      // Sunlit Kitchen Window
-      ctx.fillStyle = '#fde68a'; ctx.fillRect(140, 110, 180, 160);
-      ctx.strokeStyle = '#78350f'; ctx.lineWidth = 6; ctx.strokeRect(140, 110, 180, 160);
-      // Wall Calendar
-      ctx.fillStyle = '#f8fafc'; ctx.fillRect(615, 155, 150, 130);
+      const p = getSunProgress();
+      // Warm Assam afternoon kitchen plaster wall with subtle depth gradient & wooden ceiling beam
+      const wall = ctx.createLinearGradient(0, 0, 0, 440);
+      wall.addColorStop(0, '#3a3048'); wall.addColorStop(0.65, '#2b2436'); wall.addColorStop(1, '#211c2b');
+      ctx.fillStyle = wall; ctx.fillRect(0, 0, VW, 440);
+      ctx.fillStyle = '#3b1605'; ctx.fillRect(0, 0, VW, 26);
+      ctx.fillStyle = 'rgba(0,0,0,0.32)'; ctx.fillRect(0, 26, VW, 12); // beam drop shadow
+
+      // Ceramic backsplash tiles with subtle specular sheen
+      ctx.fillStyle = '#1f2937'; ctx.fillRect(180, 380, 920, 60);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)'; ctx.lineWidth = 1.2;
+      for (let tx = 180; tx < 1100; tx += 46) { ctx.beginPath(); ctx.moveTo(tx, 380); ctx.lineTo(tx, 440); ctx.stroke(); }
+      ctx.beginPath(); ctx.moveTo(180, 410); ctx.lineTo(1100, 410); ctx.stroke();
+
+      // Checkered tiled kitchen floor with counter drop shadow
+      ctx.fillStyle = '#191624'; ctx.fillRect(0, 642, VW, 78);
+      ctx.fillStyle = '#252034';
+      for (let fx = 0; fx < VW; fx += 80) {
+        if ((fx / 80) % 2 === 0) ctx.fillRect(fx, 642, 80, 39);
+        else ctx.fillRect(fx, 681, 80, 39);
+      }
+      const floorShadow = ctx.createLinearGradient(0, 642, 0, 676);
+      floorShadow.addColorStop(0, 'rgba(0,0,0,0.52)'); floorShadow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = floorShadow; ctx.fillRect(160, 642, 960, 34);
+
+      // Sunlit Wooden Kitchen Window with iron grille & swaying neem leaves
+      const winSky = ctx.createLinearGradient(138, 108, 138, 270);
+      winSky.addColorStop(0, p < 0.6 ? '#38bdf8' : '#c2410c');
+      winSky.addColorStop(1, '#fef08a');
+      ctx.fillStyle = winSky; ctx.fillRect(138, 108, 184, 162);
+      const nw = Math.sin(t * 1.8) * 5;
+      ctx.fillStyle = '#14532d';
+      ctx.beginPath();
+      ctx.arc(174 + nw, 150, 24, 0, Math.PI * 2);
+      ctx.arc(212 + nw * 0.8, 138, 20, 0, Math.PI * 2);
+      ctx.arc(242 + nw * 0.6, 152, 16, 0, Math.PI * 2);
+      ctx.fill();
+      // Window frame + recessed sill shadow
+      ctx.strokeStyle = '#6c320d'; ctx.lineWidth = 9; ctx.strokeRect(138, 108, 184, 162);
+      ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(230, 108); ctx.lineTo(230, 270); ctx.moveTo(138, 189); ctx.lineTo(322, 189); ctx.stroke();
+      ctx.fillStyle = '#451a03'; ctx.fillRect(128, 268, 204, 12);
+
+      // Volumetric afternoon sunbeam shafts casting diagonal light onto counter & floor!
+      const beamGrad = ctx.createLinearGradient(180, 240, 560, 720);
+      beamGrad.addColorStop(0, 'rgba(254, 249, 195, 0.16)');
+      beamGrad.addColorStop(0.55, 'rgba(254, 240, 138, 0.08)');
+      beamGrad.addColorStop(1, 'rgba(254, 240, 138, 0)');
+      ctx.fillStyle = beamGrad;
+      ctx.beginPath(); ctx.moveTo(138, 270); ctx.lineTo(322, 270); ctx.lineTo(680, 720); ctx.lineTo(260, 720); ctx.closePath(); ctx.fill();
+
+      // Dried Red Chillies & Garlic Braid hanging by stove (with subtle breeze sway)
+      const cSway = Math.sin(t * 1.4) * 2.5;
+      ctx.strokeStyle = '#d6d3d1'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(456, 26); ctx.lineTo(456 + cSway, 106); ctx.stroke();
+      [[446, 122, -0.3], [466, 128, 0.35], [448, 146, -0.25], [464, 156, 0.25], [454, 174, 0]].forEach(([cx, cy, r]) => {
+        ctx.save(); ctx.translate(cx + cSway, cy); ctx.rotate(r);
+        ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.ellipse(0, 0, 5, 13, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.beginPath(); ctx.ellipse(-1.5, -4, 1.5, 5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+      ctx.fillStyle = '#f5f5f4'; ctx.beginPath(); ctx.arc(456 + cSway, 108, 9, 0, Math.PI * 2); ctx.fill();
+
+      // Brass Ladles & Strainer Rail with wall shadow
+      ctx.strokeStyle = 'rgba(0,0,0,0.32)'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(508, 178); ctx.lineTo(592, 178); ctx.stroke();
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(506, 174); ctx.lineTo(590, 174); ctx.stroke();
+      [[520, '#f59e0b', 10], [548, '#cbd5e1', 7], [576, '#d97706', 9]].forEach(([ux, col, r]) => {
+        ctx.strokeStyle = col; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(ux, 174); ctx.lineTo(ux, 230); ctx.stroke();
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(ux, 236, r, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Wall Calendar ("KALAIN — 4 PM Sun: West / Shadow → East") with realistic drop shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.38)'; ctx.beginPath(); ctx.roundRect(622, 163, 150, 130, 4); ctx.fill();
+      ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.roundRect(615, 155, 150, 130, 4); ctx.fill();
       ctx.fillStyle = '#dc2626'; ctx.fillRect(615, 155, 150, 32);
+      ctx.fillStyle = '#991b1b'; ctx.beginPath(); ctx.arc(690, 154, 5, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'center';
       ctx.fillText('KALAIN', 690, 176);
       ctx.fillStyle = '#1e293b'; ctx.font = 'bold 12px system-ui';
       ctx.fillText('4 PM Sun: West', 690, 224); ctx.fillText('Shadow → East', 690, 246);
+      ctx.fillStyle = '#ef4444'; ctx.font = 'bold 9.5px system-ui';
+      ctx.fillText('CHECK RED THREAD', 690, 270);
 
-      // Counter & Stove
-      ctx.fillStyle = '#334155'; ctx.fillRect(180, 440, 920, 240);
-      ctx.fillStyle = '#1e293b'; ctx.fillRect(280, 395, 190, 48);
-      // Flickering Blue-Orange Stove Flame
-      const fl = Math.sin(t * 18) * 4;
+      // Precision Kitchen Wall Clock synced to live game minutes (12 hour ticks + glass glare!)
+      ctx.save(); ctx.translate(862, 132);
+      ctx.fillStyle = 'rgba(0,0,0,0.36)'; ctx.beginPath(); ctx.arc(4, 6, 36, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#78350f'; ctx.lineWidth = 5.5;
+      ctx.beginPath(); ctx.arc(0, 0, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2;
+        ctx.strokeStyle = (i % 3 === 0) ? '#0f172a' : '#94a3b8'; ctx.lineWidth = (i % 3 === 0) ? 2 : 1.2;
+        ctx.beginPath(); ctx.moveTo(Math.sin(a) * 25, -Math.cos(a) * 25); ctx.lineTo(Math.sin(a) * 29, -Math.cos(a) * 29); ctx.stroke();
+      }
+      const hrs = (state.minutes / 60) % 12, mns = state.minutes % 60;
+      const ha = (hrs / 12) * Math.PI * 2, ma = (mns / 60) * Math.PI * 2;
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.sin(ha) * 16, -Math.cos(ha) * 16); ctx.stroke();
+      ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.sin(ma) * 23, -Math.cos(ma) * 23); ctx.stroke();
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.sin(t) * 25, -Math.cos(t) * 25); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(0, 0, 2.8, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Spice Jar Rack with glass reflections & wall shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.30)'; ctx.fillRect(946, 250, 174, 8);
+      ctx.fillStyle = '#78350f'; ctx.fillRect(942, 242, 174, 10);
+      [[960, '#facc15'], [1002, '#dc2626'], [1044, '#e2e8f0'], [1084, '#65a30d']].forEach(([jx, col]) => {
+        ctx.fillStyle = 'rgba(226, 232, 240, 0.34)'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.roundRect(jx - 13, 200, 26, 42, 5); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = col; ctx.fillRect(jx - 10, 214, 20, 25);
+        ctx.fillStyle = 'rgba(255,255,255,0.28)'; ctx.fillRect(jx - 8, 204, 4, 32);
+        ctx.fillStyle = '#475569'; ctx.fillRect(jx - 12, 194, 24, 7);
+      });
+
+      // Steel Dish Rack on far left counter
+      ctx.fillStyle = '#64748b'; ctx.fillRect(114, 396, 114, 8);
+      [130, 148, 166].forEach(px => {
+        ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.ellipse(px, 376, 6, 24, 0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      });
+      ctx.fillStyle = '#cbd5e1'; ctx.fillRect(190, 368, 24, 28);
+
+      // Stone Countertop + Under-counter shadow + Red LPG Cylinder + Rubber Gas Hose
+      const cntBody = ctx.createLinearGradient(180, 440, 180, 642);
+      cntBody.addColorStop(0, '#334155'); cntBody.addColorStop(1, '#1e293b');
+      ctx.fillStyle = cntBody; ctx.fillRect(180, 440, 920, 202);
+      ctx.fillStyle = 'rgba(0,0,0,0.38)'; ctx.fillRect(180, 448, 920, 14); // lip shadow
+      ctx.fillStyle = '#526075'; ctx.fillRect(172, 434, 936, 14);
+
+      // Red LPG cylinder recess + realistic gas hose up to stove
+      ctx.fillStyle = '#0b1120'; ctx.fillRect(516, 494, 114, 148);
+      const lpgGrad = ctx.createLinearGradient(540, 530, 606, 530);
+      lpgGrad.addColorStop(0, '#991b1b'); lpgGrad.addColorStop(0.4, '#ef4444'); lpgGrad.addColorStop(1, '#7f1d1d');
+      ctx.fillStyle = lpgGrad; ctx.beginPath(); ctx.roundRect(540, 530, 66, 108, 16); ctx.fill();
+      ctx.fillStyle = '#991b1b'; ctx.fillRect(558, 514, 30, 18);
+      ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center'; ctx.fillText('LPG', 573, 590);
+      ctx.strokeStyle = '#ea580c'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(573, 514); ctx.quadraticCurveTo(510, 480, 468, 434); ctx.stroke();
+
+      // Stainless-Steel Gas Stove Body + Brass Burner + Animated Multi-Layer Flame + Warm Bounce Light!
+      const stoveGlow = ctx.createRadialGradient(375, 385, 8, 375, 385, 130);
+      stoveGlow.addColorStop(0, 'rgba(251, 191, 36, 0.34)');
+      stoveGlow.addColorStop(0.5, 'rgba(56, 189, 248, 0.12)');
+      stoveGlow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      ctx.fillStyle = stoveGlow; ctx.beginPath(); ctx.arc(375, 385, 130, 0, Math.PI * 2); ctx.fill();
+
+      const stGrad = ctx.createLinearGradient(280, 395, 280, 443);
+      stGrad.addColorStop(0, '#475569'); stGrad.addColorStop(1, '#1e293b');
+      ctx.fillStyle = stGrad; ctx.beginPath(); ctx.roundRect(280, 395, 190, 48, 6); ctx.fill();
+      // Control knobs
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(325, 422, 8, 0, Math.PI * 2); ctx.arc(425, 422, 8, 0, Math.PI * 2); ctx.fill();
+      // Burner grate
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.ellipse(375, 395, 40, 8, 0, 0, Math.PI * 2); ctx.stroke();
+      // Flickering Blue-Orange Flame
+      const fl = Math.sin(t * 19) * 3.5;
+      const fl2 = Math.cos(t * 25) * 2.5;
       ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.ellipse(375, 392, 34, 10, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.ellipse(375, 384 + fl * 0.3, 18, 12, 0, 0, Math.PI * 2); ctx.fill();
-      drawHotspotRing(375, 388, LANG === 'bn' ? 'উনুন' : 'Stove Flame', t);
+      ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.ellipse(375 + fl2 * 0.4, 382 + fl * 0.35, 19, 14, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.ellipse(375, 385 + fl * 0.2, 9, 8, 0, 0, Math.PI * 2); ctx.fill();
+      const dragLetter = (state.selectedItem === 'letter' || (state.drag.active && state.drag.itemId === 'letter'));
+      drawHotspotRing(375, 388, LANG === 'bn' ? 'উনুন' : 'Stove Flame', t, dragLetter);
 
-      // Wooden Table & Letter Dated Tomorrow
+      // Sealed Letter Dated Tomorrow (with drop shadow, fold shading & crimson wax seal)
       if (!state.letterCollected) {
+        ctx.fillStyle = 'rgba(0,0,0,0.36)'; ctx.beginPath(); ctx.roundRect(727, 463, 76, 42, 4); ctx.fill();
         ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.roundRect(722, 456, 76, 42, 4); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#d97706'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(724, 458); ctx.lineTo(760, 479); ctx.lineTo(796, 458); ctx.stroke();
+        ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(760, 479, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.beginPath(); ctx.arc(758.5, 477.5, 1.8, 0, Math.PI * 2); ctx.fill();
         drawHotspotRing(760, 475, LANG === 'bn' ? 'চিঠি' : 'Letter', t);
       }
 
-      // Shelf & Fresh Garden Lemons
+      // Shelf, Ceramic Plates & Woven Bamboo Basket of Fresh Garden Lemons
+      ctx.fillStyle = 'rgba(0,0,0,0.30)'; ctx.fillRect(924, 342, 190, 9);
       ctx.fillStyle = '#78350f'; ctx.fillRect(920, 330, 190, 14);
+      [[958, '#bae6fd'], [1016, '#fde68a'], [1074, '#fda4af']].forEach(([px, col]) => {
+        ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.arc(px + 3, 390, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(px, 386, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(px, 386, 15, 0, Math.PI * 2); ctx.stroke();
+      });
       if (!state.lemonsCollected) {
         ctx.fillStyle = '#a16207'; ctx.beginPath(); ctx.roundRect(975, 295, 80, 36, 8); ctx.fill();
-        ctx.fillStyle = '#84cc16'; ctx.beginPath(); ctx.arc(998, 296, 12, 0, Math.PI * 2); ctx.arc(1020, 292, 12, 0, Math.PI * 2); ctx.arc(1038, 298, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#713f12'; ctx.lineWidth = 1.5;
+        for (let wx = 985; wx <= 1045; wx += 12) { ctx.beginPath(); ctx.moveTo(wx, 296); ctx.lineTo(wx, 330); ctx.stroke(); }
+        [[998, 296, 12], [1020, 292, 12.5], [1038, 298, 11]].forEach(([lx, ly, lr]) => {
+          const lg = ctx.createRadialGradient(lx - 4, ly - 4, 2, lx, ly, lr);
+          lg.addColorStop(0, '#bef264'); lg.addColorStop(0.65, '#84cc16'); lg.addColorStop(1, '#4d7c0f');
+          ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(lx, ly, lr, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.fillStyle = '#15803d'; ctx.beginPath(); ctx.ellipse(1024, 279, 9, 4, -0.45, 0, Math.PI * 2); ctx.fill();
         drawHotspotRing(1015, 302, LANG === 'bn' ? 'পাতিলেবু' : 'Lemons', t);
       }
+
+      // Golden dust motes floating inside diagonal sunbeam
+      state.ambient.motes.slice(0, 14).forEach(m => {
+        const a = 0.22 + 0.36 * (0.5 + 0.5 * Math.sin(t * 2 + m.ph));
+        ctx.fillStyle = `rgba(254, 240, 138, ${a.toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill();
+      });
     }
 
     function drawStage2Bazaar(t) {
+      const p = getSunProgress();
       drawDynamicSky();
-      ctx.fillStyle = '#292524'; ctx.fillRect(0, 420, VW, 300);
+      // Two-layer misty Barak Valley hills for atmospheric depth
+      ctx.fillStyle = p < 0.65 ? '#1e4e3a' : '#2a243d';
+      ctx.beginPath(); ctx.moveTo(0, 420);
+      for (let x = 0; x <= VW; x += 120) ctx.lineTo(x, 282 + Math.sin(x * 0.009 + 1.2) * 32);
+      ctx.lineTo(VW, 420); ctx.closePath(); ctx.fill();
+
+      ctx.fillStyle = '#14532d'; ctx.beginPath(); ctx.moveTo(0, 420);
+      for (let x = 0; x <= VW; x += 120) ctx.lineTo(x, 314 + Math.sin(x * 0.013) * 34);
+      ctx.lineTo(VW, 420); ctx.closePath(); ctx.fill();
+
+      // Dusty bazaar ground & sunlit road with soft horizon transition
+      const roadTop = ctx.createLinearGradient(0, 420, 0, 520);
+      roadTop.addColorStop(0, '#443a34'); roadTop.addColorStop(1, '#342c28');
+      ctx.fillStyle = roadTop; ctx.fillRect(0, 420, VW, 100);
+      const roadBot = ctx.createLinearGradient(0, 515, 0, VH);
+      roadBot.addColorStop(0, '#2c2624'); roadBot.addColorStop(1, '#1a1716');
+      ctx.fillStyle = roadBot; ctx.fillRect(0, 515, VW, 205);
+
+      // Sun-angle cast shadows for all bazaar structures!
+      drawCastShadow(270, 502, 220, 22, p, 0.38);
+      drawCastShadow(645, 502, 225, 22, p, 0.38);
+      drawCastShadow(1020, 520, 175, 18, p, 0.36);
+
+      // Fluttering overhead bazaar paper bunting flags
+      ctx.strokeStyle = '#78350f'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, 148); ctx.quadraticCurveTo(640, 198, 1280, 144); ctx.stroke();
+      const bCols = ['#ef4444', '#facc15', '#38bdf8', '#22c55e', '#f97316', '#ec4899'];
+      for (let i = 0; i < 20; i++) {
+        const fx = 32 + i * 62;
+        const fy = 152 + Math.sin((i / 19) * Math.PI) * 28;
+        const sw = Math.sin(t * 4 + i * 0.7) * 4;
+        ctx.fillStyle = bCols[i % bCols.length];
+        ctx.beginPath(); ctx.moveTo(fx - 12, fy); ctx.lineTo(fx + 12, fy); ctx.lineTo(fx + sw, fy + 26); ctx.closePath(); ctx.fill();
+      }
+
+      // Blooming Krishnachura / Gulmohar shade tree behind Nitai Da (with dappled shade)
+      const swayT = Math.sin(t * 1.4) * 5;
+      ctx.fillStyle = '#451a03'; ctx.fillRect(1082, 232, 34, 240);
+      ctx.fillStyle = '#14532d';
+      [[1098 + swayT, 180, 96], [1016 + swayT * 1.1, 206, 66], [1180 + swayT * 0.9, 208, 72]].forEach(([x, y, r]) => {
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.fillStyle = '#ea580c';
+      [[1040 + swayT, 160, 22], [1110 + swayT, 142, 24], [1172 + swayT, 186, 20], [1072 + swayT, 202, 18]].forEach(([x, y, r]) => {
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      });
+
+      drawDetailedBicycle(60, 466, '#94a3b8', p);
+
+      const blink = (t % 4.4) > 4.28;
+      const bob = Math.sin(t * 2.2) * 1.4;
 
       // 1. Bishu Da's Tea & Singara Stall
-      ctx.fillStyle = '#ea580c'; ctx.fillRect(110, 220, 320, 36);
-      ctx.fillStyle = '#1e293b'; ctx.fillRect(125, 256, 290, 240);
+      ctx.fillStyle = '#182234'; ctx.fillRect(125, 256, 290, 240);
+      // Warm interior bulb glow
+      const bg1 = ctx.createRadialGradient(270, 300, 10, 270, 340, 160);
+      bg1.addColorStop(0, 'rgba(251, 191, 36, 0.25)'); bg1.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      ctx.fillStyle = bg1; ctx.fillRect(125, 256, 290, 180);
+      // Awning drop shadow inside stall
+      ctx.fillStyle = 'rgba(0,0,0,0.42)'; ctx.fillRect(125, 256, 290, 18);
+      for (let sx = 110; sx < 430; sx += 32) {
+        ctx.fillStyle = ((sx / 32) % 2 === 0) ? '#ea580c' : '#fef3c7';
+        ctx.fillRect(sx, 220, 32, 36);
+      }
+      ctx.fillStyle = '#7c2d12'; ctx.fillRect(125, 224, 290, 24);
       ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center';
-      ctx.fillText(LANG === 'bn' ? 'বিশুদার চায়ের দোকান' : "BISHU DA'S TEA STALL", 270, 243);
-      // Bishu Da
-      ctx.fillStyle = '#eab696'; ctx.beginPath(); ctx.arc(240, 330, 20, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#f8fafc'; ctx.fillRect(216, 352, 48, 65);
-      // Dirty Glasses Stack
-      ctx.fillStyle = '#cbd5e1'; ctx.fillRect(350, 420, 62, 50);
-      if (!state.inventory.includes('coin10') && !state.coinInsertedInPhone) {
+      ctx.fillText(LANG === 'bn' ? 'বিশুদার চায়ের দোকান' : "BISHU DA'S TEA STALL", 270, 241);
+
+      // Expressive Bishu Da (blinking eyes, mustache, apron & red gamcha)
+      ctx.fillStyle = '#eab696'; ctx.beginPath(); ctx.arc(240, 330 + bob, 20, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(240, 322 + bob, 20, Math.PI, Math.PI * 2); ctx.fill();
+      if (!blink) {
+        ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(233, 328 + bob, 2.2, 0, Math.PI * 2); ctx.arc(247, 328 + bob, 2.2, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(232, 334 + bob, 16, 4);
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(216, 352 + bob * 0.5, 48, 65);
+      ctx.fillStyle = '#dc2626'; ctx.fillRect(250, 352 + bob * 0.5, 10, 44);
+
+      // Steaming copper kettle + multi-wisp steam + singara & jilipi glass showcase
+      ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.arc(174, 412, 16, 0, Math.PI * 2); ctx.fill();
+      for (let st = 0; st < 3; st++) {
+        const sy = 392 - ((t * 22 + st * 11) % 32);
+        const sx = 174 + Math.sin(t * 3 + st) * 5;
+        ctx.fillStyle = `rgba(241, 245, 249, ${(0.45 * (1 - (392 - sy) / 32)).toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(sx, sy, 4.8, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = 'rgba(226, 232, 240, 0.22)'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5;
+      ctx.fillRect(272, 388, 68, 42); ctx.strokeRect(272, 388, 68, 42);
+      ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.moveTo(282, 424); ctx.lineTo(294, 404); ctx.lineTo(306, 424); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#f97316'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(320, 414, 9, 0, Math.PI * 2); ctx.stroke();
+
+      // Counter + Tea Glasses Stack (sparkling once washed!)
+      ctx.fillStyle = '#78350f'; ctx.fillRect(120, 430, 300, 68);
+      ctx.fillStyle = '#92400e'; ctx.fillRect(116, 426, 308, 9);
+      ctx.fillStyle = state.bishuCoinEarned ? 'rgba(224, 242, 254, 0.96)' : 'rgba(203, 213, 225, 0.82)';
+      [[358, 446], [374, 446], [390, 446], [366, 428], [382, 428], [374, 410]].forEach(([gx, gy]) => {
+        ctx.fillRect(gx, gy, 12, 18); ctx.strokeStyle = state.bishuCoinEarned ? '#38bdf8' : '#475569'; ctx.lineWidth = state.bishuCoinEarned ? 1.3 : 1; ctx.strokeRect(gx, gy, 12, 18);
+      });
+      if (state.bishuCoinEarned) {
+        const spA = 0.55 + 0.45 * Math.sin(t * 5);
+        ctx.fillStyle = `rgba(254, 240, 138, ${spA.toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(380, 404, 2.6, 0, Math.PI * 2); ctx.arc(399, 432, 2.1, 0, Math.PI * 2); ctx.fill();
+      }
+      const dragLemons = (state.selectedItem === 'lemons' || (state.drag.active && state.drag.itemId === 'lemons'));
+      if (dragLemons) drawHotspotRing(265, 360, LANG === 'bn' ? 'বিশুদা' : 'Bishu Da', t, true);
+      if (!state.bishuCoinEarned) {
         drawHotspotRing(382, 445, LANG === 'bn' ? 'গ্লাস ধোও (₹10)' : 'Wash Glasses (₹10)', t);
       }
 
       // 2. Haridas's Antiques Stall
+      ctx.fillStyle = '#182234'; ctx.fillRect(495, 256, 300, 240);
+      ctx.fillStyle = 'rgba(0,0,0,0.42)'; ctx.fillRect(495, 256, 300, 18);
       ctx.fillStyle = '#0284c7'; ctx.fillRect(480, 220, 330, 36);
-      ctx.fillStyle = '#1e293b'; ctx.fillRect(495, 256, 300, 240);
-      ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 14px system-ui';
+      ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center';
       ctx.fillText(LANG === 'bn' ? 'হরিদাসের দোকান' : "HARIDAS'S ANTIQUES", 645, 243);
-      ctx.fillStyle = '#d89d76'; ctx.beginPath(); ctx.arc(645, 330, 20, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#64748b'; ctx.fillRect(620, 352, 50, 65);
+      ctx.fillStyle = '#78350f'; ctx.fillRect(508, 306, 274, 8);
+      // Glowing brass lantern + rotary phone + tin box
+      ctx.fillStyle = 'rgba(251, 191, 36, 0.25)'; ctx.beginPath(); ctx.arc(536, 290, 24, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f59e0b'; ctx.fillRect(528, 278, 16, 28);
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect(736, 284, 30, 22, 5); ctx.fill();
+      ctx.fillStyle = '#b45309'; ctx.fillRect(692, 282, 26, 24);
+      // Haridas with spectacles & blinking eyes
+      ctx.fillStyle = '#d89d76'; ctx.beginPath(); ctx.arc(645, 330 + bob * 0.8, 20, 0, Math.PI * 2); ctx.fill();
+      if (!blink) {
+        ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(637, 330 + bob * 0.8, 2, 0, Math.PI * 2); ctx.arc(651, 330 + bob * 0.8, 2, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 1.6;
+      ctx.strokeRect(632, 326 + bob * 0.8, 10, 7); ctx.strokeRect(646, 326 + bob * 0.8, 10, 7);
+      ctx.fillStyle = '#64748b'; ctx.fillRect(620, 352 + bob * 0.4, 50, 65);
+      ctx.fillStyle = '#475569'; ctx.fillRect(492, 430, 306, 68);
+      ctx.fillStyle = '#64748b'; ctx.fillRect(488, 426, 314, 9);
+      const dragSingara = (state.selectedItem === 'singara' || (state.drag.active && state.drag.itemId === 'singara'));
+      if (dragSingara) drawHotspotRing(645, 360, LANG === 'bn' ? 'হরিদাস' : 'Haridas', t, true);
 
-      // 3. Nitai Da on Wooden Bench
+      // 3. Nitai Da (Bengali village elder in cream panjabi, maroon uttoriyo shawl & dhoti) on Carved Wooden Bench
       ctx.fillStyle = '#78350f'; ctx.fillRect(885, 455, 270, 18); ctx.fillRect(905, 473, 14, 45); ctx.fillRect(1120, 473, 14, 45);
-      ctx.fillStyle = '#d89d76'; ctx.beginPath(); ctx.arc(1020, 350, 20, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#e2e8f0'; ctx.fillRect(995, 372, 50, 82);
-      drawHotspotRing(1020, 355, LANG === 'bn' ? 'নিতাইদা' : 'Nitai Da', t);
+      ctx.fillStyle = '#92400e'; ctx.fillRect(885, 449, 270, 7);
+      // Grounded legs / white dhoti with traditional thin maroon paar border + sandals
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(998, 455, 44, 42);
+      ctx.fillStyle = '#991b1b'; ctx.fillRect(998, 493, 44, 4);
+      ctx.fillStyle = '#7c2d12'; ctx.fillRect(1000, 499, 17, 7); ctx.fillRect(1023, 499, 17, 7);
+      // Cream collared panjabi torso + buttoned placket
+      ctx.fillStyle = '#fef3c7'; ctx.beginPath(); ctx.roundRect(994, 372 + bob * 0.5, 52, 83, [12, 12, 2, 2]); ctx.fill();
+      ctx.strokeStyle = '#d97706'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(1020, 373 + bob * 0.5); ctx.lineTo(1020, 405 + bob * 0.5); ctx.stroke();
+      ctx.fillStyle = '#b45309'; [383, 391, 399].forEach(by => { ctx.beginPath(); ctx.arc(1020, by + bob * 0.5, 1.5, 0, Math.PI * 2); ctx.fill(); });
+      // Folded maroon uttoriyo / shawl draped over left shoulder
+      ctx.fillStyle = '#991b1b';
+      ctx.beginPath(); ctx.moveTo(996, 373 + bob * 0.5); ctx.lineTo(1013, 373 + bob * 0.5); ctx.lineTo(1038, 446 + bob * 0.5); ctx.lineTo(1022, 446 + bob * 0.5); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#fcd34d'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(1024, 444 + bob * 0.5); ctx.lineTo(1036, 444 + bob * 0.5); ctx.stroke();
+      // Neck & ears
+      ctx.fillStyle = '#c88d67'; ctx.fillRect(1014, 366 + bob * 0.7, 12, 9);
+      ctx.fillStyle = '#d89d76';
+      ctx.beginPath(); ctx.arc(1000, 350 + bob, 4.2, 0, Math.PI * 2); ctx.arc(1040, 350 + bob, 4.2, 0, Math.PI * 2); ctx.fill();
+      // Head
+      ctx.beginPath(); ctx.arc(1020, 349 + bob, 19.5, 0, Math.PI * 2); ctx.fill();
+      // Natural salt-and-pepper side hair tufts (no skullcap/topi silhouette!)
+      ctx.fillStyle = '#475569';
+      ctx.beginPath(); ctx.ellipse(1003.5, 341 + bob, 5.5, 10, -0.22, 0, Math.PI * 2); ctx.ellipse(1036.5, 341 + bob, 5.5, 10, 0.22, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#94a3b8';
+      ctx.beginPath(); ctx.ellipse(1005.5, 336 + bob, 4, 6.5, -0.35, 0, Math.PI * 2); ctx.ellipse(1034.5, 336 + bob, 4, 6.5, 0.35, 0, Math.PI * 2); ctx.fill();
+      // Combed-back thin grey hairline on crown leaving forehead visible
+      ctx.fillStyle = '#64748b';
+      ctx.beginPath(); ctx.arc(1020, 334 + bob, 14.5, Math.PI * 1.12, Math.PI * 1.88); ctx.fill();
+      // Tiny traditional red tilak / forehead fold? Subtle warm forehead sheen only — neutral, respectful elder look
+      // Eyebrows + blinking eyes + gentle smile
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(1009, 344 + bob); ctx.lineTo(1017, 344 + bob); ctx.moveTo(1023, 344 + bob); ctx.lineTo(1031, 344 + bob); ctx.stroke();
+      if (!blink) {
+        ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(1013, 349 + bob, 2, 0, Math.PI * 2); ctx.arc(1027, 349 + bob, 2, 0, Math.PI * 2); ctx.fill();
+      }
+      // Round reading glasses once Abhik returns them!
+      if (state.gotPcoKey) {
+        ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 1.7;
+        ctx.beginPath(); ctx.arc(1013, 349 + bob, 5.2, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(1027, 349 + bob, 5.2, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(1018.2, 349 + bob); ctx.lineTo(1021.8, 349 + bob); ctx.stroke();
+      }
+      // Elder mustache (Bengali goof) & warm smile
+      ctx.fillStyle = '#475569';
+      ctx.beginPath(); ctx.ellipse(1016.2, 357 + bob, 4.8, 2.2, -0.18, 0, Math.PI * 2); ctx.ellipse(1023.8, 357 + bob, 4.8, 2.2, 0.18, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#7c2d12'; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(1020, 358 + bob, 4.5, 0.25, Math.PI - 0.25); ctx.stroke();
+      // Newspaper in hand + wooden walking cane
+      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1;
+      ctx.fillRect(1056, 404 + bob * 0.5, 34, 24); ctx.strokeRect(1056, 404 + bob * 0.5, 34, 24);
+      ctx.fillStyle = '#475569'; ctx.fillRect(1060, 409 + bob * 0.5, 26, 2); ctx.fillRect(1060, 414 + bob * 0.5, 20, 1.5); ctx.fillRect(1060, 419 + bob * 0.5, 24, 1.5);
+      ctx.strokeStyle = '#78350f'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(975, 392); ctx.lineTo(968, 508); ctx.stroke();
+      const dragGlasses = (state.selectedItem === 'glasses' || (state.drag.active && state.drag.itemId === 'glasses'));
+      drawHotspotRing(1020, 355, LANG === 'bn' ? 'নিতাইদা' : 'Nitai Da', t, dragGlasses);
+
+      // Falling orange gulmohar petals
+      state.ambient.petals.forEach(pt => {
+        ctx.fillStyle = '#f97316';
+        ctx.beginPath(); ctx.ellipse(pt.x, pt.y, 4.5, 2.5, Math.sin(t * 2 + pt.ph), 0, Math.PI * 2); ctx.fill();
+      });
     }
 
     function drawStage3PCO(t) {
+      const p = getSunProgress();
       drawDynamicSky();
-      ctx.fillStyle = '#1c1917'; ctx.fillRect(0, 420, VW, 300);
+      // Sunlit Barak Valley paddy fields with wind-wave shimmer
+      ctx.fillStyle = '#3f6212'; ctx.fillRect(0, 348, VW, 76);
+      ctx.fillStyle = '#4d7c0f'; ctx.fillRect(0, 382, VW, 42);
+      ctx.strokeStyle = 'rgba(254, 240, 138, 0.14)'; ctx.lineWidth = 2;
+      for (let i = 0; i < 6; i++) {
+        const wx = ((t * 36 + i * 240) % (VW + 180)) - 90;
+        ctx.beginPath(); ctx.moveTo(wx, 372 + (i % 3) * 14); ctx.lineTo(wx + 80, 372 + (i % 3) * 14); ctx.stroke();
+      }
+      const roadG = ctx.createLinearGradient(0, 420, 0, VH);
+      roadG.addColorStop(0, '#332d2b'); roadG.addColorStop(1, '#1c1817');
+      ctx.fillStyle = roadG; ctx.fillRect(0, 420, VW, 300);
 
-      // Iconic Yellow & Black STD/PCO Cabin
+      // Sun-driven ground shadows under pole, signpost, marigold pot & PCO slab
+      drawCastShadow(1016, 480, 48, 9, p, 0.34);
+      drawCastShadow(204, 468, 45, 9, p, 0.34);
+      drawCastShadow(878, 562, 34, 9, p, 0.36);
+      drawCastShadow(640, 608, 255, 22, p, 0.44);
+
+      // Concrete roadside electric pole & swaying overhead wires
+      ctx.fillStyle = '#64748b'; ctx.fillRect(1008, 102, 16, 378);
+      ctx.fillStyle = '#94a3b8'; ctx.fillRect(986, 114, 60, 8);
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2;
+      const ws = Math.sin(t * 1.5) * 3;
+      ctx.beginPath();
+      ctx.moveTo(0, 128); ctx.quadraticCurveTo(510, 166 + ws, 994, 118);
+      ctx.moveTo(0, 144); ctx.quadraticCurveTo(510, 180 + ws, 1036, 118);
+      ctx.stroke();
+
+      // Crossroads wooden signpost (← BAZAAR / BANYAN →)
+      ctx.fillStyle = '#451a03'; ctx.fillRect(198, 294, 12, 174);
+      ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#78350f'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(118, 308); ctx.lineTo(278, 308); ctx.lineTo(292, 326); ctx.lineTo(278, 344); ctx.lineTo(118, 344); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1e293b'; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText('← BAZAAR · BANYAN →', 202, 330);
+
+      drawDetailedBicycle(354, 480, '#cbd5e1', p);
+
+      // Terracotta marigold pot beside booth
+      ctx.fillStyle = '#15803d'; ctx.beginPath(); ctx.arc(878, 502, 22, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(868, 492, 6, 0, Math.PI * 2); ctx.arc(888, 496, 6, 0, Math.PI * 2); ctx.arc(878, 484, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#9a3412'; ctx.beginPath(); ctx.moveTo(858, 514); ctx.lineTo(898, 514); ctx.lineTo(892, 562); ctx.lineTo(864, 562); ctx.closePath(); ctx.fill();
+
+      // Concrete base step slab
+      ctx.fillStyle = '#475569'; ctx.fillRect(436, 578, 408, 30);
+      ctx.fillStyle = '#64748b'; ctx.fillRect(436, 576, 408, 5);
+
+      // Iconic 3D-Beveled Yellow & Black STD/ISD/PCO Cabin
+      ctx.fillStyle = '#ca8a04'; ctx.fillRect(808, 174, 16, 404); // 3D side depth
       ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 6;
       ctx.beginPath(); ctx.roundRect(470, 165, 340, 415, 10); ctx.fill(); ctx.stroke();
+      // Rain-drip roof cap
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(462, 158, 362, 14);
       ctx.fillStyle = '#0f172a'; ctx.fillRect(470, 165, 340, 58);
       ctx.fillStyle = '#facc15'; ctx.font = 'bold 26px system-ui'; ctx.textAlign = 'center';
       ctx.fillText('STD / ISD / PCO', 640, 204);
 
-      // Glass Interior
+      // Glass Interior + Diagonal Sky Reflection
       ctx.fillStyle = state.pcoUnlocked ? '#1e293b' : '#0f172a';
       ctx.fillRect(492, 238, 296, 250);
+      ctx.fillStyle = 'rgba(255,255,255,0.09)';
+      ctx.beginPath(); ctx.moveTo(510, 238); ctx.lineTo(568, 238); ctx.lineTo(504, 488); ctx.lineTo(492, 488); ctx.closePath(); ctx.fill();
 
       if (!state.pcoUnlocked) {
-        // Brass Padlock
-        ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.roundRect(615, 350, 50, 42, 6); ctx.fill();
-        drawHotspotRing(640, 370, LANG === 'bn' ? 'তালা খোলো' : 'Unlock PCO', t);
+        const dragKey = (state.selectedItem === 'pco_key' || (state.drag.active && state.drag.itemId === 'pco_key'));
+        ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.beginPath(); ctx.roundRect(619, 354, 50, 42, 6); ctx.fill();
+        ctx.fillStyle = '#f59e0b'; ctx.strokeStyle = '#78350f'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.roundRect(615, 350, 50, 42, 6); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(640, 350, 16, Math.PI, 0); ctx.stroke();
+        drawHotspotRing(640, 370, LANG === 'bn' ? 'তালা খোলো' : 'Unlock PCO', t, dragKey);
       } else {
-        // Coin Payphone
+        // Warm interior bulb
+        const bg = ctx.createRadialGradient(640, 258, 6, 640, 275, 145);
+        bg.addColorStop(0, 'rgba(254, 240, 138, 0.42)'); bg.addColorStop(1, 'rgba(254, 240, 138, 0)');
+        ctx.fillStyle = bg; ctx.fillRect(492, 238, 296, 250);
+        ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(640, 254, 7, 0, Math.PI * 2); ctx.fill();
+        // Detailed Retro Red Coin Payphone + coiled cord + keypad + green LCD
         ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.roundRect(530, 300, 86, 125, 8); ctx.fill();
-        drawHotspotRing(573, 355, LANG === 'bn' ? 'পে-ফোন' : 'Payphone', t);
+        ctx.fillStyle = '#064e3b'; ctx.fillRect(542, 314, 62, 26); // green LCD
+        ctx.fillStyle = '#6ee7b7'; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center'; ctx.fillText('₹10', 573, 330);
+        ctx.fillStyle = '#e2e8f0'; ctx.fillRect(544, 350, 58, 44);
+        ctx.fillStyle = '#334155';
+        for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) ctx.fillRect(550 + c * 17, 354 + r * 12, 11, 8);
+        ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect(518, 326, 14, 72, 6); ctx.fill();
+        const dragCoin = (state.selectedItem === 'coin10' || (state.drag.active && state.drag.itemId === 'coin10'));
+        drawHotspotRing(573, 355, LANG === 'bn' ? 'পে-ফোন' : 'Payphone', t, dragCoin);
         // Sunset Almanac Poster
-        ctx.fillStyle = '#fef3c7'; ctx.fillRect(695, 275, 76, 110);
+        ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2;
+        ctx.fillRect(695, 275, 76, 110); ctx.strokeRect(695, 275, 76, 110);
+        ctx.fillStyle = '#ea580c'; ctx.fillRect(695, 275, 76, 22);
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(733, 350, 24, Math.PI, 0); ctx.stroke();
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(714, 336, 6, 0, Math.PI * 2); ctx.fill();
         drawHotspotRing(733, 330, LANG === 'bn' ? 'সূর্যাস্ত পঞ্জিকা' : 'Almanac Poster', t);
       }
     }
 
     function drawStage4Banyan(t) {
+      const p = getSunProgress();
+      const dialP = state.shadowSmooth / 3; // Smooth continuous 0 (2 PM) -> 1 (4:45 PM)
+      const effP = Math.max(p, dialP * 0.85);
       drawDynamicSky();
-      // Distant Kalain Temple Spire
+
+      // Warm golden-hour atmospheric horizon glow
+      const horGlow = ctx.createLinearGradient(0, 310, 0, 430);
+      horGlow.addColorStop(0, 'rgba(251, 191, 36, 0)');
+      horGlow.addColorStop(0.6, `rgba(251, 146, 60, ${(0.18 + effP * 0.16).toFixed(2)})`);
+      horGlow.addColorStop(1, 'rgba(254, 215, 170, 0.08)');
+      ctx.fillStyle = horGlow; ctx.fillRect(0, 310, VW, 120);
+
+      // 2-Layer Misty Barak Valley Hills & Tree Line
+      ctx.fillStyle = lerpRgb([30, 82, 74], [58, 64, 86], effP);
+      ctx.beginPath(); ctx.moveTo(0, 415);
+      for (let x = 0; x <= VW; x += 64) ctx.lineTo(x, 342 + Math.sin(x * 0.008 + 0.6) * 24 + Math.cos(x * 0.019) * 9);
+      ctx.lineTo(VW, 415); ctx.closePath(); ctx.fill();
+
+      ctx.fillStyle = lerpRgb([18, 92, 54], [22, 66, 46], effP);
+      ctx.beginPath(); ctx.moveTo(0, 418);
+      for (let x = 0; x <= VW; x += 48) ctx.lineTo(x, 372 + Math.sin(x * 0.024) * 14 + Math.sin(x * 0.07) * 5);
+      ctx.lineTo(VW, 418); ctx.closePath(); ctx.fill();
+
+      // Detailed Kalain Temple Spire (sunlit west face, shaded east face, swaying bell & saffron dhvaja)
+      drawCastShadow(195, 422, 68, 12, effP, 0.28);
+      ctx.fillStyle = '#c2410c';
+      ctx.beginPath(); ctx.moveTo(136, 418); ctx.lineTo(195, 268); ctx.lineTo(195, 418); ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#7c2d12';
-      ctx.beginPath(); ctx.moveTo(150, 420); ctx.lineTo(195, 290); ctx.lineTo(240, 420); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(195, 268); ctx.lineTo(254, 418); ctx.lineTo(195, 418); ctx.closePath(); ctx.fill();
+      // Stepped shikhara cornices
+      ctx.strokeStyle = 'rgba(254, 215, 170, 0.32)'; ctx.lineWidth = 2;
+      [315, 348, 380].forEach((ty, i) => {
+        const hw = 16 + i * 13;
+        ctx.beginPath(); ctx.moveTo(195 - hw, ty); ctx.lineTo(195 + hw, ty); ctx.stroke();
+      });
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(195, 418, 22, Math.PI, 0); ctx.fill();
+      // Swaying hanging brass bell inside temple arch
+      const bellSway = Math.sin(t * 2.8) * 3;
+      ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(195, 396); ctx.lineTo(195 + bellSway, 404); ctx.stroke();
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(195 + bellSway, 405, 5.5, 0, Math.PI * 2); ctx.fill();
+      // Kalash finial & fluttering saffron flag
+      ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(195, 268, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(195, 268); ctx.lineTo(195, 238); ctx.stroke();
+      ctx.fillStyle = '#f97316';
+      ctx.beginPath();
+      ctx.moveTo(195, 238);
+      ctx.quadraticCurveTo(212, 241 + Math.sin(t * 5.8) * 3.5, 232, 246 + Math.sin(t * 5.8 - 1) * 4.5);
+      ctx.quadraticCurveTo(212, 253 + Math.sin(t * 5.8) * 2.5, 195, 255);
+      ctx.closePath(); ctx.fill();
 
-      // Field Ground
-      ctx.fillStyle = '#14532d'; ctx.fillRect(0, 415, VW, 305);
+      // Sunlit Golden-Emerald Kalain Meadow
+      const field = ctx.createLinearGradient(0, 415, 0, VH);
+      field.addColorStop(0, lerpRgb([54, 148, 72], [74, 124, 58], effP));
+      field.addColorStop(0.45, lerpRgb([26, 112, 56], [32, 88, 44], effP));
+      field.addColorStop(1, '#0b351e');
+      ctx.fillStyle = field; ctx.fillRect(0, 415, VW, 305);
 
-      // Majestic Banyan Tree Trunk & Canopy
-      ctx.fillStyle = '#451a03'; ctx.fillRect(575, 240, 130, 250);
-      ctx.fillStyle = '#064e3b';
-      ctx.beginPath(); ctx.arc(640, 190, 210, 0, Math.PI * 2); ctx.arc(460, 230, 130, 0, Math.PI * 2); ctx.arc(820, 230, 140, 0, Math.PI * 2); ctx.fill();
+      // Warm sunlit grass highlight pool on the open western/eastern meadow
+      const sunPool = ctx.createRadialGradient(280, 490, 40, 460, 520, 640);
+      sunPool.addColorStop(0, `rgba(253, 224, 71, ${(0.18 + effP * 0.08).toFixed(2)})`);
+      sunPool.addColorStop(0.6, 'rgba(132, 204, 22, 0.06)');
+      sunPool.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = sunPool; ctx.fillRect(0, 415, VW, 305);
 
-      // Real-Time Rotating Branch Shadow based on Shadow Sightline Dial!
-      const targets = [[360, 470], [520, 445], [980, 530], [870, 620]];
-      const [sx, sy] = targets[state.shadowHourIdx];
+      // Subtle worn dirt footpath curving toward the Banyan tree
       ctx.save();
-      ctx.fillStyle = state.shadowHourIdx === 2 ? 'rgba(250, 204, 21, 0.25)' : 'rgba(2, 6, 23, 0.55)';
-      ctx.strokeStyle = state.shadowHourIdx === 2 ? '#facc15' : 'rgba(255,255,255,0.2)';
-      ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(640, 465); ctx.lineTo(sx - 25, sy); ctx.lineTo(sx + 25, sy); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = 'rgba(146, 102, 58, 0.28)'; ctx.lineWidth = 34; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(120, 695); ctx.quadraticCurveTo(380, 585, 620, 515); ctx.stroke();
       ctx.restore();
 
-      // 4 Digging Spots
-      // West Shrine
-      ctx.fillStyle = '#9a3412'; ctx.fillRect(265, 490, 50, 45);
-      // North Stone
-      ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.ellipse(520, 440, 34, 16, 0, 0, Math.PI * 2); ctx.fill();
-      // South Mud
-      ctx.fillStyle = '#1e3a8a'; ctx.beginPath(); ctx.ellipse(640, 610, 48, 22, 0, 0, Math.PI * 2); ctx.fill();
-      // East Knotted Root with Faded Red Thread!
-      ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.ellipse(980, 530, 42, 20, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.moveTo(958, 520); ctx.lineTo(1002, 540); ctx.stroke();
-      drawHotspotRing(980, 530, LANG === 'bn' ? 'পূবের শিকড়' : 'East Root', t);
+      // =========================================================================
+      // REALISTIC ORGANIC BANYAN CAST SHADOW (Penumbra + Umbra + Dappled Leaves)
+      // =========================================================================
+      const canSway = Math.sin(t * 1.25) * 4.5;
+      const sx = state.shadowCurX, sy = state.shadowCurY;
+      const aligned4PM = Math.abs(state.shadowSmooth - 2) < 0.14 && Math.hypot(sx - 980, sy - 530) < 30;
+      const dx = sx - 640, dy = sy - 486;
+      const dist = Math.max(90, Math.hypot(dx, dy));
+      const ang = Math.atan2(dy, dx);
 
-      // Garden Trowel
+      // 1. Soft grounded base canopy shade directly under the ancient banyan
+      const baseShad = ctx.createRadialGradient(640 + dx * 0.12, 496 + dy * 0.08, 28, 640 + dx * 0.16, 502 + dy * 0.1, 255);
+      baseShad.addColorStop(0, 'rgba(4, 18, 12, 0.62)');
+      baseShad.addColorStop(0.55, 'rgba(5, 22, 14, 0.36)');
+      baseShad.addColorStop(0.85, 'rgba(6, 28, 18, 0.12)');
+      baseShad.addColorStop(1, 'rgba(6, 28, 18, 0)');
+      ctx.fillStyle = baseShad;
+      ctx.beginPath(); ctx.ellipse(640 + dx * 0.16, 502 + dy * 0.1, 260, 74, 0, 0, Math.PI * 2); ctx.fill();
+
+      // 2. Real organic directional cast shadow of trunk + long bough + leafy crown
+      const drawOrganicTreeShadow = (scaleW, alpha, blurPx) => {
+        ctx.save();
+        if (blurPx > 0 && 'filter' in ctx) ctx.filter = `blur(${blurPx}px)`;
+        ctx.fillStyle = `rgba(3, 14, 10, ${alpha})`;
+        ctx.translate(640, 488);
+        ctx.rotate(ang);
+        // Tapered gnarled trunk & main extending branch silhouette
+        ctx.beginPath();
+        ctx.moveTo(-18, -32 * scaleW);
+        ctx.bezierCurveTo(dist * 0.28, -26 * scaleW, dist * 0.62, -16 * scaleW + canSway * 0.4, dist - 14, -7 * scaleW + canSway * 0.6);
+        ctx.quadraticCurveTo(dist + 18, canSway * 0.7, dist - 12, 8 * scaleW + canSway * 0.6);
+        ctx.bezierCurveTo(dist * 0.62, 18 * scaleW + canSway * 0.4, dist * 0.28, 28 * scaleW, -18, 34 * scaleW);
+        ctx.closePath(); ctx.fill();
+        // Side forked twig shadows branching off the main limb
+        ctx.beginPath();
+        ctx.moveTo(dist * 0.42, -10 * scaleW); ctx.quadraticCurveTo(dist * 0.58, -34 * scaleW, dist * 0.72, -38 * scaleW + canSway * 0.5);
+        ctx.lineTo(dist * 0.74, -28 * scaleW + canSway * 0.5); ctx.quadraticCurveTo(dist * 0.56, -20 * scaleW, dist * 0.46, -4 * scaleW);
+        ctx.closePath(); ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(dist * 0.50, 10 * scaleW); ctx.quadraticCurveTo(dist * 0.66, 30 * scaleW, dist * 0.78, 34 * scaleW + canSway * 0.5);
+        ctx.lineTo(dist * 0.80, 24 * scaleW + canSway * 0.5); ctx.quadraticCurveTo(dist * 0.64, 18 * scaleW, dist * 0.54, 4 * scaleW);
+        ctx.closePath(); ctx.fill();
+        // Irregular organic leafy canopy clusters cast along the branch & crown tip
+        const swayY = canSway * 0.85;
+        [
+          [dist * 0.34, -18, 48 * scaleW, 24 * scaleW],
+          [dist * 0.48,  16, 52 * scaleW, 25 * scaleW],
+          [dist * 0.64, -12 + swayY * 0.5, 44 * scaleW, 21 * scaleW],
+          [dist * 0.78,  10 + swayY * 0.6, 38 * scaleW, 18 * scaleW],
+          [dist * 0.90,  -4 + swayY * 0.8, 32 * scaleW, 16 * scaleW],
+          [dist * 0.99,   1 + swayY,       24 * scaleW, 12 * scaleW]
+        ].forEach(([cx, cy, rx, ry]) => {
+          ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0.12, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.restore();
+      };
+
+      // Wide soft penumbra + grounded inner umbra
+      drawOrganicTreeShadow(1.26, 0.22, 10);
+      drawOrganicTreeShadow(0.96, 0.44, 3);
+
+      // 3. Dappled sunlight pinholes filtering softly through the swaying banyan leaves
+      ctx.save();
+      ctx.translate(640, 488);
+      ctx.rotate(ang);
+      [
+        [0.32, -8, 10, 4.5], [0.46, 7, 9, 4], [0.58, -5, 8, 3.5],
+        [0.72, 4, 7.5, 3.2], [0.85, -3, 6.5, 2.8]
+      ].forEach(([f, oy, rx, ry], idx) => {
+        const sh = Math.sin(t * 2.1 + idx * 1.7) * 2.2;
+        ctx.fillStyle = `rgba(190, 232, 120, ${(0.11 + 0.04 * Math.sin(t * 2.5 + idx)).toFixed(2)})`;
+        ctx.beginPath(); ctx.ellipse(dist * f + sh, oy + canSway * 0.5, rx, ry, 0.15, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.restore();
+
+      // Wildflowers & swaying grass tufts across the meadow
+      for (let gx = 48; gx < VW - 30; gx += 46) {
+        const gy = 458 + ((gx * 37) % 210);
+        if (Math.hypot(gx - 640, gy - 500) < 95) continue;
+        const sway = Math.sin(t * 2.4 + gx * 0.05) * 3.2;
+        ctx.strokeStyle = 'rgba(134, 239, 172, 0.22)'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(gx, gy); ctx.quadraticCurveTo(gx + sway * 0.5, gy - 7, gx + sway, gy - 13); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(gx + 5, gy + 1); ctx.quadraticCurveTo(gx + 7 + sway * 0.5, gy - 5, gx + 9 + sway, gy - 10); ctx.stroke();
+      }
+      [[348, 600, '#fef08a'], [366, 616, '#fb7185'], [384, 594, '#ffffff'], [358, 624, '#facc15'], [842, 628, '#fef08a'], [864, 618, '#fb7185']].forEach(([fx, fy, col]) => {
+        const sw = Math.sin(t * 3 + fx) * 1.8;
+        ctx.strokeStyle = '#15803d'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(fx, fy + 9); ctx.lineTo(fx + sw, fy); ctx.stroke();
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(fx + sw, fy, 3.8, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // 4 Precision Digging Spots (rendered cleanly over the ground shadow)
+      const dragTrowel = (state.selectedItem === 'trowel' || (state.drag.active && state.drag.itemId === 'trowel'));
+
+      // 1. West Tulsi Shrine (with warm flickering diya glow)
+      drawCastShadow(290, 536, 48, 10, effP, 0.34);
+      ctx.fillStyle = '#9a3412'; ctx.fillRect(265, 492, 50, 46);
+      ctx.fillStyle = '#7c2d12'; ctx.fillRect(298, 492, 17, 46);
+      ctx.fillStyle = '#c2410c'; ctx.fillRect(256, 482, 68, 12);
+      // Sacred green tulsi leaves atop shrine
+      ctx.fillStyle = '#15803d';
+      ctx.beginPath(); ctx.arc(282, 476, 8, 0, Math.PI * 2); ctx.arc(298, 475, 7, 0, Math.PI * 2); ctx.arc(290, 470, 7, 0, Math.PI * 2); ctx.fill();
+      // Flickering earthen diya + soft warm glow
+      const diyaGlow = ctx.createRadialGradient(290, 477, 1, 290, 477, 26);
+      diyaGlow.addColorStop(0, 'rgba(251, 191, 36, 0.45)'); diyaGlow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      ctx.fillStyle = diyaGlow; ctx.beginPath(); ctx.arc(290, 477, 26, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(290, 477, 4 + Math.sin(t * 10) * 0.7, 0, Math.PI * 2); ctx.fill();
+
+      // 2. North Mossy Stone
+      drawCastShadow(520, 452, 40, 8, effP, 0.32);
+      ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.ellipse(520, 440, 36, 17, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.ellipse(512, 434, 22, 8, -0.15, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#15803d'; ctx.beginPath(); ctx.ellipse(508, 435, 14, 6, -0.2, 0, Math.PI * 2); ctx.fill();
+
+      // 3. South Mud Puddle (sky reflection + gentle concentric ripple)
+      ctx.fillStyle = '#422006'; ctx.beginPath(); ctx.ellipse(640, 610, 54, 24, 0, 0, Math.PI * 2); ctx.fill();
+      const pud = ctx.createLinearGradient(600, 598, 680, 622);
+      pud.addColorStop(0, 'rgba(125, 211, 252, 0.38)'); pud.addColorStop(1, 'rgba(251, 191, 36, 0.22)');
+      ctx.fillStyle = pud; ctx.beginPath(); ctx.ellipse(640, 610, 40, 14, 0, 0, Math.PI * 2); ctx.fill();
+      const rPhase = (t * 0.45) % 1;
+      ctx.strokeStyle = `rgba(224, 242, 254, ${((1 - rPhase) * 0.32).toFixed(2)})`; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.ellipse(638, 610, 8 + rPhase * 26, 3 + rPhase * 8, 0, 0, Math.PI * 2); ctx.stroke();
+
+      // 4. East Knotted Root with gnarly bark & fluttering faded red sacred thread!
+      ctx.fillStyle = 'rgba(3, 12, 8, 0.45)'; ctx.beginPath(); ctx.ellipse(983, 539, 50, 19, 0, 0, Math.PI * 2); ctx.fill();
+      const rGrad = ctx.createLinearGradient(935, 515, 1025, 545);
+      rGrad.addColorStop(0, '#92400e'); rGrad.addColorStop(0.55, '#78350f'); rGrad.addColorStop(1, '#451a03');
+      ctx.fillStyle = rGrad;
+      ctx.beginPath(); ctx.ellipse(980, 530, 45, 20, 0, 0, Math.PI * 2); ctx.fill();
+      // Twisting surface root tendrils
+      ctx.strokeStyle = '#5c2408'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(936, 532); ctx.quadraticCurveTo(958, 516, 986, 526); ctx.quadraticCurveTo(1010, 536, 1030, 528); ctx.stroke();
+      // Faded red sacred thread fluttering gently
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3.8;
+      ctx.beginPath(); ctx.moveTo(956, 519); ctx.quadraticCurveTo(980, 533 + Math.sin(t * 4) * 2.8, 1004, 540); ctx.stroke();
+      ctx.strokeStyle = '#fca5a5'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(1004, 540); ctx.quadraticCurveTo(1014, 543 + Math.sin(t * 5) * 3, 1020, 538 + Math.cos(t * 5) * 2); ctx.stroke();
+
+      // Subtle tactile glint on the East Root when the real 4:00 PM branch shadow lands squarely on it
+      if (aligned4PM) {
+        const pulse = 0.5 + 0.5 * Math.sin(t * 4.5);
+        const glint = ctx.createRadialGradient(980, 528, 6, 980, 528, 56 + pulse * 8);
+        glint.addColorStop(0, `rgba(254, 240, 138, ${(0.22 + pulse * 0.14).toFixed(2)})`);
+        glint.addColorStop(1, 'rgba(254, 240, 138, 0)');
+        ctx.fillStyle = glint; ctx.beginPath(); ctx.ellipse(980, 528, 58 + pulse * 8, 26 + pulse * 4, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      // When holding/dragging Trowel, show subtle target dashed rings on the diggable spots
+      if (dragTrowel) {
+        [[290, 520], [520, 440], [640, 610]].forEach(([wx, wy]) => {
+          ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1.6; ctx.setLineDash([5, 5]);
+          ctx.beginPath(); ctx.ellipse(wx, wy, 44, 18, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+        });
+      }
+      drawHotspotRing(980, 530, LANG === 'bn' ? 'পূবের শিকড়' : 'East Root', t, dragTrowel && aligned4PM);
+
+      // Majestic Ancient Banyan Tree Trunk (buttress roots, warm golden western rim & deep crevices)
+      const trk = ctx.createLinearGradient(545, 360, 740, 360);
+      trk.addColorStop(0, '#854d0e'); trk.addColorStop(0.22, '#6b2f0b'); trk.addColorStop(0.65, '#451a03'); trk.addColorStop(1, '#230b02');
+      ctx.fillStyle = trk;
+      ctx.beginPath();
+      ctx.moveTo(526, 498); ctx.quadraticCurveTo(568, 430, 574, 232); ctx.lineTo(706, 232); ctx.quadraticCurveTo(712, 430, 756, 498);
+      ctx.quadraticCurveTo(695, 486, 640, 496); ctx.quadraticCurveTo(585, 486, 526, 498);
+      ctx.closePath(); ctx.fill();
+      // Warm sun-rim highlight along left edge of trunk
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.24)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(542, 486); ctx.quadraticCurveTo(572, 370, 577, 244); ctx.stroke();
+      // Bark crevices & gnarled knots
+      ctx.strokeStyle = 'rgba(18, 6, 2, 0.48)'; ctx.lineWidth = 3;
+      [598, 634, 668, 696].forEach(bx => {
+        ctx.beginPath(); ctx.moveTo(bx, 250); ctx.quadraticCurveTo(bx - 7, 365, bx + 5, 484); ctx.stroke();
+      });
+      // Swaying aerial prop roots with soft ground contact shadows
+      [[468, 258, 464, 446], [516, 242, 520, 462], [754, 242, 750, 466], [806, 258, 814, 444]].forEach(([x1, y1, x2, y2], idx) => {
+        const rs = Math.sin(t * 1.7 + idx * 1.2) * 3.8;
+        ctx.fillStyle = 'rgba(3, 14, 10, 0.28)';
+        ctx.beginPath(); ctx.ellipse(x2 + rs, y2 + 3, 10, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = idx < 2 ? '#854d0e' : '#5c2408'; ctx.lineWidth = 4.6; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo((x1 + x2) / 2 + rs, (y1 + y2) / 2, x2 + rs, y2); ctx.stroke();
+      });
+
+      // 4-Tone Layered Majestic Banyan Canopy (deep shadow -> lush emerald -> sunlit jade -> golden sun rim)
+      ctx.fillStyle = '#053e2f';
+      ctx.beginPath();
+      ctx.arc(640 + canSway, 192, 212, 0, Math.PI * 2);
+      ctx.arc(452 + canSway, 232, 138, 0, Math.PI * 2);
+      ctx.arc(828 + canSway, 232, 148, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#065f46';
+      ctx.beginPath();
+      ctx.arc(578 + canSway, 148, 134, 0, Math.PI * 2);
+      ctx.arc(718 + canSway, 170, 122, 0, Math.PI * 2);
+      ctx.arc(470 + canSway, 198, 96, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#15803d';
+      ctx.beginPath();
+      ctx.arc(530 + canSway, 134, 98, 0, Math.PI * 2);
+      ctx.arc(646 + canSway, 128, 92, 0, Math.PI * 2);
+      ctx.fill();
+      // Golden afternoon sunlight rim on western canopy edge
+      const rimGrad = ctx.createRadialGradient(455 + canSway, 135, 12, 485 + canSway, 155, 165);
+      rimGrad.addColorStop(0, `rgba(253, 224, 71, ${(0.24 + effP * 0.12).toFixed(2)})`);
+      rimGrad.addColorStop(1, 'rgba(253, 224, 71, 0)');
+      ctx.fillStyle = rimGrad;
+      ctx.beginPath(); ctx.arc(485 + canSway, 155, 165, 0, Math.PI * 2); ctx.fill();
+
+      // Soft Slanted Golden-Hour Sunbeams streaming past the Banyan canopy
+      ctx.save();
+      const rayShift = (state.shadowSmooth - 1) * 42;
+      const rayGrad = ctx.createLinearGradient(120, 40, 560 + rayShift, 540);
+      rayGrad.addColorStop(0, `rgba(254, 240, 138, ${(0.12 + effP * 0.06).toFixed(2)})`);
+      rayGrad.addColorStop(0.65, 'rgba(251, 191, 36, 0.04)');
+      rayGrad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      ctx.fillStyle = rayGrad;
+      ctx.beginPath();
+      ctx.moveTo(60, 0); ctx.lineTo(250, 0); ctx.lineTo(680 + rayShift, 580); ctx.lineTo(390 + rayShift, 580);
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+
+      // Woven Cane Basket by eastern grass
+      drawCastShadow(1104, 540, 44, 9, effP, 0.34);
+      ctx.fillStyle = '#a16207'; ctx.beginPath(); ctx.moveTo(1074, 496); ctx.lineTo(1134, 496); ctx.lineTo(1126, 540); ctx.lineTo(1082, 540); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#713f12'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(1074, 512); ctx.lineTo(1134, 512); ctx.moveTo(1078, 526); ctx.lineTo(1130, 526); ctx.stroke();
+
+      // Garden Trowel (grounded shadow + wooden handle + gleaming steel scoop blade)
       if (!state.trowelCollected) {
-        ctx.fillStyle = '#cbd5e1'; ctx.fillRect(405, 535, 30, 14);
+        ctx.fillStyle = 'rgba(3, 12, 8, 0.42)'; ctx.beginPath(); ctx.ellipse(422, 554, 29, 7.5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.save(); ctx.translate(420, 545); ctx.rotate(-0.45);
+        ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.roundRect(-24, -5, 22, 10, 4); ctx.fill();
+        ctx.fillStyle = '#f1f5f9'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(-2, -6); ctx.lineTo(26, 0); ctx.lineTo(-2, 6); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.restore();
         drawHotspotRing(420, 545, LANG === 'bn' ? 'খুরপি' : 'Trowel', t);
       }
+
+      // Interactive Vintage Brass Field Compass (click to step shadow time!)
+      ctx.save(); ctx.translate(1185, 356);
+      ctx.fillStyle = 'rgba(0,0,0,0.46)'; ctx.beginPath(); ctx.arc(3, 6, 45, 0, Math.PI * 2); ctx.fill();
+      const bezel = ctx.createLinearGradient(-42, -42, 42, 42);
+      bezel.addColorStop(0, '#fde68a'); bezel.addColorStop(0.5, '#d97706'); bezel.addColorStop(1, '#92400e');
+      ctx.fillStyle = 'rgba(12, 19, 36, 0.90)'; ctx.strokeStyle = bezel; ctx.lineWidth = 3.6;
+      ctx.beginPath(); ctx.arc(0, 0, 42, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText('N', 0, -24); ctx.fillText('S', 0, 32); ctx.fillText('W', -28, 4);
+      ctx.fillStyle = aligned4PM ? '#34d399' : '#fbbf24'; ctx.fillText('E', 28, 4);
+      const ca = state.compassAngleCur;
+      ctx.strokeStyle = aligned4PM ? '#34d399' : '#ef4444'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(ca) * 24, Math.sin(ca) * 24); ctx.stroke();
+      ctx.strokeStyle = 'rgba(226, 232, 240, 0.45)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-Math.cos(ca) * 14, -Math.sin(ca) * 14); ctx.stroke();
+      ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(0, 0, 4.2, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Drifting golden-green Banyan leaves + tactile dig soil burst particles
+      state.ambient.banyanLeaves.forEach(lf => {
+        ctx.save(); ctx.translate(lf.x, lf.y); ctx.rotate(lf.rot);
+        ctx.fillStyle = lf.ph > 7 ? 'rgba(250, 204, 21, 0.58)' : 'rgba(74, 222, 128, 0.46)';
+        ctx.beginPath(); ctx.ellipse(0, 0, lf.sz, lf.sz * 0.48, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+      state.digParticles.forEach(dp => {
+        ctx.save(); ctx.globalAlpha = Math.max(0, dp.life / dp.maxLife);
+        ctx.fillStyle = dp.col;
+        ctx.beginPath(); ctx.arc(dp.x, dp.y, dp.r, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+
+      // Golden pollen motes drifting across the sunlit field
+      state.ambient.motes.slice(0, 12).forEach(m => {
+        ctx.fillStyle = 'rgba(254, 240, 138, 0.48)';
+        ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill();
+      });
     }
 
     function drawEndingCutscene(t) {
@@ -2640,27 +4389,96 @@
       ectx.fillStyle = '#090d1a'; ectx.fillRect(0, 0, 400, 156);
 
       if (state.endingActive === 'bell') {
-        ectx.fillStyle = '#ea580c'; ectx.fillRect(0, 0, 400, 95);
+        ectx.fillStyle = '#9a3412'; ectx.fillRect(0, 0, 400, 95);
+        [1, 2].forEach(k => {
+          const r = 34 + ((t * 50 + k * 28) % 68);
+          ectx.strokeStyle = `rgba(250, 204, 21, ${Math.max(0, 1 - r / 105)})`; ectx.lineWidth = 2;
+          ectx.beginPath(); ectx.arc(200, 56, r, 0, Math.PI * 2); ectx.stroke();
+        });
         ectx.save(); ectx.translate(200, 24); ectx.rotate(Math.sin(t * 7) * 0.35);
         ectx.fillStyle = '#facc15'; ectx.beginPath(); ectx.moveTo(-26, 56); ectx.quadraticCurveTo(-20, 10, 0, 8); ectx.quadraticCurveTo(20, 10, 26, 56); ectx.closePath(); ectx.fill();
+        ectx.fillStyle = '#92400e'; ectx.beginPath(); ectx.arc(0, 58, 7, 0, Math.PI * 2); ectx.fill();
         ectx.restore();
       } else if (state.endingActive === 'wrong_dig') {
         ectx.fillStyle = '#1c1917'; ectx.fillRect(0, 85, 400, 71);
-        for (let i = 0; i < 6; i++) {
-          const hx = 200 + Math.cos(t * 5 + i) * 70, hy = 65 + Math.sin(t * 6 + i * 2) * 28;
-          ectx.fillStyle = '#facc15'; ectx.beginPath(); ectx.arc(hx, hy, 4, 0, Math.PI * 2); ectx.fill();
+        ectx.fillStyle = '#9a3412'; ectx.beginPath(); ectx.arc(200, 108, 28, Math.PI, 0); ectx.fill();
+        for (let i = 0; i < 7; i++) {
+          const hx = 200 + Math.cos(t * 5.2 + i) * 76, hy = 65 + Math.sin(t * 6.5 + i * 2) * 28;
+          ectx.fillStyle = '#facc15'; ectx.beginPath(); ectx.ellipse(hx, hy, 5, 3, 0, 0, Math.PI * 2); ectx.fill();
+          ectx.fillStyle = '#0f172a'; ectx.fillRect(hx - 2, hy - 3, 2, 6);
         }
       } else {
-        // Glowing Open Tin Family Photo Box (+ Golden ₹10 Coin for Secret Ending!)
-        const g = ectx.createRadialGradient(200, 90, 10, 200, 90, 110);
-        g.addColorStop(0, 'rgba(250, 204, 21, 0.75)'); g.addColorStop(1, 'rgba(250, 204, 21, 0)');
+        const g = ectx.createRadialGradient(200, 90, 10, 200, 90, 125);
+        g.addColorStop(0, 'rgba(250, 204, 21, 0.8)'); g.addColorStop(1, 'rgba(250, 204, 21, 0)');
         ectx.fillStyle = g; ectx.fillRect(0, 0, 400, 156);
         ectx.fillStyle = '#b45309'; ectx.fillRect(145, 76, 110, 56);
         ectx.fillStyle = '#fef3c7'; ectx.fillRect(160, 52 + Math.sin(t * 3) * 4, 34, 26); ectx.fillRect(204, 48 + Math.cos(t * 3) * 4, 34, 26);
+        ectx.fillStyle = '#78350f'; ectx.fillRect(166, 58 + Math.sin(t * 3) * 4, 22, 14); ectx.fillRect(210, 54 + Math.cos(t * 3) * 4, 22, 14);
         if (state.endingActive === 'secret') {
-          ectx.fillStyle = '#facc15'; ectx.beginPath(); ectx.arc(325, 52 + Math.sin(t * 4) * 5, 22, 0, Math.PI * 2); ectx.fill();
-          ectx.fillStyle = '#1c1917'; ectx.font = 'bold 14px system-ui'; ectx.textAlign = 'center'; ectx.fillText('₹10', 325, 57 + Math.sin(t * 4) * 5);
+          ectx.save(); ectx.translate(325, 52 + Math.sin(t * 4) * 5); ectx.scale(0.8 + Math.abs(Math.cos(t * 2.5)) * 0.25, 1);
+          ectx.fillStyle = '#facc15'; ectx.beginPath(); ectx.arc(0, 0, 22, 0, Math.PI * 2); ectx.fill();
+          ectx.fillStyle = '#1c1917'; ectx.font = 'bold 14px system-ui'; ectx.textAlign = 'center'; ectx.fillText('₹10', 0, 5);
+          ectx.restore();
         }
+      }
+    }
+
+    function drawOverlaysAndCallouts() {
+      // Tap ripples
+      state.tapRipples.forEach(rp => {
+        const a = Math.max(0, rp.life / rp.maxLife);
+        ctx.save(); ctx.strokeStyle = rp.color; ctx.globalAlpha = a * 0.88; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      });
+
+      // Smoothly faded desktop hover preview pill
+      if (state.hoverProp && state.hoverAlpha > 0.04 && !state.drag.active && state.started && !state.endingActive) {
+        const h = state.hoverProp;
+        const lbl = LANG === 'bn' ? h.bn : h.en;
+        ctx.save();
+        ctx.globalAlpha = state.hoverAlpha;
+        ctx.font = "bold 11.5px system-ui, 'Noto Serif Bengali', 'Hind Siliguri', sans-serif";
+        const w = Math.max(76, ctx.measureText(lbl).width + 22);
+        const hx = Math.max(w / 2 + 12, Math.min(VW - w / 2 - 12, h.x));
+        const hy = Math.max(26, h.y - 16);
+        ctx.fillStyle = 'rgba(10, 14, 28, 0.88)';
+        ctx.strokeStyle = h.key ? 'rgba(251, 191, 36, 0.88)' : 'rgba(148, 163, 184, 0.65)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.roundRect(hx - w / 2, hy - 12, w, 24, 999); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = h.key ? '#fef08a' : '#e2e8f0'; ctx.textAlign = 'center';
+        ctx.fillText(lbl, hx, hy + 4);
+        ctx.restore();
+      }
+
+      // Localized floating world callouts
+      state.callouts.forEach(c => {
+        ctx.save(); ctx.globalAlpha = Math.min(1, c.life * 1.4);
+        ctx.font = "bold 13px system-ui, 'Noto Serif Bengali', 'Hind Siliguri', sans-serif";
+        const w = Math.max(122, ctx.measureText(c.title).width + 28, c.sub ? ctx.measureText(c.sub).width + 28 : 0);
+        const h = c.sub ? 39 : 28;
+        ctx.fillStyle = 'rgba(10, 14, 28, 0.94)'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.roundRect(c.x - w / 2, c.y - h / 2, w, h, 9); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
+        ctx.fillText(c.title, c.x, c.y - (c.sub ? 2 : -4));
+        if (c.sub) {
+          ctx.fillStyle = '#fbbf24'; ctx.font = "bold 10px system-ui, 'Noto Serif Bengali', 'Hind Siliguri', sans-serif";
+          ctx.fillText(c.sub, c.x, c.y + 12);
+        }
+        ctx.restore();
+      });
+
+      // Non-destructive micro-caption banner during queued dialogue
+      if (state.sceneCallout && state.sceneCallout.life > 0) {
+        const sc = state.sceneCallout;
+        ctx.save(); ctx.globalAlpha = Math.min(1, sc.life * 1.4);
+        ctx.font = "600 12.5px system-ui, 'Noto Serif Bengali', 'Hind Siliguri', sans-serif";
+        const txt = sc.text.length > 96 ? sc.text.slice(0, 93) + '…' : sc.text;
+        const w = Math.min(VW - 48, ctx.measureText(txt).width + 32);
+        ctx.fillStyle = 'rgba(9, 13, 24, 0.92)'; ctx.strokeStyle = 'rgba(56, 189, 248, 0.7)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.roundRect((VW - w) / 2, 18, w, 30, 999); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#e0f2fe'; ctx.textAlign = 'center';
+        ctx.fillText(txt, VW / 2, 37);
+        ctx.restore();
       }
     }
 
@@ -2673,6 +4491,22 @@
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
       const t = now / 1000;
+
+      // Silky continuous spline interpolation for Stage 4 shadow sweep & compass needle
+      const sTargets = [[360, 470], [520, 445], [980, 530], [870, 620]];
+      const cTargets = [-2.4, -1.3, 0, 0.75];
+      const sEase = 1 - Math.exp(-dt * 12);
+      state.shadowSmooth += (state.shadowHourIdx - state.shadowSmooth) * sEase;
+      const u = Math.max(0, Math.min(3, state.shadowSmooth));
+      const seg = Math.min(2, Math.floor(u));
+      const f = u - seg;
+      const p0 = sTargets[Math.max(0, seg - 1)], p1 = sTargets[seg], p2 = sTargets[seg + 1], p3 = sTargets[Math.min(3, seg + 2)];
+      const catmull = (a, b, c, d, k) => 0.5 * ((2 * b) + (-a + c) * k + (2 * a - 5 * b + 4 * c - d) * k * k + (-a + 3 * b - 3 * c + d) * k * k * k);
+      state.shadowCurX = catmull(p0[0], p1[0], p2[0], p3[0], f);
+      state.shadowCurY = catmull(p0[1], p1[1], p2[1], p3[1], f);
+      state.compassAngleCur = cTargets[seg] + (cTargets[seg + 1] - cTargets[seg]) * f;
+      const hovTarget = (state.hoverProp && !state.drag.active && state.started && !state.endingActive) ? 1 : 0;
+      state.hoverAlpha += (hovTarget - state.hoverAlpha) * (1 - Math.exp(-dt * 12));
 
       if (state.started && !state.endingActive && !document.querySelector('.modal-backdrop.open')) {
         clockAccum += dt;
@@ -2690,9 +4524,40 @@
         }
       }
 
+      // Animate clouds, birds, petals, motes, ripples & captions
+      state.ambient.clouds.forEach(c => { c.x += c.spd * dt; if (c.x - c.w * 0.5 > VW + 40) c.x = -c.w * 0.5 - 30; });
+      state.ambient.birds.forEach(b => { b.x += b.spd * dt; if (b.x < -30) b.x = VW + 30; });
+      state.ambient.motes.forEach(m => {
+        m.x += m.vx * dt; m.y += m.vy * dt;
+        if (m.x < 80 || m.x > 1210) m.vx *= -1;
+        if (m.y < 60) m.y = 600;
+      });
+      state.ambient.petals.forEach(pt => {
+        pt.x += (pt.vx + Math.sin(t * 2 + pt.ph) * 8) * dt; pt.y += pt.vy * dt;
+        if (pt.y > 600) { pt.y = 140; pt.x = 960 + ((pt.ph * 80) % 240); }
+      });
+      state.ambient.banyanLeaves.forEach(lf => {
+        lf.x += (lf.vx + Math.sin(t * 1.9 + lf.ph) * 14) * dt;
+        lf.y += (lf.vy + Math.cos(t * 1.4 + lf.ph) * 4) * dt;
+        lf.rot += lf.rSpd * dt;
+        if (lf.y > 640 || lf.x > VW + 20) { lf.y = 120 + (lf.ph * 18) % 120; lf.x = 340 + (lf.ph * 65) % 480; }
+      });
+      for (let i = state.digParticles.length - 1; i >= 0; i--) {
+        const dp = state.digParticles[i];
+        dp.x += dp.vx * dt; dp.y += dp.vy * dt; dp.vy += 380 * dt; dp.life -= dt;
+        if (dp.life <= 0) state.digParticles.splice(i, 1);
+      }
       for (let i = state.callouts.length - 1; i >= 0; i--) {
         state.callouts[i].life -= dt;
         if (state.callouts[i].life <= 0) state.callouts.splice(i, 1);
+      }
+      for (let i = state.tapRipples.length - 1; i >= 0; i--) {
+        const rp = state.tapRipples[i]; rp.r += (rp.maxR - rp.r) * Math.min(1, dt * 8); rp.life -= dt;
+        if (rp.life <= 0) state.tapRipples.splice(i, 1);
+      }
+      if (state.sceneCallout) {
+        state.sceneCallout.life -= dt;
+        if (state.sceneCallout.life <= 0) state.sceneCallout = null;
       }
 
       ctx.save();
@@ -2711,16 +4576,12 @@
       else if (state.stage === 3) drawStage3PCO(t);
       else drawStage4Banyan(t);
 
-      state.callouts.forEach(c => {
-        ctx.save(); ctx.globalAlpha = Math.min(1, c.life * 1.4);
-        ctx.font = "bold 13px 'Noto Serif Bengali', system-ui";
-        const w = Math.max(120, ctx.measureText(c.title).width + 28);
-        const h = 28;
-        ctx.fillStyle = 'rgba(10, 14, 28, 0.94)'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.8;
-        ctx.beginPath(); ctx.roundRect(c.x - w / 2, c.y - h / 2, w, h, 9); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.fillText(c.title, c.x, c.y + 4);
-        ctx.restore();
-      });
+      // Soft warm atmospheric edge vignette
+      const vig = ctx.createRadialGradient(VW / 2, VH / 2, 380, VW / 2, VH / 2, 850);
+      vig.addColorStop(0, 'rgba(0,0,0,0)'); vig.addColorStop(1, 'rgba(10, 12, 24, 0.28)');
+      ctx.fillStyle = vig; ctx.fillRect(0, 0, VW, VH);
+
+      drawOverlaysAndCallouts();
 
       ctx.restore();
       if (state.endingActive) drawEndingCutscene(t);
@@ -2761,13 +4622,13 @@
       const want = !_isLocalFs();
       HMTE_CORE.setSave({ wantFullscreen: want });
       const p = want ? document.documentElement.requestFullscreen?.() : document.exitFullscreen?.();
-      p?.catch(() => {});
+      p?.catch(() => { });
       setTimeout(_syncFsBtn, 150);
     });
     document.addEventListener('fullscreenchange', _syncFsBtn);
     document.addEventListener('pointerdown', () => {
       if (!_getShellParent() && HMTE_CORE.getSave().wantFullscreen && !_isLocalFs()) {
-        document.documentElement.requestFullscreen?.()?.catch(() => {});
+        document.documentElement.requestFullscreen?.()?.catch(() => { });
       }
     }, { once: true });
 
@@ -2778,24 +4639,48 @@
 
     const optSaved = document.getElementById('opt-saved-coin');
     const optTea = document.getElementById('opt-drank-tea');
+    const branchGrid = document.getElementById('branch-grid');
+    const branchLockedPill = document.getElementById('branch-locked-pill');
+    const _ch3Decided = (HMTE_CORE.getStoryFlags().hasCoin10 !== undefined || HMTE_CORE.getStoryFlags().ch3DrankChai !== undefined || Boolean(HMTE_CORE.getStoryFlags().ch4CoinUsed));
     function syncBranchUI() {
+      const bn = (typeof LANG !== 'undefined' ? LANG : HMTE_CORE.getLang()) === 'bn';
+      if (optSaved) optSaved.textContent = bn ? '🪙 ১০ টাকা আছে' : '🪙 Have ₹10';
+      if (optTea) optTea.textContent = bn ? '☕ কয়েন নেই' : '☕ No ₹10';
       optSaved.classList.toggle('active', state.savedCh3Coin);
       optTea.classList.toggle('active', !state.savedCh3Coin);
+      if (branchGrid && branchLockedPill) {
+        if (_ch3Decided) {
+          const f = HMTE_CORE.getStoryFlags();
+          branchGrid.style.display = 'none';
+          branchLockedPill.style.display = 'block';
+          branchLockedPill.textContent = state.savedCh3Coin
+            ? (bn ? '🪙 অধ্যায় ৩ থেকে ১০ টাকা সংরক্ষিত' : '🪙 ₹10 Saved from Ch. 3')
+            : (f.ch4CoinUsed
+              ? (bn ? '🪙 কয়েন অধ্যায় ৪-এ ব্যবহৃত' : '🪙 Coin Used in Ch. 4')
+              : (bn ? '☕ কয়েন নেই (অধ্যায় ৩-এর চা)' : '☕ No Coin (Ch. 3 Tea)'));
+        } else {
+          branchGrid.style.display = 'grid';
+          branchLockedPill.style.display = 'none';
+        }
+      }
     }
-    const _ch3Decided = (HMTE_CORE.getStoryFlags().hasCoin10 !== undefined || HMTE_CORE.getStoryFlags().ch3DrankChai !== undefined);
     optSaved.addEventListener('click', () => {
       if (_ch3Decided && !state.savedCh3Coin) {
         showToast(HMTE_CORE.getLang() === 'bn' ? '🔒 অধ্যায় ৩-এর সিদ্ধান্ত স্থায়ী! পরিবর্তন করতে হোম থেকে রিসেট করো।' : '🔒 Choice locked from Chapter 3 — Reset Progress on Home to change.');
         return;
       }
-      state.savedCh3Coin = true; syncBranchUI();
+      state.savedCh3Coin = true;
+      state.coinCount = 1;
+      syncBranchUI();
     });
     optTea.addEventListener('click', () => {
       if (_ch3Decided && state.savedCh3Coin) {
         showToast(HMTE_CORE.getLang() === 'bn' ? '🔒 অধ্যায় ৩-এর সিদ্ধান্ত স্থায়ী! পরিবর্তন করতে হোম থেকে রিসেট করো।' : '🔒 Choice locked from Chapter 3 — Reset Progress on Home to change.');
         return;
       }
-      state.savedCh3Coin = false; syncBranchUI();
+      state.savedCh3Coin = false;
+      state.coinCount = 0;
+      syncBranchUI();
     });
     syncBranchUI();
 
@@ -2928,8 +4813,9 @@
           </div>`;
           document.body.appendChild(ov);
         }
-      } catch (e) {}
+      } catch (e) { }
     })();
   </script>
 </body>
+
 </html>

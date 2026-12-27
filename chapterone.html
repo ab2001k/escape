@@ -1050,6 +1050,19 @@
       .toggle-row { padding: 4px 0; font-size: 0.72rem; }
       #toast { bottom: 48px; padding: 5px 12px; font-size: 0.66rem; }
     }
+
+    /* Unified phone safe-area & touch polish */
+    #top-hud { padding-top: max(3px, env(safe-area-inset-top)); }
+    .modal-box { -webkit-overflow-scrolling: touch; }
+    @media (max-width: 640px) {
+      #top-hud { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
+      #bottom-dock { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+      .icon-btn, .hint-btn, .home-btn { min-height: 32px; }
+    }
+    @media (orientation: landscape) and (max-height: 540px) {
+      #top-hud { padding-top: max(2px, env(safe-area-inset-top)); }
+      .modal-box { max-height: 92dvh; }
+    }
   </style>
 </head>
 
@@ -2077,6 +2090,39 @@
         });
       },
 
+      playInspectSfx(kind = 'soft') {
+        if (!this.ctx || this.settings.muted) return;
+        const now = this.ctx.currentTime;
+        const tone = (freq, endFreq, dur, type = 'sine', vol = 0.065) => {
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = type;
+          o.frequency.setValueAtTime(freq, now);
+          if (endFreq !== freq) o.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + dur);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(vol, now + 0.008);
+          g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          o.connect(g); g.connect(this.sfxGain);
+          o.start(now); o.stop(now + dur + 0.01);
+        };
+        if (kind === 'metal') { tone(920, 640, 0.16, 'triangle', 0.07); tone(1480, 1210, 0.09, 'sine', 0.035); }
+        else if (kind === 'wood') { tone(240, 130, 0.09, 'triangle', 0.08); }
+        else if (kind === 'stone') { tone(360, 180, 0.08, 'square', 0.035); }
+        else if (kind === 'water') { tone(520, 860, 0.14, 'sine', 0.055); }
+        else if (kind === 'buzz') { tone(120, 112, 0.18, 'sawtooth', 0.03); }
+        else if (kind === 'glass') { tone(1320, 1180, 0.18, 'sine', 0.05); }
+        else if (kind === 'leaf') {
+          const len = Math.floor(this.ctx.sampleRate * 0.14);
+          const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.45));
+          const src = this.ctx.createBufferSource(); src.buffer = buf;
+          const f = this.ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1850; f.Q.value = 1.4;
+          const g = this.ctx.createGain(); g.gain.value = 0.08;
+          src.connect(f); f.connect(g); g.connect(this.sfxGain); src.start();
+        } else if (kind === 'cloth') { tone(280, 210, 0.11, 'sine', 0.038); }
+        else { tone(620, 510, 0.08, 'sine', 0.042); }
+      },
+
       speak(text, speaker) {
         PiperTTS.speak(text, speaker, this.settings);
       }
@@ -2181,7 +2227,27 @@
           return list.slice().sort((a, b) => score(b) - score(a))[0];
         } catch (e) { return null; }
       },
+      playSilentTap(vol = 0.6) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          const ctx = (typeof AudioEngine !== 'undefined' && AudioEngine.ctx) ? AudioEngine.ctx : (this._tapCtx || (this._tapCtx = new AC()));
+          if (ctx.state === 'suspended') ctx.resume();
+          const now = ctx.currentTime;
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(520, now);
+          o.frequency.exponentialRampToValueAtTime(240, now + 0.045);
+          const amp = Math.max(0.01, Math.min(0.12, (Number(vol) || 0.6) * 0.11));
+          g.gain.setValueAtTime(amp, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.055);
+        } catch (e) {}
+      },
       speakBrowser(text, speaker, volume, lang = HMTE_CORE.getLang()) {
+        // Never use robotic browser Bengali TTS: keep new/unmapped Bengali lines silent with a soft tap
+        if (lang === 'bn') { this.playSilentTap(volume); return; }
         if (!('speechSynthesis' in window)) return;
         try {
           window.speechSynthesis.cancel();
@@ -2341,7 +2407,156 @@
       "An iron storm drain grate along the curb. Damp and dark.": "রাস্তার ধারের লোহার ড্রেনের ঢাকনা। ভেজা আর অন্ধকার।",
       "A neighbor's scooter parked in the shadows. Locked tight.": "পাশের বাড়ির স্কুটার ছায়ার মধ্যে তালা দিয়ে রাখা।",
       "Look at the concrete gate pillar right next to Guddi's iron gate—she left a packet of Glucose Biscuits there!": "গুড্ডির লোহার গেটের পাশের পিলারটা দেখো—ওখানেই গ্লুকোজ বিস্কুট রাখা আছে!",
-      "Select or drag the Glucose Biscuits from your inventory onto the street dogs (or the road in front of them) to calm the pack safely.": "ইনভেন্টরি থেকে গ্লুকোজ বিস্কুট কুকুরগুলোর ওপর (বা সামনের রাস্তায়) টেনে দিলে ওরা শান্ত হবে।"
+      "Select or drag the Glucose Biscuits from your inventory onto the street dogs (or the road in front of them) to calm the pack safely.": "ইনভেন্টরি থেকে গ্লুকোজ বিস্কুট কুকুরগুলোর ওপর (বা সামনের রাস্তায়) টেনে দিলে ওরা শান্ত হবে।",
+      "Biscuits": "বিস্কুট",
+      "Stick": "লাঠি",
+      "Stone": "পাথর",
+      "Food • Safe": "খাবার • নিরাপদ",
+      "Weapon • Risky": "অস্ত্র • ঝুঁকিপূর্ণ",
+      "Noise • Risky": "শব্দ • ঝুঁকিপূর্ণ",
+      "Alpha Brindle": "সর্দার কুকুর",
+      "Tan Pariah": "বাদামি কুকুর",
+      "Spotted Stray": "ছোপ-ছোপ কুকুর",
+      "ALERT": "সতর্ক",
+      "HOSTILE": "ক্ষিপ্ত",
+      "CALM": "শান্ত",
+      "ATTACK": "আক্রমণ",
+      "Abhik (25)": "অভিক (২৫)",
+      "Protagonist": "মূল চরিত্র",
+      "Guddi's Balcony": "গুড্ডির বারান্দা",
+      "Upstairs": "ওপরতলা",
+      "Guddi's Iron Gate": "গুড্ডির লোহার গেট",
+      "Latched": "বন্ধ",
+      "Sodium Street Lamp": "সোডিয়াম আলো",
+      "Flickering": "দপদপ করছে",
+      "Storm Drain Grate": "ড্রেনের ঢাকনা",
+      "Roadside": "রাস্তার ধার",
+      "Parked Scooter": "স্কুটার",
+      "Locked": "তালাবদ্ধ",
+      "Drop onto Dogs or Road": "কুকুর বা রাস্তায় ছেড়ে দাও",
+      "Release to Use Here!": "এখানে ছেড়ে ব্যবহার করো!",
+      "Crescent Moon": "চাঁদ",
+      "Sky": "আকাশ",
+      "A thin crescent moon hangs pale above the rooftops, casting faint silver light over the quiet lane.": "ছাদের ওপর একটা সরু চাঁদ ঝুলে আছে, নীরব গলিতে হালকা রুপালি আলো ছড়াচ্ছে।",
+      "Night Clouds": "মেঘ",
+      "Weather": "আবহাওয়া",
+      "Low night clouds drift slowly across the dark sky above Udaychal Lane.": "উদয়চল গলির অন্ধকার আকাশে নিচু মেঘ ধীরে ভেসে যাচ্ছে।",
+      "Stars": "তারা",
+      "Stars.": "তারা।",
+      "House Nameplate": "নেমপ্লেট",
+      "Udaychal 14": "উদয়চল ১৪",
+      "A weathered enamel nameplate reading Udaychal Fourteen. It marks the entrance to Guddi's family home.": "পুরনো এনামেলের নেমপ্লেটে লেখা উদয়চল ১৪—এটাই গুড্ডিদের বাড়ির প্রবেশপথ।",
+      "Porch Lantern": "বারান্দার আলো",
+      "Warm Light": "হলুদ আলো",
+      "A small brass porch bulb glows beside the house wall, keeping the front compound steps faintly lit.": "দেয়ালের পাশে ছোট্ট পিতলের আলো জ্বলছে, সামনের সিঁড়িটা হালকা আলোকিত করে রেখেছে।",
+      "Flower Pots": "ফুলের টব",
+      "Garden": "বাগান",
+      "Terracotta flower pots lined neatly along the compound wall, overflowing with dusty marigold leaves.": "পাঁচিলের ধারে মাটির টবগুলো সাজানো, ধুলোমাখা গাঁদা পাতায় ভরে আছে।",
+      "Concrete Gate Pillar": "গেটের পিলার",
+      "Pillar": "পিলার",
+      "The sturdy concrete gate pillar holding Guddi's iron gate. Its flat stone cap is the exact spot where she always leaves snacks.": "মজবুত কংক্রিটের পিলারে গুড্ডির লোহার গেট লাগানো। এর ওপরেই ও সবসময় বিস্কুট রাখে।",
+      "Bougainvillea Vine": "বাগানবিলাস লতা",
+      "Vine": "লতা",
+      "Tangled bougainvillea vines spilling over the concrete wall, their dark blossoms faintly pale under the dusk sky.": "পাঁচিল বেয়ে বাগানবিলাস লতা ঝুলে পড়েছে, সন্ধ্যার আলোয় ফুলগুলো হালকা ফ্যাকাশে দেখাচ্ছে।",
+      "Electric Meter Box": "মিটার বক্স",
+      "Utility": "বিদ্যুৎ",
+      "An old metal electricity meter box bolted to the compound wall. The tiny dial inside still spins quietly.": "পাঁচিলে বসানো পুরনো লোহার মিটার বক্স। ভেতরের ছোট্ট চাকতিটা এখনো আস্তে ঘুরছে।",
+      "Overhead Power Lines": "বিদ্যুতের তার",
+      "Live Wires": "তার",
+      "Tangled overhead power cables sagging between the poles. They hum faintly whenever the wind picks up.": "খুঁটির মাঝে ঝুলে থাকা জড়ানো বিদ্যুতের তার—হাওয়া দিলেই হালকা গুনগুন করে।",
+      "Rooftop Water Tank": "জলের ট্যাংক",
+      "Rooftop": "ছাদ",
+      "A black ribbed water tank perched high on the neighbor's roof, outlined sharply against the night sky.": "পাশের বাড়ির ছাদে কালো জলের ট্যাংক, রাতের আকাশের সামনে স্পষ্ট দেখা যাচ্ছে।",
+      "Satellite Dish": "ডিশ অ্যান্টেনা",
+      "Signal": "সিগন্যাল",
+      "A tilted rooftop satellite dish catching faint night signals above the sleeping houses.": "ঘুমন্ত বাড়িগুলোর ওপরে ছাদের বাঁকানো ডিশ অ্যান্টেনা চুপচাপ দাঁড়িয়ে আছে।",
+      "Neem Branches": "নিম গাছের ডাল",
+      "Foliage": "পাতা",
+      "Thick neem branches swaying softly in the night breeze, hiding the deeper curve of the lane ahead.": "রাতের হাওয়ায় নিম গাছের ডাল দুলছে, সামনের অন্ধকার বাঁকটা আড়াল করে রেখেছে।",
+      "Closed Shop Shutter": "বন্ধ দোকান",
+      "Shanti Store": "শান্তি স্টোর",
+      "A closed roadside grocery shop with its corrugated iron shutter pulled down and double-locked for the night.": "রাস্তার ধারের মুদি দোকান বন্ধ—টিনের শাটার নামিয়ে জোড়া তালা লাগানো।",
+      "Brick Pile": "ইটের স্তূপ",
+      "Bricks": "ইট",
+      "A small pile of damp red bricks stacked beside the lane wall, leftover from last season's repair work.": "দেয়ালের পাশে ভেজা লাল ইট স্তূপ করা আছে, পুরনো মেরামতির পর রয়ে গেছে।",
+      "Utility Pole": "বিদ্যুতের খুঁটি",
+      "Junction": "জংশন",
+      "A leaning concrete utility pole wired with ceramic insulators and a bolted junction box feeding the lane.": "সামান্য হেলা কংক্রিটের খুঁটিতে ইনসুলেটর আর জংশন বক্স লাগানো—এখান থেকেই গলিতে লাইন গেছে।",
+      "Glowing Window": "আলোকিত জানালা",
+      "Home": "বাড়ি",
+      "A warm amber bedroom window behind dark iron grilles. Someone upstairs is still awake tonight.": "লোহার গ্রিলের ভেতর দিয়ে উষ্ণ হলুদ আলো আসছে—ওপরতলায় কেউ এখনো জেগে আছে।",
+      "Rainwater Puddle": "জমা জল",
+      "Wet": "ভেজা",
+      "A shallow rainwater puddle reflecting the flickering sodium light. The street stays damp long after evening rain.": "রাস্তার জমা জলে দপদপ করা সোডিয়াম আলোর ছায়া কাঁপছে—সন্ধ্যার বৃষ্টির পর এখনো ভেজা।",
+      "Street Dustbin": "ডাস্টবিন",
+      "Bin": "বিন",
+      "A battered municipal metal bin standing on the sidewalk edge, overflowing with old crumpled paper.": "ফুটপাতের ধারে পুরনো টিনের ডাস্টবিন—কাগজপত্রে ভরে উপচে পড়ছে।",
+      "Lane Exit Sign": "রাস্তার সাইনবোর্ড",
+      "NH-37 →": "NH-37 →",
+      "The narrow exit leading out of Udaychal Lane toward the dark main road ahead. Only the pack stands in the way.": "উদয়চল গলি থেকে বড় রাস্তার দিকে যাওয়ার পথ—মাঝে শুধু এই কুকুরগুলো দাঁড়িয়ে আছে।",
+      "Dry Fallen Leaves": "শুকনো পাতা",
+      "Leaves": "পাতা",
+      "Dry fallen leaves rustling softly across the damp asphalt.": "ভেজা রাস্তায় শুকনো পাতা হাওয়ায় হালকা খসখস করছে।",
+      "Sidewalk Curb": "ফুটপাতের ধার",
+      "Curb": "ধার",
+      "Curb.": "ফুটপাত।",
+      "Clothesline": "তারে কাপড়",
+      "Laundry": "কাপড়",
+      "Laundry.": "কাপড়।",
+      "Wall Poster": "পোস্টার",
+      "Notice": "বিজ্ঞপ্তি",
+      "Poster.": "পোস্টার।",
+      "Dark Alley Gap": "অন্ধকার ফাঁক",
+      "Shadow": "ছায়া",
+      "A narrow pitch-dark gap between two brick houses. Better to stay under the street light.": "দুটো বাড়ির মাঝখানের সরু ঘুটঘুটে ফাঁক। রাস্তার আলোর নিচে থাকাই ভালো।",
+      "Road": "রাস্তা",
+      "Asphalt": "পিচ",
+      "Damp asphalt.": "ভেজা রাস্তা।",
+      "Night Sky": "রাতের আকাশ",
+      "Night": "রাত",
+      "Night.": "রাত।",
+      "House Wall": "বাড়ির দেয়াল",
+      "Wall": "দেয়াল",
+      "Wall.": "দেয়াল।",
+      "Clinic Window": "ক্লিনিকের জানালা",
+      "Moonlit": "চাঁদের আলো",
+      "A tall clinic window with iron bars framing the pale moon and drifting night clouds outside.": "লোহার গ্রিল দেওয়া উঁচু জানালা দিয়ে বাইরে চাঁদ আর ভাসমান মেঘ দেখা যাচ্ছে।",
+      "Ceiling Fan": "সিলিং ফ্যান",
+      "Whirring": "ঘুরছে",
+      "A wobbling ceiling fan turning slowly overhead, stirring the faint smell of antiseptic.": "মাথার ওপর পাখাটা ধীরে ঘুরছে, ওষুধের হালকা গন্ধ ভেসে আসছে।",
+      "ECG Monitor": "ইসিজি মনিটর",
+      "76 BPM": "৭৬ বিপিএম",
+      "The glowing heart monitor ticks steadily beside the bed, tracking Abhik's calm pulse.": "বিছানার পাশে মনিটরটা টিক-টিক করে অভিকের শান্ত হৃৎস্পন্দন দেখাচ্ছে।",
+      "Saline IV Drip": "স্যালাইন ড্রিপ",
+      "Drip": "ড্রিপ",
+      "A clear saline drip bag hanging from the steel stand, sending steady drops down the tube.": "স্টিলের স্ট্যান্ডে ঝোলানো স্যালাইন ব্যাগ থেকে ফোঁটা ফোঁটা ওষুধ পড়ছে।",
+      "Clinic Wall Clock": "দেয়াল ঘড়ি",
+      "11:45 PM": "রাত ১১:৪৫",
+      "Wall clock showing nearly midnight. Two tense hours have passed since Udaychal Lane.": "ঘড়িতে প্রায় বারোটা বাজে—উদয়চল গলির পর দুটো ঘণ্টা কেটে গেছে।",
+      "Medicine Cabinet": "ওষুধের আলমারি",
+      "Supplies": "ওষুধপত্র",
+      "A glass-fronted steel cabinet stocked with gauze rolls, antiseptic bottles, and bandages.": "কাঁচের পাল্লার আলমারিতে গজ, অ্যান্টিসেপটিক শিশি আর ব্যান্ডেজ সাজানো।",
+      "Eye Chart": "চার্ট",
+      "Clinic": "ক্লিনিক",
+      "Chart.": "চার্ট।",
+      "Hospital Bed": "হাসপাতালের বিছানা",
+      "Bandaged": "ব্যান্ডেজ",
+      "Abhik resting under the blue clinic sheet with fresh white bandages wrapped around his head and arm.": "মাথা আর হাতে সাদা ব্যান্ডেজ বাঁধা অবস্থায় অভিক নীল চাদরের নিচে শুয়ে আছে।",
+      "Bedside Locker": "সাইড টেবিল",
+      "Water Jug": "জলের জগ",
+      "A steel bedside locker holding a capped water jug, a glass tumbler, and a tiny prescription slip.": "স্টিলের টেবিলে জলের জগ, গ্লাস আর ছোট্ট প্রেসক্রিপশন রাখা।",
+      "Fruit Basket": "ফলের ঝুড়ি",
+      "Get Well": "সুস্থ হও",
+      "Guddi's basket of crisp apples, sweet oranges, and a steaming thermos of homemade soup.": "গুড্ডির আনা ঝুড়িতে আপেল, কমলালেবু আর গরম স্যুপের ফ্লাস্ক।",
+      "Guddi": "গুড্ডি",
+      "Didi": "দিদি",
+      "Guddi standing by the bedside, worried and relieved that Abhik escaped with only bandages.": "দিদি বিছানার পাশে দাঁড়িয়ে আছে—চিন্তিত, তবু বড় বিপদ হয়নি বলে একটু স্বস্তিতে।",
+      "Visitor Stool": "টুল",
+      "Seat": "বসার জায়গা",
+      "Stool.": "টুল।",
+      "Tiled Floor": "মেঝে",
+      "Floor": "মেঝে",
+      "Tiles.": "টাইলস।"
     };
     function spTr(sp) { return HMTE_CORE.getLang() === 'bn' ? (BN_SPEAKERS[sp] || sp) : sp; }
     function tr(txt) {
@@ -2390,6 +2605,46 @@
       typeTimer: null,
       fullDialogue: '',
       callouts: [],
+      tapRipples: [],
+      puddleRipples: [],
+      leafScatters: [],
+      hoverProp: null,
+      batX: -80,
+      hospitalCallout: null,
+      ambient: {
+        stars: Array.from({ length: 42 }, (_, i) => ({
+          x: ((i * 97 + 41) % 1260) + 10,
+          y: ((i * 53 + 17) % 185) + 8,
+          r: (i % 5 === 0) ? 1.7 : (i % 3 === 0 ? 1.25 : 0.85),
+          tw: i * 1.37
+        })),
+        clouds: [
+          { x: 180, y: 74, w: 220, h: 30, spd: 5.5, a: 0.24 },
+          { x: 640, y: 62, w: 290, h: 38, spd: 3.8, a: 0.28 },
+          { x: 1020, y: 112, w: 210, h: 26, spd: 4.6, a: 0.2 }
+        ],
+        motes: Array.from({ length: 18 }, (_, i) => ({
+          x: 680 + ((i * 61) % 340),
+          y: 165 + ((i * 89) % 410),
+          vx: ((i % 2) ? 1 : -1) * (4 + (i % 4) * 2),
+          vy: -3 - (i % 3) * 2,
+          r: 1.1 + (i % 3) * 0.5,
+          ph: i * 0.9
+        })),
+        moths: Array.from({ length: 5 }, (_, i) => ({
+          ang: i * 1.25,
+          rad: 20 + (i % 3) * 14,
+          spd: 2.2 + (i % 3) * 0.7
+        })),
+        leaves: [
+          { x: 374, y: 642, rot: 0.3, s: 1.0, col: '#92400e' },
+          { x: 392, y: 654, rot: -0.6, s: 0.88, col: '#b45309' },
+          { x: 406, y: 646, rot: 1.1, s: 0.78, col: '#78350f' },
+          { x: 356, y: 652, rot: -0.25, s: 0.72, col: '#a16207' },
+          { x: 742, y: 648, rot: 0.7, s: 0.8, col: '#92400e' },
+          { x: 1025, y: 628, rot: -0.45, s: 0.76, col: '#78350f' }
+        ]
+      },
       drag: { active: false, itemId: null, fromInv: false, startX: 0, startY: 0, currX: 0, currY: 0, isDragging: false },
       abhik: { x: 315, y: 545, targetX: 315, crouching: false, armAction: 'idle' },
       projectiles: [],
@@ -2446,13 +2701,53 @@
     };
 
     function spawnCallout(x, y, title, sub = '') {
+      const tTitle = tr(title);
+      const tSub = sub ? tr(sub) : '';
       state.callouts.push({
         x: Math.max(110, Math.min(VW - 110, x)),
         y: Math.max(80, y),
-        title, sub,
+        title: tTitle, sub: tSub,
         life: 2.4,
         maxLife: 2.4
       });
+    }
+
+    function spawnTapRipple(x, y, color = '#fbbf24') {
+      state.tapRipples.push({ x, y, r: 8, maxR: 48, life: 0.55, maxLife: 0.55, color });
+    }
+
+    function inspectWorldProp(prop, tapX, tapY) {
+      const cx = prop.cx != null ? prop.cx : tapX;
+      const cy = prop.cy != null ? prop.cy : tapY;
+      spawnTapRipple(tapX, tapY, prop.rippleColor || '#fbbf24');
+      AudioEngine.playInspectSfx(prop.sfx || 'soft');
+      spawnCallout(cx, cy, prop.name, prop.sub || '');
+
+      if (prop.id === 'puddle') {
+        state.puddleRipples.push({ x: Math.max(628, Math.min(722, tapX)), y: Math.max(630, Math.min(656, tapY)), r: 5, life: 1.2 });
+      } else if (prop.id === 'dryLeaves') {
+        state.ambient.leaves.slice(0, 4).forEach((lf, i) => {
+          state.leafScatters.push({ x: lf.x, y: lf.y, vx: 38 + i * 16, vy: -52 - i * 9, rot: lf.rot, vr: (i % 2 ? 5 : -6), col: lf.col, life: 0.9 });
+        });
+      }
+
+      if (state.scene === 'hospital') {
+        const disp = tr(prop.desc);
+        const canReplaceStrip = !state.isTyping && state.dialogueQueue.length === 0 && !state.pendingEndAction;
+        if (canReplaceStrip) {
+          showDialogue(prop.speaker || 'Narrator', prop.desc);
+        } else {
+          state.hospitalCallout = { text: disp, life: 2.8, maxLife: 2.8 };
+        }
+        return;
+      }
+
+      if (state.dialogueQueue.length === 0 && !state.pendingEndAction) {
+        showDialogue(prop.speaker || 'Narrator', prop.desc);
+      } else {
+        // Active story beat is queued — show non-blocking caption without breaking queue!
+        state.hospitalCallout = { text: tr(prop.desc), life: 2.6, maxLife: 2.6 };
+      }
     }
 
     function updateNextButton() {
@@ -2896,6 +3191,11 @@
       state.projectiles = [];
       state.particles = [];
       state.callouts = [];
+      state.tapRipples = [];
+      state.puddleRipples = [];
+      state.leafScatters = [];
+      state.hoverProp = null;
+      state.hospitalCallout = null;
       state.shakeTime = 0;
       state.redFlash = 0;
       state.abhik = { x: 315, y: 545, targetX: 315, crouching: false, armAction: 'idle' };
@@ -2946,11 +3246,91 @@
       return vx >= 620 && vx <= 1220 && vy >= 430 && vy <= 670;
     }
 
+    const LANE_PROPS = [
+      // Existing 6 hotspots (exact original speaker + text preserved for static MP3 continuity!)
+      { id: 'balcony',   name: "Guddi's Balcony",    sub: 'Upstairs',     x1: 105, y1: 150, x2: 215, y2: 255, cx: 158, cy: 145, speaker: 'Abhik',    sfx: 'soft',  desc: "Guddi's upstairs balcony. She already went inside after reminding me about the biscuits." },
+      { id: 'ironGate',  name: "Guddi's Iron Gate",  sub: 'Latched',      x1: 115, y1: 355, x2: 220, y2: 525, cx: 166, cy: 345, speaker: 'Abhik',    sfx: 'metal', desc: "Guddi's iron gate is latched shut behind me. Check the concrete gate pillar beside it!" },
+      { id: 'lamp',      name: 'Sodium Street Lamp', sub: 'Flickering',   x1: 816, y1: 95,  x2: 904, y2: 492, cx: 845, cy: 122, speaker: 'Narrator', sfx: 'buzz',  desc: "An old sodium-vapor street lamp buzzing and flickering over the pack of dogs." },
+      { id: 'drain',     name: 'Storm Drain Grate',  sub: 'Roadside',     x1: 508, y1: 608, x2: 608, y2: 660, cx: 558, cy: 595, speaker: 'Abhik',    sfx: 'metal', desc: "An iron storm drain grate along the curb. Damp and dark." },
+      { id: 'scooter',   name: 'Parked Scooter',     sub: 'Locked',       x1: 1095, y1: 410, x2: 1205, y2: 504, cx: 1150, cy: 404, speaker: 'Abhik',  sfx: 'metal', desc: "A neighbor's scooter parked in the shadows. Locked tight." },
+
+      // New richly specified & touch-to-speak lane objects (Narrator explains what each is!)
+      { id: 'nameplate',     name: 'House Nameplate',      sub: 'Udaychal 14', x1: 18, y1: 365, x2: 104, y2: 400, cx: 61, cy: 352,  speaker: 'Narrator', sfx: 'metal', desc: "A weathered enamel nameplate reading Udaychal Fourteen. It marks the entrance to Guddi's family home." },
+      { id: 'meterBox',      name: 'Electric Meter Box',   sub: 'Utility',     x1: 28, y1: 410, x2: 92,  y2: 462, cx: 60, cy: 402,  speaker: 'Narrator', sfx: 'buzz',  desc: "An old metal electricity meter box bolted to the compound wall. The tiny dial inside still spins quietly." },
+      { id: 'flowerPots',    name: 'Flower Pots',          sub: 'Garden',      x1: 8,  y1: 468, x2: 110, y2: 526, cx: 58, cy: 458,  speaker: 'Narrator', sfx: 'leaf',  desc: "Terracotta flower pots lined neatly along the compound wall, overflowing with dusty marigold leaves." },
+      { id: 'porchLight',    name: 'Porch Lantern',        sub: 'Warm Light',  x1: 46, y1: 274, x2: 96,  y2: 332, cx: 71, cy: 266,  speaker: 'Narrator', sfx: 'glass', desc: "A small brass porch bulb glows beside the house wall, keeping the front compound steps faintly lit." },
+      { id: 'bougainvillea', name: 'Bougainvillea Vine',   sub: 'Vine',        x1: 222, y1: 282, x2: 325, y2: 344, cx: 274, cy: 272, speaker: 'Narrator', sfx: 'leaf', desc: "Tangled bougainvillea vines spilling over the concrete wall, their dark blossoms faintly pale under the dusk sky." },
+      { id: 'gatePillar',    name: 'Concrete Gate Pillar', sub: 'Pillar',      x1: 216, y1: 340, x2: 272, y2: 524, cx: 244, cy: 328, speaker: 'Narrator', sfx: 'stone', desc: "The sturdy concrete gate pillar holding Guddi's iron gate. Its flat stone cap is the exact spot where she always leaves snacks." },
+      { id: 'shutterShop',   name: 'Closed Shop Shutter',  sub: 'Shanti Store', x1: 312, y1: 315, x2: 450, y2: 444, cx: 381, cy: 306, speaker: 'Narrator', sfx: 'metal', desc: "A closed roadside grocery shop with its corrugated iron shutter pulled down and double-locked for the night." },
+      { id: 'brickPile',     name: 'Brick Pile',           sub: 'Bricks',      x1: 454, y1: 405, x2: 524, y2: 456, cx: 488, cy: 396, speaker: 'Narrator', sfx: 'stone', desc: "A small pile of damp red bricks stacked beside the lane wall, leftover from last season's repair work." },
+      { id: 'alleyGap',      name: 'Dark Alley Gap',       sub: 'Shadow',      x1: 462, y1: 285, x2: 508, y2: 398, cx: 485, cy: 278, speaker: 'Narrator', sfx: 'soft',  desc: "A narrow pitch-dark gap between two brick houses. Better to stay under the street light." },
+      { id: 'utilityPole',   name: 'Utility Pole',         sub: 'Junction',    x1: 682, y1: 162, x2: 726, y2: 468, cx: 704, cy: 158, speaker: 'Narrator', sfx: 'buzz',  desc: "A leaning concrete utility pole wired with ceramic insulators and a bolted junction box feeding the lane." },
+      { id: 'glowWindow',    name: 'Glowing Window',       sub: 'Home',        x1: 526, y1: 175, x2: 598, y2: 248, cx: 562, cy: 165, speaker: 'Narrator', sfx: 'glass', desc: "A warm amber bedroom window behind dark iron grilles. Someone upstairs is still awake tonight." },
+      { id: 'wallPoster',    name: 'Wall Poster',          sub: 'Notice',      x1: 744, y1: 350, x2: 800, y2: 416, cx: 772, cy: 340, speaker: 'Narrator', sfx: 'cloth', desc: "Poster." },
+      { id: 'clothesline',   name: 'Clothesline',          sub: 'Laundry',     x1: 724, y1: 212, x2: 874, y2: 266, cx: 798, cy: 204, speaker: 'Narrator', sfx: 'cloth', desc: "Laundry." },
+      { id: 'trashBin',      name: 'Street Dustbin',       sub: 'Bin',         x1: 966, y1: 420, x2: 1028, y2: 492, cx: 997, cy: 408, speaker: 'Narrator', sfx: 'metal', desc: "A battered municipal metal bin standing on the sidewalk edge, overflowing with old crumpled paper." },
+      { id: 'signArrow',     name: 'Lane Exit Sign',       sub: 'NH-37 →',     x1: 1196, y1: 292, x2: 1270, y2: 466, cx: 1218, cy: 282, speaker: 'Narrator', sfx: 'metal', desc: "The narrow exit leading out of Udaychal Lane toward the dark main road ahead. Only the pack stands in the way." },
+      { id: 'peepalTree',    name: 'Neem Branches',        sub: 'Foliage',     x1: 1175, y1: 105, x2: 1280, y2: 295, cx: 1195, cy: 145, speaker: 'Narrator', sfx: 'leaf',  desc: "Thick neem branches swaying softly in the night breeze, hiding the deeper curve of the lane ahead." },
+      { id: 'puddle',        name: 'Rainwater Puddle',     sub: 'Wet',         x1: 616, y1: 620, x2: 736, y2: 672, cx: 676, cy: 608, speaker: 'Narrator', sfx: 'water', rippleColor: '#7dd3fc', desc: "A shallow rainwater puddle reflecting the flickering sodium light. The street stays damp long after evening rain." },
+      { id: 'dryLeaves',     name: 'Dry Fallen Leaves',    sub: 'Leaves',      x1: 342, y1: 626, x2: 424, y2: 672, cx: 382, cy: 616, speaker: 'Narrator', sfx: 'leaf',  desc: "Dry fallen leaves rustling softly across the damp asphalt." },
+      { id: 'roadCurb',      name: 'Sidewalk Curb',        sub: 'Curb',        x1: 288, y1: 482, x2: 465, y2: 514, cx: 376, cy: 472, speaker: 'Narrator', sfx: 'stone', desc: "Curb." },
+      { id: 'waterTank',     name: 'Rooftop Water Tank',   sub: 'Rooftop',     x1: 580, y1: 96,  x2: 662, y2: 152, cx: 621, cy: 88,  speaker: 'Narrator', sfx: 'soft',  desc: "A black ribbed water tank perched high on the neighbor's roof, outlined sharply against the night sky." },
+      { id: 'dishAntenna',   name: 'Satellite Dish',       sub: 'Signal',      x1: 416, y1: 136, x2: 492, y2: 190, cx: 454, cy: 126, speaker: 'Narrator', sfx: 'metal', desc: "A tilted rooftop satellite dish catching faint night signals above the sleeping houses." },
+      { id: 'powerLines',    name: 'Overhead Power Lines', sub: 'Live Wires',  x1: 235, y1: 144, x2: 810, y2: 206, cx: 520, cy: 142, speaker: 'Narrator', sfx: 'buzz',  desc: "Tangled overhead power cables sagging between the poles. They hum faintly whenever the wind picks up." },
+      { id: 'moon',          name: 'Crescent Moon',        sub: 'Sky',         x1: 1052, y1: 58, x2: 1128, y2: 134, cx: 1090, cy: 52,  speaker: 'Narrator', sfx: 'soft',  rippleColor: '#fef3c7', desc: "A thin crescent moon hangs pale above the rooftops, casting faint silver light over the quiet lane." },
+      { id: 'clouds',        name: 'Night Clouds',         sub: 'Weather',     x1: 530, y1: 38,  x2: 780, y2: 102, cx: 655, cy: 36,  speaker: 'Narrator', sfx: 'soft',  desc: "Low night clouds drift slowly across the dark sky above Udaychal Lane." },
+      { id: 'houseWall',     name: 'House Wall',           sub: 'Wall',        x1: 0,   y1: 70,  x2: 235, y2: 356, cx: 105, cy: 135, speaker: 'Narrator', sfx: 'stone', desc: "Wall." },
+      { id: 'asphalt',       name: 'Road',                 sub: 'Asphalt',     x1: 0,   y1: 516, x2: 1280, y2: 720, cx: null, cy: null, speaker: 'Narrator', sfx: 'stone', desc: "Damp asphalt." },
+      { id: 'stars',         name: 'Stars',                sub: 'Sky',         x1: 236, y1: 0,   x2: 528,  y2: 118, cx: null, cy: null, speaker: 'Narrator', sfx: 'soft',  desc: "Stars." },
+      { id: 'nightSky',      name: 'Night Sky',            sub: 'Night',       x1: 236, y1: 0,   x2: 1280, y2: 150, cx: null, cy: null, speaker: 'Narrator', sfx: 'soft',  desc: "Night." }
+    ];
+
+    const HOSPITAL_PROPS = [
+      { id: 'hospWindow',  name: 'Clinic Window',    sub: 'Moonlit',   x1: 136, y1: 116, x2: 354, y2: 314, cx: 245, cy: 108, speaker: 'Narrator', sfx: 'glass', desc: "A tall clinic window with iron bars framing the pale moon and drifting night clouds outside." },
+      { id: 'hospFan',     name: 'Ceiling Fan',      sub: 'Whirring',  x1: 515, y1: 28,  x2: 765, y2: 108, cx: 640, cy: 108, speaker: 'Narrator', sfx: 'soft',  desc: "A wobbling ceiling fan turning slowly overhead, stirring the faint smell of antiseptic." },
+      { id: 'hospECG',     name: 'ECG Monitor',      sub: '76 BPM',    x1: 696, y1: 164, x2: 896, y2: 298, cx: 795, cy: 154, speaker: 'Narrator', sfx: 'glass', desc: "The glowing heart monitor ticks steadily beside the bed, tracking Abhik's calm pulse." },
+      { id: 'hospIV',      name: 'Saline IV Drip',   sub: 'Drip',      x1: 384, y1: 176, x2: 432, y2: 556, cx: 408, cy: 168, speaker: 'Narrator', sfx: 'water', desc: "A clear saline drip bag hanging from the steel stand, sending steady drops down the tube." },
+      { id: 'hospClock',   name: 'Clinic Wall Clock', sub: '11:45 PM', x1: 958, y1: 112, x2: 1052, y2: 206, cx: 1005, cy: 102, speaker: 'Narrator', sfx: 'soft', desc: "Wall clock showing nearly midnight. Two tense hours have passed since Udaychal Lane." },
+      { id: 'hospCabinet', name: 'Medicine Cabinet', sub: 'Supplies',  x1: 1068, y1: 158, x2: 1218, y2: 348, cx: 1143, cy: 146, speaker: 'Narrator', sfx: 'metal', desc: "A glass-fronted steel cabinet stocked with gauze rolls, antiseptic bottles, and bandages." },
+      { id: 'hospChart',   name: 'Eye Chart',        sub: 'Clinic',    x1: 454, y1: 148, x2: 546, y2: 266, cx: 500, cy: 138, speaker: 'Narrator', sfx: 'cloth', desc: "Chart." },
+      { id: 'hospFruit',   name: 'Fruit Basket',     sub: 'Get Well',  x1: 718, y1: 446, x2: 806, y2: 516, cx: 758, cy: 432, speaker: 'Narrator', sfx: 'soft',  desc: "Guddi's basket of crisp apples, sweet oranges, and a steaming thermos of homemade soup." },
+      { id: 'hospTable',   name: 'Bedside Locker',   sub: 'Water Jug', x1: 268, y1: 434, x2: 376, y2: 566, cx: 322, cy: 422, speaker: 'Narrator', sfx: 'metal', desc: "A steel bedside locker holding a capped water jug, a glass tumbler, and a tiny prescription slip." },
+      { id: 'hospAbhik',   name: 'Hospital Bed',     sub: 'Bandaged',  x1: 420, y1: 320, x2: 736, y2: 556, cx: 560, cy: 312, speaker: 'Narrator', sfx: 'cloth', desc: "Abhik resting under the blue clinic sheet with fresh white bandages wrapped around his head and arm." },
+      { id: 'hospStool',   name: 'Visitor Stool',    sub: 'Seat',      x1: 912, y1: 496, x2: 1004, y2: 590, cx: 958, cy: 486, speaker: 'Narrator', sfx: 'wood', desc: "Stool." },
+      { id: 'hospFloor',   name: 'Tiled Floor',      sub: 'Floor',     x1: 0,   y1: 525, x2: 1280, y2: 720, cx: null, cy: null, speaker: 'Narrator', sfx: 'stone', desc: "Tiles." }
+    ];
+
+    function hitProp(list, vx, vy) {
+      for (const p of list) {
+        if (vx >= p.x1 && vx <= p.x2 && vy >= p.y1 && vy <= p.y2) return p;
+      }
+      return null;
+    }
+
     canvas.addEventListener('pointerdown', (e) => {
       AudioEngine.init();
-      if (!state.started || state.scene !== 'lane' || state.phase !== 'explore') return;
+      if (!state.started) return;
       const pt = clientToVirtual(e.clientX, e.clientY);
 
+      // Hospital ward non-destructive touch-to-speak
+      if (state.scene === 'hospital') {
+        const gx = state.hospital.guddiX;
+        if (pt.x >= gx - 56 && pt.x <= gx - 6 && pt.y >= 446 && pt.y <= 506) {
+          inspectWorldProp({ id: 'hospFruit', name: 'Fruit Basket', sub: 'Get Well', cx: gx - 31, cy: 432, speaker: 'Narrator', sfx: 'soft', desc: "Guddi's basket of crisp apples, sweet oranges, and a steaming thermos of homemade soup." }, pt.x, pt.y);
+          return;
+        }
+        if (pt.x >= gx - 32 && pt.x <= gx + 40 && pt.y >= 380 && pt.y <= 575) {
+          inspectWorldProp({ id: 'hospGuddi', name: 'Guddi', sub: 'Didi', cx: gx, cy: 368, speaker: 'Narrator', sfx: 'soft', desc: "Guddi standing by the bedside, worried and relieved that Abhik escaped with only bandages." }, pt.x, pt.y);
+          return;
+        }
+        const hp = hitProp(HOSPITAL_PROPS, pt.x, pt.y);
+        if (hp) inspectWorldProp(hp, pt.x, pt.y);
+        return;
+      }
+
+      if (state.phase !== 'explore') return;
+
+      // 1. Interactive puzzle items (highest priority)
       for (const id of Object.keys(ITEMS)) {
         if (state.inventory.includes(id)) continue;
         const it = ITEMS[id];
@@ -2963,50 +3343,78 @@
         }
       }
 
+      // 2. Equipped item target zone
       if (state.selectedItem && isOverDogTargetZone(pt.x, pt.y)) {
         useItemOnDogsOrRoad(state.selectedItem);
         return;
       }
 
+      // 3. Street dogs
       for (let i = 0; i < state.dogs.length; i++) {
         const d = state.dogs[i];
         if (Math.hypot(pt.x - d.x, pt.y - d.y) <= 72 * d.scale) {
+          spawnTapRipple(pt.x, pt.y, '#ef4444');
           inspectDog(i);
           return;
         }
       }
 
+      // 4. Abhik
       if (Math.hypot(pt.x - state.abhik.x, pt.y - (state.abhik.y - 25)) <= 58) {
-        spawnCallout(state.abhik.x, state.abhik.y - 96, 'Abhik (25)', 'Protagonist');
+        spawnTapRipple(state.abhik.x, state.abhik.y - 28, '#93c5fd');
+        AudioEngine.playInspectSfx('soft');
+        spawnCallout(state.abhik.x, state.abhik.y - 102, 'Abhik (25)', 'Protagonist');
         showDialogue('Abhik', "That's me. I just want to get home without getting bitten tonight.");
         return;
       }
-      if (pt.x >= 105 && pt.x <= 215 && pt.y >= 150 && pt.y <= 255) {
-        spawnCallout(158, 145, "Guddi's Balcony", 'Upstairs');
-        showDialogue('Abhik', "Guddi's upstairs balcony. She already went inside after reminding me about the biscuits.");
-        return;
-      }
-      if (pt.x >= 35 && pt.x <= 225 && pt.y >= 340 && pt.y <= 535) {
-        spawnCallout(160, 345, "Guddi's Iron Gate", 'Latched');
-        showDialogue('Abhik', "Guddi's iron gate is latched shut behind me. Check the concrete gate pillar beside it!");
-        return;
-      }
-      if (pt.x >= 800 && pt.x <= 910 && pt.y >= 95 && pt.y <= 490) {
-        spawnCallout(845, 130, 'Sodium Street Lamp', 'Flickering');
-        showDialogue('Narrator', "An old sodium-vapor street lamp buzzing and flickering over the pack of dogs.");
-        return;
-      }
-      if (pt.x >= 505 && pt.x <= 610 && pt.y >= 605 && pt.y <= 665) {
-        spawnCallout(555, 595, 'Storm Drain Grate', 'Roadside');
-        showDialogue('Abhik', "An iron storm drain grate along the curb. Damp and dark.");
-        return;
-      }
-      if (pt.x >= 1095 && pt.x <= 1200 && pt.y >= 410 && pt.y <= 505) {
-        spawnCallout(1145, 415, 'Parked Scooter', 'Locked');
-        showDialogue('Abhik', "A neighbor's scooter parked in the shadows. Locked tight.");
-        return;
+
+      // 5. All specified & touch-to-speak lane props (existing 6 + 26 new!)
+      const prop = hitProp(LANE_PROPS, pt.x, pt.y);
+      if (prop) {
+        inspectWorldProp(prop, pt.x, pt.y);
       }
     });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch' || !state.started || state.drag.active) return;
+      const pt = clientToVirtual(e.clientX, e.clientY);
+      let found = null;
+      if (state.scene === 'hospital') {
+        const gx = state.hospital.guddiX;
+        if (pt.x >= gx - 56 && pt.x <= gx - 6 && pt.y >= 446 && pt.y <= 506) {
+          found = { id: 'hospFruit', name: 'Fruit Basket', x: gx - 31, y: 446 };
+        } else if (pt.x >= gx - 32 && pt.x <= gx + 40 && pt.y >= 380 && pt.y <= 575) {
+          found = { id: 'hospGuddi', name: 'Guddi', x: gx, y: 390 };
+        } else {
+          const hp = hitProp(HOSPITAL_PROPS, pt.x, pt.y);
+          if (hp && hp.id !== 'hospFloor') found = { id: hp.id, name: hp.name, x: hp.cx || pt.x, y: hp.cy || pt.y };
+        }
+      } else if (state.phase === 'explore') {
+        for (const id of Object.keys(ITEMS)) {
+          if (state.inventory.includes(id)) continue;
+          const it = ITEMS[id];
+          if (Math.hypot(pt.x - it.x, pt.y - it.y) <= it.r + 22) { found = { id, name: it.name, x: it.x, y: it.y - 38, key: true }; break; }
+        }
+        if (!found) {
+          for (const d of state.dogs) {
+            if (Math.hypot(pt.x - d.x, pt.y - d.y) <= 68 * d.scale) { found = { id: d.id, name: d.name, x: d.x, y: d.y - 68, key: true }; break; }
+          }
+        }
+        if (!found && Math.hypot(pt.x - state.abhik.x, pt.y - (state.abhik.y - 25)) <= 56) {
+          found = { id: 'abhik', name: 'Abhik (25)', x: state.abhik.x, y: state.abhik.y - 102, key: true };
+        }
+        if (!found) {
+          const lp = hitProp(LANE_PROPS, pt.x, pt.y);
+          if (lp && lp.id !== 'asphalt' && lp.id !== 'nightSky' && lp.id !== 'houseWall') {
+            found = { id: lp.id, name: lp.name, x: lp.cx || pt.x, y: lp.cy || pt.y };
+          }
+        }
+      }
+      state.hoverProp = found;
+      canvas.style.cursor = found ? 'pointer' : 'default';
+    });
+
+    canvas.addEventListener('pointerleave', () => { state.hoverProp = null; });
 
     window.addEventListener('pointermove', (e) => {
       if (!state.drag.active) return;
@@ -3045,111 +3453,544 @@
     });
 
     /* =========================================================================
-       9. CANVAS RENDERERS (LANE SCENE, ABHIK 25, REALISTIC DOGS, HOSPITAL WARD)
+       9. CANVAS RENDERERS (CINEMATIC LANE, ABHIK 25, REALISTIC DOGS, CLINIC)
        ========================================================================= */
     function drawBackgroundLane(t) {
       const mode = AudioEngine.settings.mode;
-      const sky = ctx.createLinearGradient(0, 0, 0, 440);
+      const sky = ctx.createLinearGradient(0, 0, 0, 445);
       if (mode === 'mild') {
-        sky.addColorStop(0, '#0f172a'); sky.addColorStop(0.55, '#1e293b'); sky.addColorStop(1, '#3b2b4a');
+        sky.addColorStop(0, '#0b152a'); sky.addColorStop(0.5, '#1b2c47'); sky.addColorStop(0.84, '#3d3054'); sky.addColorStop(1, '#583d4a');
       } else if (mode === 'extreme') {
-        sky.addColorStop(0, '#020308'); sky.addColorStop(0.55, '#090a16'); sky.addColorStop(1, '#1a0f1e');
+        sky.addColorStop(0, '#020308'); sky.addColorStop(0.5, '#090a18'); sky.addColorStop(0.85, '#1c0f22'); sky.addColorStop(1, '#2b131e');
       } else {
-        sky.addColorStop(0, '#050814'); sky.addColorStop(0.55, '#13162b'); sky.addColorStop(1, '#261c34');
+        sky.addColorStop(0, '#040713'); sky.addColorStop(0.48, '#10152b'); sky.addColorStop(0.82, '#241b36'); sky.addColorStop(1, '#392638');
       }
       ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, VW, 440);
+      ctx.fillRect(0, 0, VW, 445);
 
-      // Crescent Moon
+      // Subtle horizon amber haze from distant Silchar town lights
+      const townGlow = ctx.createRadialGradient(930, 435, 30, 930, 435, 560);
+      townGlow.addColorStop(0, mode === 'extreme' ? 'rgba(180, 60, 40, 0.20)' : 'rgba(245, 158, 11, 0.16)');
+      townGlow.addColorStop(1, 'rgba(245, 158, 11, 0)');
+      ctx.fillStyle = townGlow;
+      ctx.fillRect(0, 120, VW, 325);
+
+      // Twinkling stars
+      state.ambient.stars.forEach(st => {
+        const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 2.1 + st.tw));
+        ctx.fillStyle = `rgba(226, 232, 240, ${tw * (mode === 'mild' ? 0.85 : 0.72)})`;
+        ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Crescent Moon with soft lunar halo
       ctx.save();
+      const moonHalo = ctx.createRadialGradient(1090, 95, 12, 1090, 95, 115);
+      moonHalo.addColorStop(0, 'rgba(254, 243, 199, 0.32)');
+      moonHalo.addColorStop(0.4, 'rgba(186, 230, 253, 0.11)');
+      moonHalo.addColorStop(1, 'rgba(186, 230, 253, 0)');
+      ctx.fillStyle = moonHalo;
+      ctx.beginPath(); ctx.arc(1090, 95, 115, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#fef3c7';
       ctx.beginPath(); ctx.arc(1090, 95, 28, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = mode === 'mild' ? '#121b30' : '#060914';
-      ctx.beginPath(); ctx.arc(1102, 88, 25, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = mode === 'mild' ? '#122038' : mode === 'extreme' ? '#050610' : '#090e20';
+      ctx.beginPath(); ctx.arc(1102, 87, 25, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
 
-      // Neighborhood Rooftops
-      ctx.fillStyle = '#0c0f1e';
-      ctx.fillRect(310, 185, 190, 255);
-      ctx.fillRect(500, 145, 215, 295);
-      ctx.fillRect(715, 195, 185, 245);
-      ctx.fillRect(900, 160, 220, 280);
-      ctx.fillRect(1120, 210, 160, 230);
+      // Drifting layered night clouds
+      state.ambient.clouds.forEach(c => {
+        ctx.save();
+        ctx.fillStyle = mode === 'mild' ? `rgba(148, 163, 184, ${c.a * 0.65})` : `rgba(30, 34, 58, ${c.a + 0.25})`;
+        ctx.beginPath();
+        ctx.ellipse(c.x, c.y, c.w * 0.48, c.h * 0.58, 0, 0, Math.PI * 2);
+        ctx.ellipse(c.x - c.w * 0.26, c.y + 6, c.w * 0.28, c.h * 0.42, 0, 0, Math.PI * 2);
+        ctx.ellipse(c.x + c.w * 0.27, c.y + 5, c.w * 0.3, c.h * 0.45, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
 
-      // Grilled Windows
-      [[345, 220, 34, 46, 0.7], [420, 220, 34, 46, 0.18], [540, 185, 40, 52, 0.85], [625, 185, 40, 52, 0.3], [945, 200, 38, 48, 0.65]]
-        .forEach(([wx, wy, ww, wh, a]) => {
-          ctx.fillStyle = `rgba(251, 191, 36, ${a * (0.85 + 0.15 * state.lampPower)})`;
-          ctx.fillRect(wx, wy, ww, wh);
-          ctx.strokeStyle = '#111524'; ctx.lineWidth = 2; ctx.strokeRect(wx, wy, ww, wh);
-        });
-
-      // Power Lines
-      ctx.strokeStyle = '#070911'; ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(0, 150); ctx.quadraticCurveTo(420, 205, 860, 165); ctx.quadraticCurveTo(1080, 190, 1280, 160);
-      ctx.moveTo(0, 168); ctx.quadraticCurveTo(420, 224, 860, 182); ctx.quadraticCurveTo(1080, 208, 1280, 178);
-      ctx.stroke();
-
-      // Parked Scooter
-      ctx.fillStyle = '#0a0c17';
-      ctx.beginPath(); ctx.ellipse(1150, 470, 32, 16, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillRect(1122, 430, 10, 38); ctx.fillRect(1115, 428, 22, 6);
-
-      // Sidewalk & Damp Asphalt
-      ctx.fillStyle = '#1d2133'; ctx.fillRect(0, 440, VW, 58);
-      ctx.fillStyle = '#333a54'; ctx.fillRect(0, 494, VW, 8);
-      const road = ctx.createLinearGradient(0, 502, 0, VH);
-      road.addColorStop(0, '#141724'); road.addColorStop(1, '#090b14');
-      ctx.fillStyle = road; ctx.fillRect(0, 502, VW, VH - 502);
-
-      // Storm Drain Grate
-      ctx.fillStyle = '#070910'; ctx.fillRect(520, 622, 74, 24);
-      ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
-      for (let gx = 528; gx < 590; gx += 10) {
-        ctx.beginPath(); ctx.moveTo(gx, 622); ctx.lineTo(gx, 646); ctx.stroke();
+      // Occasional distant bat gliding across the sky
+      if (state.batX > -60 && state.batX < VW + 60) {
+        const wing = Math.sin(t * 14) * 7;
+        const bx = state.batX, by = 78 + Math.sin(t * 3.2) * 10;
+        ctx.strokeStyle = '#070912'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(bx - 14, by + wing); ctx.quadraticCurveTo(bx - 6, by - 5, bx, by);
+        ctx.quadraticCurveTo(bx + 6, by - 5, bx + 14, by + wing);
+        ctx.stroke();
       }
 
-      // Guddi's House & Balcony
-      ctx.fillStyle = '#252030'; ctx.fillRect(0, 70, 235, 425);
-      ctx.fillStyle = 'rgba(254, 240, 138, 0.78)'; ctx.fillRect(115, 160, 86, 84);
+      // Distant misty treeline & far skyline silhouette
+      ctx.fillStyle = mode === 'mild' ? '#162036' : '#0a0d1b';
+      ctx.beginPath(); ctx.moveTo(220, 440);
+      for (let x = 220; x <= 1280; x += 65) {
+        const h = 230 + Math.sin(x * 0.031) * 32 + Math.cos(x * 0.07) * 16;
+        ctx.lineTo(x, h);
+      }
+      ctx.lineTo(1280, 440); ctx.closePath(); ctx.fill();
+
+      // Neighborhood Rooftops (layered tones + parapets)
+      // Bldg 1 (left-mid with Shanti Store below)
+      ctx.fillStyle = '#111526'; ctx.fillRect(296, 192, 168, 250);
+      ctx.fillStyle = '#1e243b'; ctx.fillRect(292, 186, 176, 9);
+      // Dark Alley Gap between Bldg 1 and Bldg 2
+      ctx.fillStyle = '#04050b'; ctx.fillRect(464, 240, 44, 202);
+      const alleyMist = ctx.createLinearGradient(464, 340, 464, 442);
+      alleyMist.addColorStop(0, 'rgba(30, 41, 59, 0)'); alleyMist.addColorStop(1, 'rgba(51, 65, 85, 0.22)');
+      ctx.fillStyle = alleyMist; ctx.fillRect(464, 340, 44, 102);
+      // Bldg 2 (tall center)
+      ctx.fillStyle = '#0e1222'; ctx.fillRect(506, 148, 190, 294);
+      ctx.fillStyle = '#1c2238'; ctx.fillRect(500, 142, 202, 9);
+      // Rooftop brick side ledge
+      ctx.fillStyle = '#191f33'; ctx.fillRect(506, 151, 14, 291);
+      // Bldg 3 (right-mid behind utility pole & lamp)
+      ctx.fillStyle = '#12172a'; ctx.fillRect(722, 198, 176, 244);
+      ctx.fillStyle = '#202640'; ctx.fillRect(718, 192, 184, 8);
+      // Bldg 4 & 5 (far right)
+      ctx.fillStyle = '#0c1020'; ctx.fillRect(898, 166, 212, 276);
+      ctx.fillStyle = '#1a2034'; ctx.fillRect(894, 160, 220, 8);
+      ctx.fillStyle = '#0f1426'; ctx.fillRect(1110, 216, 170, 226);
+
+      // Satellite Dish & TV Mast on Bldg 1
+      ctx.save();
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(454, 186); ctx.lineTo(454, 164); ctx.stroke();
+      ctx.translate(452, 160); ctx.rotate(-0.48);
+      ctx.fillStyle = '#64748b'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.ellipse(0, 0, 24, 11, 0, Math.PI, Math.PI * 2); ctx.lineTo(0, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(0, -22); ctx.stroke();
+      ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.arc(0, -22, 2.5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      // Thin TV antenna left of dish
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(336, 186); ctx.lineTo(336, 152); ctx.moveTo(324, 158); ctx.lineTo(348, 158); ctx.moveTo(328, 166); ctx.lineTo(344, 166); ctx.stroke();
+
+      // Classic Black Ribbed Rooftop Water Tank (Sintex style) on Bldg 2
+      ctx.save();
+      ctx.fillStyle = '#141926'; ctx.fillRect(588, 138, 66, 8);
+      const tankGrad = ctx.createLinearGradient(590, 0, 652, 0);
+      tankGrad.addColorStop(0, '#070a12'); tankGrad.addColorStop(0.35, '#1e293b'); tankGrad.addColorStop(1, '#090d16');
+      ctx.fillStyle = tankGrad;
+      ctx.beginPath(); ctx.roundRect(592, 102, 58, 38, 5); ctx.fill();
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.6;
+      [110, 118, 126, 134].forEach(ry => { ctx.beginPath(); ctx.moveTo(593, ry); ctx.lineTo(649, ry); ctx.stroke(); });
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect(610, 96, 22, 7, 2); ctx.fill();
+      ctx.restore();
+
+      // Glowing Grilled Windows with curtains & faint warm wall spill
+      const drawGrilledWindow = (wx, wy, ww, wh, a, warm = true) => {
+        if (warm && a > 0.35) {
+          const wg = ctx.createRadialGradient(wx + ww / 2, wy + wh / 2, 6, wx + ww / 2, wy + wh / 2, 54);
+          wg.addColorStop(0, `rgba(251, 191, 36, ${a * 0.24})`);
+          wg.addColorStop(1, 'rgba(251, 191, 36, 0)');
+          ctx.fillStyle = wg; ctx.fillRect(wx - 40, wy - 40, ww + 80, wh + 80);
+        }
+        ctx.fillStyle = warm ? `rgba(251, 191, 36, ${a * (0.85 + 0.15 * state.lampPower)})` : `rgba(56, 72, 102, ${a})`;
+        ctx.fillRect(wx, wy, ww, wh);
+        // Subtle curtain folds
+        if (warm && a > 0.4) {
+          ctx.fillStyle = 'rgba(120, 53, 15, 0.32)';
+          ctx.fillRect(wx, wy, 9, wh); ctx.fillRect(wx + ww - 9, wy, 9, wh);
+        }
+        ctx.strokeStyle = '#0f1423'; ctx.lineWidth = 2.2; ctx.strokeRect(wx, wy, ww, wh);
+        // Iron grille bars
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(wx + ww / 3, wy); ctx.lineTo(wx + ww / 3, wy + wh);
+        ctx.moveTo(wx + ww * 2 / 3, wy); ctx.lineTo(wx + ww * 2 / 3, wy + wh);
+        ctx.moveTo(wx, wy + wh / 2); ctx.lineTo(wx + ww, wy + wh / 2);
+        ctx.stroke();
+        // Window ledge
+        ctx.fillStyle = '#273049'; ctx.fillRect(wx - 4, wy + wh, ww + 8, 5);
+      };
+      drawGrilledWindow(342, 224, 38, 48, 0.72, true);
+      drawGrilledWindow(408, 224, 34, 48, 0.16, false);
+      drawGrilledWindow(534, 182, 54, 58, 0.88, true); // Highlighted Glowing Window prop
+      drawGrilledWindow(624, 184, 42, 54, 0.32, true);
+      drawGrilledWindow(538, 286, 46, 52, 0.2, false);
+      drawGrilledWindow(948, 204, 42, 50, 0.68, true);
+      drawGrilledWindow(1030, 204, 38, 50, 0.18, false);
+      drawGrilledWindow(1142, 250, 36, 44, 0.42, true);
+
+      // Clothesline between Bldg 2 & Bldg 3 with softly swaying laundry
+      ctx.save();
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(696, 218); ctx.quadraticCurveTo(796, 240, 898, 218); ctx.stroke();
+      const sway = Math.sin(t * 2.3) * 3.5;
+      // Shirt 1 (pale blue)
+      ctx.fillStyle = '#475569';
+      ctx.beginPath(); ctx.moveTo(742, 228); ctx.lineTo(766, 231); ctx.lineTo(764 + sway, 260); ctx.lineTo(740 + sway, 257); ctx.closePath(); ctx.fill();
+      // Towel (muted amber)
+      ctx.fillStyle = '#6b4f3a';
+      ctx.beginPath(); ctx.moveTo(784, 233); ctx.lineTo(806, 233); ctx.lineTo(808 + sway * 1.2, 258); ctx.lineTo(786 + sway * 1.2, 258); ctx.closePath(); ctx.fill();
+      // Cloth/dupatta (faded rose)
+      ctx.fillStyle = '#5c3448';
+      ctx.beginPath(); ctx.moveTo(824, 231); ctx.lineTo(848, 228); ctx.lineTo(852 + sway * 0.9, 262); ctx.lineTo(828 + sway * 0.9, 264); ctx.closePath(); ctx.fill();
+      ctx.restore();
+
+      // Wall Poster on Bldg 3
+      ctx.save();
+      ctx.fillStyle = '#cbd5e1'; ctx.fillRect(748, 356, 44, 54);
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(752, 360, 36, 10);
+      ctx.fillStyle = '#334155'; ctx.fillRect(752, 376, 34, 4); ctx.fillRect(752, 384, 26, 4); ctx.fillRect(752, 392, 30, 4); ctx.fillRect(752, 400, 20, 4);
+      ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.fillRect(748, 356, 44, 54);
+      ctx.restore();
+
+      // Closed Roadside Shop Shutter ("SHANTI STORE") on Bldg 1 lower level
+      ctx.save();
+      ctx.fillStyle = '#1b2032'; ctx.fillRect(314, 318, 132, 126);
+      // Header signboard
+      ctx.fillStyle = '#293548'; ctx.fillRect(312, 316, 136, 26);
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.8; ctx.strokeRect(312, 316, 136, 26);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText('SHANTI STORE', 380, 333);
+      // Corrugated metal shutter slats
+      ctx.fillStyle = '#334155'; ctx.fillRect(322, 346, 116, 98);
+      for (let sy = 352; sy < 444; sy += 8) {
+        ctx.fillStyle = (sy % 16 === 0) ? '#1e293b' : '#475569';
+        ctx.fillRect(322, sy, 116, 3);
+      }
+      // Twin brass padlocks at bottom corners
+      [340, 420].forEach(lx => {
+        ctx.fillStyle = '#92400e'; ctx.fillRect(lx - 4, 434, 8, 9);
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.arc(lx, 434, 3.5, Math.PI, Math.PI * 2); ctx.stroke();
+      });
+      // Shop awning shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.42)'; ctx.fillRect(322, 342, 116, 8);
+      ctx.restore();
+
+      // Stacked Damp Red Bricks beside Alley Gap
+      ctx.save();
+      const drawBrick = (bx, by, col = '#7c2d12') => {
+        ctx.fillStyle = col; ctx.fillRect(bx, by, 20, 9);
+        ctx.strokeStyle = '#3f160a'; ctx.lineWidth = 1; ctx.strokeRect(bx, by, 20, 9);
+      };
+      drawBrick(460, 442, '#6b2814'); drawBrick(482, 442, '#7c2d12'); drawBrick(502, 442, '#5c2110');
+      drawBrick(468, 432, '#8b3416'); drawBrick(490, 432, '#6b2814');
+      drawBrick(476, 422, '#7c2d12'); drawBrick(496, 422, '#854d0e');
+      drawBrick(484, 412, '#6b2814');
+      ctx.restore();
+
+      // Concrete Utility Pole & Feeder Junction Box
+      ctx.save();
+      ctx.fillStyle = '#334155';
+      ctx.beginPath(); ctx.moveTo(696, 466); ctx.lineTo(702, 166); ctx.lineTo(710, 166); ctx.lineTo(714, 466); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#475569'; ctx.fillRect(680, 174, 52, 7);
+      // Ceramic insulators
+      [686, 706, 726].forEach(ix => {
+        ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.roundRect(ix - 3, 165, 6, 9, 2); ctx.fill();
+      });
+      // Warning band & bolted junction box
+      ctx.fillStyle = '#eab308'; ctx.fillRect(698, 300, 14, 6);
+      ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(690, 326, 26, 36, 3); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(699, 336, 8, 8);
+      ctx.restore();
+
+      // Sagging Overhead Power Lines (multi-cable Assam style)
+      ctx.strokeStyle = '#070911'; ctx.lineWidth = 2;
+      const wireSway = Math.sin(t * 1.4) * 2;
+      ctx.beginPath();
+      ctx.moveTo(0, 152); ctx.quadraticCurveTo(360, 206 + wireSway, 686, 168); ctx.quadraticCurveTo(960, 198 + wireSway, 1280, 158);
+      ctx.moveTo(0, 168); ctx.quadraticCurveTo(360, 222 + wireSway, 706, 170); ctx.quadraticCurveTo(960, 214 + wireSway, 1280, 174);
+      ctx.moveTo(0, 184); ctx.quadraticCurveTo(360, 236 + wireSway, 726, 170); ctx.quadraticCurveTo(980, 228 + wireSway, 1280, 188);
+      ctx.stroke();
+
+      // Sidewalk with stone slab joints & weathered black-and-white curb blocks
+      const swGrad = ctx.createLinearGradient(0, 440, 0, 496);
+      swGrad.addColorStop(0, '#1e2336'); swGrad.addColorStop(1, '#2a3048');
+      ctx.fillStyle = swGrad; ctx.fillRect(0, 440, VW, 58);
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.55)'; ctx.lineWidth = 1.5;
+      for (let sx = 0; sx < VW; sx += 72) {
+        ctx.beginPath(); ctx.moveTo(sx + 18, 440); ctx.lineTo(sx - 6, 496); ctx.stroke();
+      }
+      // Curb stones alternating weathered slate & faded ivory
+      for (let cx = 0; cx < VW; cx += 48) {
+        ctx.fillStyle = ((cx / 48) % 2 === 0) ? '#3f4863' : '#64748b';
+        ctx.fillRect(cx, 494, 46, 9);
+      }
+
+      // Damp Asphalt Road with subtle cracks & specular sodium sheen
+      const road = ctx.createLinearGradient(0, 503, 0, VH);
+      road.addColorStop(0, '#161a29'); road.addColorStop(0.5, '#0f121e'); road.addColorStop(1, '#080a12');
+      ctx.fillStyle = road; ctx.fillRect(0, 503, VW, VH - 503);
+
+      // Wet specular amber pool under the sodium lamp
+      if (state.lampPower > 0.1) {
+        const pool = ctx.createRadialGradient(845, 578, 30, 845, 578, 310);
+        pool.addColorStop(0, `rgba(245, 158, 11, ${0.18 * state.lampPower})`);
+        pool.addColorStop(0.6, `rgba(245, 158, 11, ${0.06 * state.lampPower})`);
+        pool.addColorStop(1, 'rgba(245, 158, 11, 0)');
+        ctx.fillStyle = pool;
+        ctx.beginPath(); ctx.ellipse(845, 578, 310, 74, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      // Subtle road cracks
+      ctx.strokeStyle = 'rgba(2, 4, 10, 0.55)'; ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(220, 565); ctx.lineTo(252, 578); ctx.lineTo(270, 572); ctx.lineTo(298, 594);
+      ctx.moveTo(960, 628); ctx.lineTo(995, 640); ctx.lineTo(1030, 636);
+      ctx.stroke();
+
+      // Shallow Rainwater Puddle reflecting sodium flicker + moon shimmer
+      ctx.save();
+      ctx.fillStyle = '#070b14';
+      ctx.beginPath(); ctx.ellipse(676, 644, 58, 18, -0.05, 0, Math.PI * 2); ctx.fill();
+      const pudGrad = ctx.createLinearGradient(622, 636, 730, 654);
+      pudGrad.addColorStop(0, 'rgba(56, 189, 248, 0.12)');
+      pudGrad.addColorStop(0.5, `rgba(251, 191, 36, ${0.26 * state.lampPower})`);
+      pudGrad.addColorStop(1, 'rgba(186, 230, 253, 0.14)');
+      ctx.fillStyle = pudGrad;
+      ctx.beginPath(); ctx.ellipse(676, 644, 53, 14, -0.05, 0, Math.PI * 2); ctx.fill();
+      // Subtle shimmer & expanding tap ripples
+      ctx.strokeStyle = `rgba(254, 240, 138, ${0.32 * state.lampPower})`; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.ellipse(682, 642, 22 + Math.sin(t * 2.5) * 3, 4.5, 0, 0, Math.PI * 2); ctx.stroke();
+      state.puddleRipples.forEach(pr => {
+        ctx.strokeStyle = `rgba(125, 211, 252, ${pr.life * 0.65})`; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.ellipse(pr.x, pr.y, pr.r * 1.9, pr.r * 0.55, 0, 0, Math.PI * 2); ctx.stroke();
+      });
+      ctx.restore();
+
+      // Recessed Storm Drain Grate with iron bars, bolts & stuck leaf
+      ctx.save();
+      ctx.fillStyle = '#252c40'; ctx.beginPath(); ctx.roundRect(512, 616, 90, 36, 4); ctx.fill();
+      ctx.fillStyle = '#05070e'; ctx.fillRect(519, 622, 76, 24);
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 2.4;
+      for (let gx = 528; gx < 592; gx += 10) {
+        ctx.beginPath(); ctx.moveTo(gx, 622); ctx.lineTo(gx, 646); ctx.stroke();
+      }
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(519, 634); ctx.lineTo(595, 634); ctx.stroke();
+      // Tiny dry leaf stuck on drain grate
+      ctx.fillStyle = '#92400e';
+      ctx.beginPath(); ctx.ellipse(536, 626, 5, 2.6, 0.4, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Scattered Dry Fallen Leaves
+      state.ambient.leaves.forEach(lf => {
+        ctx.save(); ctx.translate(lf.x, lf.y); ctx.rotate(lf.rot + Math.sin(t * 1.8 + lf.x) * 0.04); ctx.scale(lf.s, lf.s);
+        ctx.fillStyle = lf.col;
+        ctx.beginPath(); ctx.ellipse(0, 0, 8, 3.6, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,0.28)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(-7, 0); ctx.lineTo(7, 0); ctx.stroke();
+        ctx.restore();
+      });
+
+      // Municipal Green Metal Dustbin (far sidewalk between lamp & scooter)
+      ctx.save();
+      ctx.fillStyle = 'rgba(0,0,0,0.42)'; ctx.beginPath(); ctx.ellipse(997, 488, 28, 7, 0, 0, Math.PI * 2); ctx.fill();
+      const binGrad = ctx.createLinearGradient(974, 0, 1020, 0);
+      binGrad.addColorStop(0, '#0f3d2e'); binGrad.addColorStop(0.5, '#156046'); binGrad.addColorStop(1, '#0b2a20');
+      ctx.fillStyle = binGrad;
+      ctx.beginPath(); ctx.moveTo(976, 434); ctx.lineTo(1018, 434); ctx.lineTo(1013, 486); ctx.lineTo(981, 486); ctx.closePath(); ctx.fill();
+      // Crumpled paper sticking out top
+      ctx.fillStyle = '#cbd5e1';
+      ctx.beginPath(); ctx.arc(988, 430, 6, 0, Math.PI * 2); ctx.arc(1001, 428, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.roundRect(973, 428, 48, 8, 3); ctx.fill();
+      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.2; ctx.strokeRect(986, 450, 22, 16);
+      ctx.restore();
+
+      // Detailed Parked Indian Scooter (headlight, mirrors, seat, license plate, stand)
+      ctx.save();
+      ctx.fillStyle = 'rgba(0,0,0,0.52)'; ctx.beginPath(); ctx.ellipse(1152, 492, 46, 10, 0, 0, Math.PI * 2); ctx.fill();
+      // Wheels
+      [1120, 1184].forEach(wx => {
+        ctx.fillStyle = '#090b12'; ctx.beginPath(); ctx.arc(wx, 476, 16, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.arc(wx, 476, 7, 0, Math.PI * 2); ctx.fill();
+      });
+      // Kickstand
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(1150, 472); ctx.lineTo(1144, 490); ctx.stroke();
+      // Curved scooter body shell (deep slate-teal)
+      ctx.fillStyle = '#1e3a4c';
+      ctx.beginPath();
+      ctx.moveTo(1110, 468); ctx.quadraticCurveTo(1112, 432, 1134, 424);
+      ctx.lineTo(1142, 456); ctx.lineTo(1168, 456);
+      ctx.quadraticCurveTo(1196, 450, 1200, 472); ctx.lineTo(1110, 472); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#38bdf8'; ctx.globalAlpha = 0.28; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = 1;
+      // Seat
+      ctx.fillStyle = '#111827'; ctx.beginPath(); ctx.roundRect(1146, 444, 44, 12, 5); ctx.fill();
+      // Handlebar stem, headlight & mirror
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(1122, 420, 12, 22);
+      ctx.fillStyle = '#fef3c7'; ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.ellipse(1120, 427, 4, 6, 0, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(1128, 420); ctx.lineTo(1134, 408); ctx.stroke();
+      ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.ellipse(1136, 407, 6, 3.5, 0.2, 0, Math.PI * 2); ctx.fill();
+      // White plate hint
+      ctx.fillStyle = '#e2e8f0'; ctx.fillRect(1192, 462, 10, 6);
+      ctx.restore();
+
+      // Lane Exit Arrow Signpost ("NH-37 →") on far right sidewalk
+      ctx.save();
+      ctx.fillStyle = '#334155'; ctx.fillRect(1224, 300, 6, 174);
+      ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(1198, 298); ctx.lineTo(1254, 298); ctx.lineTo(1268, 314); ctx.lineTo(1254, 330); ctx.lineTo(1198, 330); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText('NH-37 →', 1230, 318);
+      ctx.restore();
+
+      // Guddi's House (2-story Assam concrete house with cornice, plaster tint & balcony)
+      const houseGrad = ctx.createLinearGradient(0, 70, 236, 495);
+      houseGrad.addColorStop(0, '#2e273c'); houseGrad.addColorStop(1, '#201b2b');
+      ctx.fillStyle = houseGrad; ctx.fillRect(0, 70, 235, 425);
+      // Roof cornice ledge & subtle rain stain streaks
+      ctx.fillStyle = '#3f3552'; ctx.fillRect(0, 64, 244, 12);
+      ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.fillRect(218, 76, 17, 270);
+      // Floor dividing molding band
+      ctx.fillStyle = '#3b314d'; ctx.fillRect(0, 250, 238, 10);
+
+      // Upstairs Balcony (doorway + warm spill + Guddi + iron railing)
+      const balGlow = ctx.createRadialGradient(158, 200, 20, 158, 210, 125);
+      balGlow.addColorStop(0, 'rgba(254, 240, 138, 0.28)'); balGlow.addColorStop(1, 'rgba(254, 240, 138, 0)');
+      ctx.fillStyle = balGlow; ctx.fillRect(35, 110, 230, 210);
+      ctx.fillStyle = '#fef08a'; ctx.globalAlpha = 0.78; ctx.fillRect(116, 156, 86, 88); ctx.globalAlpha = 1;
+      // Balcony wooden side shutters
+      ctx.fillStyle = '#3b2416'; ctx.fillRect(104, 154, 14, 90); ctx.fillRect(200, 154, 14, 90);
       if (state.guddiAlpha > 0.02) {
         ctx.save(); ctx.globalAlpha = state.guddiAlpha;
         ctx.fillStyle = '#f3c6a5'; ctx.beginPath(); ctx.arc(158, 195, 11, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#1e1b2e'; ctx.beginPath(); ctx.arc(158, 191, 11, Math.PI, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#db2777'; ctx.fillRect(146, 207, 24, 34);
-        ctx.strokeStyle = '#f3c6a5'; ctx.lineWidth = 4;
+        ctx.fillStyle = '#1e1b2e'; ctx.beginPath(); ctx.arc(158, 191, 11.5, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
+        ctx.fillStyle = '#db2777'; ctx.fillRect(146, 207, 24, 36);
+        ctx.strokeStyle = '#f3c6a5'; ctx.lineWidth = 4; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(170, 212); ctx.lineTo(186, 196 + Math.sin(t * 9) * 5); ctx.stroke();
         ctx.restore();
       }
-      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3; ctx.strokeRect(110, 215, 96, 30);
-
-      // Compound Wall, Iron Gate & Concrete Pillar
-      ctx.fillStyle = '#362d42'; ctx.fillRect(0, 355, 115, 165);
-      ctx.fillStyle = '#0c0f1a'; ctx.fillRect(115, 358, 108, 162);
-      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 3; ctx.strokeRect(115, 358, 108, 162);
-      for (let gx = 133; gx < 220; gx += 18) {
-        ctx.beginPath(); ctx.moveTo(gx, 358); ctx.lineTo(gx, 520); ctx.stroke();
+      // Balcony iron railing with vertical bars
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3; ctx.strokeRect(106, 214, 106, 30);
+      ctx.lineWidth = 1.6;
+      for (let rx = 118; rx < 210; rx += 12) {
+        ctx.beginPath(); ctx.moveTo(rx, 214); ctx.lineTo(rx, 244); ctx.stroke();
       }
-      ctx.fillStyle = '#4c4259'; ctx.fillRect(222, 342, 42, 180);
-      ctx.fillStyle = '#645875'; ctx.fillRect(216, 336, 54, 12);
 
-      // Sodium Street Lamp
-      ctx.fillStyle = '#273043'; ctx.fillRect(880, 105, 12, 395);
-      ctx.fillRect(822, 110, 64, 12);
+      // Hanging Brass Porch Lantern on left wall (casts warm light)
+      ctx.save();
+      const plGlow = ctx.createRadialGradient(72, 305, 4, 72, 305, 76);
+      plGlow.addColorStop(0, 'rgba(251, 191, 36, 0.42)'); plGlow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      ctx.fillStyle = plGlow; ctx.beginPath(); ctx.arc(72, 305, 76, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(52, 286); ctx.lineTo(72, 286); ctx.lineTo(72, 294); ctx.stroke();
+      ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.moveTo(60, 298); ctx.lineTo(84, 298); ctx.lineTo(78, 292); ctx.lineTo(66, 292); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.roundRect(64, 298, 16, 16, 3); ctx.fill();
+      ctx.restore();
+
+      // Compound Wall, Enamel Nameplate, Electric Meter Box, Terracotta Flower Pots
+      ctx.fillStyle = '#3b3248'; ctx.fillRect(0, 355, 115, 165);
+      ctx.fillStyle = '#524663'; ctx.fillRect(0, 349, 116, 8);
+      // House Nameplate ("UDAYCHAL 14")
+      ctx.fillStyle = '#0f2744'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.roundRect(22, 368, 78, 26, 4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 9px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText('UDAYCHAL', 61, 379);
+      ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 10px system-ui';
+      ctx.fillText('14', 61, 390);
+      // Electric Meter Box + conduit pipe
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(60, 396); ctx.lineTo(60, 412); ctx.stroke();
+      ctx.fillStyle = '#475569'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.roundRect(38, 412, 44, 46, 4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(46, 420, 28, 16);
+      ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(72, 446, 2.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#facc15'; ctx.font = 'bold 9px system-ui'; ctx.fillText('⚡', 56, 450);
+
+      // Terracotta Flower Pots along base of compound wall
+      [[24, 502], [58, 500], [90, 503]].forEach(([px, py], i) => {
+        ctx.fillStyle = '#14532d';
+        ctx.beginPath(); ctx.arc(px - 6, py - 14, 9, 0, Math.PI * 2); ctx.arc(px + 6, py - 16, 10, 0, Math.PI * 2); ctx.arc(px, py - 21, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = (i === 1) ? '#f59e0b' : '#fb7185';
+        ctx.beginPath(); ctx.arc(px - 5, py - 18, 2.6, 0, Math.PI * 2); ctx.arc(px + 6, py - 22, 2.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#9a3412';
+        ctx.beginPath(); ctx.moveTo(px - 11, py - 6); ctx.lineTo(px + 11, py - 6); ctx.lineTo(px + 8, py + 16); ctx.lineTo(px - 8, py + 16); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#c2410c'; ctx.fillRect(px - 13, py - 9, 26, 5);
+      });
+
+      // Ornate Spearhead Iron Gate with lock latch
+      ctx.fillStyle = '#0a0d17'; ctx.fillRect(115, 358, 108, 162);
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 3; ctx.strokeRect(115, 358, 108, 162);
+      ctx.beginPath(); ctx.moveTo(115, 434); ctx.lineTo(223, 434); ctx.stroke();
+      for (let gx = 131; gx < 220; gx += 16) {
+        ctx.beginPath(); ctx.moveTo(gx, 358); ctx.lineTo(gx, 520); ctx.stroke();
+        ctx.fillStyle = '#94a3b8';
+        ctx.beginPath(); ctx.moveTo(gx, 349); ctx.lineTo(gx - 4, 359); ctx.lineTo(gx + 4, 359); ctx.closePath(); ctx.fill();
+      }
+      // Brass padlock on gate latch
+      ctx.fillStyle = '#d97706'; ctx.fillRect(164, 428, 10, 12);
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(169, 428, 4, Math.PI, Math.PI * 2); ctx.stroke();
+
+      // Concrete Gate Pillar with bevels, subtle moss & overhanging Bougainvillea Vine
+      ctx.fillStyle = '#4c4259'; ctx.fillRect(222, 342, 42, 180);
+      ctx.fillStyle = '#6b5e7d'; ctx.fillRect(222, 342, 8, 180); // bevel highlight
+      ctx.fillStyle = '#312a3b'; ctx.fillRect(256, 342, 8, 180); // shadow side
+      ctx.fillStyle = '#2d4a36'; ctx.globalAlpha = 0.45; ctx.fillRect(222, 494, 42, 26); ctx.globalAlpha = 1; // moss
+      ctx.fillStyle = '#6b5f7a'; ctx.fillRect(214, 335, 58, 12);
+      ctx.fillStyle = '#8b7e9c'; ctx.fillRect(214, 335, 58, 3);
+      // Bougainvillea Vine draping near corner
+      ctx.save();
+      ctx.fillStyle = '#14532d';
+      [[238, 312, 18], [258, 304, 21], [278, 314, 17], [298, 326, 14]].forEach(([vx, vy, vr]) => {
+        ctx.beginPath(); ctx.arc(vx, vy, vr, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.fillStyle = '#be185d';
+      [[244, 306], [262, 298], [274, 318], [296, 328], [252, 320]].forEach(([fx, fy]) => {
+        ctx.beginPath(); ctx.arc(fx, fy, 4.5, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.restore();
+
+      // Lush Swaying Neem Tree Branches framing far right edge
+      ctx.save();
+      const swayB = Math.sin(t * 1.45) * 6;
+      ctx.translate(1280, 140);
+      ctx.fillStyle = '#091f16';
+      [[ -16 + swayB, 0, 56], [-48 + swayB * 1.2, 36, 48], [-10 + swayB * 0.8, 76, 54], [-68 + swayB * 1.3, 86, 34], [-24 + swayB, 120, 40]]
+        .forEach(([lx, ly, lr]) => {
+          ctx.beginPath(); ctx.arc(lx, ly, lr, 0, Math.PI * 2); ctx.fill();
+        });
+      ctx.fillStyle = '#123828';
+      [[-42 + swayB * 1.1, 40, 26], [-26 + swayB, 96, 22]].forEach(([lx, ly, lr]) => {
+        ctx.beginPath(); ctx.arc(lx, ly, lr, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.restore();
+
+      // Sodium Street Lamp (curved pole, glass fixture, volumetric cone, dust motes & moths!)
+      ctx.fillStyle = '#273043'; ctx.fillRect(880, 108, 12, 392);
+      ctx.fillStyle = '#3f4b66'; ctx.fillRect(880, 108, 4, 392); // metallic rim
+      ctx.beginPath(); ctx.roundRect(872, 476, 28, 24, 3); ctx.fillStyle = '#334155'; ctx.fill(); // pole base collar
+      ctx.fillStyle = '#273043'; ctx.fillRect(822, 109, 66, 11);
+      ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.roundRect(816, 107, 38, 15, 6); ctx.fill();
 
       if (state.lampPower > 0.08) {
         ctx.save();
-        const cone = ctx.createLinearGradient(835, 122, 835, 650);
+        // Volumetric cone
+        const cone = ctx.createLinearGradient(835, 122, 835, 665);
         cone.addColorStop(0, `rgba(251, 191, 36, ${0.46 * state.lampPower})`);
         cone.addColorStop(0.55, `rgba(245, 158, 11, ${0.15 * state.lampPower})`);
         cone.addColorStop(1, 'rgba(245, 158, 11, 0)');
         ctx.fillStyle = cone;
         ctx.beginPath();
-        ctx.moveTo(822, 122); ctx.lineTo(848, 122); ctx.lineTo(1160, 665); ctx.lineTo(540, 665);
+        ctx.moveTo(822, 122); ctx.lineTo(848, 122); ctx.lineTo(1165, 665); ctx.lineTo(540, 665);
         ctx.closePath(); ctx.fill();
+
+        // Bright lamp halo & glass bulb
+        const bulbHalo = ctx.createRadialGradient(835, 122, 6, 835, 122, 72);
+        bulbHalo.addColorStop(0, `rgba(254, 249, 195, ${0.72 * state.lampPower})`);
+        bulbHalo.addColorStop(1, 'rgba(251, 191, 36, 0)');
+        ctx.fillStyle = bulbHalo; ctx.beginPath(); ctx.arc(835, 122, 72, 0, Math.PI * 2); ctx.fill();
+
         ctx.fillStyle = `rgba(254, 240, 138, ${state.lampPower})`;
-        ctx.beginPath(); ctx.ellipse(835, 122, 14, 5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(835, 122, 15, 5.5, 0, 0, Math.PI * 2); ctx.fill();
+
+        // Floating golden dust motes inside the cone
+        state.ambient.motes.forEach(m => {
+          const a = (0.2 + 0.45 * (0.5 + 0.5 * Math.sin(t * 2.2 + m.ph))) * state.lampPower;
+          ctx.fillStyle = `rgba(254, 240, 138, ${a})`;
+          ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill();
+        });
+        // Tiny moths orbiting the bulb
+        state.ambient.moths.forEach((mo, i) => {
+          const mx = 835 + Math.cos(t * mo.spd + mo.ang) * mo.rad;
+          const my = 128 + Math.sin(t * mo.spd * 1.6 + mo.ang) * (mo.rad * 0.42) + i * 2;
+          ctx.fillStyle = 'rgba(254, 243, 199, 0.72)';
+          ctx.beginPath(); ctx.ellipse(mx, my, 2.6, 1.3, Math.sin(t * 22 + i) * 0.8, 0, Math.PI * 2); ctx.fill();
+        });
         ctx.restore();
       }
     }
@@ -3167,9 +4008,11 @@
       const headDip = isCalm ? 10 : isHostile ? 3 : 0;
 
       if (!eyesOnly) {
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+        // Multi-layered soft ground contact shadow
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.56)';
         ctx.beginPath(); ctx.ellipse(2, 46, 56, 11, 0, 0, Math.PI * 2); ctx.fill();
 
+        // Tail
         ctx.save();
         ctx.translate(44, -8 + crouch);
         const wagAngle = isCalm ? Math.sin(t * 14 + dog.phase) * 0.45 : isHostile ? -0.15 : Math.sin(t * 2 + dog.phase) * 0.08;
@@ -3178,11 +4021,13 @@
         ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(22, -16, 18, -32); ctx.stroke();
         ctx.restore();
 
+        // Back legs
         ctx.strokeStyle = dog.coatDark; ctx.lineWidth = 8.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
         const stride = dog.mood === 'attack' ? Math.sin(t * 18 + dog.phase) * 14 : 0;
         ctx.beginPath(); ctx.moveTo(34, 4 + crouch); ctx.lineTo(44 + stride * 0.5, 24); ctx.lineTo(38 + stride, 44); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(-24, 6 + crouch); ctx.lineTo(-22 - stride * 0.5, 26); ctx.lineTo(-26 - stride, 44); ctx.stroke();
 
+        // Body torso with coat gradient
         const bodyGrad = ctx.createLinearGradient(0, -24, 0, 18);
         bodyGrad.addColorStop(0, dog.coatLight); bodyGrad.addColorStop(0.5, dog.coatMain); bodyGrad.addColorStop(1, dog.coatDark);
         ctx.fillStyle = bodyGrad;
@@ -3193,6 +4038,19 @@
         ctx.quadraticCurveTo(10, 4 + crouch, -14, 15 + crouch + breathe);
         ctx.quadraticCurveTo(-40, 14 + crouch + breathe, -36, -12 + crouch + breathe);
         ctx.closePath(); ctx.fill();
+
+        // Alpha Brindle tiger stripes for extra coat detail
+        if (dog.id === 'alpha') {
+          ctx.strokeStyle = 'rgba(12, 8, 5, 0.55)'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+          [-16, -2, 12, 26].forEach(sx => {
+            ctx.beginPath(); ctx.moveTo(sx, -14 + crouch + breathe); ctx.lineTo(sx + 5, 5 + crouch + breathe); ctx.stroke();
+          });
+        }
+        // Warm sodium rim highlight along dog's back
+        if (state.lampPower > 0.25) {
+          ctx.strokeStyle = `rgba(253, 224, 71, ${0.32 * state.lampPower})`; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.moveTo(-32, -13 + crouch + breathe); ctx.quadraticCurveTo(0, -22 + crouch + breathe, 40, -11 + crouch); ctx.stroke();
+        }
 
         if (isHostile) {
           ctx.fillStyle = dog.coatDark;
@@ -3207,9 +4065,12 @@
           ctx.ellipse(32, -4 + crouch, 9, 7, -0.3, 0, Math.PI * 2); ctx.fill();
         }
 
+        // Front legs + subtle paw pads
         ctx.strokeStyle = dog.coatMain; ctx.lineWidth = 9;
         ctx.beginPath(); ctx.moveTo(28, 4 + crouch); ctx.lineTo(38 - stride * 0.5, 25); ctx.lineTo(31 - stride, 45); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(-30, 6 + crouch); ctx.lineTo(-32 + stride * 0.5, 26); ctx.lineTo(-35 + stride, 45); ctx.stroke();
+        ctx.fillStyle = dog.coatDark;
+        ctx.beginPath(); ctx.ellipse(29 - stride, 45, 5.5, 3, 0, 0, Math.PI * 2); ctx.ellipse(-37 + stride, 45, 5.5, 3, 0, 0, Math.PI * 2); ctx.fill();
       }
 
       ctx.save();
@@ -3240,6 +4101,8 @@
           ctx.moveTo(-27, -8); ctx.lineTo(-25, -4); ctx.lineTo(-23, -8); ctx.fill();
         }
         ctx.fillStyle = '#050505'; ctx.beginPath(); ctx.arc(-41, -13, 3.2, 0, Math.PI * 2); ctx.fill();
+        // Wet nose highlight
+        ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.beginPath(); ctx.arc(-40, -14, 1, 0, Math.PI * 2); ctx.fill();
 
         ctx.fillStyle = dog.coatDark;
         ctx.beginPath();
@@ -3268,32 +4131,73 @@
       const crouchY = a.crouching ? 26 : 0;
       const breathe = Math.sin(t * 2.8) * 1.5;
       const walkSwing = Math.abs(a.targetX - a.x) > 3 ? Math.sin(t * 11) * 14 : 0;
+      const blinking = (t % 4.6) > 4.44;
 
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
-      ctx.beginPath(); ctx.ellipse(0, 48, 28, 8, 0, 0, Math.PI * 2); ctx.fill();
+      // Ground shadow
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.54)';
+      ctx.beginPath(); ctx.ellipse(0, 48, 30, 8.5, 0, 0, Math.PI * 2); ctx.fill();
 
-      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 11; ctx.lineCap = 'round';
+      // Backpack silhouette behind shoulders
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath(); ctx.roundRect(-24, -44 + crouchY + breathe, 14, 42, 6); ctx.fill();
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5; ctx.stroke();
+
+      // Legs (jeans) & crisp sneakers
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 11.5; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(-4, 6 + crouchY); ctx.lineTo(-6 - walkSwing, 42); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(6, 6 + crouchY); ctx.lineTo(8 + walkSwing, 42); ctx.stroke();
-      ctx.fillStyle = '#cbd5e1';
-      ctx.fillRect(-10 - walkSwing, 40, 16, 7);
-      ctx.fillRect(4 + walkSwing, 40, 16, 7);
+      // Sneaker soles
+      ctx.fillStyle = '#e2e8f0';
+      ctx.beginPath(); ctx.roundRect(-12 - walkSwing, 39, 18, 7, 3); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(2 + walkSwing, 39, 18, 7, 3); ctx.fill();
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(-11 - walkSwing, 44, 16, 2.5); ctx.fillRect(3 + walkSwing, 44, 16, 2.5);
 
-      ctx.fillStyle = '#161d2f';
-      ctx.beginPath(); ctx.roundRect(-15, -48 + crouchY + breathe, 30, 56, 8); ctx.fill();
-      ctx.fillStyle = '#64748b';
-      ctx.fillRect(-4, -46 + crouchY + breathe, 10, 48);
+      // Jacket torso + inner grey shirt + collar + backpack strap
+      ctx.fillStyle = '#1a2338';
+      ctx.beginPath(); ctx.roundRect(-16, -48 + crouchY + breathe, 32, 56, 8); ctx.fill();
+      ctx.fillStyle = '#64748b'; ctx.fillRect(-3, -46 + crouchY + breathe, 11, 48);
+      // Warm rim highlight from sodium lamp on front edge
+      if (state.lampPower > 0.25) {
+        ctx.strokeStyle = `rgba(251, 191, 36, ${0.34 * state.lampPower})`; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(15, -44 + crouchY + breathe); ctx.lineTo(15, 4 + crouchY + breathe); ctx.stroke();
+      }
+      // Jacket collar & backpack shoulder strap
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(-8, -48 + crouchY + breathe, 6, 44);
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(-10, -47 + crouchY + breathe); ctx.lineTo(2, -38 + crouchY + breathe); ctx.stroke();
 
-      ctx.fillStyle = '#d89d76';
-      ctx.beginPath(); ctx.arc(2, -64 + crouchY + breathe, 15, 0, Math.PI * 2); ctx.fill();
+      // Head + expressive wavy hair tufts (matches favicon!)
+      ctx.fillStyle = '#e2aa82';
+      ctx.beginPath(); ctx.arc(2, -65 + crouchY + breathe, 16, 0, Math.PI * 2); ctx.fill();
+      // Subtle cheek blush
+      ctx.fillStyle = 'rgba(251, 113, 133, 0.28)';
+      ctx.beginPath(); ctx.ellipse(9, -60 + crouchY + breathe, 3.2, 1.8, 0, 0, Math.PI * 2); ctx.fill();
+      // Hair
       ctx.fillStyle = '#0d101b';
-      ctx.beginPath(); ctx.arc(1, -69 + crouchY + breathe, 15.5, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
-      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(9, -64 + crouchY + breathe, 2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(0, -70 + crouchY + breathe, 16.5, Math.PI * 0.85, Math.PI * 2.15); ctx.fill();
+      ctx.beginPath(); ctx.arc(-6, -80 + crouchY + breathe, 5, 0, Math.PI * 2); ctx.arc(4, -82 + crouchY + breathe, 5.5, 0, Math.PI * 2); ctx.arc(11, -78 + crouchY + breathe, 4.5, 0, Math.PI * 2); ctx.fill();
+      // Blinking eyes + mustache/brow
+      if (blinking) {
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(6, -65 + crouchY + breathe); ctx.lineTo(12, -65 + crouchY + breathe); ctx.stroke();
+      } else {
+        ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(9.5, -65 + crouchY + breathe, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(10.2, -65.9 + crouchY + breathe, 0.9, 0, Math.PI * 2); ctx.fill();
+      }
       ctx.fillStyle = '#141724';
-      ctx.fillRect(5, -58 + crouchY + breathe, 8, 2.5);
-      ctx.fillRect(6, -53 + crouchY + breathe, 6, 3);
+      ctx.fillRect(5, -59 + crouchY + breathe, 8, 2.4);
+      ctx.fillRect(6, -54 + crouchY + breathe, 6, 2.6);
 
-      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 8.5;
+      // Nervous sweat drop when dogs are hostile
+      if (state.threat >= 65 && state.phase === 'explore') {
+        const sy = -73 + crouchY + breathe + ((t * 14) % 8);
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath(); ctx.moveTo(-8, sy); ctx.quadraticCurveTo(-5, sy + 5, -8, sy + 7); ctx.quadraticCurveTo(-11, sy + 5, -8, sy); ctx.fill();
+      }
+
+      // Front arm + wrist watch
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 8.5; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(6, -38 + crouchY + breathe);
       if (a.armAction === 'stick') {
         ctx.lineTo(28, -46 + crouchY + breathe); ctx.stroke();
@@ -3301,44 +4205,70 @@
         ctx.beginPath(); ctx.moveTo(26, -36 + crouchY + breathe); ctx.lineTo(54, -86 + crouchY + breathe); ctx.stroke();
       } else if (a.armAction === 'crouch' || a.armAction === 'toss') {
         ctx.lineTo(30, -24 + crouchY + breathe); ctx.stroke();
+        ctx.fillStyle = '#e2aa82'; ctx.beginPath(); ctx.arc(31, -24 + crouchY + breathe, 4, 0, Math.PI * 2); ctx.fill();
       } else {
         ctx.lineTo(18, -16 + crouchY + breathe); ctx.stroke();
+        ctx.fillStyle = '#e2aa82'; ctx.beginPath(); ctx.arc(19, -15 + crouchY + breathe, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#64748b'; ctx.fillRect(14, -22 + crouchY + breathe, 5, 3); // watch
       }
       ctx.restore();
     }
 
-    function drawSceneItemsAndCallouts(t) {
+    function drawSceneItems(t) {
       const pulse = 0.5 + 0.5 * Math.sin(t * 4.2);
+
+      // Subtle discovery glints on key inspectable props when Visual Hotspot Rings is enabled
+      if (AudioEngine.settings.hints && state.phase === 'explore') {
+        [[61, 381], [60, 434], [72, 305], [380, 330], [704, 344], [997, 456], [1230, 314], [676, 644], [1152, 464]].forEach(([gx, gy], idx) => {
+          const a = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(t * 3.1 + idx));
+          ctx.fillStyle = `rgba(253, 224, 71, ${a})`;
+          ctx.beginPath(); ctx.arc(gx, gy, 3.2, 0, Math.PI * 2); ctx.fill();
+        });
+      }
 
       Object.values(ITEMS).forEach(it => {
         if (state.inventory.includes(it.id)) return;
         ctx.save();
         ctx.translate(it.x, it.y);
 
+        // Ground/pillar contact shadow
+        ctx.fillStyle = 'rgba(0,0,0,0.45)';
+        ctx.beginPath(); ctx.ellipse(0, it.id === 'stick' ? 12 : 10, it.id === 'stick' ? 28 : 19, 5.5, 0, 0, Math.PI * 2); ctx.fill();
+
         if (it.id === 'biscuit') {
           ctx.fillStyle = '#f59e0b'; ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.roundRect(-18, -10, 36, 20, 4); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#b45309'; ctx.fillRect(-12, -5, 24, 10);
+          ctx.beginPath(); ctx.roundRect(-20, -11, 40, 22, 4); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#b45309'; ctx.fillRect(-13, -6, 26, 12);
+          ctx.fillStyle = '#fef3c7'; ctx.fillRect(-18, -11, 4, 22); ctx.fillRect(14, -11, 4, 22);
+          ctx.fillStyle = '#fef9c3'; ctx.font = 'bold 6.5px system-ui'; ctx.textAlign = 'center'; ctx.fillText('GLUCO', 0, 2.5);
         } else if (it.id === 'stick') {
-          ctx.strokeStyle = '#92400e'; ctx.lineWidth = 7; ctx.lineCap = 'round';
-          ctx.beginPath(); ctx.moveTo(-26, 12); ctx.lineTo(26, -12); ctx.stroke();
-          ctx.strokeStyle = '#b45309'; ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.moveTo(-24, 11); ctx.lineTo(24, -11); ctx.stroke();
+          ctx.strokeStyle = '#5c2d0e'; ctx.lineWidth = 8.5; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(-28, 13); ctx.quadraticCurveTo(-2, 0, 28, -13); ctx.stroke();
+          ctx.strokeStyle = '#b45309'; ctx.lineWidth = 3.5;
+          ctx.beginPath(); ctx.moveTo(-26, 11); ctx.quadraticCurveTo(-2, -1, 26, -13); ctx.stroke();
+          ctx.strokeStyle = '#78350f'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(4, -2); ctx.lineTo(14, -16); ctx.stroke();
         } else if (it.id === 'stone') {
-          ctx.fillStyle = '#64748b'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5;
+          ctx.fillStyle = '#64748b'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.6;
           ctx.beginPath();
-          ctx.moveTo(-13, 6); ctx.lineTo(-8, -8); ctx.lineTo(8, -9); ctx.lineTo(14, 3); ctx.lineTo(4, 10);
+          ctx.moveTo(-14, 6); ctx.lineTo(-9, -8); ctx.lineTo(7, -10); ctx.lineTo(15, 3); ctx.lineTo(5, 11);
           ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#94a3b8';
+          ctx.beginPath(); ctx.moveTo(-8, -7); ctx.lineTo(6, -9); ctx.lineTo(3, 0); ctx.lineTo(-5, 1); ctx.closePath(); ctx.fill();
         }
 
         if (AudioEngine.settings.hints && state.phase === 'explore') {
-          ctx.strokeStyle = `rgba(251, 191, 36, ${0.35 + pulse * 0.55})`;
-          ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.arc(0, 0, 24 + pulse * 6, 0, Math.PI * 2); ctx.stroke();
-          ctx.fillStyle = 'rgba(10, 13, 24, 0.84)';
-          ctx.beginPath(); ctx.roundRect(-36, -44, 72, 19, 6); ctx.fill();
-          ctx.fillStyle = '#fde68a'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
-          ctx.fillText(it.label, 0, -31);
+          ctx.strokeStyle = `rgba(251, 191, 36, ${0.4 + pulse * 0.55})`;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.arc(0, 0, 25 + pulse * 6, 0, Math.PI * 2); ctx.stroke();
+          const lbl = tr(it.label);
+          ctx.font = "bold 11px system-ui, 'Noto Serif Bengali', 'Hind Siliguri', sans-serif";
+          const lw = Math.max(66, ctx.measureText(lbl).width + 18);
+          ctx.fillStyle = 'rgba(10, 13, 24, 0.88)';
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.roundRect(-lw / 2, -46, lw, 20, 6); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fde68a'; ctx.textAlign = 'center';
+          ctx.fillText(lbl, 0, -32);
         }
         ctx.restore();
       });
@@ -3353,8 +4283,8 @@
         ctx.beginPath(); ctx.ellipse(915, 560, 245, 92, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.setLineDash([]);
         ctx.fillStyle = hovered ? '#6ee7b7' : '#fde68a';
-        ctx.font = 'bold 15px system-ui'; ctx.textAlign = 'center';
-        ctx.fillText(hovered ? 'Release to Use Here!' : 'Drop onto Dogs or Road', 915, 455);
+        ctx.font = "bold 15px system-ui, 'Noto Serif Bengali', 'Hind Siliguri', sans-serif"; ctx.textAlign = 'center';
+        ctx.fillText(tr(hovered ? 'Release to Use Here!' : 'Drop onto Dogs or Road'), 915, 455);
         ctx.restore();
       }
 
@@ -3369,68 +4299,200 @@
         ctx.restore();
       });
 
+      // Scattered fluttering leaves from tap interaction
+      state.leafScatters.forEach(lf => {
+        ctx.save(); ctx.translate(lf.x, lf.y); ctx.rotate(lf.rot); ctx.globalAlpha = Math.max(0, lf.life);
+        ctx.fillStyle = lf.col; ctx.beginPath(); ctx.ellipse(0, 0, 8, 3.6, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+
       state.particles.forEach(pt => {
         ctx.save();
         ctx.fillStyle = `rgba(226, 232, 240, ${pt.alpha})`;
         ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       });
+    }
 
+    function drawOverlaysAndCallouts() {
+      // Expanding tap ripple rings
+      state.tapRipples.forEach(rp => {
+        const a = Math.max(0, rp.life / rp.maxLife);
+        ctx.save();
+        ctx.strokeStyle = rp.color; ctx.globalAlpha = a * 0.85; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      });
+
+      // Desktop subtle hover preview pill
+      if (state.hoverProp && !state.drag.active && state.started) {
+        const h = state.hoverProp;
+        const lbl = tr(h.name);
+        ctx.save();
+        ctx.font = "bold 11.5px system-ui, 'Noto Serif Bengali', 'Hind Siliguri', sans-serif";
+        const w = Math.max(76, ctx.measureText(lbl).width + 20);
+        const hx = Math.max(w / 2 + 12, Math.min(VW - w / 2 - 12, h.x));
+        const hy = Math.max(26, h.y - 16);
+        ctx.fillStyle = 'rgba(10, 14, 28, 0.82)';
+        ctx.strokeStyle = h.key ? 'rgba(251, 191, 36, 0.85)' : 'rgba(148, 163, 184, 0.65)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.roundRect(hx - w / 2, hy - 12, w, 24, 999); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = h.key ? '#fef08a' : '#e2e8f0';
+        ctx.textAlign = 'center';
+        ctx.fillText(lbl, hx, hy + 4);
+        ctx.restore();
+      }
+
+      // Floating localized world callouts
       state.callouts.forEach(c => {
         const alpha = Math.min(1, c.life * 1.4);
         const floatY = c.y - (c.maxLife - c.life) * 14;
         ctx.save();
         ctx.globalAlpha = alpha;
-        ctx.font = 'bold 13px system-ui';
-        const w = Math.max(115, ctx.measureText(c.title).width + 28);
-        const h = c.sub ? 38 : 26;
-        ctx.fillStyle = 'rgba(10, 14, 28, 0.92)';
+        ctx.font = "bold 13px system-ui, 'Noto Serif Bengali', 'Hind Siliguri', sans-serif";
+        const w = Math.max(118, ctx.measureText(c.title).width + 28, c.sub ? ctx.measureText(c.sub).width + 28 : 0);
+        const h = c.sub ? 39 : 27;
+        ctx.fillStyle = 'rgba(10, 14, 28, 0.94)';
         ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.8;
         ctx.beginPath(); ctx.roundRect(c.x - w / 2, floatY - h / 2, w, h, 9); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
         ctx.fillText(c.title, c.x, floatY - (c.sub ? 2 : -4));
         if (c.sub) {
-          ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 10px system-ui';
+          ctx.fillStyle = '#fbbf24'; ctx.font = "bold 10px system-ui, 'Noto Serif Bengali', 'Hind Siliguri', sans-serif";
           ctx.fillText(c.sub, c.x, floatY + 12);
         }
         ctx.restore();
       });
+
+      // Non-destructive micro-caption banner during queued beats / hospital inspection
+      if (state.hospitalCallout && state.hospitalCallout.life > 0) {
+        const hc = state.hospitalCallout;
+        const a = Math.min(1, hc.life * 1.4);
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.font = "600 12.5px system-ui, 'Noto Serif Bengali', 'Hind Siliguri', sans-serif";
+        const txt = hc.text.length > 96 ? hc.text.slice(0, 93) + '…' : hc.text;
+        const w = Math.min(VW - 48, ctx.measureText(txt).width + 32);
+        ctx.fillStyle = 'rgba(9, 13, 24, 0.9)';
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.roundRect((VW - w) / 2, 18, w, 30, 999); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#e0f2fe'; ctx.textAlign = 'center';
+        ctx.fillText(txt, VW / 2, 37);
+        ctx.restore();
+      }
 
       if (state.drag.active && state.drag.isDragging) {
         const pt = clientToVirtual(state.drag.currX, state.drag.currY);
         ctx.save(); ctx.translate(pt.x, pt.y);
         ctx.fillStyle = 'rgba(15, 20, 38, 0.92)'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.arc(0, 0, 32, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#fde68a'; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
-        ctx.fillText(ITEMS[state.drag.itemId].label, 0, 4);
+        ctx.fillStyle = '#fde68a'; ctx.font = "bold 12px system-ui, 'Noto Serif Bengali', 'Hind Siliguri', sans-serif"; ctx.textAlign = 'center';
+        ctx.fillText(tr(ITEMS[state.drag.itemId].label), 0, 4);
         ctx.restore();
       }
     }
 
     function drawHospitalWard(t) {
+      // Painted two-tone clinic wall
       const wall = ctx.createLinearGradient(0, 0, 0, 520);
-      wall.addColorStop(0, '#0f2027'); wall.addColorStop(1, '#1a333b');
+      wall.addColorStop(0, '#0f222a'); wall.addColorStop(0.68, '#19343e'); wall.addColorStop(1, '#152b34');
       ctx.fillStyle = wall; ctx.fillRect(0, 0, VW, 520);
-      ctx.fillStyle = '#13242b'; ctx.fillRect(0, 520, VW, 200);
+      ctx.fillStyle = '#1f3e49'; ctx.fillRect(0, 360, VW, 155);
+      ctx.fillStyle = '#2d5360'; ctx.fillRect(0, 355, VW, 7);
+
+      // Tiled clinic floor with subtle moonlight reflection
+      ctx.fillStyle = '#12242c'; ctx.fillRect(0, 520, VW, 200);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.1)'; ctx.lineWidth = 1.5;
+      for (let fx = 0; fx < VW; fx += 80) {
+        ctx.beginPath(); ctx.moveTo(fx, 520); ctx.lineTo(fx - 42, 720); ctx.stroke();
+      }
+      for (let fy = 556; fy < 720; fy += 38) {
+        ctx.beginPath(); ctx.moveTo(0, fy); ctx.lineTo(VW, fy); ctx.stroke();
+      }
       ctx.fillStyle = '#2c4c57'; ctx.fillRect(0, 514, VW, 8);
 
-      ctx.fillStyle = '#09111f'; ctx.fillRect(140, 120, 210, 190);
+      // Barred Clinic Window with Moonlit Sky & Drifting Clouds
+      ctx.fillStyle = '#070f1d'; ctx.fillRect(140, 120, 210, 190);
       ctx.fillStyle = '#fef3c7'; ctx.beginPath(); ctx.arc(285, 175, 22, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0a1426'; ctx.beginPath(); ctx.arc(294, 169, 19, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.18)';
+      ctx.beginPath(); ctx.ellipse(202 + Math.sin(t * 0.25) * 14, 212, 46, 12, 0, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#334e59'; ctx.lineWidth = 6; ctx.strokeRect(140, 120, 210, 190);
+      ctx.lineWidth = 4;
       ctx.beginPath(); ctx.moveTo(245, 120); ctx.lineTo(245, 310); ctx.moveTo(140, 215); ctx.lineTo(350, 215); ctx.stroke();
+      // Security grille bars
+      ctx.strokeStyle = '#1e2f38'; ctx.lineWidth = 2;
+      for (let bx = 175; bx < 345; bx += 35) { ctx.beginPath(); ctx.moveTo(bx, 120); ctx.lineTo(bx, 310); ctx.stroke(); }
+      // Diagonal moonlight shaft onto floor
+      ctx.fillStyle = 'rgba(186, 230, 253, 0.06)';
+      ctx.beginPath(); ctx.moveTo(140, 310); ctx.lineTo(350, 310); ctx.lineTo(540, 720); ctx.lineTo(220, 720); ctx.closePath(); ctx.fill();
 
+      // Clinic Eye Chart ("E / F P / T O Z")
+      ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+      ctx.fillRect(458, 152, 84, 110); ctx.strokeRect(458, 152, 84, 110);
+      ctx.fillStyle = '#0f172a'; ctx.textAlign = 'center';
+      ctx.font = 'bold 26px system-ui'; ctx.fillText('E', 500, 184);
+      ctx.font = 'bold 17px system-ui'; ctx.fillText('F  P', 500, 208);
+      ctx.font = 'bold 12px system-ui'; ctx.fillText('T O Z', 500, 228);
+      ctx.fillStyle = '#059669'; ctx.fillRect(472, 238, 56, 3);
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(472, 248, 56, 3);
+
+      // Spinning Ceiling Fan + Soft Ceiling Shadow
       ctx.save();
+      ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.beginPath(); ctx.ellipse(640, 72, 120, 14, 0, 0, Math.PI * 2); ctx.fill();
       ctx.translate(640, 72);
       ctx.fillStyle = '#475569'; ctx.fillRect(-4, -72, 8, 72);
-      const bladeW = Math.cos(t * 4.5) * 110;
+      const bladeW = Math.cos(t * 4.5) * 112;
       ctx.fillStyle = '#94a3b8';
       ctx.fillRect(-Math.abs(bladeW), -4, Math.abs(bladeW) * 2, 8);
-      ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
+
+      // Analog Clinic Wall Clock (~11:45 PM)
+      ctx.save();
+      ctx.translate(1005, 158);
+      ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(0, 0, 38, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      for (let h = 0; h < 12; h++) {
+        const ang = (h / 12) * Math.PI * 2;
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = h % 3 === 0 ? 2.6 : 1.3;
+        ctx.beginPath(); ctx.moveTo(Math.sin(ang) * 27, -Math.cos(ang) * 27); ctx.lineTo(Math.sin(ang) * 33, -Math.cos(ang) * 33); ctx.stroke();
+      }
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-8, -16); ctx.stroke(); // hour (~11)
+      ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-24, 0); ctx.stroke(); // minute (:45)
+      const secA = (t % 60) / 60 * Math.PI * 2;
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.sin(secA) * 26, -Math.cos(secA) * 26); ctx.stroke();
+      ctx.restore();
+
+      // Glass-Front Medicine Cabinet with supplies & red cross
+      ctx.save();
+      ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.roundRect(1072, 162, 140, 182, 6); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(186, 230, 253, 0.16)'; ctx.fillRect(1082, 174, 120, 156);
+      ctx.fillStyle = '#475569'; ctx.fillRect(1082, 228, 120, 5); ctx.fillRect(1082, 282, 120, 5);
+      // Bottles & gauze rolls
+      ctx.fillStyle = '#38bdf8'; ctx.fillRect(1096, 198, 16, 30);
+      ctx.fillStyle = '#f59e0b'; ctx.fillRect(1122, 204, 18, 24);
+      ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.roundRect(1152, 204, 34, 24, 5); ctx.fill();
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(1166, 209, 6, 14); ctx.fillRect(1162, 213, 14, 6);
+      ctx.fillStyle = '#cbd5e1'; ctx.fillRect(1098, 254, 26, 28); ctx.fillRect(1134, 260, 20, 22);
+      ctx.fillStyle = '#10b981'; ctx.fillRect(1166, 252, 16, 30);
+      ctx.restore();
+
+      // Glowing ECG Heart Monitor + green glow spill
+      const ecgGlow = ctx.createRadialGradient(795, 230, 18, 795, 230, 140);
+      ecgGlow.addColorStop(0, 'rgba(16, 185, 129, 0.22)'); ecgGlow.addColorStop(1, 'rgba(16, 185, 129, 0)');
+      ctx.fillStyle = ecgGlow; ctx.beginPath(); ctx.arc(795, 230, 140, 0, Math.PI * 2); ctx.fill();
 
       ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.roundRect(700, 170, 190, 120, 10); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#05140e'; ctx.fillRect(712, 182, 166, 96);
+      // Monitor lead cable running down toward bed
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(732, 290); ctx.quadraticCurveTo(680, 355, 595, 420); ctx.stroke();
 
       ctx.save();
       ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.5;
@@ -3449,43 +4511,96 @@
       ctx.restore();
 
       ctx.fillStyle = state.hospital.ecgPulse > 0.3 ? '#34d399' : '#065f46';
-      ctx.font = 'bold 12px monospace';
+      ctx.font = 'bold 12px monospace'; ctx.textAlign = 'left';
       ctx.fillText('HR 76 BPM', 722, 200);
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 10px monospace';
+      ctx.fillText('SpO2 98%', 814, 200);
 
+      // Bedside Steel Locker + Water Jug + Tumbler + Prescription Slip
+      ctx.save();
+      ctx.fillStyle = '#293e4a'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+      ctx.fillRect(272, 444, 96, 114); ctx.strokeRect(272, 444, 96, 114);
+      ctx.strokeRect(280, 456, 80, 26); ctx.strokeRect(280, 490, 80, 58);
+      ctx.fillStyle = '#94a3b8'; ctx.fillRect(312, 466, 16, 4); ctx.fillRect(312, 514, 16, 4);
+      // Water jug & glass
+      ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.roundRect(288, 416, 26, 28, 5); ctx.fill();
+      ctx.fillStyle = '#64748b'; ctx.fillRect(292, 412, 18, 5);
+      ctx.fillStyle = 'rgba(186, 230, 253, 0.72)'; ctx.fillRect(326, 424, 16, 20);
+      ctx.fillStyle = '#fef9c3'; ctx.fillRect(348, 438, 18, 6); // rx slip
+      ctx.restore();
+
+      // IV Stand & Saline Drip Bag + tubing
       ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.moveTo(410, 180); ctx.lineTo(410, 560); ctx.stroke();
-      ctx.fillStyle = 'rgba(186, 230, 253, 0.75)';
+      ctx.beginPath(); ctx.moveTo(410, 180); ctx.lineTo(410, 558); ctx.moveTo(392, 558); ctx.lineTo(428, 558); ctx.stroke();
+      ctx.fillStyle = 'rgba(186, 230, 253, 0.78)';
       ctx.beginPath(); ctx.roundRect(394, 195, 32, 54, 8); ctx.fill();
+      ctx.strokeStyle = 'rgba(224, 242, 254, 0.55)'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(410, 250); ctx.quadraticCurveTo(422, 345, 535, 405); ctx.stroke();
       const dropY = 255 + ((t * 55) % 45);
       ctx.fillStyle = '#bae6fd'; ctx.beginPath(); ctx.arc(410, dropY, 3, 0, Math.PI * 2); ctx.fill();
 
-      ctx.fillStyle = '#334155'; ctx.fillRect(420, 420, 320, 140);
-      ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.roundRect(430, 410, 300, 62, 10); ctx.fill();
-      ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.roundRect(442, 370, 75, 45, 12); ctx.fill();
+      // Detailed Hospital Bed & Abhik resting with bandages
+      ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.beginPath(); ctx.ellipse(580, 560, 175, 16, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#475569'; ctx.fillRect(422, 354, 10, 208); ctx.fillRect(722, 396, 10, 166); // head/footboard posts
+      ctx.fillStyle = '#334155'; ctx.fillRect(422, 434, 308, 120);
+      ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.roundRect(430, 410, 294, 62, 10); ctx.fill();
+      ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.roundRect(442, 370, 78, 46, 12); ctx.fill();
 
-      ctx.fillStyle = '#38bdf8';
-      ctx.beginPath(); ctx.roundRect(475, 385, 95, 55, 12); ctx.fill();
-      ctx.fillStyle = '#d89d76'; ctx.beginPath(); ctx.arc(500, 355, 22, 0, Math.PI * 2); ctx.fill();
+      // Abhik's gown, head, bandages & blinking eyes
+      ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(475, 385, 95, 55, 12); ctx.fill();
+      ctx.fillStyle = '#e2aa82'; ctx.beginPath(); ctx.arc(500, 355, 22, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#0d101b'; ctx.beginPath(); ctx.arc(498, 349, 22, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
-      ctx.fillStyle = '#ffffff'; ctx.fillRect(482, 336, 34, 8);
-      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(509, 354, 2.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(481, 336, 36, 9);
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5; ctx.strokeRect(481, 336, 36, 9);
+      if ((t % 5.2) > 5.02) {
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(506, 354); ctx.lineTo(513, 354); ctx.stroke();
+      } else {
+        ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(509, 354, 2.5, 0, Math.PI * 2); ctx.fill();
+      }
       ctx.fillStyle = '#141724'; ctx.fillRect(504, 363, 10, 3);
 
-      ctx.fillStyle = '#0284c7'; ctx.beginPath(); ctx.roundRect(535, 412, 190, 56, 8); ctx.fill();
+      // Creased blue blanket + bandaged arm
+      ctx.fillStyle = '#0284c7'; ctx.beginPath(); ctx.roundRect(535, 412, 188, 56, 8); ctx.fill();
+      ctx.strokeStyle = '#38bdf8'; ctx.globalAlpha = 0.35; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(552, 422); ctx.quadraticCurveTo(620, 434, 706, 422); ctx.stroke(); ctx.globalAlpha = 1;
       ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.roundRect(530, 398, 52, 18, 6); ctx.fill();
       ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.strokeRect(530, 398, 52, 18);
 
+      // Wooden Visitor Stool
+      ctx.fillStyle = '#78350f'; ctx.fillRect(920, 504, 76, 12);
+      ctx.strokeStyle = '#451a03'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(930, 514); ctx.lineTo(924, 582); ctx.moveTo(986, 514); ctx.lineTo(992, 582); ctx.stroke();
+      ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(927, 554); ctx.lineTo(989, 554); ctx.stroke();
+
+      // Detailed Guddi with hair braid, dupatta, fruit basket & steaming soup thermos
       const gx = state.hospital.guddiX;
       ctx.save();
       ctx.translate(gx, 475);
-      ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(0, 95, 30, 9, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#db2777'; ctx.beginPath(); ctx.roundRect(-20, -45, 40, 98, 12); ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,0.36)'; ctx.beginPath(); ctx.ellipse(0, 95, 32, 9, 0, 0, Math.PI * 2); ctx.fill();
+      // Legs
       ctx.fillStyle = '#1e293b'; ctx.fillRect(-14, 52, 10, 42); ctx.fillRect(4, 52, 10, 42);
+      // Kurti
+      ctx.fillStyle = '#db2777'; ctx.beginPath(); ctx.roundRect(-21, -45, 42, 98, 12); ctx.fill();
+      // Draped magenta dupatta scarf
+      ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-16, -42); ctx.quadraticCurveTo(0, -16, 16, -40); ctx.stroke();
+      // Head, hair & braid
       ctx.fillStyle = '#f3c6a5'; ctx.beginPath(); ctx.arc(0, -68, 18, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#1e1b2e'; ctx.beginPath(); ctx.arc(2, -72, 19, Math.PI * 0.85, Math.PI * 2.15); ctx.fill();
-      ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.roundRect(-48, -6, 36, 22, 6); ctx.fill();
-      ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(-36, -8, 7, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(-24, -8, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#1e1b2e'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(15, -66); ctx.quadraticCurveTo(22, -40, 18, -18); ctx.stroke();
+      // Worried gentle eye & expression
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(-6, -68, 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#7c2d12'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(-5, -59, 4.5, 0.15, Math.PI - 0.15); ctx.stroke();
+      // Fruit Basket (apples, oranges) + steaming soup thermos
+      ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.roundRect(-52, -4, 42, 24, 6); ctx.fill();
+      ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(-40, -6, 7.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(-26, -5, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.roundRect(-18, -22, 10, 22, 3); ctx.fill(); // soup thermos
+      // Gentle steam wisps rising from soup thermos
+      ctx.strokeStyle = 'rgba(241, 245, 249, 0.42)'; ctx.lineWidth = 1.6;
+      const stY = (t * 16) % 14;
+      ctx.beginPath(); ctx.moveTo(-13, -24 - stY); ctx.quadraticCurveTo(-10, -30 - stY, -14, -36 - stY); ctx.stroke();
       ctx.restore();
     }
 
@@ -3514,6 +4629,19 @@
         } else {
           state.lampPower = 1.0;
         }
+
+        // Drifting clouds, floating dust motes & occasional bat silhouette
+        state.ambient.clouds.forEach(c => {
+          c.x += c.spd * dt;
+          if (c.x - c.w * 0.5 > VW + 30) c.x = -c.w * 0.5 - 20;
+        });
+        state.ambient.motes.forEach(m => {
+          m.x += m.vx * dt; m.y += m.vy * dt;
+          if (m.x < 640 || m.x > 1060) m.vx *= -1;
+          if (m.y < 145) { m.y = 590; m.x = 690 + ((m.ph * 73) % 320); }
+        });
+        state.batX += 48 * dt;
+        if (state.batX > VW + 260) state.batX = -320;
 
         if (state.started && state.phase === 'explore' && state.threat > 0 && t > state.nextAmbientBarkTime) {
           const idx = Math.floor(Math.random() * state.dogs.length);
@@ -3549,14 +4677,36 @@
           pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.r += 14 * dt; pt.alpha -= 0.75 * dt;
           if (pt.alpha <= 0) state.particles.splice(i, 1);
         }
-        for (let i = state.callouts.length - 1; i >= 0; i--) {
-          state.callouts[i].life -= dt;
-          if (state.callouts[i].life <= 0) state.callouts.splice(i, 1);
+        for (let i = state.puddleRipples.length - 1; i >= 0; i--) {
+          const pr = state.puddleRipples[i];
+          pr.r += 24 * dt; pr.life -= dt;
+          if (pr.life <= 0) state.puddleRipples.splice(i, 1);
+        }
+        for (let i = state.leafScatters.length - 1; i >= 0; i--) {
+          const lf = state.leafScatters[i];
+          lf.x += lf.vx * dt; lf.y += lf.vy * dt; lf.vy += 120 * dt; lf.rot += lf.vr * dt; lf.life -= dt;
+          if (lf.life <= 0) state.leafScatters.splice(i, 1);
         }
       } else {
         const dxG = state.hospital.targetGuddiX - state.hospital.guddiX;
         if (Math.abs(dxG) > 2) state.hospital.guddiX += Math.sign(dxG) * Math.min(Math.abs(dxG), 140 * dt);
         if (state.hospital.ecgPulse > 0) state.hospital.ecgPulse = Math.max(0, state.hospital.ecgPulse - dt * 2.5);
+      }
+
+      // Shared UI effect timers (both scenes)
+      for (let i = state.callouts.length - 1; i >= 0; i--) {
+        state.callouts[i].life -= dt;
+        if (state.callouts[i].life <= 0) state.callouts.splice(i, 1);
+      }
+      for (let i = state.tapRipples.length - 1; i >= 0; i--) {
+        const rp = state.tapRipples[i];
+        rp.r += (rp.maxR - rp.r) * Math.min(1, dt * 8);
+        rp.life -= dt;
+        if (rp.life <= 0) state.tapRipples.splice(i, 1);
+      }
+      if (state.hospitalCallout) {
+        state.hospitalCallout.life -= dt;
+        if (state.hospitalCallout.life <= 0) state.hospitalCallout = null;
       }
 
       if (state.shakeTime > 0) state.shakeTime = Math.max(0, state.shakeTime - dt);
@@ -3584,7 +4734,7 @@
 
       if (state.scene === 'lane') {
         drawBackgroundLane(t);
-        drawSceneItemsAndCallouts(t);
+        drawSceneItems(t);
         drawAbhik25(t);
         const sortedDogs = [...state.dogs].sort((a, b) => a.y - b.y);
         sortedDogs.forEach(d => drawRealisticDog(d, t, false));
@@ -3598,6 +4748,12 @@
           }
         }
 
+        // Soft atmospheric vignette
+        const vig = ctx.createRadialGradient(VW / 2, VH / 2, 340, VW / 2, VH / 2, 820);
+        vig.addColorStop(0, 'rgba(0,0,0,0)');
+        vig.addColorStop(1, 'rgba(2, 4, 12, 0.44)');
+        ctx.fillStyle = vig; ctx.fillRect(0, 0, VW, VH);
+
         if (state.redFlash > 0) {
           const vg = ctx.createRadialGradient(VW / 2, VH / 2, 180, VW / 2, VH / 2, 720);
           vg.addColorStop(0, 'rgba(220, 38, 38, 0)');
@@ -3606,7 +4762,14 @@
         }
       } else {
         drawHospitalWard(t);
+        // Gentle clinic vignette
+        const hVig = ctx.createRadialGradient(VW / 2, VH / 2, 360, VW / 2, VH / 2, 820);
+        hVig.addColorStop(0, 'rgba(0,0,0,0)');
+        hVig.addColorStop(1, 'rgba(2, 8, 12, 0.36)');
+        ctx.fillStyle = hVig; ctx.fillRect(0, 0, VW, VH);
       }
+
+      drawOverlaysAndCallouts();
 
       ctx.restore();
       requestAnimationFrame(updateAndRender);

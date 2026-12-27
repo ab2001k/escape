@@ -492,20 +492,25 @@
     #objective {
       position: absolute;
       left: 50%;
-      top: 8px;
+      top: 10px;
       transform: translateX(-50%);
       z-index: 15;
       display: none;
       max-width: 92%;
-      padding: 6px 14px;
+      padding: 6px 16px;
       border-radius: 999px;
-      background: rgba(7, 10, 20, .85);
-      border: 1px solid var(--border-dim);
-      color: #fde68a;
-      font-size: .72rem;
-      font-weight: 700;
+      background: rgba(7, 11, 24, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      color: #fef08a;
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
       text-align: center;
       pointer-events: none;
+      transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
     #rotate-tip {
@@ -716,8 +721,10 @@
     }
 
     .inv-card:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(251, 191, 36, 0.55);
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(251, 191, 36, 0.62);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
     }
 
     @keyframes selectedItemGlow {
@@ -1399,6 +1406,41 @@
         padding: 5px 12px;
         font-size: 0.66rem;
       }
+    }
+
+    /* Unified phone safe-area & sleek 1912 handset polish */
+    #top-hud { padding-top: max(3px, env(safe-area-inset-top)); }
+    .modal-box { -webkit-overflow-scrolling: touch; }
+    .phone-frame {
+      position: relative;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(148, 163, 184, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      padding-top: 24px;
+    }
+    .phone-frame::before {
+      content: '';
+      position: absolute;
+      top: 9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 56px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.35);
+    }
+    .phone-call-card {
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    @media (max-width: 640px) {
+      #top-hud { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
+      #bottom-dock { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+      .icon-btn, .hint-btn, .home-btn { min-height: 32px; }
+      .phone-frame { max-width: min(310px, 92vw); }
+    }
+    @media (orientation: landscape) and (max-height: 540px) {
+      #top-hud { padding-top: max(2px, env(safe-area-inset-top)); }
+      .phone-frame { padding: 20px 14px 12px; max-height: 92dvh; }
+      .modal-box { max-height: 92dvh; }
     }
   </style>
 </head>
@@ -2475,7 +2517,27 @@
           return list.slice().sort((a, b) => score(b) - score(a))[0];
         } catch (e) { return null; }
       },
+      playSilentTap(vol = 0.6) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          const ctx = (typeof AudioEngine !== 'undefined' && AudioEngine.ctx) ? AudioEngine.ctx : (this._tapCtx || (this._tapCtx = new AC()));
+          if (ctx.state === 'suspended') ctx.resume();
+          const now = ctx.currentTime;
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(520, now);
+          o.frequency.exponentialRampToValueAtTime(240, now + 0.045);
+          const amp = Math.max(0.01, Math.min(0.12, (Number(vol) || 0.6) * 0.11));
+          g.gain.setValueAtTime(amp, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.055);
+        } catch (e) {}
+      },
       speakBrowser(text, speaker, volume, lang = HMTE_CORE.getLang()) {
+        // Never use robotic browser Bengali TTS: keep new/unmapped Bengali lines silent with a soft tap
+        if (lang === 'bn') { this.playSilentTap(volume); return; }
         if (!('speechSynthesis' in window)) return;
         try {
           window.speechSynthesis.cancel();
@@ -2708,7 +2770,11 @@
       shakeTime: 0,
       flashAlpha: 0,
       flashColor: '#38bdf8',
-      torchAim: { active: false, x: 780, y: 360 },
+      torchAim: { active: false, x: 780, y: 360, curX: 780, curY: 360 },
+      tapRipples: [],
+      sparkEmbers: [],
+      hoverTarget: null,
+      pointerPt: { x: 640, y: 360, active: false },
       // Dialogue Queue
       dialogueQueue: [],
       pendingEndAction: null,
@@ -2997,6 +3063,7 @@
     dom.btnDial1912.addEventListener('click', () => {
       if (state.called1912) return;
       state.called1912 = true;
+      HMTE_CORE.setStoryFlags({ ch2Called1912: true });
       state.phoneBattery = 1;
       AudioEngine.playDialAndRing();
       dom.modalPhone.classList.remove('open');
@@ -3020,15 +3087,15 @@
 
       if (side === 'left') {
         state.chandanRevealed = true;
-        state.torchAim = { active: true, x: 482, y: 355 };
-        spawnCallout(482, 305, '← CHANDAN SARANI', 'DEAD END / DRAIN WORK');
+        state.torchAim = { active: true, x: 416, y: 396, curX: state.torchAim.curX ?? 416, curY: state.torchAim.curY ?? 396 };
+        spawnCallout(416, 355, '← CHANDAN SARANI', 'DEAD END / DRAIN WORK');
         showDialogue('Abhik', "Aha! The torch beam reveals the rusted plate: '← CHANDAN SARANI — DEAD END / DRAIN WORK'. Good thing I didn't walk in there!");
       } else {
         state.ekDaliaRevealed = true;
-        state.torchAim = { active: true, x: 798, y: 355 };
+        state.torchAim = { active: true, x: 884, y: 396, curX: state.torchAim.curX ?? 884, curY: state.torchAim.curY ?? 396 };
         setTension(15);
         dom.enterBanner.classList.add('show');
-        spawnCallout(798, 305, 'EK DALIA LANE →', "MASHI'S HOUSE • SAFE");
+        spawnCallout(884, 355, 'EK DALIA LANE →', "MASHI'S HOUSE • SAFE");
         showDialogue('Abhik', "Yes!! The beam lights up the plate: 'EK DALIA LANE →'! That's Mashi's lane! Tap Ek Dalia Lane to walk in safely.");
       }
     }
@@ -3046,9 +3113,9 @@
       state.phoneBattery = 1; renderInventory();
       dom.enterBanner.classList.remove('show');
       state.abhik.holdingTorch = true;
-      state.torchAim = { active: true, x: 850, y: 410 };
-      state.abhik.targetX = 835;
-      state.abhik.targetY = 445;
+      state.torchAim = { active: true, x: 785, y: 420, curX: state.torchAim.curX ?? 785, curY: state.torchAim.curY ?? 420 };
+      state.abhik.targetX = 780;
+      state.abhik.targetY = 455;
       AudioEngine.playVictoryChime();
 
       queueDialogue([
@@ -3072,10 +3139,13 @@
           onShow: () => {
             state.endings.good = true;
             HMTE_CORE.markEnding('ch2', 'good');
+            const hasWrenchNow = state.inventory.includes('wrench');
             HMTE_CORE.setStoryFlags({
               ch2Torch: true,
               ch2Keys: true,
-              ch2Wrench: Boolean(HMTE_CORE.getStoryFlags().ch2Wrench || state.inventory.includes('wrench')),
+              ch2Wrench: hasWrenchNow,
+              ch3Wrench: hasWrenchNow ? Boolean(HMTE_CORE.getStoryFlags().ch3Wrench) : false,
+              ch4FoundWrench: false,
               ch2Called1912: state.called1912
             });
             HMTE_CORE.markCompleted('chaptertwo.html');
@@ -3199,7 +3269,7 @@
       state.transformerTouched = 0;
       state.inventory = ['phone'];
       restoreSelectedPick();
-      state.torchAim = { active: false, x: 780, y: 360 };
+      state.torchAim = { active: false, x: 884, y: 396, curX: 884, curY: 396 };
       state.callouts = [];
       state.shakeTime = 0;
       state.flashAlpha = 0;
@@ -3250,10 +3320,10 @@
     function applyItemToCanvasPoint(itemId, vx, vy) {
       // 1. Working Torch on Left Signboard / Left Lane
       if (itemId === 'working_torch') {
-        if (vx >= 390 && vx <= 595 && vy >= 280 && vy <= 490) {
+        if (vx >= 345 && vx <= 595 && vy >= 345 && vy <= 505) {
           useTorchOnSign('left'); return true;
         }
-        if (vx >= 695 && vx <= 915 && vy >= 280 && vy <= 490) {
+        if (vx >= 695 && vx <= 955 && vy >= 345 && vy <= 505) {
           useTorchOnSign('right'); return true;
         }
         showDialogue('Abhik', "Shine the Working Beam Torch directly onto the Left or Right Lane Signboards at the fork!");
@@ -3276,10 +3346,68 @@
       return false;
     }
 
+    function getCh2HoverTarget(pt) {
+      if (!state.started || state.scene !== 'highway' || state.phase !== 'explore') return null;
+      const bn = HMTE_CORE.getLang() === 'bn';
+      if (!state.inventory.includes('dead_torch') && !state.inventory.includes('working_torch') && Math.hypot(pt.x - ITEMS.dead_torch.x, pt.y - ITEMS.dead_torch.y) <= 56) {
+        return { x: ITEMS.dead_torch.x, y: ITEMS.dead_torch.y - 34, label: bn ? 'অকেজো টর্চ (নাও)' : 'Dead Torch (Pick up)' };
+      }
+      if (!state.inventory.includes('wrench') && Math.hypot(pt.x - ITEMS.wrench.x, pt.y - ITEMS.wrench.y) <= 56) {
+        return { x: ITEMS.wrench.x, y: ITEMS.wrench.y - 34, label: bn ? 'মরিচা ধরা রেঞ্চ (নাও)' : 'Rusty Wrench (Pick up)' };
+      }
+      if (pt.x >= 215 && pt.x <= 285 && pt.y >= 485 && pt.y <= 535) {
+        return { x: 250, y: 472, label: state.radioOpened ? (bn ? 'পুরনো রেডিও (খালি)' : 'Old Radio (Empty)') : (bn ? 'পুরনো রেডিও (ব্যাটারি দেখো)' : 'Old Radio (Check batteries)') };
+      }
+      if (pt.x >= 352 && pt.x <= 476 && pt.y >= 365 && pt.y <= 430) {
+        return { x: 416, y: 356, label: state.chandanRevealed ? (bn ? 'চন্দন সরণি (কানাগলি)' : 'Chandan Sarani (Dead End)') : (bn ? 'অন্ধকার সাইনবোর্ড (টর্চ ফেলো)' : 'Dark Signboard (Shine Torch)') };
+      }
+      if (pt.x >= 824 && pt.x <= 948 && pt.y >= 365 && pt.y <= 430) {
+        return { x: 884, y: 356, label: state.ekDaliaRevealed ? (bn ? 'এক ডালিয়া লেন ✓' : 'Ek Dalia Lane ✓') : (bn ? 'অন্ধকার সাইনবোর্ড (টর্চ ফেলো)' : 'Dark Signboard (Shine Torch)') };
+      }
+      if (pt.x >= 445 && pt.x <= 602 && pt.y >= 406 && pt.y <= 512) {
+        return { x: 522, y: 415, label: state.chandanRevealed ? (bn ? 'চন্দন সরণি — বিপদ!' : 'Chandan Sarani — Danger!') : (bn ? 'অন্ধকার বাঁ গলি' : 'Dark Left Lane') };
+      }
+      if (pt.x >= 696 && pt.x <= 856 && pt.y >= 406 && pt.y <= 512) {
+        return { x: 778, y: 415, label: state.ekDaliaRevealed ? (bn ? 'এক ডালিয়া লেনে যাও →' : 'Enter Ek Dalia Lane →') : (bn ? 'ডান গলি' : 'Right Lane') };
+      }
+      if (pt.x >= 1010 && pt.x <= 1220 && pt.y >= 170 && pt.y <= 555) {
+        return { x: 1110, y: 175, label: bn ? '১১কেভি ট্রান্সফরমার ⚡ (সাবধান!)' : '11kV Transformer ⚡ (Danger!)' };
+      }
+      if (pt.x >= 70 && pt.x <= 165 && pt.y >= 555 && pt.y <= 640) {
+        return { x: 118, y: 545, label: bn ? 'এনএইচ-৩৭ মাইলফলক' : 'NH-37 Milestone' };
+      }
+      if (pt.x >= 20 && pt.x <= 145 && pt.y >= 360 && pt.y <= 445) {
+        return { x: 82, y: 354, label: bn ? '← উদয়চল গলি' : '← Udaychal Lane' };
+      }
+      if (Math.hypot(pt.x - state.abhik.x, pt.y - (state.abhik.y - 25)) <= 58) {
+        return { x: state.abhik.x, y: state.abhik.y - 102, label: bn ? 'অভিক' : 'Abhik' };
+      }
+      return null;
+    }
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const pt = clientToVirtual(e.clientX, e.clientY);
+      state.pointerPt = { x: pt.x, y: pt.y, active: true };
+      if (state.abhik.holdingTorch && state.phase === 'explore' && state.scene === 'highway') {
+        state.torchAim.active = true;
+        state.torchAim.x = pt.x;
+        state.torchAim.y = pt.y;
+      }
+      state.hoverTarget = getCh2HoverTarget(pt);
+      canvas.style.cursor = state.hoverTarget ? 'pointer' : 'default';
+    });
+    canvas.addEventListener('pointerleave', () => {
+      state.hoverTarget = null;
+      state.pointerPt.active = false;
+      canvas.style.cursor = 'default';
+    });
+
     canvas.addEventListener('pointerdown', (e) => {
       AudioEngine.init();
       if (!state.started || state.scene !== 'highway' || state.phase !== 'explore') return;
       const pt = clientToVirtual(e.clientX, e.clientY);
+      state.tapRipples.push({ x: pt.x, y: pt.y, life: 0.45, maxLife: 0.45 });
 
       // 1. If an inventory item is selected and player taps a valid world target
       if (state.selectedItem) {
@@ -3300,7 +3428,6 @@
       if (!state.inventory.includes('wrench')) {
         if (Math.hypot(pt.x - ITEMS.wrench.x, pt.y - ITEMS.wrench.y) <= 56) {
           state.inventory.push('wrench');
-          HMTE_CORE.setStoryFlags({ ch2Wrench: true });
           AudioEngine.playPickup();
           renderInventory();
           spawnCallout(ITEMS.wrench.x, ITEMS.wrench.y - 36, 'Rusty Iron Wrench', 'Metal • Conductive');
@@ -3332,39 +3459,39 @@
         return;
       }
 
-      // 5. Left Signboard (Chandan Sarani)
-      if (pt.x >= 435 && pt.x <= 535 && pt.y >= 310 && pt.y <= 405) {
+      // 5. Left Signboard (Chandan Sarani — planted on left roadside verge!)
+      if (pt.x >= 352 && pt.x <= 476 && pt.y >= 365 && pt.y <= 430) {
         if (state.chandanRevealed) {
-          spawnCallout(482, 305, '← CHANDAN SARANI', 'DEAD END / DRAIN WORK');
+          spawnCallout(416, 355, '← CHANDAN SARANI', 'DEAD END / DRAIN WORK');
           showDialogue('Abhik', "Confirmed: Left lane is Chandan Sarani (dead end with open drain work). Do NOT go this way.");
         } else {
-          spawnCallout(482, 305, 'Rusted Left Signboard', 'Too Dark to Read');
+          spawnCallout(416, 355, 'Rusted Left Signboard', 'Too Dark to Read');
           showDialogue('Abhik', "A faded, rusted tin nameplate. The moonlight is too weak for me to read it—I need a bright torch beam!");
         }
         return;
       }
 
-      // 6. Right Signboard (Ek Dalia Lane)
-      if (pt.x >= 745 && pt.x <= 850 && pt.y >= 310 && pt.y <= 405) {
+      // 6. Right Signboard (Ek Dalia Lane — planted on right roadside verge!)
+      if (pt.x >= 824 && pt.x <= 948 && pt.y >= 365 && pt.y <= 430) {
         if (state.ekDaliaRevealed) {
-          spawnCallout(798, 305, 'EK DALIA LANE →', "MASHI'S HOUSE • SAFE");
+          spawnCallout(884, 355, 'EK DALIA LANE →', "MASHI'S HOUSE • SAFE");
           showDialogue('Abhik', "Confirmed: Right lane is Ek Dalia Lane! Tap the lane mouth to head to Mashi's house.");
         } else {
-          spawnCallout(798, 305, 'Rusted Right Signboard', 'Too Dark to Read');
+          spawnCallout(884, 355, 'Rusted Right Signboard', 'Too Dark to Read');
           showDialogue('Abhik', "Another faded tin nameplate. I can't make out the letters without shining a working torch on it.");
         }
         return;
       }
 
       // 7. Left Lane Mouth (Chandan Sarani)
-      if (pt.x >= 420 && pt.x <= 590 && pt.y >= 380 && pt.y <= 515) {
+      if (pt.x >= 445 && pt.x <= 602 && pt.y >= 406 && pt.y <= 512) {
         if (state.chandanRevealed) {
-          spawnCallout(505, 395, 'Chandan Sarani', 'DANGEROUS DEAD END');
+          spawnCallout(522, 415, 'Chandan Sarani', 'DANGEROUS DEAD END');
           showDialogue('Abhik', "No way I'm walking into Chandan Sarani—it's a dark dead end with uncovered drainwork!");
         } else if (!state.chandanWarned) {
           state.chandanWarned = true;
           setTension(state.tension + 20);
-          spawnCallout(505, 395, 'Dark Left Lane', 'Warning: Unverified!');
+          spawnCallout(522, 415, 'Dark Left Lane', 'Warning: Unverified!');
           showDialogue('Abhik', "Wait... it's pitch black down this left lane! If I guess wrong and walk into Chandan Sarani, I could get hurt. (Tap again only if you want to risk it blind!)");
         } else {
           triggerBadEndingWrongLane();
@@ -3373,7 +3500,7 @@
       }
 
       // 8. Right Lane Mouth (Ek Dalia Lane)
-      if (pt.x >= 700 && pt.x <= 890 && pt.y >= 380 && pt.y <= 515) {
+      if (pt.x >= 696 && pt.x <= 856 && pt.y >= 406 && pt.y <= 512) {
         enterEkDaliaLane();
         return;
       }
@@ -3457,268 +3584,532 @@
        ========================================================================= */
     function carFlash() { return state.truckX > 150 && state.truckX < 750; }
 
+    // Deterministic stars & fireflies (no per-frame flicker randomness)
+    const CH2_STARS = Array.from({ length: 44 }, (_, i) => ({
+      x: ((i * 197 + 43) % 1240) + 20,
+      y: ((i * 89 + 19) % 210) + 14,
+      r: 0.8 + (i % 3) * 0.55,
+      tw: 1.4 + (i % 5) * 0.6,
+      ph: i * 1.13
+    }));
+    const CH2_FIREFLIES = Array.from({ length: 10 }, (_, i) => ({
+      bx: 110 + i * 112,
+      by: 345 + (i % 4) * 38,
+      rx: 18 + (i % 3) * 10,
+      ry: 10 + (i % 2) * 8,
+      sp: 0.65 + (i % 4) * 0.25,
+      ph: i * 1.7
+    }));
+    const CH2_FONT = "system-ui, 'Noto Serif Bengali', 'Hind Siliguri', sans-serif";
+
     function drawHighwayScene(t) {
       const mode = AudioEngine.settings.mode;
-      // 1. Moonlit Indigo/Slate Night Sky (Comfortable player visibility!)
-      const sky = ctx.createLinearGradient(0, 0, 0, 420);
-      if (mode === 'mild') {
-        sky.addColorStop(0, '#0f1b33'); sky.addColorStop(0.6, '#1e2e4d'); sky.addColorStop(1, '#2b3a59');
-      } else if (mode === 'extreme') {
-        sky.addColorStop(0, '#03060f'); sky.addColorStop(0.6, '#0b1224'); sky.addColorStop(1, '#151e34');
-      } else {
-        sky.addColorStop(0, '#070e1f'); sky.addColorStop(0.6, '#13203b'); sky.addColorStop(1, '#1f2d4a');
-      }
-      ctx.fillStyle = sky; ctx.fillRect(0, 0, VW, 420);
+      const bn = HMTE_CORE.getLang() === 'bn';
+      const flash = carFlash();
 
-      // Hazy Crescent Moon & Drifting Clouds
+      // 1. Layered Moonlit Night Sky
+      const sky = ctx.createLinearGradient(0, 0, 0, 425);
+      if (mode === 'mild') {
+        sky.addColorStop(0, '#0c1830'); sky.addColorStop(0.55, '#192948'); sky.addColorStop(1, '#263758');
+      } else if (mode === 'extreme') {
+        sky.addColorStop(0, '#02050c'); sky.addColorStop(0.55, '#091022'); sky.addColorStop(1, '#121b31');
+      } else {
+        sky.addColorStop(0, '#050b1a'); sky.addColorStop(0.55, '#111d38'); sky.addColorStop(1, '#1d2b48');
+      }
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, VW, 425);
+
+      // Deterministic Twinkling Stars
+      CH2_STARS.forEach(s => {
+        const a = 0.28 + 0.52 * (0.5 + 0.5 * Math.sin(t * s.tw + s.ph));
+        ctx.fillStyle = `rgba(226, 238, 255, ${a.toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Hazy Crescent Moon with Dual Halo
       ctx.save();
-      const moonGlow = ctx.createRadialGradient(640, 92, 12, 640, 92, 140);
-      moonGlow.addColorStop(0, 'rgba(226, 232, 240, 0.35)');
-      moonGlow.addColorStop(1, 'rgba(226, 232, 240, 0)');
-      ctx.fillStyle = moonGlow; ctx.beginPath(); ctx.arc(640, 92, 140, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(640, 92, 26, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = mode === 'mild' ? '#14223d' : '#081022';
-      ctx.beginPath(); ctx.arc(651, 86, 23, 0, Math.PI * 2); ctx.fill();
+      const moonOuter = ctx.createRadialGradient(640, 88, 16, 640, 88, 195);
+      moonOuter.addColorStop(0, 'rgba(226, 232, 240, 0.34)');
+      moonOuter.addColorStop(0.45, 'rgba(148, 163, 184, 0.11)');
+      moonOuter.addColorStop(1, 'rgba(148, 163, 184, 0)');
+      ctx.fillStyle = moonOuter; ctx.beginPath(); ctx.arc(640, 88, 195, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(640, 88, 25, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = mode === 'mild' ? '#12203b' : '#070f20';
+      ctx.beginPath(); ctx.arc(650, 82, 22, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
 
-      // Drifting Night Clouds
-      ctx.fillStyle = 'rgba(148, 163, 184, 0.08)';
-      const cOff = (t * 10) % 1400;
+      // Smooth Drifting Night Clouds
+      ctx.save();
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.075)';
+      const c1 = ((t * 9) % 1620) - 200;
+      const c2 = 1480 - ((t * 6.5) % 1680);
       ctx.beginPath();
-      ctx.ellipse(220 + cOff * 0.4, 115, 160, 26, 0, 0, Math.PI * 2);
-      ctx.ellipse(980 - cOff * 0.3, 145, 190, 30, 0, 0, Math.PI * 2);
+      ctx.ellipse(c1, 112, 165, 24, 0, 0, Math.PI * 2);
+      ctx.ellipse(c1 + 80, 122, 110, 18, 0, 0, Math.PI * 2);
+      ctx.ellipse(c2, 146, 185, 26, 0, 0, Math.PI * 2);
       ctx.fill();
+      ctx.restore();
 
-      // Distant Residential Silhouettes & Coconut/Neem Trees
-      ctx.fillStyle = '#0c1324';
-      ctx.fillRect(0, 220, 420, 210);
-      ctx.fillRect(585, 200, 125, 230);
-      ctx.fillRect(885, 215, 395, 215);
+      // Distant Treeline, Rooftops, Water Tank & Swaying Palm Fronds
+      const sway = Math.sin(t * 1.35) * 4.5;
+      ctx.fillStyle = '#091020';
+      ctx.fillRect(0, 232, 415, 200);
+      ctx.fillRect(580, 208, 130, 224);
+      ctx.fillRect(885, 218, 395, 214);
+      // Rooftop Sintex tank & TV mast silhouette
+      ctx.fillStyle = '#0d162a';
+      ctx.fillRect(598, 184, 24, 24);
+      ctx.fillRect(604, 180, 12, 4);
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(676, 208); ctx.lineTo(676, 168); ctx.moveTo(664, 178); ctx.lineTo(688, 178); ctx.moveTo(668, 186); ctx.lineTo(684, 186); ctx.stroke();
+
+      // Swaying Neem & Coconut Silhouettes
+      const drawCanopy = (cx, cy, r) => {
+        ctx.fillStyle = '#08111f';
+        ctx.beginPath();
+        ctx.arc(cx + sway * 0.5, cy, r, 0, Math.PI * 2);
+        ctx.arc(cx - r * 0.65 + sway * 0.35, cy + 12, r * 0.72, 0, Math.PI * 2);
+        ctx.arc(cx + r * 0.65 + sway * 0.65, cy + 10, r * 0.76, 0, Math.PI * 2);
+        ctx.fill();
+      };
+      drawCanopy(92, 225, 48);
+      drawCanopy(355, 224, 42);
+      drawCanopy(960, 214, 52);
+      drawCanopy(1225, 220, 46);
+
+      // Overhead Sagging Power Cables into 11kV Transformer
+      ctx.strokeStyle = 'rgba(71, 85, 105, 0.55)'; ctx.lineWidth = 1.4;
+      [186, 198, 210].forEach((yOff, idx) => {
+        ctx.beginPath();
+        ctx.moveTo(0, yOff + 22);
+        ctx.quadraticCurveTo(540, yOff + 52 + idx * 4, 1086 + idx * 24, 186);
+        ctx.stroke();
+      });
 
       // Far-left continuity marker: "← Udaychal Lane"
-      ctx.fillStyle = '#334155'; ctx.fillRect(76, 385, 6, 80);
-      ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.roundRect(24, 372, 114, 24, 4); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center';
-      ctx.fillText('← Udaychal Lane', 81, 388);
+      ctx.fillStyle = '#334155'; ctx.fillRect(76, 385, 7, 82);
+      ctx.fillStyle = '#182338'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.roundRect(22, 370, 118, 26, 5); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#e2e8f0'; ctx.font = `bold 10px ${CH2_FONT}`; ctx.textAlign = 'center';
+      ctx.fillText(bn ? '← উদয়চল গলি' : '← Udaychal Lane', 81, 387);
 
-      // 2. Two Branching Residential Lanes (Left: Chandan Sarani | Right: Ek Dalia Lane)
-      // Left Fork (Chandan Sarani)
-      const leftLane = ctx.createLinearGradient(505, 340, 505, 515);
-      leftLane.addColorStop(0, '#040711'); leftLane.addColorStop(1, '#182238');
+      // 2. Grounded Horizon Band & Natural Earthen Land (y = 408..510)
+      const landG = ctx.createLinearGradient(0, 404, 0, 512);
+      landG.addColorStop(0, '#0a1220');
+      landG.addColorStop(0.55, '#131d2d');
+      landG.addColorStop(1, '#1c2536');
+      ctx.fillStyle = landG;
+      ctx.fillRect(0, 406, VW, 106);
+
+      // Soft horizon mist separating background silhouettes from ground plane
+      const mistG = ctx.createLinearGradient(0, 386, 0, 424);
+      mistG.addColorStop(0, 'rgba(30, 45, 72, 0)');
+      mistG.addColorStop(0.5, 'rgba(38, 56, 88, 0.22)');
+      mistG.addColorStop(1, 'rgba(15, 23, 42, 0)');
+      ctx.fillStyle = mistG;
+      ctx.fillRect(0, 386, VW, 38);
+
+      // Two Grounded Receding Village Lanes (flat on land from y=510 back to horizon y=408!)
+      // Left Lane (Chandan Sarani)
+      const leftLane = ctx.createLinearGradient(520, 408, 520, 512);
+      leftLane.addColorStop(0, state.chandanRevealed ? '#1c0c12' : '#060a14');
+      leftLane.addColorStop(1, '#1d273b');
       ctx.fillStyle = leftLane;
-      ctx.beginPath(); ctx.moveTo(455, 345); ctx.lineTo(565, 345); ctx.lineTo(605, 515); ctx.lineTo(415, 515); ctx.closePath(); ctx.fill();
-      // Right Fork (Ek Dalia Lane)
-      const rightLane = ctx.createLinearGradient(795, 340, 795, 515);
-      rightLane.addColorStop(0, state.ekDaliaRevealed ? '#063329' : '#040711');
-      rightLane.addColorStop(1, '#182238');
-      ctx.fillStyle = rightLane;
-      ctx.beginPath(); ctx.moveTo(725, 345); ctx.lineTo(835, 345); ctx.lineTo(895, 515); ctx.lineTo(695, 515); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(494, 408); ctx.lineTo(548, 408); ctx.lineTo(604, 510); ctx.lineTo(436, 510); ctx.closePath(); ctx.fill();
+      // Left Lane low mossy compound wall edges receding to horizon
+      ctx.fillStyle = '#161f30';
+      ctx.beginPath(); ctx.moveTo(436, 510); ctx.lineTo(494, 408); ctx.lineTo(494, 392); ctx.lineTo(426, 488); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(100, 116, 139, 0.35)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(436, 510); ctx.lineTo(494, 408); ctx.moveTo(604, 510); ctx.lineTo(548, 408); ctx.stroke();
+      // Faint red-white barricade hint deep inside Chandan Sarani once revealed
+      if (state.chandanRevealed) {
+        ctx.fillStyle = '#dc2626'; ctx.fillRect(504, 424, 34, 6);
+        ctx.fillStyle = '#f8fafc'; ctx.fillRect(512, 424, 7, 6); ctx.fillRect(525, 424, 7, 6);
+      }
 
-      // Verified soft green glow on Ek Dalia Lane once illuminated
+      // Right Lane (Ek Dalia Lane)
+      const rightLane = ctx.createLinearGradient(780, 408, 780, 512);
+      rightLane.addColorStop(0, state.ekDaliaRevealed ? '#073c2f' : '#060a14');
+      rightLane.addColorStop(1, '#1d273b');
+      ctx.fillStyle = rightLane;
+      ctx.beginPath(); ctx.moveTo(752, 408); ctx.lineTo(806, 408); ctx.lineTo(864, 510); ctx.lineTo(696, 510); ctx.closePath(); ctx.fill();
+      // Right Lane low compound wall edge receding to horizon
+      ctx.fillStyle = '#161f30';
+      ctx.beginPath(); ctx.moveTo(864, 510); ctx.lineTo(806, 408); ctx.lineTo(806, 392); ctx.lineTo(874, 488); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(100, 116, 139, 0.35)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(696, 510); ctx.lineTo(752, 408); ctx.moveTo(864, 510); ctx.lineTo(806, 408); ctx.stroke();
+
       if (state.ekDaliaRevealed) {
         ctx.save();
-        ctx.strokeStyle = 'rgba(52, 211, 153, 0.7)'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(725, 345); ctx.lineTo(835, 345); ctx.lineTo(895, 515); ctx.lineTo(695, 515); ctx.closePath(); ctx.stroke();
+        const gPulse = 0.42 + 0.35 * Math.sin(t * 3.2);
+        ctx.strokeStyle = `rgba(52, 211, 153, ${gPulse.toFixed(3)})`; ctx.lineWidth = 2.6;
+        ctx.shadowColor = '#10b981'; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.moveTo(696, 510); ctx.lineTo(752, 408); ctx.lineTo(806, 408); ctx.lineTo(864, 510); ctx.stroke();
         ctx.restore();
       }
 
-      // 3. Rusted Tin Lane Signboards (Faded until illuminated by Working Beam Torch!)
-      // Left Signboard
-      ctx.fillStyle = '#475569'; ctx.fillRect(480, 355, 6, 85);
-      ctx.fillStyle = state.chandanRevealed ? '#451a1a' : '#263042';
-      ctx.strokeStyle = state.chandanRevealed ? '#f87171' : '#64748b'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.roundRect(430, 326, 108, 38, 4); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = state.chandanRevealed ? '#fecaca' : '#64748b';
-      ctx.font = 'bold 9.5px system-ui'; ctx.textAlign = 'center';
-      ctx.fillText(state.chandanRevealed ? '← CHANDAN SARANI' : carFlash() ? 'CH_ND_N ...' : '??? [DARK]', 484, 342);
-      ctx.font = 'bold 8px system-ui';
-      ctx.fillText(state.chandanRevealed ? 'DEAD END / DRAIN' : 'SHINE TORCH', 484, 356);
+      // Natural Center Y-Fork Divider Island (between left & right lanes)
+      ctx.save();
+      ctx.fillStyle = '#14201c';
+      ctx.beginPath(); ctx.moveTo(604, 510); ctx.lineTo(632, 408); ctx.lineTo(668, 408); ctx.lineTo(696, 510); ctx.closePath(); ctx.fill();
+      // Black & white painted roadside culvert curb on center island
+      for (let i = 0; i < 6; i++) {
+        ctx.fillStyle = i % 2 === 0 ? '#cbd5e1' : '#1e293b';
+        ctx.fillRect(608 + i * 14, 502, 14, 7);
+      }
+      // Small natural roadside shrub & fork reflector post on divider island
+      ctx.fillStyle = '#0e241b';
+      ctx.beginPath(); ctx.arc(650, 468, 16, 0, Math.PI * 2); ctx.arc(638, 474, 12, 0, Math.PI * 2); ctx.arc(663, 474, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#475569'; ctx.fillRect(648, 444, 4, 44);
+      ctx.fillStyle = '#f59e0b'; ctx.fillRect(644, 446, 12, 10);
+      ctx.fillStyle = '#0f172a'; ctx.font = '900 8px system-ui'; ctx.textAlign = 'center';
+      ctx.fillText('◄►', 650, 454);
+      ctx.restore();
 
-      // Right Signboard
-      ctx.fillStyle = '#475569'; ctx.fillRect(796, 355, 6, 85);
-      ctx.fillStyle = state.ekDaliaRevealed ? '#064e3b' : '#263042';
-      ctx.strokeStyle = state.ekDaliaRevealed ? '#34d399' : '#64748b'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.roundRect(746, 326, 108, 38, 4); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = state.ekDaliaRevealed ? '#a7f3d0' : '#64748b';
-      ctx.font = 'bold 9.5px system-ui'; ctx.textAlign = 'center';
-      ctx.fillText(state.ekDaliaRevealed ? 'EK DALIA LANE →' : carFlash() ? 'EK D_L__ ...' : '??? [DARK]', 800, 342);
-      ctx.font = 'bold 8px system-ui';
-      ctx.fillText(state.ekDaliaRevealed ? "MASHI'S HOUSE" : 'SHINE TORCH', 800, 356);
+      // 4. National Highway NH-37 Gravel Shoulder, Grass Verge, Curb & Damp Asphalt
+      ctx.fillStyle = '#1b2334'; ctx.fillRect(0, 506, VW, 29);
+      // Natural roadside grass tufts along the verge
+      ctx.strokeStyle = '#1f3a2e'; ctx.lineWidth = 1.6;
+      [55, 138, 392, 424, 616, 682, 878, 916, 1020, 1190].forEach(gx => {
+        ctx.beginPath();
+        ctx.moveTo(gx, 507); ctx.lineTo(gx - 4, 498);
+        ctx.moveTo(gx, 507); ctx.lineTo(gx + 1, 495);
+        ctx.moveTo(gx, 507); ctx.lineTo(gx + 5, 499);
+        ctx.stroke();
+      });
+      ctx.fillStyle = '#334155'; ctx.fillRect(0, 533, VW, 6); // Concrete curb edge
 
-      // 4. National Highway NH-37 Shoulder & Asphalt Foreground
-      ctx.fillStyle = '#1e2638'; ctx.fillRect(0, 505, VW, 34); // Gravel shoulder
+      // 3. Weathered Enamel Lane Signboards — Planted on the ROADSIDE VERGES beside each lane (never blocking the lane!)
+      const drawSignboard = (poleX, revealed, isRight, titleRevealed, subRevealed, flashTxt) => {
+        const bx = poleX - 56;
+        // Concrete plinth base anchored into the roadside earth
+        ctx.fillStyle = 'rgba(0,0,0,0.42)'; ctx.beginPath(); ctx.ellipse(poleX, 508, 16, 4, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.roundRect(poleX - 10, 496, 20, 12, 2); ctx.fill();
+        // Galvanized steel post
+        ctx.fillStyle = '#64748b'; ctx.fillRect(poleX - 3, 412, 6, 86);
+        ctx.fillStyle = 'rgba(0,0,0,0.32)'; ctx.fillRect(poleX + 1, 412, 2, 86);
+        // Sign plate
+        ctx.save();
+        if (revealed) {
+          ctx.shadowColor = isRight ? '#10b981' : '#ef4444';
+          ctx.shadowBlur = 12;
+        }
+        ctx.fillStyle = revealed ? (isRight ? '#064e3b' : '#451a1a') : '#232d3f';
+        ctx.strokeStyle = revealed ? (isRight ? '#34d399' : '#f87171') : (flash ? '#cbd5e1' : '#64748b');
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(bx, 376, 112, 40, 5); ctx.fill(); ctx.stroke();
+        ctx.restore();
+        // Corner rivets
+        ctx.fillStyle = '#94a3b8';
+        [[bx + 6, 382], [bx + 106, 382], [bx + 6, 410], [bx + 106, 410]].forEach(([rx, ry]) => {
+          ctx.beginPath(); ctx.arc(rx, ry, 1.5, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.fillStyle = revealed ? (isRight ? '#a7f3d0' : '#fecaca') : (flash ? '#fef08a' : '#7b8aa1');
+        ctx.font = `bold 9.5px ${CH2_FONT}`; ctx.textAlign = 'center';
+        ctx.fillText(revealed ? titleRevealed : flash ? flashTxt : (bn ? '??? [অন্ধকার]' : '??? [DARK]'), poleX, 393);
+        ctx.font = `bold 8px ${CH2_FONT}`;
+        ctx.fillText(revealed ? subRevealed : (bn ? 'টর্চ ফেলো' : 'SHINE TORCH'), poleX, 408);
+      };
+      drawSignboard(416, state.chandanRevealed, false, bn ? '← চন্দন সরণি' : '← CHANDAN SARANI', bn ? 'কানাগলি / ড্রেন' : 'DEAD END / DRAIN', 'CH_ND_N ...');
+      drawSignboard(884, state.ekDaliaRevealed, true, bn ? 'এক ডালিয়া লেন →' : 'EK DALIA LANE →', bn ? 'মাসির বাড়ি' : "MASHI'S HOUSE", 'EK D_L__ ...');
       const road = ctx.createLinearGradient(0, 539, 0, VH);
-      road.addColorStop(0, '#161c2c'); road.addColorStop(1, '#090d16');
+      road.addColorStop(0, '#171f31'); road.addColorStop(0.5, '#101624'); road.addColorStop(1, '#070b14');
       ctx.fillStyle = road; ctx.fillRect(0, 539, VW, VH - 539);
 
-      // White Dashed Highway Stripes & Reflective Cat's-Eye Studs
-      ctx.fillStyle = 'rgba(226, 232, 240, 0.55)';
+      // Wet Rainwater Puddle with Live Moonlight & Spark Shimmer
+      ctx.save();
+      ctx.beginPath(); ctx.ellipse(930, 588, 92, 16, -0.05, 0, Math.PI * 2);
+      const pud = ctx.createLinearGradient(838, 574, 1022, 602);
+      pud.addColorStop(0, 'rgba(30, 41, 59, 0.72)');
+      pud.addColorStop(0.5, state.sparkTimer > 0 ? 'rgba(56, 189, 248, 0.42)' : 'rgba(148, 163, 184, 0.22)');
+      pud.addColorStop(1, 'rgba(15, 23, 42, 0.72)');
+      ctx.fillStyle = pud; ctx.fill();
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.restore();
+
+      // White Dashed Highway Stripes & Glowing Cat's-Eye Studs
       for (let x = 30; x < VW; x += 130) {
+        ctx.fillStyle = 'rgba(226, 232, 240, 0.5)';
         ctx.fillRect(x, 628, 72, 7);
-        ctx.fillStyle = '#fbbf24'; ctx.fillRect(x + 95, 630, 8, 4);
-        ctx.fillStyle = 'rgba(226, 232, 240, 0.55)';
+        ctx.save();
+        ctx.fillStyle = flash ? '#fef08a' : '#f59e0b';
+        if (flash) { ctx.shadowColor = '#fde047'; ctx.shadowBlur = 8; }
+        ctx.fillRect(x + 95, 629, 9, 5);
+        ctx.restore();
       }
 
       // NH-37 Concrete Milestone (Bottom Left)
+      ctx.save();
+      ctx.fillStyle = 'rgba(0,0,0,0.42)'; ctx.beginPath(); ctx.ellipse(118, 624, 32, 6, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.roundRect(92, 566, 52, 22, [14, 14, 0, 0]); ctx.fill();
       ctx.fillStyle = '#e2e8f0'; ctx.fillRect(92, 588, 52, 34);
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center';
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1; ctx.strokeRect(92, 588, 52, 34);
+      ctx.fillStyle = '#0f172a'; ctx.font = '900 10px system-ui'; ctx.textAlign = 'center';
       ctx.fillText('NH-37', 118, 581); ctx.fillText('4 KM', 118, 608);
+      ctx.restore();
 
-      // 5. Raju's Closed Tea & Paan Stall (Left-Center)
-      ctx.fillStyle = '#334155'; // Corrugated tin roof
-      ctx.beginPath(); ctx.moveTo(138, 290); ctx.lineTo(392, 278); ctx.lineTo(398, 304); ctx.lineTo(132, 312); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#1e293b'; ctx.fillRect(150, 308, 232, 175); // Body
-      // Rolled-down blue-grey shutter
-      ctx.fillStyle = '#3b4a63'; ctx.fillRect(166, 336, 200, 134);
+      // 5. Raju's Closed Tea & Paan Stall (Detailed Slatted Shutter, Padlock, Retro Radio)
+      ctx.save();
+      ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(144, 480, 246, 12);
+      // Corrugated tin roof + overhang shadow
+      const roofG = ctx.createLinearGradient(132, 278, 132, 312);
+      roofG.addColorStop(0, '#475569'); roofG.addColorStop(1, '#1e293b');
+      ctx.fillStyle = roofG;
+      ctx.beginPath(); ctx.moveTo(136, 290); ctx.lineTo(394, 276); ctx.lineTo(400, 304); ctx.lineTo(130, 314); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(148,163,184,0.28)'; ctx.lineWidth = 1.5;
+      for (let rx = 152; rx < 390; rx += 18) {
+        ctx.beginPath(); ctx.moveTo(rx, 289 - (rx - 152) * 0.05); ctx.lineTo(rx - 4, 312 - (rx - 152) * 0.03); ctx.stroke();
+      }
+      // Body & Beveled Shutter
+      ctx.fillStyle = '#182234'; ctx.fillRect(150, 308, 232, 175);
+      const shutG = ctx.createLinearGradient(166, 336, 366, 470);
+      shutG.addColorStop(0, '#465875'); shutG.addColorStop(1, '#2c3a50');
+      ctx.fillStyle = shutG; ctx.fillRect(166, 336, 200, 134);
       ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2;
-      for (let sy = 350; sy < 470; sy += 14) {
+      for (let sy = 350; sy < 470; sy += 13) {
         ctx.beginPath(); ctx.moveTo(166, sy); ctx.lineTo(366, sy); ctx.stroke();
       }
-      // Shop Signboard
-      ctx.fillStyle = '#92400e'; ctx.fillRect(172, 308, 188, 24);
-      ctx.fillStyle = '#fef3c7'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
-      ctx.fillText("RAJU'S TEA & PAAN", 266, 324);
-      // Wooden Ledge & Bench
-      ctx.fillStyle = '#78350f'; ctx.fillRect(156, 470, 220, 12);
-      ctx.fillStyle = '#5c2b0e'; ctx.fillRect(175, 526, 145, 12);
-      ctx.fillRect(186, 538, 10, 24); ctx.fillRect(300, 538, 10, 24);
+      // Shutter brass padlock
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(266, 456, 5, Math.PI, 0); ctx.stroke();
+      ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.roundRect(260, 456, 12, 11, 2); ctx.fill();
 
-      // Old Transistor Radio on Bench
+      // Painted Shop Signboard
+      ctx.fillStyle = '#92400e'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.roundRect(172, 308, 188, 24, 3); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fef3c7'; ctx.font = `bold 11px ${CH2_FONT}`; ctx.textAlign = 'center';
+      ctx.fillText(bn ? 'রাজুর চা ও পান দোকান' : "RAJU'S TEA & PAAN", 266, 324);
+
+      // Wooden Counter Ledge, Bench & Roadside Plastic Stool
+      ctx.fillStyle = '#78350f'; ctx.fillRect(154, 470, 224, 13);
+      ctx.fillStyle = '#92400e'; ctx.fillRect(154, 470, 224, 3);
+      ctx.fillStyle = 'rgba(0,0,0,0.42)'; ctx.beginPath(); ctx.ellipse(248, 565, 76, 7, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#5c2b0e'; ctx.beginPath(); ctx.roundRect(174, 526, 148, 13, 3); ctx.fill();
+      ctx.fillStyle = '#451f0a'; ctx.fillRect(186, 539, 10, 24); ctx.fillRect(300, 539, 10, 24);
+      // Small red plastic tea-stall stool beside bench
+      ctx.fillStyle = '#991b1b'; ctx.beginPath(); ctx.roundRect(334, 536, 28, 7, 3); ctx.fill();
+      ctx.strokeStyle = '#7f1d1d'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(338, 543); ctx.lineTo(334, 563); ctx.moveTo(358, 543); ctx.lineTo(362, 563); ctx.stroke();
+
+      // Detailed Retro Transistor Radio on Bench
       ctx.fillStyle = state.radioOpened ? '#334155' : '#475569';
-      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.roundRect(222, 496, 54, 30, 4); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(238, 511, 9, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#fbbf24'; ctx.fillRect(252, 502, 18, 6);
-      ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(270, 496); ctx.lineTo(286, 470); ctx.stroke();
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(220, 495, 58, 31, 5); ctx.fill(); ctx.stroke();
+      // Speaker grille
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(237, 511, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#475569';
+      for (let gx = -5; gx <= 5; gx += 5) for (let gy = -5; gy <= 5; gy += 5) {
+        ctx.fillRect(236 + gx, 510 + gy, 2, 2);
+      }
+      // Frequency dial + red needle
+      ctx.fillStyle = '#fef08a'; ctx.fillRect(252, 501, 20, 7);
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(261, 501, 2, 7);
+      ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.arc(262, 516, 4, 0, Math.PI * 2); ctx.fill();
+      // Telescopic antenna
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(272, 495); ctx.lineTo(290, 466); ctx.stroke();
+      ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(290, 466, 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
 
       // 6. Roadside 11kV Pole-Mounted Distribution Transformer (Far Right)
+      ctx.save();
+      // Angled steel guy-wire anchored to roadside dirt
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(1160, 225); ctx.lineTo(1248, 525); ctx.stroke();
+      ctx.fillStyle = '#334155'; ctx.fillRect(1242, 520, 12, 10);
       ctx.fillStyle = '#475569';
-      ctx.fillRect(1058, 175, 14, 355);
-      ctx.fillRect(1148, 175, 14, 355);
-      ctx.fillStyle = '#334155'; ctx.fillRect(1042, 265, 136, 10); // Crossbar
+      ctx.fillRect(1058, 175, 15, 360); ctx.fillRect(1148, 175, 15, 360);
+      // Grounded concrete pole collars
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(1052, 522, 27, 15); ctx.fillRect(1142, 522, 27, 15);
+      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      ctx.fillRect(1058, 175, 4, 360); ctx.fillRect(1148, 175, 4, 360);
+      ctx.fillStyle = '#334155'; ctx.fillRect(1040, 265, 140, 11);
       // Transformer Tank + Cooling Fins
       ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.roundRect(1072, 200, 76, 65, 5); ctx.fill(); ctx.stroke();
-      // Ceramic Insulators
-      ctx.fillStyle = '#94a3b8';
-      [1086, 1110, 1134].forEach(ix => ctx.fillRect(ix - 4, 182, 8, 18));
-      // Metal Feeder Pillar Box + Yellow Danger Skull Plaque
-      ctx.fillStyle = '#334155'; ctx.fillRect(1082, 340, 56, 78);
-      ctx.fillStyle = '#facc15'; ctx.fillRect(1092, 354, 36, 24);
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 9px system-ui'; ctx.textAlign = 'center';
+      ctx.beginPath(); ctx.roundRect(1070, 198, 80, 67, 5); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+      for (let fx = 1078; fx <= 1142; fx += 8) {
+        ctx.beginPath(); ctx.moveTo(fx, 205); ctx.lineTo(fx, 258); ctx.stroke();
+      }
+      // Ribbed Porcelain Insulators
+      [1086, 1110, 1134].forEach(ix => {
+        ctx.fillStyle = '#cbd5e1'; ctx.fillRect(ix - 4, 180, 8, 18);
+        ctx.fillStyle = '#64748b'; ctx.fillRect(ix - 6, 184, 12, 3); ctx.fillRect(ix - 6, 190, 12, 3);
+      });
+      // Feeder Pillar Box + Yellow 11kV Danger Plaque
+      ctx.fillStyle = '#334155'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(1080, 338, 60, 82, 4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#facc15'; ctx.fillRect(1091, 352, 38, 26);
+      ctx.fillStyle = '#0f172a'; ctx.font = '900 9.5px system-ui'; ctx.textAlign = 'center';
       ctx.fillText('11kV ⚡', 1110, 369);
 
-      // Animated Jagged Blue Electric Arc Sparks on Transformer!
+      // Animated Branching Blue Electric Arc + Halo + Embers!
       if (state.sparkTimer > 0) {
-        ctx.save();
-        ctx.strokeStyle = '#7dd3fc'; ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 16; ctx.lineWidth = 3;
+        const arcG = ctx.createRadialGradient(1110, 210, 6, 1110, 210, 130);
+        arcG.addColorStop(0, 'rgba(125, 211, 252, 0.45)');
+        arcG.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = arcG; ctx.beginPath(); ctx.arc(1110, 210, 130, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#e0f2fe'; ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 18; ctx.lineWidth = 2.8;
         ctx.beginPath();
-        let sx = 1110, sy = 205;
+        let sx = 1110, sy = 192;
         ctx.moveTo(sx, sy);
-        for (let k = 0; k < 5; k++) {
-          sx += (Math.random() - 0.5) * 48;
-          sy += (Math.random() - 0.3) * 32;
+        for (let k = 1; k <= 5; k++) {
+          sx = 1110 + Math.sin(t * 58 + k * 2.1) * 26;
+          sy += 16;
           ctx.lineTo(sx, sy);
         }
         ctx.stroke();
-        ctx.restore();
       }
+      state.sparkEmbers.forEach(em => {
+        ctx.fillStyle = `rgba(125, 211, 252, ${Math.max(0, em.life / em.maxLife).toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(em.x, em.y, em.r, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.restore();
 
-      // 7. Periodic Passing Highway Truck Headlight Sweep
+      // Subtle Ambient Fireflies / Night Moths
+      CH2_FIREFLIES.forEach(ff => {
+        const fx = ff.bx + Math.sin(t * ff.sp + ff.ph) * ff.rx;
+        const fy = ff.by + Math.cos(t * ff.sp * 1.3 + ff.ph) * ff.ry;
+        const fa = 0.22 + 0.45 * (0.5 + 0.5 * Math.sin(t * 3.1 + ff.ph));
+        ctx.fillStyle = `rgba(253, 224, 71, ${fa.toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(fx, fy, 1.8, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // 7. Periodic Passing Highway Car Volumetric Headlight Sweep
       if (state.truckX > -280 && state.truckX < VW + 380) {
         ctx.save();
-        const beam = ctx.createLinearGradient(state.truckX, 662, state.truckX + 360, 662);
-        beam.addColorStop(0, 'rgba(254, 249, 195, 0.45)');
+        const beam = ctx.createLinearGradient(state.truckX, 662, state.truckX + 420, 662);
+        beam.addColorStop(0, 'rgba(254, 249, 195, 0.52)');
+        beam.addColorStop(0.55, 'rgba(254, 249, 195, 0.16)');
         beam.addColorStop(1, 'rgba(254, 249, 195, 0)');
         ctx.fillStyle = beam;
         ctx.beginPath();
-        ctx.moveTo(state.truckX, 657);
-        ctx.lineTo(state.truckX + 360, 560);
-        ctx.lineTo(state.truckX + 360, 712);
-        ctx.lineTo(state.truckX, 668);
+        ctx.moveTo(state.truckX, 654);
+        ctx.lineTo(state.truckX + 420, 535);
+        ctx.lineTo(state.truckX + 420, 716);
+        ctx.lineTo(state.truckX, 670);
         ctx.closePath();
         ctx.fill();
         ctx.restore();
       }
     }
 
-    function drawCar() {
+    function drawCar(t) {
       const x = state.truckX;
       if (x <= -280 || x >= VW + 380) return;
-      ctx.save(); ctx.translate(x - 200, 0);
-      ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.beginPath(); ctx.ellipse(102, 708, 118, 9, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#b91c1c';
-      ctx.beginPath(); ctx.roundRect(0, 648, 205, 46, [18, 26, 8, 8]); ctx.fill();
+      const bounce = Math.sin(t * 28) * 1.2;
+      ctx.save(); ctx.translate(x - 200, bounce);
+      ctx.fillStyle = 'rgba(0,0,0,0.48)'; ctx.beginPath(); ctx.ellipse(102, 708 - bounce, 120, 10, 0, 0, Math.PI * 2); ctx.fill();
+      // Car Body with metallic highlight
+      const bodyG = ctx.createLinearGradient(0, 614, 0, 694);
+      bodyG.addColorStop(0, '#dc2626'); bodyG.addColorStop(0.5, '#b91c1c'); bodyG.addColorStop(1, '#7f1d1d');
+      ctx.fillStyle = bodyG;
+      ctx.beginPath(); ctx.roundRect(0, 648, 206, 46, [18, 26, 8, 8]); ctx.fill();
       ctx.beginPath(); ctx.moveTo(34, 650); ctx.lineTo(60, 614); ctx.lineTo(134, 614); ctx.lineTo(170, 650); ctx.fill();
+      // Glass Windows
       ctx.fillStyle = '#93c5fd';
       ctx.beginPath(); ctx.moveTo(48, 647); ctx.lineTo(66, 621); ctx.lineTo(94, 621); ctx.lineTo(94, 647); ctx.fill();
       ctx.beginPath(); ctx.moveTo(102, 621); ctx.lineTo(130, 621); ctx.lineTo(156, 647); ctx.lineTo(102, 647); ctx.fill();
-      ctx.fillStyle = '#fef9c3'; ctx.fillRect(197, 657, 10, 11);
-      ctx.fillStyle = '#fca5a5'; ctx.fillRect(-2, 657, 7, 12);
+      // Glowing Headlight & Taillight
+      ctx.save();
+      ctx.shadowColor = '#fef08a'; ctx.shadowBlur = 14;
+      ctx.fillStyle = '#fef9c3'; ctx.fillRect(197, 656, 11, 12);
+      ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 12;
+      ctx.fillStyle = '#fca5a5'; ctx.fillRect(-3, 656, 8, 13);
+      ctx.restore();
+      // Spinning Spoked Wheels
+      const rot = x * 0.08;
       [46, 160].forEach(wx => {
-        ctx.fillStyle = '#020617'; ctx.beginPath(); ctx.arc(wx, 692, 19, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.arc(wx, 692, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.save(); ctx.translate(wx, 692 - bounce * 0.4);
+        ctx.fillStyle = '#020617'; ctx.beginPath(); ctx.arc(0, 0, 19, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.arc(0, 0, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+        for (let k = 0; k < 3; k++) {
+          const ang = rot + (k * Math.PI) / 3;
+          ctx.beginPath(); ctx.moveTo(Math.cos(ang) * -8, Math.sin(ang) * -8); ctx.lineTo(Math.cos(ang) * 8, Math.sin(ang) * 8); ctx.stroke();
+        }
+        ctx.restore();
       });
       ctx.restore();
     }
 
     function drawAbhikAndTorch(t) {
       const a = state.abhik;
+      const moving = Math.hypot(a.targetX - a.x, a.targetY - a.y) > 2.5;
+      const walkSwing = moving ? Math.sin(t * 11.5) * 12 : 0;
+      const walkBob = moving ? Math.abs(Math.sin(t * 11.5)) * -3.5 : 0;
+      const breathe = Math.sin(t * 2.6) * 1.4;
+      const isBlinking = (t % 4.3) > 4.16;
+
       ctx.save();
       ctx.translate(a.x, a.y);
 
-      const breathe = Math.sin(t * 2.8) * 1.4;
-      const walkSwing = (Math.abs(a.targetX - a.x) > 3 || Math.abs(a.targetY - a.y) > 3) ? Math.sin(t * 11) * 12 : 0;
-
-      // Shadow
-      ctx.fillStyle = 'rgba(0,0,0,0.5)';
+      // Ground Shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.52)';
       ctx.beginPath(); ctx.ellipse(0, 48, 28, 8, 0, 0, Math.PI * 2); ctx.fill();
 
       // Jeans & Sneakers
       ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 11; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(-4, 6); ctx.lineTo(-6 - walkSwing, 42); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(6, 6); ctx.lineTo(8 + walkSwing, 42); ctx.stroke();
-      ctx.fillStyle = '#cbd5e1';
-      ctx.fillRect(-10 - walkSwing, 40, 16, 7); ctx.fillRect(4 + walkSwing, 40, 16, 7);
+      ctx.beginPath(); ctx.moveTo(-4, 6 + walkBob); ctx.lineTo(-6 - walkSwing, 42); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(6, 6 + walkBob); ctx.lineTo(8 + walkSwing, 42); ctx.stroke();
+      ctx.fillStyle = '#e2e8f0';
+      ctx.beginPath(); ctx.roundRect(-11 - walkSwing, 39, 17, 7, 3); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(3 + walkSwing, 39, 17, 7, 3); ctx.fill();
+
+      // Backpack silhouette behind shoulders
+      ctx.fillStyle = '#1e3a8a';
+      ctx.beginPath(); ctx.roundRect(-21, -44 + breathe + walkBob, 11, 36, 5); ctx.fill();
 
       // Dark Zip Jacket over Grey Tee
-      ctx.fillStyle = '#161d2f'; ctx.beginPath(); ctx.roundRect(-15, -48 + breathe, 30, 56, 8); ctx.fill();
-      ctx.fillStyle = '#64748b'; ctx.fillRect(-4, -46 + breathe, 10, 48);
+      ctx.fillStyle = '#161d2f'; ctx.beginPath(); ctx.roundRect(-15, -48 + breathe + walkBob, 30, 56, 8); ctx.fill();
+      ctx.fillStyle = '#64748b'; ctx.fillRect(-4, -46 + breathe + walkBob, 10, 48);
 
-      // Head, Curly Dark Hair, Mustache/Goatee
-      ctx.fillStyle = '#d89d76'; ctx.beginPath(); ctx.arc(2, -64 + breathe, 15, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#0d101b'; ctx.beginPath(); ctx.arc(1, -69 + breathe, 15.5, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
-      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(9, -64 + breathe, 2, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#141724'; ctx.fillRect(5, -58 + breathe, 8, 2.5); ctx.fillRect(6, -53 + breathe, 6, 3);
-
-      // Arm + Glowing Torch
-      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 8.5;
-      ctx.beginPath(); ctx.moveTo(6, -38 + breathe);
-      if (a.holdingTorch) {
-        ctx.lineTo(26, -42 + breathe); ctx.stroke();
-        ctx.fillStyle = '#10b981'; ctx.fillRect(24, -47 + breathe, 16, 8);
+      // Head, Curly Dark Hair, Blinking Eye, Mustache/Goatee
+      ctx.fillStyle = '#d89d76'; ctx.beginPath(); ctx.arc(2, -64 + breathe + walkBob, 15, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0d101b'; ctx.beginPath(); ctx.arc(1, -69 + breathe + walkBob, 15.5, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
+      if (isBlinking) {
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(7, -64 + breathe + walkBob); ctx.lineTo(11, -64 + breathe + walkBob); ctx.stroke();
       } else {
-        ctx.lineTo(18, -16 + breathe); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(9, -64 + breathe + walkBob, 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(9.7, -64.8 + breathe + walkBob, 0.7, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = '#141724'; ctx.fillRect(5, -58 + breathe + walkBob, 8, 2.5); ctx.fillRect(6, -53 + breathe + walkBob, 6, 3);
+
+      // Subtle animated sweat drop when tension >= 65
+      if (state.tension >= 65) {
+        const dropY = (t * 16) % 10;
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.85)';
+        ctx.beginPath(); ctx.arc(-7, -66 + breathe + walkBob + dropY, 2.2, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Arm + Glowing Working Torch
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 8.5;
+      ctx.beginPath(); ctx.moveTo(6, -38 + breathe + walkBob);
+      if (a.holdingTorch) {
+        ctx.lineTo(26, -42 + breathe + walkBob); ctx.stroke();
+        ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.roundRect(24, -47 + breathe + walkBob, 17, 8, 2); ctx.fill();
+        ctx.fillStyle = '#fef08a'; ctx.fillRect(39, -48 + breathe + walkBob, 3, 10);
+      } else {
+        ctx.lineTo(18 - walkSwing * 0.4, -16 + breathe + walkBob); ctx.stroke();
       }
       ctx.restore();
 
-      // Volumetric Working Torch Light Cone
+      // Smooth Volumetric Working Torch Light Cone
       if (a.holdingTorch && state.torchAim.active) {
         ctx.save();
-        const sx = a.x + 36, sy = a.y - 43;
-        const tx = state.torchAim.x, ty = state.torchAim.y;
+        const sx = a.x + 38, sy = a.y - 43 + breathe + walkBob;
+        const tx = state.torchAim.curX, ty = state.torchAim.curY;
         const angle = Math.atan2(ty - sy, tx - sx);
-        const dist = Math.hypot(tx - sx, ty - sy) + 75;
+        const dist = Math.max(140, Math.hypot(tx - sx, ty - sy) + 85);
         const grad = ctx.createRadialGradient(sx, sy, 8, sx, sy, dist);
-        grad.addColorStop(0, 'rgba(254, 240, 138, 0.52)');
-        grad.addColorStop(0.65, 'rgba(254, 240, 138, 0.16)');
+        grad.addColorStop(0, 'rgba(254, 249, 195, 0.56)');
+        grad.addColorStop(0.58, 'rgba(254, 240, 138, 0.19)');
         grad.addColorStop(1, 'rgba(254, 240, 138, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.moveTo(sx, sy);
-        ctx.arc(sx, sy, dist, angle - 0.24, angle + 0.24);
+        ctx.arc(sx, sy, dist, angle - 0.25, angle + 0.25);
         ctx.closePath();
         ctx.fill();
         ctx.restore();
@@ -3726,21 +4117,25 @@
     }
 
     function drawItemsAndCallouts(t) {
-      const pulse = 0.5 + 0.5 * Math.sin(t * 4.2);
+      const pulse = 0.5 + 0.5 * Math.sin(t * 4.0);
+      const bn = HMTE_CORE.getLang() === 'bn';
 
-      // Dead Torch on Tea Stall Ledge
+      // Dead Torch on Tea Stall Ledge (Upgraded detailed barrel + bezel)
       if (!state.inventory.includes('dead_torch') && !state.inventory.includes('working_torch')) {
         const it = ITEMS.dead_torch;
         ctx.save(); ctx.translate(it.x, it.y);
-        ctx.fillStyle = '#64748b'; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.roundRect(-16, -6, 24, 12, 3); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#94a3b8'; ctx.fillRect(8, -9, 8, 18);
+        ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.beginPath(); ctx.ellipse(0, 9, 20, 4, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#475569'; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.roundRect(-18, -6, 26, 12, 3); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(-10, -5, 8, 10); // Grip
+        ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.roundRect(7, -9, 9, 18, 2); ctx.fill();
+        ctx.fillStyle = '#fef08a'; ctx.fillRect(15, -7, 2, 14);
         if (AudioEngine.settings.hints && state.phase === 'explore') {
-          ctx.strokeStyle = `rgba(251, 191, 36, ${0.35 + pulse * 0.55})`; ctx.lineWidth = 2;
+          ctx.strokeStyle = `rgba(251, 191, 36, ${(0.35 + pulse * 0.55).toFixed(2)})`; ctx.lineWidth = 2;
           ctx.beginPath(); ctx.arc(0, 0, 24 + pulse * 5, 0, Math.PI * 2); ctx.stroke();
-          ctx.fillStyle = 'rgba(10, 13, 24, 0.86)'; ctx.beginPath(); ctx.roundRect(-40, -44, 80, 19, 6); ctx.fill();
-          ctx.fillStyle = '#fde68a'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
-          ctx.fillText('Dead Torch', 0, -31);
+          ctx.fillStyle = 'rgba(10, 13, 24, 0.88)'; ctx.beginPath(); ctx.roundRect(-44, -44, 88, 20, 6); ctx.fill();
+          ctx.fillStyle = '#fde68a'; ctx.font = `bold 11px ${CH2_FONT}`; ctx.textAlign = 'center';
+          ctx.fillText(bn ? 'অকেজো টর্চ' : 'Dead Torch', 0, -30);
         }
         ctx.restore();
       }
@@ -3748,28 +4143,61 @@
       // Radio Hotspot Label
       if (!state.radioOpened && AudioEngine.settings.hints && state.phase === 'explore') {
         ctx.save(); ctx.translate(249, 511);
-        ctx.strokeStyle = `rgba(56, 189, 248, ${0.35 + pulse * 0.55})`; ctx.lineWidth = 2;
+        ctx.strokeStyle = `rgba(56, 189, 248, ${(0.35 + pulse * 0.55).toFixed(2)})`; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(0, 0, 28 + pulse * 5, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = 'rgba(10, 13, 24, 0.86)'; ctx.beginPath(); ctx.roundRect(-34, -44, 68, 19, 6); ctx.fill();
-        ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
-        ctx.fillText('Old Radio', 0, -31);
+        ctx.fillStyle = 'rgba(10, 13, 24, 0.88)'; ctx.beginPath(); ctx.roundRect(-38, -44, 76, 20, 6); ctx.fill();
+        ctx.fillStyle = '#7dd3fc'; ctx.font = `bold 11px ${CH2_FONT}`; ctx.textAlign = 'center';
+        ctx.fillText(bn ? 'পুরনো রেডিও' : 'Old Radio', 0, -30);
         ctx.restore();
       }
 
-      // Rusty Wrench on Curb
+      // Rusty Iron Wrench on Curb (Upgraded open-jaw + ring spanner)
       if (!state.inventory.includes('wrench')) {
         const it = ITEMS.wrench;
         ctx.save(); ctx.translate(it.x, it.y);
-        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 5; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(-18, 10); ctx.lineTo(14, -8); ctx.stroke();
-        ctx.beginPath(); ctx.arc(17, -10, 6, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.beginPath(); ctx.ellipse(0, 11, 22, 4, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.rotate(-0.48);
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(-18, 0); ctx.lineTo(14, 0); ctx.stroke();
+        ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(-8, 0); ctx.lineTo(4, 0); ctx.stroke();
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3.2;
+        ctx.beginPath(); ctx.arc(19, 0, 7, 0.55, Math.PI * 1.82); ctx.stroke();
+        ctx.beginPath(); ctx.arc(-22, 0, 5, 0, Math.PI * 2); ctx.stroke();
+        ctx.rotate(0.48);
         if (AudioEngine.settings.hints && state.phase === 'explore') {
-          ctx.strokeStyle = `rgba(251, 191, 36, ${0.35 + pulse * 0.55})`; ctx.lineWidth = 2;
+          ctx.strokeStyle = `rgba(251, 191, 36, ${(0.35 + pulse * 0.55).toFixed(2)})`; ctx.lineWidth = 2;
           ctx.beginPath(); ctx.arc(0, 0, 24 + pulse * 5, 0, Math.PI * 2); ctx.stroke();
-          ctx.fillStyle = 'rgba(10, 13, 24, 0.86)'; ctx.beginPath(); ctx.roundRect(-34, -44, 68, 19, 6); ctx.fill();
-          ctx.fillStyle = '#fde68a'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
-          ctx.fillText('Wrench', 0, -31);
+          ctx.fillStyle = 'rgba(10, 13, 24, 0.88)'; ctx.beginPath(); ctx.roundRect(-36, -44, 72, 20, 6); ctx.fill();
+          ctx.fillStyle = '#fde68a'; ctx.font = `bold 11px ${CH2_FONT}`; ctx.textAlign = 'center';
+          ctx.fillText(bn ? 'লোহার রেঞ্চ' : 'Wrench', 0, -30);
         }
+        ctx.restore();
+      }
+
+      // Tactile Tap Ripples
+      state.tapRipples.forEach(rp => {
+        const prog = 1 - rp.life / rp.maxLife;
+        ctx.save();
+        ctx.strokeStyle = `rgba(251, 191, 36, ${(0.7 * (1 - prog)).toFixed(2)})`;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.arc(rp.x, rp.y, 8 + prog * 34, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      });
+
+      // Desktop Hover Preview Pill
+      if (state.hoverTarget && !state.drag.isDragging) {
+        const ht = state.hoverTarget;
+        ctx.save();
+        ctx.font = `bold 12px ${CH2_FONT}`;
+        const hw = Math.max(90, ctx.measureText(ht.label).width + 24);
+        const hx = Math.max(hw / 2 + 10, Math.min(VW - hw / 2 - 10, ht.x));
+        const hy = Math.max(24, ht.y);
+        ctx.fillStyle = 'rgba(8, 12, 24, 0.92)';
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.65)'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.roundRect(hx - hw / 2, hy - 14, hw, 26, 999); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fef08a'; ctx.textAlign = 'center';
+        ctx.fillText(ht.label, hx, hy + 3);
         ctx.restore();
       }
 
@@ -3778,7 +4206,7 @@
         const alpha = Math.min(1, c.life * 1.4);
         const floatY = c.y - (c.maxLife - c.life) * 14;
         ctx.save(); ctx.globalAlpha = alpha;
-        ctx.font = 'bold 13px system-ui';
+        ctx.font = `bold 13px ${CH2_FONT}`;
         const w = Math.max(125, ctx.measureText(c.title).width + 28);
         const h = c.sub ? 38 : 26;
         ctx.fillStyle = 'rgba(10, 14, 28, 0.94)';
@@ -3787,35 +4215,35 @@
         ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
         ctx.fillText(c.title, c.x, floatY - (c.sub ? 2 : -4));
         if (c.sub) {
-          ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 10px system-ui';
+          ctx.fillStyle = '#fbbf24'; ctx.font = `bold 10px ${CH2_FONT}`;
           ctx.fillText(c.sub, c.x, floatY + 12);
         }
         ctx.restore();
       });
 
-      // Drag Ghost
+      // Upgraded Drag Ghost Pill
       if (state.drag.active && state.drag.isDragging) {
         const pt = clientToVirtual(state.drag.currX, state.drag.currY);
+        const lbl = tr(ITEMS[state.drag.itemId].name);
         ctx.save(); ctx.translate(pt.x, pt.y);
-        ctx.fillStyle = 'rgba(15, 20, 38, 0.92)'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.arc(0, 0, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#fde68a'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
-        ctx.fillText(ITEMS[state.drag.itemId].name.split(' ')[0], 0, 4);
+        ctx.shadowColor = '#fbbf24'; ctx.shadowBlur = 16;
+        ctx.fillStyle = 'rgba(12, 18, 36, 0.94)'; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2.5;
+        ctx.font = `bold 11.5px ${CH2_FONT}`;
+        const gw = Math.max(82, ctx.measureText(lbl).width + 24);
+        ctx.beginPath(); ctx.roundRect(-gw / 2, -20, gw, 40, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fef08a'; ctx.textAlign = 'center';
+        ctx.fillText(lbl, 0, 4);
         ctx.restore();
       }
     }
 
     function drawChandanBadCutscene(t) {
       ctx.fillStyle = '#05070f'; ctx.fillRect(0, 0, VW, VH);
-      // Narrow dark alley walls
       ctx.fillStyle = '#111827'; ctx.fillRect(0, 0, 360, VH); ctx.fillRect(920, 0, 360, VH);
-      // Flooded mud trench
       ctx.fillStyle = '#1c1917'; ctx.fillRect(360, 470, 560, 250);
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.14)'; ctx.fillRect(380, 520, 520, 120);
-      // Red/white construction barricade fallen
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.16)'; ctx.fillRect(380, 520, 520, 120);
       ctx.fillStyle = '#dc2626'; ctx.fillRect(420, 450, 140, 18);
       ctx.fillStyle = '#f8fafc'; ctx.fillRect(450, 450, 28, 18); ctx.fillRect(505, 450, 28, 18);
-      // Abhik sitting in trench holding ankle
       ctx.save(); ctx.translate(640, 535);
       ctx.fillStyle = '#161d2f'; ctx.beginPath(); ctx.roundRect(-24, -36, 48, 52, 10); ctx.fill();
       ctx.fillStyle = '#d89d76'; ctx.beginPath(); ctx.arc(0, -54, 18, 0, Math.PI * 2); ctx.fill();
@@ -3827,28 +4255,50 @@
       const wall = ctx.createLinearGradient(0, 0, 0, 520);
       wall.addColorStop(0, '#0f2027'); wall.addColorStop(1, '#1a333b');
       ctx.fillStyle = wall; ctx.fillRect(0, 0, VW, 520);
+      ctx.fillStyle = '#162d36'; ctx.fillRect(0, 355, VW, 165); // Dado wall band
       ctx.fillStyle = '#13242b'; ctx.fillRect(0, 520, VW, 200);
+      // Tiled ward floor lines
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)'; ctx.lineWidth = 1.5;
+      for (let tx = 0; tx < VW; tx += 90) {
+        ctx.beginPath(); ctx.moveTo(tx, 520); ctx.lineTo(tx - 60, VH); ctx.stroke();
+      }
+      // Ticking Wall Clock
+      ctx.save(); ctx.translate(310, 185);
+      ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(0, 0, 28, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-4, -14); ctx.moveTo(0, 0); ctx.lineTo(14, 2); ctx.stroke();
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 1.2;
+      const sa = (t * 6 * Math.PI) / 180;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.sin(sa) * 20, -Math.cos(sa) * 20); ctx.stroke();
+      ctx.restore();
 
-      // Live Green ECG Heart Monitor
+      // IV Drip Stand
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(395, 220); ctx.lineTo(395, 535); ctx.moveTo(378, 224); ctx.lineTo(412, 224); ctx.stroke();
+      ctx.fillStyle = 'rgba(186, 230, 253, 0.72)'; ctx.beginPath(); ctx.roundRect(403, 226, 16, 32, 4); ctx.fill();
+
+      // Live Green ECG Heart Monitor + SpO2
       ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.roundRect(700, 170, 190, 120, 10); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#05140e'; ctx.fillRect(712, 182, 166, 96);
+      ctx.beginPath(); ctx.roundRect(700, 168, 200, 126, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#05140e'; ctx.fillRect(712, 180, 176, 102);
       ctx.save();
       ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.5; ctx.shadowColor = '#10b981'; ctx.shadowBlur = 8;
       ctx.beginPath();
-      for (let x = 0; x < 166; x += 3) {
+      for (let x = 0; x < 176; x += 3) {
         const phase = ((x + t * 90) % 70) / 70;
         let dy = 0;
         if (phase > 0.42 && phase < 0.48) dy = -26;
         else if (phase >= 0.48 && phase < 0.54) dy = 14;
         else if (phase >= 0.54 && phase < 0.6) dy = -8;
-        if (x === 0) ctx.moveTo(712 + x, 234 + dy); else ctx.lineTo(712 + x, 234 + dy);
+        if (x === 0) ctx.moveTo(712 + x, 238 + dy); else ctx.lineTo(712 + x, 238 + dy);
       }
       ctx.stroke(); ctx.restore();
-      ctx.fillStyle = state.hospital.ecgPulse > 0.3 ? '#34d399' : '#065f46';
-      ctx.font = 'bold 12px monospace'; ctx.fillText('HR 82 BPM', 722, 200);
+      ctx.fillStyle = state.hospital.ecgPulse > 0.3 ? '#34d399' : '#10b981';
+      ctx.font = 'bold 12px monospace'; ctx.fillText('HR 82 BPM', 722, 198);
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('SpO2 98%', 812, 198);
 
-      // Hospital Bed & Bandaged Abhik
+      // Hospital Bed & Bandaged Blinking Abhik
       ctx.fillStyle = '#334155'; ctx.fillRect(420, 420, 320, 140);
       ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.roundRect(430, 410, 300, 62, 10); ctx.fill();
       ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.roundRect(475, 385, 95, 55, 12); ctx.fill();
@@ -3857,14 +4307,16 @@
       ctx.fillStyle = '#ffffff'; ctx.fillRect(482, 336, 34, 8);
       ctx.fillStyle = '#0284c7'; ctx.beginPath(); ctx.roundRect(535, 412, 190, 56, 8); ctx.fill();
 
-      // Mashi (Purple Saree) & Guddi (Pink Kurta) Visiting
+      // Mashi (Purple Saree + Gold Trim) & Guddi (Pink Kurta) Visiting
       const vx = state.hospital.visitorsX;
       [
-        { dx: 0, col: '#9333ea', label: 'Mashi' },
-        { dx: 74, col: '#db2777', label: 'Guddi' }
+        { dx: 0, col: '#9333ea', trim: '#fbbf24' },
+        { dx: 76, col: '#db2777', trim: '#fbcfe8' }
       ].forEach(p => {
         ctx.save(); ctx.translate(vx + p.dx, 475);
         ctx.fillStyle = p.col; ctx.beginPath(); ctx.roundRect(-20, -45, 40, 98, 12); ctx.fill();
+        ctx.strokeStyle = p.trim; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(-16, -34); ctx.lineTo(16, 42); ctx.stroke();
         ctx.fillStyle = '#f3c6a5'; ctx.beginPath(); ctx.arc(0, -68, 18, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#1e1b2e'; ctx.beginPath(); ctx.arc(2, -72, 19, Math.PI * 0.85, Math.PI * 2.15); ctx.fill();
         ctx.restore();
@@ -3889,7 +4341,25 @@
           if (AudioEngine.settings.mode !== 'mild') AudioEngine.playElectricArc(false);
           state.nextSparkTime = t + mc.sparkMin + Math.random() * mc.sparkSpread;
         }
-        if (state.sparkTimer > 0) state.sparkTimer = Math.max(0, state.sparkTimer - dt);
+        if (state.sparkTimer > 0) {
+          state.sparkTimer = Math.max(0, state.sparkTimer - dt);
+          if (state.sparkEmbers.length < 18) {
+            state.sparkEmbers.push({
+              x: 1110 + (Math.random() - 0.5) * 32,
+              y: 205 + (Math.random() - 0.5) * 24,
+              vx: (Math.random() - 0.5) * 95,
+              vy: 40 + Math.random() * 90,
+              r: 1.4 + Math.random() * 1.8,
+              life: 0.45 + Math.random() * 0.35,
+              maxLife: 0.8
+            });
+          }
+        }
+        for (let i = state.sparkEmbers.length - 1; i >= 0; i--) {
+          const em = state.sparkEmbers[i];
+          em.x += em.vx * dt; em.y += em.vy * dt; em.vy += 120 * dt; em.life -= dt;
+          if (em.life <= 0) state.sparkEmbers.splice(i, 1);
+        }
 
         // Periodic passing highway truck headlight sweep
         if (state.started && t > state.nextTruckTime && state.truckX <= -280) {
@@ -3902,19 +4372,28 @@
           if (state.truckX > VW + 400) state.truckX = -300;
         }
 
-        // Smooth Abhik movement
+        // Smooth exponentially eased Abhik movement & torch aim
+        const easeMove = 1 - Math.exp(-5.2 * dt);
         const dx = state.abhik.targetX - state.abhik.x;
         const dy = state.abhik.targetY - state.abhik.y;
-        if (Math.abs(dx) > 2) state.abhik.x += Math.sign(dx) * Math.min(Math.abs(dx), 180 * dt);
-        if (Math.abs(dy) > 2) state.abhik.y += Math.sign(dy) * Math.min(Math.abs(dy), 140 * dt);
+        if (Math.abs(dx) > 0.6) state.abhik.x += dx * easeMove; else state.abhik.x = state.abhik.targetX;
+        if (Math.abs(dy) > 0.6) state.abhik.y += dy * easeMove; else state.abhik.y = state.abhik.targetY;
 
+        const easeAim = 1 - Math.exp(-12 * dt);
+        state.torchAim.curX += (state.torchAim.x - state.torchAim.curX) * easeAim;
+        state.torchAim.curY += (state.torchAim.y - state.torchAim.curY) * easeAim;
+
+        for (let i = state.tapRipples.length - 1; i >= 0; i--) {
+          state.tapRipples[i].life -= dt;
+          if (state.tapRipples[i].life <= 0) state.tapRipples.splice(i, 1);
+        }
         for (let i = state.callouts.length - 1; i >= 0; i--) {
           state.callouts[i].life -= dt;
           if (state.callouts[i].life <= 0) state.callouts.splice(i, 1);
         }
       } else if (state.scene === 'hospital') {
         const dxV = state.hospital.targetVisitorsX - state.hospital.visitorsX;
-        if (Math.abs(dxV) > 2) state.hospital.visitorsX += Math.sign(dxV) * Math.min(Math.abs(dxV), 140 * dt);
+        if (Math.abs(dxV) > 0.8) state.hospital.visitorsX += dxV * (1 - Math.exp(-3.4 * dt));
         if (state.hospital.ecgPulse > 0) state.hospital.ecgPulse = Math.max(0, state.hospital.ecgPulse - dt * 2.5);
       }
 
@@ -3956,7 +4435,12 @@
         drawHighwayScene(t);
         drawItemsAndCallouts(t);
         drawAbhikAndTorch(t);
-        drawCar();
+        drawCar(t);
+        // Subtle cinematic edge vignette
+        const vig = ctx.createRadialGradient(VW / 2, VH / 2, VH * 0.42, VW / 2, VH / 2, VW * 0.68);
+        vig.addColorStop(0, 'rgba(0,0,0,0)');
+        vig.addColorStop(1, 'rgba(2, 4, 10, 0.36)');
+        ctx.fillStyle = vig; ctx.fillRect(0, 0, VW, VH);
       } else if (state.scene === 'chandan_bad') {
         drawChandanBadCutscene(t);
       } else {
