@@ -2960,9 +2960,9 @@
         return;
       }
       state.coinCount = Math.max(0, state.coinCount - 1);
+      state.originalCoinUnspent = false;
       if (state.coinCount === 0) {
         state.inventory = state.inventory.filter(i => i !== 'coin10');
-        state.originalCoinUnspent = false;
       }
       state.coinInsertedInPhone = true;
       AudioEngine.playCoinDrop();

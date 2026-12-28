@@ -1854,7 +1854,7 @@
     }
 
     function addPanic(delta) {
-      if (state.ended) return;
+      if (state.ended || state.panicPending) return;
       const mult = (MODE_CONFIG[HMTE_CORE.getMode()] || MODE_CONFIG.horror).panicMult;
       const adj = delta > 0 ? Math.round(delta * mult) : delta;
       state.panic = Math.max(0, Math.min(100, state.panic + adj));
@@ -1865,6 +1865,7 @@
       }
       updateHUD();
       if (state.panic >= 100) {
+        state.panicPending = true;
         queueDialogue([
           { speaker: 'Abhik', text: 'My chest is pounding too fast... the screen just went black...' }
         ], () => triggerEnding('panic'));
@@ -2207,7 +2208,7 @@
     }
 
     function handleHotspotClick(hsId, forcedItem = null) {
-      if (state.ended || !state.started) return;
+      if (state.ended || state.panicPending || !state.started) return;
       if (document.getElementById('modal-choice').classList.contains('open')) return;
       const useItem = forcedItem || state.selectedItem;
       const bn = HMTE_CORE.getLang() === 'bn';
@@ -2335,14 +2336,6 @@
       }
 
       if (state.stage === 2) {
-        if (hsId === 'back_room') {
-          state.stage = 1;
-      state.maxStage = 1;
-          updateHUD();
-          AudioEngine.playSfx('click');
-          showToast(bn ? '🏠 ঘরে ফিরে এলে — প্রয়োজনীয় জিনিসগুলো নিয়ে নাও!' : '🏠 Back inside your room — grab any items you missed!');
-          return;
-        }
         if (hsId === 'bench') {
           if (!state.phoneCharged) {
             if (useItem === 'chargerRig') {
@@ -2360,8 +2353,8 @@
                   : '🔌 Combine Power Bank + USB Cable in your Pocket first (tap one, then tap the other), then use it on the Bench!');
               } else {
                 showToast(bn
-                  ? '🔋 চার্জ দিতে পাওয়ার ব্যাংক ও ইউএসবি কেবল দুটোই লাগবে — ঘর থেকে বাকিটা নিয়ে এসো!'
-                  : '🔋 You need BOTH Power Bank and USB Cable — tap "◀ Back to Room" to grab the missing piece!');
+                  ? '🔋 চার্জ দিতে পাওয়ার ব্যাংক ও ইউএসবি কেবল দুটোই লাগবে — উপরের "১. কল" ট্যাবে গিয়ে বাকিটা নিয়ে এসো!'
+                  : '🔋 You need BOTH Power Bank and USB Cable — tap "1. Call" at the top to grab the missing piece!');
               }
             } else if (useItem === 'coin10' || useItem === 'note500') {
               showToast(bn
@@ -4358,7 +4351,9 @@
       state.priorFlags = flags;
       state.started = !showIntro;
       state.ended = false;
+      state.panicPending = false;
       state.stage = 1;
+      state.maxStage = 1;
       state.battery = 4;
       state.photoTaken = false;
       state.ripples = [];
@@ -4388,7 +4383,13 @@
       state.panic = Math.max(5, basePanic - (flags.ch5Secret ? 5 : 0));
 
       state.inventory = ['note500'];
-      const hadCoinFromPrior = !(flags.ch3DrankChai === true && flags.hasCoin10 === false);
+      const hadCoinFromPrior = (flags.ch5Cleared && typeof flags.hasCoin10 === 'boolean')
+        ? flags.hasCoin10
+        : flags.ch4CoinUsed
+          ? false
+          : (flags.ch3DrankChai || flags.ch3SpentCoinOnChai)
+            ? false
+            : (typeof flags.hasCoin10 === 'boolean' ? flags.hasCoin10 : true);
       if (hadCoinFromPrior) state.inventory.push('coin10');
       if (flags.ch5PhotoBoxFound) {
         state.photoTaken = true;
@@ -4434,7 +4435,7 @@
     // Clickable Top Room-Switch Bar (like Chapter 5 — jump back to any unlocked room!)
     document.querySelectorAll('#stage-bar .stage-step').forEach(el => {
       el.addEventListener('click', () => {
-        if (!state.started || state.ended) return;
+        if (!state.started || state.ended || state.panicPending) return;
         if (document.getElementById('modal-choice').classList.contains('open')) return;
         const targetStage = Number(el.dataset.stage);
         if (!targetStage || targetStage > state.maxStage || targetStage === state.stage) return;

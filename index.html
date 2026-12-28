@@ -3358,6 +3358,7 @@
         storyFlags: {}
       };
       try { localStorage.setItem(HMTE_CORE.SAVE_KEY, JSON.stringify(fresh)); } catch (e) { }
+      try { localStorage.removeItem(HMTE_CORE.HINTS_KEY); } catch (e) { }
       HMTE_CORE._writeCookie(HMTE_CORE.COOKIE_KEY, fresh);
       refreshResumeAndChapters();
       showToast(bn ? 'সব অগ্রগতি মুছে ফেলা হয়েছে — নতুন করে শুরু করো!' : 'Chapter progress reset — ready for a fresh escape!');

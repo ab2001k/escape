@@ -3863,7 +3863,6 @@
                     if (state.selectedItem === 'coin10') { state.selectedItem = null; saveSelectedPick(null); }
                     state.drankChai = true;
                     state.chaiBoost = 0.45;
-                    HMTE_CORE.setStoryFlags({ ch3DrankChai: true, ch3SpentCoinOnChai: true, hasCoin10: false });
                     setSleepiness(state.sleepiness - 55);
                     AudioEngine.playSplashOrChai(true);
                     spawnCallout(ZONES.chai.cx, 250, 'Hot Ginger Chai!', '-55% • WIDE AWAKE');
@@ -3905,7 +3904,7 @@
                     if (isDrowsy()) {
                         state.inventory = state.inventory.filter(i => i !== 'note500');
                         if (state.selectedItem === 'note500') { state.selectedItem = null; saveSelectedPick(null); }
-                        HMTE_CORE.setStoryFlags({ ch3LostNote500: true, hasNote500: false });
+                        HMTE_CORE.setStoryFlags({ ch3LostNote500: true });
                         renderInventory();
                         triggerBadEnding(
                             'cashLoss',
@@ -3937,6 +3936,11 @@
 
             // ---- BAY 1 BUS (BADARPUR / SRIBHUMI — WRONG BUS!) ----
             if (zoneKey === 'bus1') {
+                if (!isDrowsy()) {
+                    spawnCallout(ZONES.bus1.cx, 250, 'BADARPUR / SRIBHUMI', 'BAY 1 · EXPRESS');
+                    showDialogue('Abhik', "Good thing I'm awake! That board clearly says BADARPUR / SRIBHUMI EXPRESS—definitely NOT the Kalain bus!");
+                    return;
+                }
                 moveAbhikTo(635, 550);
                 state.abhik.hidden = true;
                 state.bus1Moving = true;

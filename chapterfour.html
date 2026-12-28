@@ -2158,6 +2158,7 @@
       catAnim: 0,       // 0 idle, >0 running cat jump-scare
       trunkDigits: [0, 0, 0],
       coinUsedNow: false,
+      coinUsedWhere: null,
       foundGardenWrench: Boolean(HMTE_CORE.getStoryFlags().ch4FoundWrench),
       gateEncountered: false,
       shakeTime: 0,
@@ -2673,9 +2674,10 @@
       if (noteEl) {
         noteEl.style.display = 'block';
         if (thriftyActive) {
-          const how = flags.ch4CoinUsed === 'trunk_secret'
+          const usedWhere = state.coinUsedWhere || flags.ch4CoinUsed;
+          const how = usedWhere === 'trunk_secret'
             ? (bn ? 'লুকানো পিতলের স্ক্রু খুলে গোপন চিরকুট পেয়েছো!' : 'used your ₹10 coin on the hidden trunk latch!')
-            : flags.ch4CoinUsed === 'cat_clue'
+            : usedWhere === 'cat_clue'
               ? (bn ? 'বিড়ালটাকে সরিয়ে ছেঁড়া চিরকুট পেয়েছো!' : 'used your ₹10 coin to uncover the windowsill note!')
               : (bn ? '৫০০ টাকার নোট আর ১০ টাকার কয়েন দুটোই অক্ষত!' : 'kept both your ₹500 note and ₹10 coin untouched!');
           noteEl.innerHTML = bn
@@ -2740,13 +2742,19 @@
       const keptNote500 = flags.hasNote500 !== false;
       const savedOrUsedCoin = flags.hasCoin10 === true || Boolean(flags.ch4CoinUsed) || state.coinUsedNow;
       const isThrifty = keptNote500 && savedOrUsedCoin;
+      const storyPatch = { ch4Cleared: true, ch4LetterFound: true };
+      if (state.coinUsedNow && state.coinUsedWhere) {
+        storyPatch.hasCoin10 = false;
+        storyPatch.ch4CoinUsed = state.coinUsedWhere;
+        storyPatch.ch4PastAltered = true;
+      }
       if (isThrifty) {
         state.endings.thrifty = true;
         HMTE_CORE.markEnding('ch4', 'thrifty');
-        HMTE_CORE.setStoryFlags({ ch4Cleared: true, ch4LetterFound: true, ch4ThriftyEnding: true, ch4PastAltered: true });
-      } else {
-        HMTE_CORE.setStoryFlags({ ch4Cleared: true, ch4LetterFound: true });
+        storyPatch.ch4ThriftyEnding = true;
+        storyPatch.ch4PastAltered = true;
       }
+      HMTE_CORE.setStoryFlags(storyPatch);
       HMTE_CORE.markCompleted(HMTE_CORE.CURRENT_CHAPTER);
       refreshGoodModalCopy();
 
@@ -2787,6 +2795,8 @@
       state.torchCurX = state.torchX;
       state.torchCurY = state.torchY;
       state.trunkDigits = [0, 0, 0];
+      state.coinUsedNow = false;
+      state.coinUsedWhere = null;
       state.foundGardenWrench = false;
       state.gateEncountered = false;
       HMTE_CORE.setStoryFlags({ ch4FoundWrench: false });
@@ -3113,11 +3123,9 @@
         if (pt.x >= 680 && pt.x <= 840 && pt.y >= 170 && pt.y <= 320) {
           if (state.selectedItem === 'coin10') {
             state.coinUsedNow = true;
+            state.coinUsedWhere = 'cat_clue';
             state.selectedItem = 'torch';
             saveSelectedPick('torch');
-            HMTE_CORE.setStoryFlags({ hasCoin10: false, ch4CoinUsed: 'cat_clue', ch4PastAltered: true, ch4ThriftyEnding: true });
-            state.endings.thrifty = true;
-            HMTE_CORE.markEnding('ch4', 'thrifty');
             AudioEngine.playCoinClink();
             AudioEngine.playCatMeow(true);
             spawnRipple(760, 265, '#10b981');
@@ -3137,11 +3145,9 @@
         if (pt.x >= 290 && pt.x <= 565 && pt.y >= 420 && pt.y <= 620) {
           if (state.selectedItem === 'coin10') {
             state.coinUsedNow = true;
+            state.coinUsedWhere = 'trunk_secret';
             state.selectedItem = 'torch';
             saveSelectedPick('torch');
-            HMTE_CORE.setStoryFlags({ hasCoin10: false, ch4CoinUsed: 'trunk_secret', ch4PastAltered: true, ch4ThriftyEnding: true });
-            state.endings.thrifty = true;
-            HMTE_CORE.markEnding('ch4', 'thrifty');
             AudioEngine.playUnlock();
             spawnRipple(425, 520, '#10b981');
             spawnCallout(427, 405, 'Coin Latch Open!', 'HIDDEN COMPARTMENT');

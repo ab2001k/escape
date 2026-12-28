@@ -3267,6 +3267,7 @@
         });
 
         setTimeout(() => {
+          if (state.phase !== 'explore') return;
           AudioEngine.playStoneClatter();
           setThreat(state.threat + getModeCfg().stoneDelta);
           triggerDogBark(1, true);
@@ -3290,6 +3291,7 @@
         state.abhik.armAction = 'crouch';
         AudioEngine.playWrapperCrinkle();
 
+        const wasCleanRun = !state.holdingStick && state.stoneThrows === 0;
         const firstLine = state.holdingStick
           ? "First, let me put this stick down so they know I'm not a threat... Here you go, buddies!"
           : "Easy, buddies... I'm crouching down. Here, catch Guddi's glucose biscuits!";
@@ -3332,7 +3334,7 @@
               AudioEngine.playVictoryChime();
               state.endings.good = true;
               HMTE_CORE.markEnding('ch1', 'good');
-              if (!state.holdingStick && state.stoneThrows === 0) {
+              if (wasCleanRun) {
                 HMTE_CORE.setStoryFlags({ ch1CleanRun: true });
               }
               HMTE_CORE.markCompleted('chapterone.html');
