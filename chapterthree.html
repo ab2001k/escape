@@ -1613,7 +1613,7 @@
     .inv-card svg { width: 28px !important; height: 28px !important; }
     .inv-card-name { font-size: 0.76rem; }
     @media (max-width: 640px) { .inv-card svg { width: 25px !important; height: 25px !important; } .inv-card-name { font-size: 0.74rem; } #dialogue-text { font-size: 0.84rem; } }
-    #dejavu-flash { position: fixed; top: calc(54px + env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); width: min(210px, calc(100vw - 24px)); padding: 8px 8px 10px; border-radius: 12px; background: linear-gradient(175deg, #fef9e7, #efe2be); border: 2px solid rgba(251, 191, 36, 0.82); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72), 0 0 24px rgba(167, 139, 250, 0.35); z-index: 92; cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(-10px) rotate(1.2deg) scale(0.94); transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    #dejavu-flash { position: fixed; top: calc(54px + env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); width: min(248px, calc(100vw - 24px)); padding: 8px 8px 10px; border-radius: 12px; background: linear-gradient(175deg, #fef9e7, #efe2be); border: 2px solid rgba(251, 191, 36, 0.82); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72), 0 0 24px rgba(167, 139, 250, 0.35); z-index: 92; cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(-10px) rotate(1.2deg) scale(0.94); transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
     #dejavu-flash.show { opacity: 1; pointer-events: auto; transform: translateY(0) rotate(1.2deg) scale(1); }
     #dejavu-flash svg { width: 100%; height: auto; display: block; border-radius: 7px; border: 1.5px solid #78350f; }
     #dejavu-flash-tag { font-size: 9px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: #7c2d12; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
@@ -4846,18 +4846,40 @@
                 ctx.restore();
             }
 
-            // Roof luggage rack & strapped tarpaulin bundles
-            ctx.fillStyle = roofCol; ctx.beginPath(); ctx.roundRect(14, 2, w - 28, 14, 6); ctx.fill();
-            ctx.fillStyle = '#334155'; ctx.fillRect(28, -5, 48, 9);
-            ctx.fillStyle = '#78350f'; ctx.fillRect(88, -4, 34, 8);
+            // Roof luggage rack, curved shroud & strapped tarpaulin bundles
+            const bodyGrad = ctx.createLinearGradient(0, 10, 0, h - 20);
+            bodyGrad.addColorStop(0, bodyCol);
+            bodyGrad.addColorStop(0.55, bodyCol);
+            bodyGrad.addColorStop(1, 'rgba(2, 6, 23, 0.45)');
+            ctx.fillStyle = roofCol; ctx.beginPath(); ctx.roundRect(14, 1, w - 28, 15, 7); ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1.4;
+            ctx.beginPath(); ctx.moveTo(22, 3); ctx.lineTo(w - 22, 3); ctx.stroke();
+            ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.8;
+            ctx.beginPath(); ctx.moveTo(26, -7); ctx.lineTo(w - 38, -7); ctx.moveTo(28, 1); ctx.lineTo(28, -7); ctx.moveTo(w - 40, 1); ctx.lineTo(w - 40, -7); ctx.stroke();
+            ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.roundRect(32, -8, 46, 10, 3); ctx.fill();
+            ctx.fillStyle = '#92400e'; ctx.beginPath(); ctx.roundRect(84, -7, 36, 9, 3); ctx.fill();
+            ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(42, -8); ctx.lineTo(42, 2); ctx.moveTo(68, -8); ctx.lineTo(68, 2); ctx.moveTo(102, -7); ctx.lineTo(102, 2); ctx.stroke();
             // Glowing amber roof marker lights
-            ctx.fillStyle = '#fbbf24';
-            ctx.beginPath(); ctx.arc(20, 9, 2.5, 0, Math.PI * 2); ctx.arc(w - 20, 9, 2.5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#fbbf24'; ctx.shadowColor = '#fbbf24'; ctx.shadowBlur = 8;
+            ctx.beginPath(); ctx.arc(20, 9, 2.8, 0, Math.PI * 2); ctx.arc(w - 20, 9, 2.8, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
 
-            // Main Bus Body
-            ctx.fillStyle = bodyCol; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.roundRect(6, 10, w - 12, h - 30, 14); ctx.fill(); ctx.stroke();
+            // Main Bus Body with 2.5D shading, glossy beltline & chrome trim
+            ctx.fillStyle = bodyCol; ctx.strokeStyle = 'rgba(226,232,240,0.82)'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.roundRect(6, 10, w - 12, h - 30, 14); ctx.fill();
+            ctx.fillStyle = bodyGrad; ctx.beginPath(); ctx.roundRect(6, 10, w - 12, h - 30, 14); ctx.fill();
+            ctx.stroke();
             ctx.fillStyle = stripeCol; ctx.fillRect(8, h * 0.56, w - 16, 16);
+            ctx.fillStyle = 'rgba(255,255,255,0.28)'; ctx.fillRect(8, h * 0.56, w - 16, 3);
+            ctx.fillStyle = 'rgba(255,255,255,0.14)'; ctx.fillRect(14, 13, w - 28, 4);
+            // Exhaust tailpipe & rear bumper
+            ctx.fillStyle = '#334155'; ctx.fillRect(-4, h - 29, 12, 6);
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.roundRect(1, h - 30, 16, 10, 3); ctx.fill();
+            ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.roundRect(w - 14, h - 30, 19, 10, 3); ctx.fill();
+            // AS-11 Number Plate
+            ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.roundRect(w - 58, h - 27, 40, 10, 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#0f172a'; ctx.font = '800 6.2px monospace'; ctx.textAlign = 'center';
+            ctx.fillText(isBay2 ? 'AS-11-K' : isBay3 ? 'AS-24-H' : 'AS-11-B', w - 38, h - 19.5);
 
             // Destination LED / Painted Board
             ctx.fillStyle = '#090f1f';
@@ -4867,16 +4889,20 @@
             ctx.font = '900 10.5px system-ui'; ctx.textAlign = 'center';
             ctx.fillText(boardTitle, w / 2, 39);
 
-            // Passenger Windows with subtle warm light & silhouettes + moving wiper!
+            // Passenger Windows with warm gradient light, glass sheen & silhouettes
             const winCount = 3, winW = (w - 64) / winCount;
             for (let i = 0; i < winCount; i++) {
                 const wx = 20 + i * (winW + 10);
-                ctx.fillStyle = 'rgba(253, 224, 71, 0.25)'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
-                ctx.beginPath(); ctx.roundRect(wx, 58, winW, 42, 4); ctx.fill(); ctx.stroke();
+                const wg = ctx.createLinearGradient(wx, 58, wx, 100);
+                wg.addColorStop(0, 'rgba(254, 240, 138, 0.36)'); wg.addColorStop(1, 'rgba(15, 23, 42, 0.45)');
+                ctx.fillStyle = wg; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.2;
+                ctx.beginPath(); ctx.roundRect(wx, 58, winW, 42, 5); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = 'rgba(255,255,255,0.16)';
+                ctx.beginPath(); ctx.moveTo(wx + 4, 60); ctx.lineTo(wx + 16, 60); ctx.lineTo(wx + 6, 98); ctx.lineTo(wx + 2, 98); ctx.closePath(); ctx.fill();
                 if (i < 2) {
-                    ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
+                    ctx.fillStyle = 'rgba(15, 23, 42, 0.62)';
                     ctx.beginPath(); ctx.arc(wx + winW * 0.5, 76, 6.5, 0, Math.PI * 2); ctx.fill();
-                    ctx.fillRect(wx + winW * 0.5 - 8, 83, 16, 15);
+                    ctx.beginPath(); ctx.roundRect(wx + winW * 0.5 - 9, 82, 18, 17, 5); ctx.fill();
                 }
             }
             // Gently sweeping front wiper
@@ -4885,19 +4911,32 @@
             ctx.strokeStyle = 'rgba(15, 23, 42, 0.72)'; ctx.lineWidth = 2;
             ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -24); ctx.stroke(); ctx.restore();
 
-            // Boarding Door
-            ctx.fillStyle = '#0f172a'; ctx.fillRect(w - 34, 58, 22, h - 82);
+            // Side-mirror & folding Boarding Door with window
+            ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(w - 8, 60); ctx.lineTo(w + 4, 62); ctx.lineTo(w + 4, 78); ctx.stroke();
+            ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect(w - 34, 58, 22, h - 82, 3); ctx.fill();
+            ctx.fillStyle = 'rgba(254, 240, 138, 0.25)'; ctx.fillRect(w - 31, 62, 16, 28);
+            ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(w - 23, 60); ctx.lineTo(w - 23, h - 25); ctx.stroke();
 
-            // Rotating Tires with spokes
+            // Wheel arches, mudflaps & rotating Tires with bolted rims
             const spin = Math.abs(driveOffset) * 0.12;
             [50, w - 58].forEach(tx => {
+                ctx.fillStyle = '#030712'; ctx.beginPath(); ctx.arc(tx, h - 18, 23, Math.PI, 0); ctx.fill();
+                ctx.fillStyle = '#1e293b'; ctx.fillRect(tx - 24, h - 20, 6, 12);
                 ctx.fillStyle = '#020617'; ctx.beginPath(); ctx.arc(tx, h - 18, 19, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(tx, h - 18, 15, 0, Math.PI * 2); ctx.stroke();
                 ctx.save(); ctx.translate(tx, h - 18); ctx.rotate(spin);
-                ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.arc(0, 0, 8.5, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.arc(0, 0, 8.5, 0, Math.PI * 2); ctx.fill();
                 ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
                 ctx.beginPath(); ctx.moveTo(-7, 0); ctx.lineTo(7, 0); ctx.moveTo(0, -7); ctx.lineTo(0, 7); ctx.stroke();
+                ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(0, 0, 2.6, 0, Math.PI * 2); ctx.fill();
                 ctx.restore();
             });
+            // Rear red tail-lights glow
+            if (!isBay3) {
+                ctx.fillStyle = '#ef4444'; ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 10;
+                ctx.beginPath(); ctx.roundRect(6, h - 46, 5, 13, 2); ctx.fill(); ctx.shadowBlur = 0;
+            }
 
             // Headlights or Reversing Beacons
             if (isBay3) {
@@ -5306,107 +5345,287 @@
             ctx.fillStyle = '#060c18'; ctx.beginPath(); ctx.moveTo(0, 460);
             for (let x = 0; x <= VW; x += 100) ctx.lineTo(x, 385 + Math.sin(x * 0.015) * 28);
             ctx.lineTo(VW, 460); ctx.closePath(); ctx.fill();
-            ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 460, VW, 260);
-            ctx.fillStyle = 'rgba(226,232,240,0.28)';
-            for (let x = 20; x < VW; x += 120) ctx.fillRect(x, 560, 62, 6);
-            // Highway sign
-            ctx.fillStyle = '#475569'; ctx.fillRect(230, 310, 8, 165);
-            ctx.fillStyle = '#0c1930'; ctx.strokeStyle = '#f87171'; ctx.lineWidth = 2.5;
-            ctx.beginPath(); ctx.roundRect(130, 250, 210, 64, 8); ctx.fill(); ctx.stroke();
+            // Highway ground perspective asphalt & wet edge
+            const rd = ctx.createLinearGradient(0, 456, 0, VH);
+            rd.addColorStop(0, '#0a1222'); rd.addColorStop(0.35, '#131d33'); rd.addColorStop(1, '#050812');
+            ctx.fillStyle = rd; ctx.fillRect(0, 456, VW, 264);
+            ctx.strokeStyle = 'rgba(250, 204, 21, 0.35)'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(0, 464); ctx.lineTo(VW, 464); ctx.stroke();
+            // Perspective dashed center line vanishing toward departing bus
+            ctx.strokeStyle = 'rgba(226,232,240,0.28)'; ctx.lineWidth = 4; ctx.setLineDash([42, 34]);
+            ctx.beginPath(); ctx.moveTo(140, 690); ctx.lineTo(1060, 456); ctx.stroke(); ctx.setLineDash([]);
+            // Roadside steel kilometer marker & lamp glow
+            ctx.fillStyle = '#334155'; ctx.fillRect(102, 235, 10, 240);
+            ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.roundRect(98, 228, 44, 12, 4); ctx.fill();
+            const lCone = ctx.createLinearGradient(132, 236, 132, 540);
+            lCone.addColorStop(0, 'rgba(251, 191, 36, 0.38)'); lCone.addColorStop(1, 'rgba(251, 191, 36, 0)');
+            ctx.fillStyle = lCone; ctx.beginPath(); ctx.moveTo(124, 236); ctx.lineTo(140, 236); ctx.lineTo(310, 560); ctx.lineTo(0, 560); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.ellipse(132, 238, 12, 4, 0, 0, Math.PI * 2); ctx.fill();
+            // Highway sign with twin posts & reflector border
+            ctx.fillStyle = '#475569'; ctx.fillRect(212, 310, 7, 165); ctx.fillRect(256, 310, 7, 165);
+            ctx.fillStyle = '#0c1930'; ctx.strokeStyle = '#f87171'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.roundRect(124, 246, 222, 68, 9); ctx.fill(); ctx.stroke();
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.35)'; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.roundRect(130, 252, 210, 56, 6); ctx.stroke();
             ctx.fillStyle = '#fca5a5'; ctx.font = '900 18px system-ui'; ctx.textAlign = 'center';
-            ctx.fillText(signTitle, 235, 288);
-            // Receding bus tail lights shrinking into fog with soft mist glow
+            ctx.fillText(signTitle, 235, 287);
+            // Detailed receding departing bus (rear view: rack, glass, stripe, tires, mudflaps, exhaust, road red sheen)
             const d = Math.min(1, state.cutsceneClock * 0.35);
-            const bx = 660 + d * 420, by = 455 - d * 35, sc = 1 - d * 0.58;
+            const bx = 680 + d * 380, by = 468 - d * 30, sc = 1.18 - d * 0.62;
             ctx.save(); ctx.translate(bx, by); ctx.scale(sc, sc);
-            ctx.fillStyle = busColor; ctx.beginPath(); ctx.roundRect(-80, -85, 160, 85, 10); ctx.fill();
-            ctx.fillStyle = '#ef4444'; ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 18;
-            ctx.beginPath(); ctx.arc(-58, -22, 8, 0, Math.PI * 2); ctx.arc(58, -22, 8, 0, Math.PI * 2); ctx.fill();
+            // Red tail-light road reflection smear
+            const rSmear = ctx.createRadialGradient(0, 12, 10, 0, 26, 98);
+            rSmear.addColorStop(0, 'rgba(239, 68, 68, 0.42)'); rSmear.addColorStop(1, 'rgba(239, 68, 68, 0)');
+            ctx.fillStyle = rSmear; ctx.beginPath(); ctx.ellipse(0, 18, 110, 22, 0, 0, Math.PI * 2); ctx.fill();
+            // Animated exhaust smoke puffs drifting left behind bus
+            for (let ep = 0; ep < 3; ep++) {
+                const ph = (t * 2.2 + ep * 0.33) % 1;
+                ctx.fillStyle = `rgba(148, 163, 184, ${(0.34 * (1 - ph)).toFixed(2)})`;
+                ctx.beginPath(); ctx.arc(-62 - ph * 58, -10 - ph * 22, 8 + ph * 16, 0, Math.PI * 2); ctx.fill();
+            }
+            // Shadow + dual rear tires + mudflaps
+            ctx.fillStyle = 'rgba(0,0,0,0.62)'; ctx.beginPath(); ctx.ellipse(0, 2, 92, 12, 0, 0, Math.PI * 2); ctx.fill();
+            [-58, 42].forEach(wx => {
+                ctx.fillStyle = '#020617'; ctx.beginPath(); ctx.roundRect(wx - 10, -24, 24, 28, 6); ctx.fill();
+                ctx.fillStyle = '#334155'; ctx.fillRect(wx - 8, -28, 20, 6);
+            });
+            // Roof rack + luggage tarp + top marker lights
+            ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.moveTo(-64, -124); ctx.lineTo(64, -124); ctx.moveTo(-58, -112); ctx.lineTo(-58, -124); ctx.moveTo(58, -112); ctx.lineTo(58, -124); ctx.stroke();
+            ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.roundRect(-42, -134, 48, 14, 4); ctx.fill();
+            ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.roundRect(12, -131, 34, 11, 3); ctx.fill();
+            // Bus body shell with curved top & metallic shading
+            const bg2 = ctx.createLinearGradient(-84, -112, 84, -14);
+            bg2.addColorStop(0, busColor); bg2.addColorStop(0.5, busColor); bg2.addColorStop(1, '#090d16');
+            ctx.fillStyle = bg2; ctx.strokeStyle = 'rgba(226,232,240,0.45)'; ctx.lineWidth = 2.2;
+            ctx.beginPath(); ctx.roundRect(-84, -114, 168, 98, 14); ctx.fill(); ctx.stroke();
+            // Horizontal stripe & rear emergency ladder
+            ctx.fillStyle = 'rgba(250, 204, 21, 0.72)'; ctx.fillRect(-82, -52, 164, 10);
+            ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(60, -108); ctx.lineTo(60, -34); ctx.moveTo(72, -108); ctx.lineTo(72, -34);
+            for (let ly = -96; ly <= -40; ly += 14) { ctx.moveTo(60, ly); ctx.lineTo(72, ly); } ctx.stroke();
+            // Glowing rear passenger windshield + silhouettes
+            ctx.fillStyle = '#172554'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.roundRect(-64, -100, 116, 40, 8); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = 'rgba(254, 240, 138, 0.25)'; ctx.beginPath(); ctx.roundRect(-60, -96, 108, 32, 5); ctx.fill();
+            ctx.fillStyle = 'rgba(15,23,42,0.7)';
+            ctx.beginPath(); ctx.arc(-26, -78, 7, 0, Math.PI * 2); ctx.arc(10, -76, 7, 0, Math.PI * 2); ctx.fill();
+            // Amber roof clearance beacons
+            ctx.fillStyle = '#ef4444'; ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 10;
+            ctx.beginPath(); ctx.arc(-68, -108, 3.5, 0, Math.PI * 2); ctx.arc(68, -108, 3.5, 0, Math.PI * 2); ctx.fill();
+            // Rear red brake/tail clusters & yellow bumper number plate
+            ctx.fillStyle = '#ef4444'; ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 22;
+            ctx.beginPath(); ctx.roundRect(-74, -36, 26, 12, 4); ctx.roundRect(48, -36, 26, 12, 4); ctx.fill();
+            ctx.fillStyle = '#fef2f2'; ctx.beginPath(); ctx.roundRect(-69, -33, 8, 6, 2); ctx.roundRect(61, -33, 8, 6, 2); ctx.fill();
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.roundRect(-24, -36, 48, 14, 3); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#0f172a'; ctx.font = '900 8px monospace'; ctx.textAlign = 'center';
+            ctx.fillText('AS 11 B 409', 0, -26);
+            ctx.fillStyle = '#475569'; ctx.beginPath(); ctx.roundRect(-88, -20, 176, 9, 4); ctx.fill();
             ctx.restore();
             // Drifting fog band
             ctx.fillStyle = 'rgba(148, 163, 184, 0.08)';
             ctx.beginPath(); ctx.ellipse(((t * 28) % (VW + 300)) - 150, 445, 240, 32, 0, 0, Math.PI * 2); ctx.fill();
-            // Abhik stranded waving
-            ctx.save(); ctx.translate(420, 535);
-            ctx.fillStyle = '#161d2f'; ctx.beginPath(); ctx.roundRect(-18, -50, 36, 62, 8); ctx.fill();
-            ctx.fillStyle = '#1e293b'; ctx.fillRect(-14, 12, 10, 44); ctx.fillRect(4, 12, 10, 44);
-            ctx.fillStyle = '#e2aa82'; ctx.beginPath(); ctx.arc(0, -68, 16, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = '#0d101b'; ctx.beginPath(); ctx.arc(0, -73, 16, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
-            ctx.strokeStyle = '#e2aa82'; ctx.lineWidth = 6; ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.moveTo(16, -42); ctx.lineTo(36, -68 + Math.sin(t * 9) * 10); ctx.stroke();
+            // Abhik stranded waving (rich jacket, backpack/phone rim, shadow)
+            ctx.save(); ctx.translate(410, 545);
+            ctx.fillStyle = 'rgba(0,0,0,0.48)'; ctx.beginPath(); ctx.ellipse(0, 56, 30, 8, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.roundRect(-16, 12, 13, 44, 4); ctx.roundRect(4, 12, 13, 44, 4); ctx.fill();
+            ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.ellipse(-10, 57, 10, 5, 0, 0, Math.PI * 2); ctx.ellipse(11, 57, 10, 5, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#1e293b'; ctx.strokeStyle = 'rgba(251, 191, 36, 0.4)'; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.roundRect(-22, -52, 44, 68, 10); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#94a3b8'; ctx.fillRect(-5, -52, 10, 26);
+            ctx.fillStyle = '#e2aa82'; ctx.beginPath(); ctx.arc(0, -70, 17, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#0d101b'; ctx.beginPath(); ctx.arc(0, -75, 17, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
+            ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(18, -42); ctx.lineTo(42, -74 + Math.sin(t * 9) * 10); ctx.stroke();
+            ctx.fillStyle = '#e2aa82'; ctx.beginPath(); ctx.arc(42, -76 + Math.sin(t * 9) * 10, 6, 0, Math.PI * 2); ctx.fill();
             ctx.restore();
         }
 
         function drawLostBagCutscene(t) {
+            // Left: Empty Silchar Platform bench with detailed backpack & overhead lamp cone
             ctx.fillStyle = '#080c18'; ctx.fillRect(0, 0, VW / 2, VH);
-            ctx.fillStyle = '#1e293b'; ctx.fillRect(0, 465, VW / 2, 255);
-            const glow = ctx.createRadialGradient(320, 120, 10, 320, 360, 260);
-            glow.addColorStop(0, `rgba(186, 230, 253, ${0.22 + 0.08 * state.lampPower})`); glow.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = '#1e293b'; ctx.fillRect(0, 470, VW / 2, 250);
+            ctx.fillStyle = '#334155'; ctx.fillRect(0, 466, VW / 2, 6);
+            const glow = ctx.createRadialGradient(320, 120, 10, 320, 360, 280);
+            glow.addColorStop(0, `rgba(186, 230, 253, ${0.26 + 0.08 * state.lampPower})`); glow.addColorStop(1, 'rgba(0,0,0,0)');
             ctx.fillStyle = glow; ctx.fillRect(0, 0, VW / 2, VH);
-            ctx.fillStyle = '#7c2d12'; ctx.beginPath(); ctx.roundRect(190, 468, 260, 24, 6); ctx.fill();
-            ctx.fillStyle = '#1e3a8a'; ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 3;
-            ctx.beginPath(); ctx.roundRect(285, 398, 70, 78, 14); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = '#fde047'; ctx.fillRect(310, 424, 20, 5);
-            ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 18px system-ui'; ctx.textAlign = 'center';
-            ctx.fillText('LEFT BEHIND AT SILCHAR', 320, 560);
-            // Right: Kalain bus speeding away with parallax road streaks!
-            ctx.fillStyle = '#050814'; ctx.fillRect(VW / 2, 0, VW / 2, VH);
-            ctx.fillStyle = 'rgba(226, 232, 240, 0.22)';
-            for (let i = 0; i < 6; i++) {
-                const lx = VW / 2 + (((-t * 280 + i * 120) % 640) + 640) % 640;
-                ctx.fillRect(lx, 492, 48, 5);
+            ctx.fillStyle = '#7c2d12'; ctx.beginPath(); ctx.roundRect(184, 468, 272, 22, 6); ctx.fill();
+            ctx.fillStyle = '#9a3412'; ctx.fillRect(194, 472, 252, 5);
+            ctx.fillStyle = '#1e293b'; ctx.fillRect(208, 490, 14, 34); ctx.fillRect(418, 490, 14, 34);
+            // Detailed Travel Backpack (handle, straps, front zipper pocket, side mesh, tag)
+            ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.ellipse(320, 476, 46, 8, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(320, 398, 12, Math.PI, 0); ctx.stroke();
+            ctx.fillStyle = '#1d4ed8'; ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 2.8;
+            ctx.beginPath(); ctx.roundRect(278, 396, 84, 82, 16); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#1e3a8a'; ctx.beginPath(); ctx.roundRect(290, 428, 60, 38, 10); ctx.fill();
+            ctx.fillStyle = '#fde047'; ctx.fillRect(306, 434, 28, 5);
+            ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect(272, 432, 10, 34, 4); ctx.roundRect(358, 432, 10, 34, 4); ctx.fill();
+            ctx.fillStyle = '#fef3c7'; ctx.beginPath(); ctx.roundRect(334, 412, 16, 12, 2); ctx.fill();
+            ctx.fillStyle = '#fca5a5'; ctx.font = '800 18px system-ui'; ctx.textAlign = 'center';
+            ctx.fillText('LEFT BEHIND AT SILCHAR', 320, 575);
+
+            // Right: Rich departing Kalain Coach speeding away on wet night highway
+            ctx.save(); ctx.beginPath(); ctx.rect(VW / 2, 0, VW / 2, VH); ctx.clip();
+            const rSky = ctx.createLinearGradient(0, 0, 0, 466);
+            rSky.addColorStop(0, '#030816'); rSky.addColorStop(1, '#0c1e3a');
+            ctx.fillStyle = rSky; ctx.fillRect(VW / 2, 0, VW / 2, 466);
+            ctx.fillStyle = '#0f172a'; ctx.fillRect(VW / 2, 466, VW / 2, 254);
+            // Parallax hill silhouette & road center dashes
+            ctx.fillStyle = '#061124'; ctx.beginPath(); ctx.moveTo(VW / 2, 466);
+            for (let x = 0; x <= 700; x += 90) {
+                const hx = VW / 2 + x;
+                ctx.lineTo(hx, 370 + Math.sin((x + t * 50) * 0.015) * 24);
             }
+            ctx.lineTo(VW, 466); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = 'rgba(250, 204, 21, 0.36)';
+            for (let i = 0; i < 6; i++) {
+                const lx = VW / 2 + (((-t * 320 + i * 120) % 700) + 700) % 700 - 40;
+                ctx.fillRect(lx, 502, 54, 6);
+            }
+            // Full detailed Kalain bus (wheels, headlight beam, destination board, luggage rack, exhaust)
+            const bounce = Math.sin(t * 20) * 1.8;
+            ctx.save(); ctx.translate(755, 290 + bounce);
+            // Exhaust trail drifting left
+            for (let ep = 0; ep < 3; ep++) {
+                const ph = (t * 2.5 + ep * 0.33) % 1;
+                ctx.fillStyle = `rgba(148, 163, 184, ${(0.36 * (1 - ph)).toFixed(2)})`;
+                ctx.beginPath(); ctx.arc(-10 - ph * 68, 148 - ph * 20, 8 + ph * 16, 0, Math.PI * 2); ctx.fill();
+            }
+            // Shadow + headlight beam cone
+            ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.beginPath(); ctx.ellipse(195, 178, 190, 14, 0, 0, Math.PI * 2); ctx.fill();
+            const hBeam = ctx.createLinearGradient(372, 128, 560, 150);
+            hBeam.addColorStop(0, 'rgba(254, 249, 195, 0.56)'); hBeam.addColorStop(1, 'rgba(254, 249, 195, 0)');
+            ctx.fillStyle = hBeam; ctx.beginPath(); ctx.moveTo(372, 118); ctx.lineTo(540, 84); ctx.lineTo(540, 185); ctx.lineTo(372, 144); ctx.closePath(); ctx.fill();
+            // Roof rack & bundles
+            ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.moveTo(30, -8); ctx.lineTo(320, -8); ctx.moveTo(34, 8); ctx.lineTo(34, -8); ctx.moveTo(316, 8); ctx.lineTo(316, -8); ctx.stroke();
+            ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.roundRect(54, -20, 74, 16, 4); ctx.fill();
+            ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.roundRect(142, -18, 60, 14, 4); ctx.fill();
+            // Body with 2.5D bevel gradient + white/cyan express stripe
+            const bGrad = ctx.createLinearGradient(0, 6, 0, 164);
+            bGrad.addColorStop(0, '#0284c7'); bGrad.addColorStop(0.6, '#0c4a6e'); bGrad.addColorStop(1, '#082f49');
+            ctx.fillStyle = bGrad; ctx.strokeStyle = '#bae6fd'; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.roundRect(8, 6, 368, 154, 18); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#34d399'; ctx.fillRect(10, 96, 364, 18);
+            ctx.fillStyle = 'rgba(255,255,255,0.28)'; ctx.fillRect(10, 96, 364, 3);
+            // Destination board
+            ctx.fillStyle = '#090f1f'; ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.roundRect(216, 16, 142, 24, 5); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#6ee7b7'; ctx.font = '800 10px system-ui'; ctx.textAlign = 'center';
+            ctx.fillText('SILCHAR → KALAIN', 287, 32);
+            // 3 illuminated passenger windows + silhouettes
+            [28, 118, 208].forEach((wx, idx) => {
+                ctx.fillStyle = 'rgba(254, 240, 138, 0.34)'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.5;
+                ctx.beginPath(); ctx.roundRect(wx, 44, 78, 44, 6); ctx.fill(); ctx.stroke();
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.62)';
+                ctx.beginPath(); ctx.arc(wx + 38, 64, 8, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.roundRect(wx + 24, 71, 28, 17, 6); ctx.fill();
+                if (idx === 2) { ctx.fillStyle = '#ef4444'; ctx.font = 'bold 12px system-ui'; ctx.fillText('!', wx + 66, 59); }
+            });
+            // Windshield + folding door + bumpers + head/tail lights
+            ctx.fillStyle = 'rgba(186, 230, 253, 0.25)'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.roundRect(302, 44, 64, 46, 6); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#ef4444'; ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 16;
+            ctx.beginPath(); ctx.roundRect(4, 118, 10, 20, 3); ctx.fill(); ctx.shadowBlur = 0;
+            ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(368, 132, 8, 0, Math.PI * 2); ctx.fill();
+            // Spinning front & rear wheels
+            [82, 294].forEach(wx => {
+                ctx.fillStyle = '#020617'; ctx.beginPath(); ctx.arc(wx, 158, 25, 0, Math.PI * 2); ctx.fill();
+                ctx.save(); ctx.translate(wx, 158); ctx.rotate(t * 14);
+                ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.arc(0, 0, 11, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = '#334155'; ctx.lineWidth = 2.5;
+                ctx.beginPath(); ctx.moveTo(-9, 0); ctx.lineTo(9, 0); ctx.moveTo(0, -9); ctx.lineTo(0, 9); ctx.stroke();
+                ctx.restore();
+            });
+            ctx.restore();
+            ctx.fillStyle = '#e0f2fe'; ctx.font = '800 18px system-ui'; ctx.textAlign = 'center';
+            ctx.fillText('5 KM OUT — NO BAG!', 960, 575);
+            ctx.restore();
             ctx.strokeStyle = '#334155'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(VW / 2, 0); ctx.lineTo(VW / 2, VH); ctx.stroke();
-            ctx.fillStyle = '#0c4a6e'; ctx.beginPath(); ctx.roundRect(750 + Math.sin(t * 20) * 1.5, 310, 340, 160, 16); ctx.fill();
-            ctx.fillStyle = '#fde68a'; ctx.fillRect(790, 340, 90, 55); ctx.fillRect(900, 340, 90, 55);
-            ctx.fillStyle = '#ef4444'; ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 12;
-            ctx.beginPath(); ctx.arc(1078, 435, 8, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
-            ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 18px system-ui'; ctx.fillText('5 KM OUT — NO BAG!', 960, 560);
         }
 
         function drawCounterLossCutscene(t) {
-            ctx.fillStyle = '#0a0e1b'; ctx.fillRect(0, 0, VW, VH);
-            const spG = ctx.createRadialGradient(640, 290, 40, 640, 320, 390);
-            spG.addColorStop(0, 'rgba(245, 158, 11, 0.2)'); spG.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = '#070b16'; ctx.fillRect(0, 0, VW, VH);
+            const spG = ctx.createRadialGradient(640, 270, 40, 640, 310, 420);
+            spG.addColorStop(0, 'rgba(245, 158, 11, 0.28)'); spG.addColorStop(1, 'rgba(0,0,0,0)');
             ctx.fillStyle = spG; ctx.fillRect(0, 0, VW, VH);
-            ctx.fillStyle = '#1e293b'; ctx.fillRect(360, 170, 560, 320);
-            ctx.fillStyle = '#451a03'; ctx.fillRect(430, 230, 420, 180);
-            ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
-            for (let gx = 460; gx < 840; gx += 38) { ctx.beginPath(); ctx.moveTo(gx, 230); ctx.lineTo(gx, 410); ctx.stroke(); }
-            ctx.save(); ctx.translate(640, 320 + Math.sin(t * 3) * 7); ctx.rotate(-0.12 + Math.sin(t * 1.8) * 0.04);
-            ctx.fillStyle = '#64748b'; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 3;
-            ctx.beginPath(); ctx.roundRect(-80, -38, 160, 76, 8); ctx.fill(); ctx.stroke();
+            // Counter booth masonry, wooden fascia, header board & iron grill
+            ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.roundRect(340, 130, 600, 385, 14); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#0c1930'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.roundRect(410, 152, 460, 48, 8); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#fde68a'; ctx.font = '900 18px system-ui'; ctx.textAlign = 'center';
+            ctx.fillText('TICKET COUNTER · KALAIN FARE ₹50', 640, 182);
+            ctx.fillStyle = '#451a03'; ctx.beginPath(); ctx.roundRect(420, 224, 440, 194, 8); ctx.fill();
+            // Wooden ledge & brass coin tray
+            ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.roundRect(320, 418, 640, 24, 6); ctx.fill();
+            ctx.fillStyle = '#92400e'; ctx.fillRect(328, 422, 624, 5);
+            ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3.5;
+            for (let gx = 456; gx < 840; gx += 38) { ctx.beginPath(); ctx.moveTo(gx, 226); ctx.lineTo(gx, 416); ctx.stroke(); }
+            ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.roundRect(580, 382, 120, 36, 6); ctx.fill();
+            // Crisp floating ₹500 watermarked note
+            ctx.save(); ctx.translate(640, 314 + Math.sin(t * 3) * 7); ctx.rotate(-0.11 + Math.sin(t * 1.8) * 0.04);
+            ctx.shadowColor = 'rgba(245, 158, 11, 0.45)'; ctx.shadowBlur = 18;
+            ctx.fillStyle = '#94a3b8'; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.roundRect(-92, -44, 184, 88, 9); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+            ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.roundRect(-80, -34, 160, 68, 5); ctx.fill();
+            ctx.fillStyle = '#10b981'; ctx.fillRect(-10, -44, 5, 88);
+            ctx.fillStyle = '#475569'; ctx.font = '800 9px monospace'; ctx.textAlign = 'left'; ctx.fillText('RESERVE BANK', -72, -19);
             ctx.fillStyle = '#0f172a'; ctx.font = '900 32px system-ui'; ctx.textAlign = 'center';
-            ctx.fillText('₹500', 0, 12); ctx.restore();
-            ctx.fillStyle = '#03050a';
-            [[250, 480], [340, 460], [930, 465], [1030, 485]].forEach(([cx, cy], i) => {
+            ctx.fillText('₹500', 10, 12);
+            ctx.fillStyle = '#dc2626'; ctx.font = '900 10px system-ui'; ctx.fillText('NO CHANGE!', 10, 28);
+            ctx.restore();
+            // Pushing crowd silhouettes with subtle warm rim light
+            [[240, 486], [332, 466], [946, 468], [1042, 490]].forEach(([cx, cy], i) => {
                 const sway = Math.sin(t * 3.4 + i) * 6;
-                ctx.beginPath(); ctx.arc(cx + sway, cy - 60, 34, 0, Math.PI * 2); ctx.fill();
-                ctx.beginPath(); ctx.roundRect(cx - 46 + sway, cy - 26, 92, 160, 20); ctx.fill();
+                ctx.fillStyle = '#090d16'; ctx.strokeStyle = 'rgba(251, 191, 36, 0.25)'; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.arc(cx + sway, cy - 62, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                ctx.beginPath(); ctx.roundRect(cx - 48 + sway, cy - 26, 96, 175, 22); ctx.fill(); ctx.stroke();
             });
             ctx.fillStyle = '#fca5a5'; ctx.font = '900 22px system-ui'; ctx.textAlign = 'center';
-            ctx.fillText('₹450 LOST IN THE MIDNIGHT RUSH', 640, 585);
+            ctx.fillText('₹450 LOST IN THE MIDNIGHT RUSH', 640, 595);
         }
 
         function drawNoddedOffCutscene(t) {
             ctx.fillStyle = '#03050c'; ctx.fillRect(0, 0, VW, VH);
+            // Empty terminal bay roof, pillars & dim sodium lamp cone
+            ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 100, VW, 26);
+            [180, 1100].forEach(px => { ctx.fillStyle = '#1e293b'; ctx.fillRect(px, 126, 26, 360); });
+            const nCone = ctx.createLinearGradient(640, 126, 640, 560);
+            nCone.addColorStop(0, 'rgba(251, 191, 36, 0.26)'); nCone.addColorStop(1, 'rgba(251, 191, 36, 0)');
+            ctx.fillStyle = nCone; ctx.beginPath(); ctx.moveTo(590, 126); ctx.lineTo(690, 126); ctx.lineTo(940, 560); ctx.lineTo(340, 560); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.ellipse(640, 126, 48, 8, 0, 0, Math.PI * 2); ctx.fill();
+            // Platform & curb
             ctx.fillStyle = '#111827'; ctx.fillRect(0, 480, VW, 240);
-            ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3;
-            ctx.beginPath(); ctx.roundRect(490, 150, 300, 68, 10); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#334155'; ctx.fillRect(0, 476, VW, 6);
+            // Digital terminal clock & shuttered Bay 2 marker
+            ctx.fillStyle = '#090d16'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.roundRect(480, 178, 320, 68, 12); ctx.fill(); ctx.stroke();
             ctx.fillStyle = Math.sin(t * 4) > 0 ? '#fca5a5' : '#7f1d1d';
             ctx.font = '900 24px monospace'; ctx.textAlign = 'center';
-            ctx.fillText('12:45 AM · CLOSED', 640, 193);
-            ctx.fillStyle = '#7c2d12'; ctx.beginPath(); ctx.roundRect(440, 445, 400, 28, 8); ctx.fill();
-            ctx.save(); ctx.translate(640 + Math.sin(t * 28) * 0.8, 425);
-            ctx.fillStyle = '#161d2f'; ctx.beginPath(); ctx.roundRect(-24, -42, 48, 62, 10); ctx.fill();
-            ctx.fillStyle = '#e2aa82'; ctx.beginPath(); ctx.arc(0, -64, 18, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = '#0d101b'; ctx.beginPath(); ctx.arc(0, -69, 18, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
-            const z = (t * 20) % 26;
-            ctx.fillStyle = `rgba(148, 163, 184, ${1 - z / 28})`; ctx.font = 'bold 14px system-ui';
-            ctx.fillText('Z', 24 + z * 0.5, -76 - z);
+            ctx.fillText('12:45 AM · CLOSED', 640, 221);
+            // Detailed slatted wooden waiting bench with iron legs
+            ctx.fillStyle = 'rgba(0,0,0,0.52)'; ctx.beginPath(); ctx.ellipse(640, 486, 220, 10, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#7c2d12'; ctx.beginPath(); ctx.roundRect(430, 434, 420, 16, 5); ctx.fill();
+            ctx.fillStyle = '#92400e'; ctx.beginPath(); ctx.roundRect(430, 452, 420, 16, 5); ctx.fill();
+            ctx.fillStyle = '#1e293b'; ctx.fillRect(464, 468, 14, 28); ctx.fillRect(802, 468, 14, 28);
+            // Abhik slumped asleep + gently floating Zzz
+            ctx.save(); ctx.translate(640 + Math.sin(t * 28) * 0.6, 422);
+            ctx.fillStyle = '#1e293b'; ctx.strokeStyle = 'rgba(148,163,184,0.3)'; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.roundRect(-28, -40, 56, 62, 12); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#e2aa82'; ctx.beginPath(); ctx.arc(4, -56, 18, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#0d101b'; ctx.beginPath(); ctx.arc(4, -62, 18, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
+            ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-2, -55); ctx.lineTo(5, -55); ctx.moveTo(10, -55); ctx.lineTo(17, -55); ctx.stroke();
+            [0, 0.5].forEach(off => {
+                const z = ((t * 22 + off * 36) % 36);
+                ctx.fillStyle = `rgba(148, 163, 184, ${(1 - z / 38).toFixed(2)})`; ctx.font = '900 15px system-ui';
+                ctx.fillText('Z', 28 + z * 0.55, -68 - z);
+            });
             ctx.restore();
-            ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 18px system-ui';
-            ctx.fillText('EMPTY BAY 2 · LAST KALAIN BUS GONE', 640, 580);
+            ctx.fillStyle = '#94a3b8'; ctx.font = '800 18px system-ui'; ctx.textAlign = 'center';
+            ctx.fillText('EMPTY BAY 2 · LAST KALAIN BUS GONE', 640, 590);
         }
 
         function drawKalainRideCutscene(t) {
@@ -5918,8 +6137,7 @@
             }
             if (flags.ch6Reported1930) {
                 later(() => {
-                    showToast(HMTE_CORE.getLang() === 'bn' ? '🛡️ ভবিষ্যতের স্মৃতি: কাল সন্ধ্যায় অচেনা ফোনে কখনো ৫০০ টাকা দেবে না!' : '🛡️ Future Déjà Vu: Tomorrow dusk, guard that ₹500 from any urgent unknown caller!');
-                    showDejaVuPicture('1930', HMTE_CORE.getLang() === 'bn' ? '১৯৩০ · ৫০০ টাকা বাঁচাও!' : '1930 · Guard Your ₹500!');
+                    showDejaVuPicture('1930', HMTE_CORE.getLang() === 'bn' ? 'কাল সন্ধ্যায় অচেনা ফোনে কখনো ৫০০ টাকা দেবে না! (১৯৩০)' : 'Tomorrow dusk, guard that ₹500 from any urgent unknown caller! (1930)');
                 }, 5600);
             }
             if (flags.ch4CoinUsed) {

@@ -1305,7 +1305,7 @@
     .inv-card svg { width: 28px !important; height: 28px !important; }
     .inv-card-name { font-size: 0.76rem; }
     @media (max-width: 640px) { .inv-card svg { width: 25px !important; height: 25px !important; } .inv-card-name { font-size: 0.74rem; } #dialogue-text { font-size: 0.84rem; } }
-    #dejavu-flash { position: fixed; top: calc(54px + env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); width: min(210px, calc(100vw - 24px)); padding: 8px 8px 10px; border-radius: 12px; background: linear-gradient(175deg, #fef9e7, #efe2be); border: 2px solid rgba(251, 191, 36, 0.82); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72), 0 0 24px rgba(167, 139, 250, 0.35); z-index: 92; cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(-10px) rotate(1.2deg) scale(0.94); transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    #dejavu-flash { position: fixed; top: calc(54px + env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); width: min(248px, calc(100vw - 24px)); padding: 8px 8px 10px; border-radius: 12px; background: linear-gradient(175deg, #fef9e7, #efe2be); border: 2px solid rgba(251, 191, 36, 0.82); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72), 0 0 24px rgba(167, 139, 250, 0.35); z-index: 92; cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(-10px) rotate(1.2deg) scale(0.94); transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
     #dejavu-flash.show { opacity: 1; pointer-events: auto; transform: translateY(0) rotate(1.2deg) scale(1); }
     #dejavu-flash svg { width: 100%; height: auto; display: block; border-radius: 7px; border: 1.5px solid #78350f; }
     #dejavu-flash-tag { font-size: 9px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: #7c2d12; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
@@ -5089,20 +5089,15 @@
       const _pf1 = HMTE_CORE.getStoryFlags();
           if (_pf1.ch6Reported1930) {
             setTimeout(() => {
-              showToast(HMTE_CORE.getLang() === 'bn' ? '🛡️ ভবিষ্যতের স্মৃতি: অচেনা কলারকে কখনো ওটিপি দেবে না — ১৯৩০ মনে আছে!' : '🛡️ Future Déjà Vu: Never share OTPs with frantic callers — 1930 stays etched in mind!');
-              showDejaVuPicture('1930', HMTE_CORE.getLang() === 'bn' ? '১৯৩০ সাইবার সতর্কতা' : '1930 Cyber Scam Alert');
+              showDejaVuPicture('1930', HMTE_CORE.getLang() === 'bn' ? 'অচেনা কলারকে কখনো ওটিপি দেবে না — ১৯৩০ মনে আছে!' : 'Never share OTPs with frantic callers — 1930 stays etched in mind!');
             }, 4800);
           } else if (_pf1.ch5PhotoBoxFound) {
             setTimeout(() => {
-              showToast(HMTE_CORE.getLang() === 'bn' ? '📸 ভবিষ্যতের স্মৃতি: বটতলার ছবির বাক্স আর মাসির বিড়াল মিন্টির কথা মনে পড়ছে...' : '📸 Future Déjà Vu: A flash of the tin photo box and Mashi\'s cat Minti crosses your mind...');
-              showDejaVuPicture('minti', HMTE_CORE.getLang() === 'bn' ? 'মাসি ও বিড়াল মিন্টি' : 'Mashi & Minti Photo Box');
+              showDejaVuPicture('minti', HMTE_CORE.getLang() === 'bn' ? 'বটতলার ছবির বাক্স আর মাসির বিড়াল মিন্টির কথা মনে পড়ছে...' : 'A flash of the tin photo box and Mashi\'s cat Minti crosses your mind...');
             }, 4800);
           }
           if (HMTE_CORE.getStoryFlags().ch4LetterFound) {
-        showToast(HMTE_CORE.getLang() === 'bn'
-          ? '🔄 অদ্ভুত দেজা-ভু... আগামীকালের তারিখের সেই চিঠিটা এখনো মনে পড়ছে!'
-          : '🔄 Strange deja-vu... that letter dated tomorrow still echoes in your mind!');
-        showDejaVuPicture('letter', HMTE_CORE.getLang() === 'bn' ? 'আগামীকালের তারিখের চিঠি' : 'Letter Dated Tomorrow');
+        showDejaVuPicture('letter', HMTE_CORE.getLang() === 'bn' ? 'আগামীকালের তারিখের সেই চিঠিটা এখনো মনে পড়ছে!' : 'That letter dated tomorrow still echoes in your mind!');
       }
 
       queueDialogue([

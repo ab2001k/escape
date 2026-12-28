@@ -1554,6 +1554,12 @@
     .inv-card svg { width: 28px !important; height: 28px !important; }
     .inv-card-name { font-size: 0.76rem; }
     @media (max-width: 640px) { .inv-card svg { width: 25px !important; height: 25px !important; } .inv-card-name { font-size: 0.74rem; } #dialogue-text { font-size: 0.84rem; } }
+    #dejavu-flash { position: fixed; top: calc(54px + env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); width: min(248px, calc(100vw - 24px)); padding: 8px 8px 10px; border-radius: 12px; background: linear-gradient(175deg, #fef9e7, #efe2be); border: 2px solid rgba(251, 191, 36, 0.82); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72), 0 0 24px rgba(167, 139, 250, 0.35); z-index: 92; cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(-10px) rotate(1.2deg) scale(0.94); transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    #dejavu-flash.show { opacity: 1; pointer-events: auto; transform: translateY(0) rotate(1.2deg) scale(1); }
+    #dejavu-flash svg { width: 100%; height: auto; display: block; border-radius: 7px; border: 1.5px solid #78350f; }
+    #dejavu-flash-tag { font-size: 9px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: #7c2d12; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+    #dejavu-flash-cap { margin-top: 6px; font-size: 10.5px; line-height: 1.3; font-weight: 700; color: #451a03; text-align: center; }
+    @media (max-width: 520px), (max-height: 520px) { #dejavu-flash { width: min(158px, 44vw); padding: 5px 5px 7px; top: calc(46px + env(safe-area-inset-top, 0px)); } #dejavu-flash-cap { font-size: 9.5px; } }
 </style>
 </head>
 
@@ -3211,18 +3217,14 @@
       // Past -> Future & Future -> Past opening beats
       const beats = [];
       if (flags.ch6Secret || flags.ch6Reported1930) {
-        showToast(LANG === 'bn'
-          ? '🔄 দেজা-ভু... স্মৃতির বাক্সের মিন্টি বিড়ালের ছবিটা আজ সন্ধ্যায় খুব কাজে দেবে!'
-          : '🔄 Deja-vu... Mashi\'s cat Minti in that photo box will save the day at dusk!');
+        showDejaVuPicture('minti', LANG === 'bn' ? 'স্মৃতির বাক্সের মিন্টি বিড়ালের ছবিটা আজ সন্ধ্যায় খুব কাজে দেবে!' : 'Mashi\'s cat Minti in that photo box will save the day at dusk!');
         beats.push({
           speaker: 'Abhik',
           en: "Strange deja-vu... I feel like finding Mashi's photo inside that banyan box will matter later tonight.",
           bn: "অদ্ভুত দেজা-ভু... মনে হচ্ছে বটগাছের বাক্সে মাসির ছবিটা খুঁজে পাওয়া আজ সন্ধ্যায় খুব কাজে দেবে!"
         });
       } else if (flags.ch6Scammed) {
-        showToast(LANG === 'bn'
-          ? '🔄 দেজা-ভু... আজ সন্ধ্যায় অচেনা ফোনে কখনোই ৫০০ টাকা বা ওটিপি দিও না!'
-          : '🔄 Deja-vu... guard your ₹500 note and never rush on an unknown call tonight!');
+        showDejaVuPicture('1930', LANG === 'bn' ? 'আজ সন্ধ্যায় অচেনা ফোনে কখনোই ৫০০ টাকা বা ওটিপি দিও না!' : 'Guard your ₹500 note and never rush on an unknown call tonight!');
       }
 
       if (flags.ch4LetterFound) {
@@ -4500,8 +4502,8 @@
         glint.addColorStop(1, 'rgba(254, 240, 138, 0)');
         ctx.fillStyle = glint; ctx.beginPath(); ctx.ellipse(980, 528, 58 + pulse * 8, 26 + pulse * 4, 0, 0, Math.PI * 2); ctx.fill();
       }
-      // When holding/dragging Trowel, show subtle target dashed rings on the diggable spots
-      if (dragTrowel) {
+      // When holding/dragging Trowel and visual rings are ON, show subtle target dashed rings on the diggable spots
+      if (dragTrowel && AudioEngine.settings.hints) {
         [[290, 520], [520, 440], [640, 610]].forEach(([wx, wy]) => {
           ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1.6; ctx.setLineDash([5, 5]);
           ctx.beginPath(); ctx.ellipse(wx, wy, 44, 18, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
@@ -4632,38 +4634,97 @@
       const c = document.getElementById('end-cutscene-canvas');
       if (!c || !state.endingActive) return;
       const ectx = c.getContext('2d');
-      ectx.fillStyle = '#090d1a'; ectx.fillRect(0, 0, 400, 156);
+      ectx.clearRect(0, 0, 400, 156);
 
       if (state.endingActive === 'bell') {
-        ectx.fillStyle = '#9a3412'; ectx.fillRect(0, 0, 400, 95);
-        [1, 2].forEach(k => {
-          const r = 34 + ((t * 50 + k * 28) % 68);
-          ectx.strokeStyle = `rgba(250, 204, 21, ${Math.max(0, 1 - r / 105)})`; ectx.lineWidth = 2;
-          ectx.beginPath(); ectx.arc(200, 56, r, 0, Math.PI * 2); ectx.stroke();
+        const bg = ectx.createLinearGradient(0, 0, 0, 156);
+        bg.addColorStop(0, '#312e81'); bg.addColorStop(0.55, '#9a3412'); bg.addColorStop(1, '#1e1b4b');
+        ectx.fillStyle = bg; ectx.fillRect(0, 0, 400, 156);
+        // Temple shikhara silhouette + saffron flag
+        ectx.fillStyle = '#451a03'; ectx.beginPath(); ectx.moveTo(45, 156); ectx.lineTo(92, 42); ectx.lineTo(138, 156); ectx.closePath(); ectx.fill();
+        ectx.beginPath(); ectx.moveTo(262, 156); ectx.lineTo(308, 42); ectx.lineTo(355, 156); ectx.closePath(); ectx.fill();
+        ectx.fillStyle = '#f97316'; ectx.beginPath(); ectx.moveTo(92, 42); ectx.lineTo(116, 48 + Math.sin(t * 5) * 3); ectx.lineTo(92, 56); ectx.closePath(); ectx.fill();
+        [1, 2, 3].forEach(k => {
+          const r = 26 + ((t * 48 + k * 24) % 74);
+          ectx.strokeStyle = `rgba(250, 204, 21, ${Math.max(0, 0.9 - r / 102).toFixed(2)})`; ectx.lineWidth = 2.2;
+          ectx.beginPath(); ectx.arc(200, 62, r, 0, Math.PI * 2); ectx.stroke();
         });
-        ectx.save(); ectx.translate(200, 24); ectx.rotate(Math.sin(t * 7) * 0.35);
-        ectx.fillStyle = '#facc15'; ectx.beginPath(); ectx.moveTo(-26, 56); ectx.quadraticCurveTo(-20, 10, 0, 8); ectx.quadraticCurveTo(20, 10, 26, 56); ectx.closePath(); ectx.fill();
-        ectx.fillStyle = '#92400e'; ectx.beginPath(); ectx.arc(0, 58, 7, 0, Math.PI * 2); ectx.fill();
+        // Ornate swinging brass bell with specular rim
+        ectx.strokeStyle = '#78350f'; ectx.lineWidth = 4; ectx.beginPath(); ectx.moveTo(200, 0); ectx.lineTo(200, 28); ectx.stroke();
+        ectx.save(); ectx.translate(200, 26); ectx.rotate(Math.sin(t * 7) * 0.34);
+        const bellG = ectx.createLinearGradient(-28, 0, 28, 0);
+        bellG.addColorStop(0, '#92400e'); bellG.addColorStop(0.35, '#fde047'); bellG.addColorStop(0.7, '#d97706'); bellG.addColorStop(1, '#78350f');
+        ectx.fillStyle = bellG; ectx.strokeStyle = '#fef08a'; ectx.lineWidth = 1.4;
+        ectx.beginPath(); ectx.moveTo(-30, 60); ectx.quadraticCurveTo(-22, 10, 0, 6); ectx.quadraticCurveTo(22, 10, 30, 60); ectx.closePath(); ectx.fill(); ectx.stroke();
+        ectx.fillStyle = '#78350f'; ectx.beginPath(); ectx.roundRect(-33, 56, 66, 8, 4); ectx.fill();
+        ectx.fillStyle = '#451a03'; ectx.beginPath(); ectx.arc(0, 68, 7.5, 0, Math.PI * 2); ectx.fill();
         ectx.restore();
       } else if (state.endingActive === 'wrong_dig') {
-        ectx.fillStyle = '#1c1917'; ectx.fillRect(0, 85, 400, 71);
-        ectx.fillStyle = '#9a3412'; ectx.beginPath(); ectx.arc(200, 108, 28, Math.PI, 0); ectx.fill();
-        for (let i = 0; i < 7; i++) {
-          const hx = 200 + Math.cos(t * 5.2 + i) * 76, hy = 65 + Math.sin(t * 6.5 + i * 2) * 28;
-          ectx.fillStyle = '#facc15'; ectx.beginPath(); ectx.ellipse(hx, hy, 5, 3, 0, 0, Math.PI * 2); ectx.fill();
-          ectx.fillStyle = '#0f172a'; ectx.fillRect(hx - 2, hy - 3, 2, 6);
+        const bg = ectx.createLinearGradient(0, 0, 0, 156);
+        bg.addColorStop(0, '#1e1b2e'); bg.addColorStop(0.6, '#3f220e'); bg.addColorStop(1, '#1c1917');
+        ectx.fillStyle = bg; ectx.fillRect(0, 0, 400, 156);
+        // Banyan root silhouette & dug soil mound
+        ectx.fillStyle = '#291509'; ectx.beginPath(); ectx.moveTo(0, 128); ectx.quadraticCurveTo(95, 76, 200, 118); ectx.quadraticCurveTo(300, 72, 400, 128); ectx.lineTo(400, 156); ectx.lineTo(0, 156); ectx.closePath(); ectx.fill();
+        // Cracked terracotta clay pot
+        ectx.fillStyle = '#b45309'; ectx.strokeStyle = '#7c2d12'; ectx.lineWidth = 2;
+        ectx.beginPath(); ectx.arc(200, 118, 32, Math.PI, 0); ectx.closePath(); ectx.fill(); ectx.stroke();
+        ectx.strokeStyle = '#0f172a'; ectx.lineWidth = 2.4;
+        ectx.beginPath(); ectx.moveTo(196, 88); ectx.lineTo(205, 102); ectx.lineTo(198, 115); ectx.stroke();
+        // Snapped trowel handle
+        ectx.save(); ectx.translate(128, 110); ectx.rotate(-0.45);
+        ectx.fillStyle = '#78350f'; ectx.fillRect(-18, -4, 34, 8); ectx.fillStyle = '#94a3b8'; ectx.beginPath(); ectx.moveTo(16, -5); ectx.lineTo(30, 0); ectx.lineTo(16, 5); ectx.closePath(); ectx.fill();
+        ectx.restore();
+        // Striped winged dusk hornets buzzing around
+        for (let i = 0; i < 8; i++) {
+          const hx = 200 + Math.cos(t * 5.2 + i * 0.9) * (62 + (i % 3) * 18);
+          const hy = 58 + Math.sin(t * 6.5 + i * 1.7) * 28;
+          ectx.fillStyle = 'rgba(226,232,240,0.55)';
+          ectx.beginPath(); ectx.ellipse(hx - 2, hy - 5, 4, 2.2, Math.sin(t * 28 + i) * 0.6, 0, Math.PI * 2); ectx.fill();
+          ectx.fillStyle = '#facc15'; ectx.beginPath(); ectx.ellipse(hx, hy, 6.5, 3.6, 0, 0, Math.PI * 2); ectx.fill();
+          ectx.fillStyle = '#0f172a'; ectx.fillRect(hx - 3, hy - 3.5, 2.2, 7); ectx.fillRect(hx + 1, hy - 3.5, 2.2, 7);
         }
       } else {
-        const g = ectx.createRadialGradient(200, 90, 10, 200, 90, 125);
-        g.addColorStop(0, 'rgba(250, 204, 21, 0.8)'); g.addColorStop(1, 'rgba(250, 204, 21, 0)');
+        const bg = ectx.createLinearGradient(0, 0, 0, 156);
+        bg.addColorStop(0, '#0f172a'); bg.addColorStop(1, '#1e1b4b');
+        ectx.fillStyle = bg; ectx.fillRect(0, 0, 400, 156);
+        const g = ectx.createRadialGradient(200, 86, 10, 200, 86, 145);
+        g.addColorStop(0, 'rgba(250, 204, 21, 0.72)'); g.addColorStop(1, 'rgba(250, 204, 21, 0)');
         ectx.fillStyle = g; ectx.fillRect(0, 0, 400, 156);
-        ectx.fillStyle = '#b45309'; ectx.fillRect(145, 76, 110, 56);
-        ectx.fillStyle = '#fef3c7'; ectx.fillRect(160, 52 + Math.sin(t * 3) * 4, 34, 26); ectx.fillRect(204, 48 + Math.cos(t * 3) * 4, 34, 26);
-        ectx.fillStyle = '#78350f'; ectx.fillRect(166, 58 + Math.sin(t * 3) * 4, 22, 14); ectx.fillRect(210, 54 + Math.cos(t * 3) * 4, 22, 14);
+        // Open beveled tin keepsake box with tilted lid
+        ectx.save(); ectx.translate(142, 82); ectx.rotate(-0.22);
+        ectx.fillStyle = '#92400e'; ectx.strokeStyle = '#fde68a'; ectx.lineWidth = 1.6;
+        ectx.beginPath(); ectx.roundRect(0, -14, 114, 16, 4); ectx.fill(); ectx.stroke();
+        ectx.restore();
+        const boxG = ectx.createLinearGradient(142, 82, 258, 138);
+        boxG.addColorStop(0, '#d97706'); boxG.addColorStop(1, '#78350f');
+        ectx.fillStyle = boxG; ectx.strokeStyle = '#fde68a'; ectx.lineWidth = 2;
+        ectx.beginPath(); ectx.roundRect(142, 82, 116, 56, 6); ectx.fill(); ectx.stroke();
+        ectx.fillStyle = '#facc15'; ectx.beginPath(); ectx.roundRect(192, 92, 16, 14, 3); ectx.fill();
+        // Floating sepia polaroids showing silhouettes of Mashi/Minti & Abhik/Guddi
+        [[154, 42 + Math.sin(t * 2.8) * 4, -0.09, 'minti'], [208, 38 + Math.cos(t * 2.8) * 4, 0.08, 'kids']].forEach(([px, py, rot, kind]) => {
+          ectx.save(); ectx.translate(px + 20, py + 18); ectx.rotate(rot);
+          ectx.fillStyle = '#fefce8'; ectx.strokeStyle = '#b45309'; ectx.lineWidth = 1.2;
+          ectx.beginPath(); ectx.roundRect(-20, -18, 40, 38, 3); ectx.fill(); ectx.stroke();
+          ectx.fillStyle = '#78350f'; ectx.fillRect(-16, -14, 32, 22);
+          ectx.fillStyle = kind === 'minti' ? '#0f766e' : '#38bdf8';
+          ectx.beginPath(); ectx.arc(-6, -3, 5, 0, Math.PI * 2); ectx.fill();
+          ectx.fillStyle = kind === 'minti' ? '#ea580c' : '#f472b6';
+          ectx.beginPath(); ectx.arc(6, -1, 4.5, 0, Math.PI * 2); ectx.fill();
+          ectx.restore();
+        });
+        // Sparkle motes
+        for (let sp = 0; sp < 8; sp++) {
+          const sx = 120 + ((sp * 31) % 165);
+          const sy = 26 + ((sp * 19 + Math.sin(t * 3 + sp) * 8) % 66);
+          ectx.fillStyle = `rgba(254, 240, 138, ${(0.35 + 0.55 * Math.sin(t * 5 + sp)).toFixed(2)})`;
+          ectx.beginPath(); ectx.arc(sx, sy, 1.8, 0, Math.PI * 2); ectx.fill();
+        }
         if (state.endingActive === 'secret') {
-          ectx.save(); ectx.translate(325, 52 + Math.sin(t * 4) * 5); ectx.scale(0.8 + Math.abs(Math.cos(t * 2.5)) * 0.25, 1);
-          ectx.fillStyle = '#facc15'; ectx.beginPath(); ectx.arc(0, 0, 22, 0, Math.PI * 2); ectx.fill();
-          ectx.fillStyle = '#1c1917'; ectx.font = 'bold 14px system-ui'; ectx.textAlign = 'center'; ectx.fillText('₹10', 0, 5);
+          ectx.save(); ectx.translate(328, 56 + Math.sin(t * 4) * 5); ectx.scale(0.75 + Math.abs(Math.cos(t * 2.5)) * 0.25, 1);
+          ectx.fillStyle = '#f59e0b'; ectx.strokeStyle = '#fef08a'; ectx.lineWidth = 2;
+          ectx.beginPath(); ectx.arc(0, 0, 24, 0, Math.PI * 2); ectx.fill(); ectx.stroke();
+          ectx.fillStyle = '#e2e8f0'; ectx.beginPath(); ectx.arc(0, 0, 15, 0, Math.PI * 2); ectx.fill();
+          ectx.fillStyle = '#0f172a'; ectx.font = '900 13px system-ui'; ectx.textAlign = 'center'; ectx.fillText('₹10', 0, 4.5);
           ectx.restore();
         }
       }
@@ -5105,6 +5166,30 @@
       if (typeof syncAudioSettingsUI === 'function') syncAudioSettingsUI();
       if (typeof applyLanguageUI === 'function') applyLanguageUI();
     });
+  </script>
+  <script>
+    function showDejaVuPicture(kind, caption) {
+      let el = document.getElementById('dejavu-flash');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'dejavu-flash';
+        el.setAttribute('role', 'status');
+        el.innerHTML = '<div id="dejavu-flash-tag"><span id="dejavu-flash-lbl"></span><span>✕</span></div><div id="dejavu-flash-art"></div><div id="dejavu-flash-cap"></div>';
+        el.addEventListener('click', () => el.classList.remove('show'));
+        document.body.appendChild(el);
+      }
+      const svgs = {
+        minti: '<svg viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dvmSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#312e81"/><stop offset="60%" stop-color="#9a3412"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><rect width="220" height="120" fill="url(#dvmSky)"/><path d="M24 44 L110 10 L196 44 Z" fill="#7c2d12"/><rect x="34" y="42" width="152" height="78" fill="#451a03" opacity="0.8"/><g transform="translate(88,78)"><circle cx="0" cy="-16" r="16" fill="#e5ab83"/><path d="M-16 -20 Q0 -38 16 -20 Z" fill="#1e293b"/><circle cx="0" cy="-21" r="2.2" fill="#dc2626"/><circle cx="-5" cy="-15" r="1.6" fill="#0f172a"/><circle cx="5" cy="-15" r="1.6" fill="#0f172a"/><path d="M-4 -9 Q0 -5 4 -9" stroke="#7c2d12" stroke-width="1.5" fill="none"/><path d="M-26 42 Q-20 4 0 0 Q22 4 26 42 Z" fill="#0f766e"/><path d="M-16 4 L18 42" stroke="#f59e0b" stroke-width="4"/></g><g transform="translate(132,92)"><ellipse cx="0" cy="8" rx="16" ry="14" fill="#fefce8"/><path d="M-12 4 Q-2 -2 8 6 Q0 16 -10 14 Z" fill="#ea580c"/><circle cx="0" cy="-8" r="12" fill="#fefce8"/><polygon points="-11,-12 -12,-24 -2,-16" fill="#1e293b"/><polygon points="11,-12 12,-24 2,-16" fill="#ea580c"/><circle cx="-4" cy="-8" r="2" fill="#f59e0b"/><circle cx="4" cy="-8" r="2" fill="#f59e0b"/><circle cx="0" cy="3" r="2.4" fill="#fbbf24"/></g></svg>',
+        '1930': '<svg viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg"><rect width="220" height="120" fill="#0f172a"/><circle cx="110" cy="60" r="56" fill="#ef4444" opacity="0.16"/><path d="M110 12 L152 28 V60 C152 84 134 100 110 109 C86 100 68 84 68 60 V28 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/><text x="110" y="64" text-anchor="middle" font-size="24" font-weight="900" fill="#fde047">1930</text><text x="110" y="81" text-anchor="middle" font-size="8.5" font-weight="800" fill="#bae6fd">NO OTP · GUARD ₹500</text></svg>'
+      };
+      const bn = (typeof HMTE_CORE !== 'undefined' && HMTE_CORE.getLang && HMTE_CORE.getLang() === 'bn');
+      document.getElementById('dejavu-flash-lbl').textContent = bn ? '🔄 ভবিষ্যতের স্মৃতি' : '🔄 DÉJÀ VU FLASH';
+      document.getElementById('dejavu-flash-art').innerHTML = svgs[kind] || svgs.minti;
+      document.getElementById('dejavu-flash-cap').textContent = caption || '';
+      el.classList.add('show');
+      clearTimeout(el._hideT);
+      el._hideT = setTimeout(() => el.classList.remove('show'), 5600);
+    }
   </script>
 </body>
 
