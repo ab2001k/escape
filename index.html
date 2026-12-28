@@ -1507,7 +1507,7 @@
       </div>
       <div class="toggle-row">
         <span>Show Visual Hotspot Rings</span>
-        <button class="switch-btn on" id="tog-hints" type="button"></button>
+        <button class="switch-btn" id="tog-hints" type="button"></button>
       </div>
       <div class="toggle-row">
         <span>Screen Flicker &amp; Shake Effects</span>
@@ -1576,7 +1576,7 @@
         piperServerUrl: 'http://localhost:8000',
         piperMaleSid: 9,
         piperFemaleSid: 12,
-        hints: true,
+        hints: false,
         fx: true
       },
 
@@ -2913,11 +2913,15 @@
         document.getElementById('sandbox-target-name').textContent = chapterObj.title;
         closeModal('modal-chapters');
         openModal('modal-sandbox');
-      } else if (window.__HMTE_SHELL && (window.__HMTE_SHELL.isFullscreen() || HMTE_CORE.getSave().wantFullscreen)) {
+      } else if (window.__HMTE_SHELL && window.location.protocol !== 'file:') {
         closeModal('modal-chapters');
         window.__HMTE_SHELL.navigate(targetUrl);
       } else {
-        window.location.href = targetUrl;
+        _shellUnloading = true;
+        const wantFs = Boolean((window.__HMTE_SHELL && window.__HMTE_SHELL.isFullscreen()) || HMTE_CORE.getSave().wantFullscreen);
+        HMTE_CORE.setSave({ wantFullscreen: wantFs });
+        const cleaned = targetUrl.replace(/([?&])fs=[01](&|$)/, (m, p1, p2) => p2 ? p1 : '');
+        window.location.href = `${cleaned}${cleaned.includes('?') ? '&' : '?'}fs=${wantFs ? '1' : '0'}`;
       }
     }
 
@@ -3121,12 +3125,18 @@
     document.addEventListener('webkitfullscreenchange', _onFsChange);
 
     // Re-enter fullscreen silently on first tap if user had fullscreen enabled before a reload
+    try {
+      const _fsParam = new URLSearchParams(window.location.search).get('fs');
+      if (_fsParam === '1') HMTE_CORE.setSave({ wantFullscreen: true });
+      else if (_fsParam === '0') HMTE_CORE.setSave({ wantFullscreen: false });
+    } catch (e) {}
     const _autoReenterFs = () => {
       if (HMTE_CORE.getSave().wantFullscreen && !window.__HMTE_SHELL.isFullscreen()) {
         window.__HMTE_SHELL.enterFullscreen();
       }
     };
     document.addEventListener('pointerdown', _autoReenterFs, { capture: true, once: true });
+    document.addEventListener('keydown', _autoReenterFs, { capture: true, once: true });
 
     document.getElementById('btn-fullscreen').addEventListener('click', () => {
       window.__HMTE_SHELL.toggleFullscreen();

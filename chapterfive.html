@@ -1760,7 +1760,7 @@
         </div>
         <div class="toggle-row">
           <span id="lbl-hints">Show Visual Hotspot Rings</span>
-          <button class="switch-btn on" id="tog-hints" type="button"></button>
+          <button class="switch-btn" id="tog-hints" type="button"></button>
         </div>
         <div class="toggle-row">
           <span id="lbl-fx">Flicker &amp; Shake FX</span>
@@ -1829,7 +1829,7 @@
         piperServerUrl: 'http://localhost:8000',
         piperMaleSid: 9,
         piperFemaleSid: 12,
-        hints: true,
+        hints: false,
         fx: true
       },
       CURRENT_CHAPTER: 'chapterfive.html',
@@ -2048,6 +2048,7 @@
           shellParent.navigate(targetUrl);
           return;
         }
+        if (typeof navigateGame === 'function') { navigateGame(targetUrl); return; }
         if (Boolean(document.fullscreenElement || document.webkitFullscreenElement)) this.setSave({ wantFullscreen: true });
         window.location.href = targetUrl;
       }
@@ -4792,6 +4793,14 @@
       const b = document.getElementById('btn-fullscreen');
       if (b) { b.classList.toggle('fs-active', active); b.setAttribute('aria-pressed', String(active)); }
     }
+    let _chUnloading = false;
+    window.addEventListener('beforeunload', () => { _chUnloading = true; });
+    try {
+      const _fsp = new URLSearchParams(window.location.search).get('fs');
+      if (_fsp === '1') HMTE_CORE.setSave({ wantFullscreen: true });
+      else if (_fsp === '0') HMTE_CORE.setSave({ wantFullscreen: false });
+    } catch (e) {}
+
     function navigateGame(url) {
       PiperTTS.stop();
       const sh = _getShellParent();
@@ -4799,8 +4808,11 @@
         if (/^index\.html(?:$|[?#])/i.test(url)) sh.goHome();
         else sh.navigate(url);
       } else {
-        if (Boolean(document.fullscreenElement || document.webkitFullscreenElement)) HMTE_CORE.setSave({ wantFullscreen: true });
-        window.location.href = url;
+        _chUnloading = true;
+        const wantFs = Boolean(_isLocalFs() || HMTE_CORE.getSave().wantFullscreen);
+        HMTE_CORE.setSave({ wantFullscreen: wantFs });
+        const cleanUrl = url.replace(/([?&])fs=[01](&|$)/, (m, p1, p2) => p2 ? p1 : '');
+        window.location.href = `${cleanUrl}${cleanUrl.includes('?') ? '&' : '?'}fs=${wantFs ? '1' : '0'}`;
       }
     }
 
@@ -4813,12 +4825,24 @@
       p?.catch(() => { });
       setTimeout(_syncFsBtn, 150);
     });
-    document.addEventListener('fullscreenchange', _syncFsBtn);
-    document.addEventListener('pointerdown', () => {
-      if (!_getShellParent() && HMTE_CORE.getSave().wantFullscreen && !_isLocalFs()) {
+    const _onCh5FsChange = () => {
+      if (!_getShellParent() && !_chUnloading) HMTE_CORE.setSave({ wantFullscreen: _isLocalFs() });
+      _syncFsBtn();
+    };
+    document.addEventListener('fullscreenchange', _onCh5FsChange);
+    document.addEventListener('webkitfullscreenchange', _onCh5FsChange);
+    const _autoRestoreCh5Fs = () => {
+      const sh = _getShellParent();
+      if (sh) {
+        if (HMTE_CORE.getSave().wantFullscreen && !sh.isFullscreen()) sh.enterFullscreen();
+        return;
+      }
+      if (HMTE_CORE.getSave().wantFullscreen && !_isLocalFs()) {
         document.documentElement.requestFullscreen?.()?.catch(() => { });
       }
-    }, { once: true });
+    };
+    document.addEventListener('pointerdown', _autoRestoreCh5Fs, { capture: true, once: true });
+    document.addEventListener('keydown', _autoRestoreCh5Fs, { capture: true, once: true });
 
     document.getElementById('link-home').addEventListener('click', e => {
       e.preventDefault();

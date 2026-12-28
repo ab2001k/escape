@@ -1763,7 +1763,7 @@
                 </div>
                 <div class="toggle-row">
                     <span>Show Visual Hotspot Rings</span>
-                    <button class="switch-btn on" id="tog-hints" type="button"></button>
+                    <button class="switch-btn" id="tog-hints" type="button"></button>
                 </div>
                 <div class="toggle-row">
                     <span>Drowsy Blur, Flicker &amp; Shake FX</span>
@@ -1853,7 +1853,7 @@
                 piperServerUrl: 'http://localhost:8000',
                 piperMaleSid: 9,
                 piperFemaleSid: 12,
-                hints: true,
+                hints: false,
                 fx: true
             },
             CURRENT_CHAPTER: 'chapterthree.html',
@@ -2137,6 +2137,10 @@
                 } catch (e) { }
                 if (shellParent) {
                     shellParent.navigate(targetUrl);
+                    return;
+                }
+                if (typeof navigateGame === 'function') {
+                    navigateGame(targetUrl);
                     return;
                 }
                 if (Boolean(document.fullscreenElement || document.webkitFullscreenElement)) {
@@ -5895,11 +5899,11 @@
                 else sh.navigate(url);
                 return;
             }
-            if (_isLocalFs()) HMTE_CORE.setSave({ wantFullscreen: true });
-            window.location.href = url;
+            _chUnloading = true; const _wantFs = Boolean(_isLocalFs() || HMTE_CORE.getSave().wantFullscreen); HMTE_CORE.setSave({ wantFullscreen: _wantFs }); const _cleanUrl = url.replace(/([?&])fs=[01](&|$)/, (mm, p1, p2) => p2 ? p1 : ''); window.location.href = `${_cleanUrl}${_cleanUrl.includes('?') ? '&' : '?'}fs=${_wantFs ? '1' : '0'}`;
         }
         let _chUnloading = false;
         window.addEventListener('beforeunload', () => { _chUnloading = true; });
+    try { const _fsp = new URLSearchParams(window.location.search).get('fs'); if (_fsp === '1') HMTE_CORE.setSave({ wantFullscreen: true }); else if (_fsp === '0') HMTE_CORE.setSave({ wantFullscreen: false }); } catch (e) {}
         document.addEventListener('fullscreenchange', () => {
             if (!_getShellParent() && !_chUnloading) HMTE_CORE.setSave({ wantFullscreen: _isLocalFs() });
             _syncFsBtn();
@@ -5923,7 +5927,7 @@
 
         if (dom.homeLink) {
             dom.homeLink.addEventListener('click', (e) => {
-                if (_getShellParent()) { e.preventDefault(); navigateGame(HMTE_CORE.withModeUrl('index.html')); }
+                e.preventDefault(); navigateGame(HMTE_CORE.withModeUrl('index.html'));
             });
         }
 

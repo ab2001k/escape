@@ -1179,7 +1179,7 @@
         </div>
         <div class="toggle-row">
           <span>Show Visual Hotspot Rings</span>
-          <button class="switch-btn on" id="tog-hints" type="button"></button>
+          <button class="switch-btn" id="tog-hints" type="button"></button>
         </div>
         <div class="toggle-row">
           <span>Flicker &amp; Jump-Scare FX</span>
@@ -1259,7 +1259,7 @@
         piperServerUrl: 'http://localhost:8000',
         piperMaleSid: 9,
         piperFemaleSid: 12,
-        hints: true,
+        hints: false,
         fx: true
       },
       CURRENT_CHAPTER: 'chapterfour.html',
@@ -2413,7 +2413,9 @@
         ? "Don't rattle the rusty gate bare-handed or you'll wake the para! Equip the Wrench (Ch. 2) and tap the rusty latch."
         : "You didn't grab the wrench in Ch. 2! Look left by the brick pile to find Baba's old Garden Wrench, then tap the rusty latch—or replay Chapter 2.";
       if (state.stage === 2) return "Equip Mashi's Keys and tap the front door lock, then pick the key whose notches match: Tall · Low · Tall · Mid.";
-      if (state.stage === 3) return "Tap the Kalain Ticket (Ch. 3) in your gear dock to flip it over and read the fuse order (2 → 4 → 1 → 3), then tap the Fuse Box.";
+      if (state.stage === 3) return state.powerOn
+        ? "The house lights are back on! Tap the far room door to step inside."
+        : "Tap the Kalain Ticket (Ch. 3) in your gear dock to flip it over and read the fuse order (2 → 4 → 1 → 3), then tap the Fuse Box.";
       return "Check your Backpack (Ch. 3) in the dock for the 3-digit trunk code (7-4-2), then tap the Brass Trunk to unlock the mystery!";
     }
 
@@ -2470,44 +2472,58 @@
       const toBnDigits = s => String(s).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
       const grid = document.getElementById('fuse-grid');
       const prog = document.getElementById('fuse-progress');
-      prog.textContent = state.fuseSeq.length
-        ? (bn ? `দেওয়া ক্রম: ${state.fuseSeq.map(toBnDigits).join(' → ')}` : `Sequence entered: ${state.fuseSeq.join(' → ')}`)
-        : (bn ? 'দেওয়া ক্রম: এখনো কিছু নয়' : 'Sequence entered: None');
+      if (state.powerOn) {
+        prog.style.color = '#6ee7b7';
+        prog.textContent = bn ? '⚡ ৪টি ফিউজই ঠিকমতো চালু হয়েছে! (২ → ৪ → ১ → ৩)' : '⚡ All 4 fuses restored! (2 → 4 → 1 → 3)';
+      } else {
+        prog.style.color = '#38bdf8';
+        prog.textContent = state.fuseSeq.length
+          ? (bn ? `দেওয়া ক্রম: ${state.fuseSeq.map(toBnDigits).join(' → ')}` : `Sequence entered: ${state.fuseSeq.join(' → ')}`)
+          : (bn ? 'দেওয়া ক্রম: এখনো কিছু নয়' : 'Sequence entered: None');
+      }
       grid.innerHTML = '';
       [1, 2, 3, 4].forEach(num => {
-        const isOn = state.fuseSeq.includes(num);
+        const isOn = state.powerOn || state.fuseSeq.includes(num);
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'fuse-btn' + (isOn ? ' on' : '');
-        btn.innerHTML = `<span class="fuse-led"></span><span>#${bn ? toBnDigits(num) : num}</span><span style="font-size:0.65rem;color:#94a3b8;">${isOn ? (bn ? 'চালু' : 'ON') : (bn ? 'বন্ধ' : 'OFF')}</span>`;
-        btn.disabled = isOn;
+        btn.innerHTML = `<span class="fuse-led"></span><span>#${bn ? toBnDigits(num) : num}</span><span style="font-size:0.65rem;color:${isOn ? '#6ee7b7' : '#94a3b8'};">${isOn ? (bn ? 'চালু' : 'ON') : (bn ? 'বন্ধ' : 'OFF')}</span>`;
+        btn.disabled = isOn || state.powerOn;
         btn.addEventListener('click', () => {
+          if (state.powerOn) return;
           AudioEngine.init();
           const expected = FUSE_ORDER[state.fuseSeq.length];
           if (num === expected) {
             state.fuseSeq.push(num);
             AudioEngine.playBreakerSwitch();
-            renderFuseModal();
             if (state.fuseSeq.length === FUSE_ORDER.length) {
-              closeModal('modal-fuses');
               state.powerOn = true;
-              state.catAnim = 1.0; // Cat darts across!
-              AudioEngine.playCatScare();
-              if (AudioEngine.settings.fx) { state.shakeTime = 0.55; state.redFlash = 0.4; }
-              queueDialogue([
-                { speaker: 'Abhik', text: "WHOA!! Something just bolted out of the bedroom—wait... THAT'S A STRAY CAT!! 🐈" },
-                {
-                  speaker: 'Narrator',
-                  text: "The house lights hum back to life. The creepy amber glow from the final room wasn't a ghost at all... Let's step inside and inspect the room!",
-                  onShow: () => {
-                    setTimeout(() => {
-                      setStage(4, 'Final Room · 1:14 AM', 'The Glowing Window', 'Abhik',
-                        "Ha! The 'ghost light' was just our rechargeable emergency lamp knocked over by the cat! Wait—there's something strange beside the locked brass trunk...");
-                    }, 1500);
+              renderFuseModal();
+              setTimeout(() => {
+                closeModal('modal-fuses');
+                if (state.stage !== 3 || !state.powerOn) return;
+                state.catAnim = 1.0; // Cat darts across!
+                AudioEngine.playCatScare();
+                if (AudioEngine.settings.fx) { state.shakeTime = 0.55; state.redFlash = 0.4; }
+                queueDialogue([
+                  { speaker: 'Abhik', text: "WHOA!! Something just bolted out of the bedroom—wait... THAT'S A STRAY CAT!! 🐈" },
+                  {
+                    speaker: 'Narrator',
+                    text: "The house lights hum back to life. The creepy amber glow from the final room wasn't a ghost at all... Let's step inside and inspect the room!",
+                    onShow: () => {
+                      setTimeout(() => {
+                        if (state.stage === 3 && state.powerOn && state.phase === 'explore') {
+                          setStage(4, 'Final Room · 1:14 AM', 'The Glowing Window', 'Abhik',
+                            "Ha! The 'ghost light' was just our rechargeable emergency lamp knocked over by the cat! Wait—there's something strange beside the locked brass trunk...");
+                        }
+                      }, 1500);
+                    }
                   }
-                }
-              ], true);
+                ], true);
+              }, 380);
+              return;
             }
+            renderFuseModal();
           } else {
             closeModal('modal-fuses');
             AudioEngine.playSpark();
@@ -2992,12 +3008,23 @@
       // ---- STAGE 3: INSIDE — FUSE BOX ----
       if (state.stage === 3) {
         if (pt.x >= 260 && pt.x <= 460 && pt.y >= 240 && pt.y <= 460) {
+          if (state.powerOn) {
+            const bnNow = HMTE_CORE.getLang() === 'bn';
+            spawnCallout(358, 250, bnNow ? 'বিদ্যুৎ চালু আছে' : 'Power Restored', '2 → 4 → 1 → 3 ✓');
+            showDialogue('Abhik', bnNow ? 'চারটি ফিউজই ঠিকমতো চালু হয়ে গেছে! এবার দূরের দরজা দিয়ে ভেতরে যাই।' : 'All 4 fuses are already restored (2 → 4 → 1 → 3)! Step through the far door into the room.');
+            return;
+          }
           showObjectNameChip('Main Fuse Breaker Box', 'মেইন ফিউজ ব্রেকার বক্স', true);
           renderFuseModal();
           openModal('modal-fuses');
           return;
         }
         if (pt.x >= 790 && pt.x <= 1040 && pt.y >= 180 && pt.y <= 620) {
+          if (state.powerOn) {
+            setStage(4, 'Final Room · 1:14 AM', 'The Glowing Window', 'Abhik',
+              "Ha! The 'ghost light' was just our rechargeable emergency lamp knocked over by the cat! Wait—there's something strange beside the locked brass trunk...");
+            return;
+          }
           spawnCallout(915, 220, 'Final Room Door', 'AMBER GLOW');
           showDialogue('Abhik', "Light is spilling under that door—and something just scratched inside! Better restore the main Fuse Box on the left wall first.");
           return;
@@ -3007,7 +3034,9 @@
           showObjectNameChip(touchedObj.en, touchedObj.bn, true);
           return;
         }
-        showDialogue('Abhik', "Check the Fuse Box on the left wall. Remember to flip your Ch. 3 Kalain Ticket for the safe breaker order!");
+        showDialogue('Abhik', state.powerOn
+          ? (HMTE_CORE.getLang() === 'bn' ? 'বাড়ি জুড়ে আলো ফিরে এসেছে! এবার দূরের দরজাটায় ট্যাপ করে ভেতরে যাই।' : 'The lights are back on! Tap the far room door to step inside.')
+          : "Check the Fuse Box on the left wall. Remember to flip your Ch. 3 Kalain Ticket for the safe breaker order!");
         return;
       }
 
@@ -3556,15 +3585,28 @@
       ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.arc(640, 320, 16, 0, Math.PI * 2); ctx.stroke();
 
-      // Volumetric Amber Light Seeping Under the Door!
-      const pulse = 0.85 + Math.sin(t * 3.5) * 0.12 * state.lampPower;
-      const glow = ctx.createRadialGradient(640, 656, 18, 640, 668, 250);
-      glow.addColorStop(0, `rgba(254, 240, 138, ${(0.72 * pulse).toFixed(2)})`);
-      glow.addColorStop(0.45, `rgba(245, 158, 11, ${(0.28 * pulse).toFixed(2)})`);
-      glow.addColorStop(1, 'rgba(245, 158, 11, 0)');
-      ctx.fillStyle = glow; ctx.fillRect(380, 590, 520, 130);
-      ctx.fillStyle = `rgba(254, 240, 138, ${(0.9 * pulse).toFixed(2)})`;
-      ctx.fillRect(474, 651, 332, 5);
+      // Grounded Perspective Floor Light Spill Strictly Below Front Door Threshold
+      const pulse = 0.88 + Math.sin(t * 2.8) * 0.08 * state.lampPower;
+      ctx.save();
+      const spillGrad = ctx.createLinearGradient(0, 654, 0, 720);
+      spillGrad.addColorStop(0, `rgba(251, 191, 36, ${(0.34 * pulse).toFixed(2)})`);
+      spillGrad.addColorStop(0.38, `rgba(245, 158, 11, ${(0.14 * pulse).toFixed(2)})`);
+      spillGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+      ctx.fillStyle = spillGrad;
+      ctx.beginPath();
+      ctx.moveTo(476, 655); ctx.lineTo(804, 655);
+      ctx.lineTo(862, 720); ctx.lineTo(418, 720);
+      ctx.closePath(); ctx.fill();
+      // Subtle recessed threshold slit (soft core, no harsh yellow bar!)
+      const slitGrad = ctx.createLinearGradient(476, 653, 804, 653);
+      slitGrad.addColorStop(0, 'rgba(251, 191, 36, 0.05)');
+      slitGrad.addColorStop(0.2, `rgba(253, 224, 71, ${(0.62 * pulse).toFixed(2)})`);
+      slitGrad.addColorStop(0.5, `rgba(254, 240, 138, ${(0.76 * pulse).toFixed(2)})`);
+      slitGrad.addColorStop(0.8, `rgba(253, 224, 71, ${(0.62 * pulse).toFixed(2)})`);
+      slitGrad.addColorStop(1, 'rgba(251, 191, 36, 0.05)');
+      ctx.fillStyle = slitGrad;
+      ctx.fillRect(476, 652, 328, 3);
+      ctx.restore();
 
       // Ornate Brass Deadbolt Lockplate
       const lockHov = state.hoverObj && state.hoverObj.id === 'lock2';
@@ -3655,18 +3697,35 @@
       ctx.restore();
       if (!state.powerOn) drawHotspotRing(358, 350, 74, t);
 
-      // Far Room Door with glowing amber seam
+      // Far Room Door with clean dark frame & perspective amber floor spill
+      ctx.fillStyle = '#1b130e'; ctx.fillRect(800, 177, 240, 373);
       ctx.fillStyle = '#291d16'; ctx.fillRect(810, 185, 220, 365);
-      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 4; ctx.strokeRect(810, 185, 220, 365);
+      ctx.strokeStyle = '#120c08'; ctx.lineWidth = 3; ctx.strokeRect(810, 185, 220, 365);
       ctx.strokeStyle = '#473022'; ctx.lineWidth = 3;
       ctx.strokeRect(834, 212, 172, 140); ctx.strokeRect(834, 374, 172, 148);
       ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.arc(836, 365, 7, 0, Math.PI * 2); ctx.fill();
 
-      const seam = ctx.createRadialGradient(920, 550, 10, 920, 565, 210);
-      seam.addColorStop(0, `rgba(254, 240, 138, ${(0.78 * state.lampPower).toFixed(2)})`);
-      seam.addColorStop(0.5, `rgba(245, 158, 11, ${(0.28 * state.lampPower).toFixed(2)})`);
-      seam.addColorStop(1, 'rgba(251, 191, 36, 0)');
-      ctx.fillStyle = seam; ctx.fillRect(700, 480, 440, 170);
+      const spillStrength = state.powerOn ? 0.35 : 1.0;
+      const pulse3 = (0.86 + Math.sin(t * 2.8) * 0.08) * state.lampPower * spillStrength;
+      ctx.save();
+      const spill3 = ctx.createLinearGradient(0, 550, 0, 648);
+      spill3.addColorStop(0, `rgba(251, 191, 36, ${(0.36 * pulse3).toFixed(2)})`);
+      spill3.addColorStop(0.42, `rgba(245, 158, 11, ${(0.13 * pulse3).toFixed(2)})`);
+      spill3.addColorStop(1, 'rgba(245, 158, 11, 0)');
+      ctx.fillStyle = spill3;
+      ctx.beginPath();
+      ctx.moveTo(812, 550); ctx.lineTo(1028, 550);
+      ctx.lineTo(1086, 648); ctx.lineTo(754, 648);
+      ctx.closePath(); ctx.fill();
+      const slit3 = ctx.createLinearGradient(812, 549, 1028, 549);
+      slit3.addColorStop(0, 'rgba(251, 191, 36, 0.05)');
+      slit3.addColorStop(0.22, `rgba(253, 224, 71, ${(0.62 * pulse3).toFixed(2)})`);
+      slit3.addColorStop(0.5, `rgba(254, 240, 138, ${(0.78 * pulse3).toFixed(2)})`);
+      slit3.addColorStop(0.78, `rgba(253, 224, 71, ${(0.62 * pulse3).toFixed(2)})`);
+      slit3.addColorStop(1, 'rgba(251, 191, 36, 0.05)');
+      ctx.fillStyle = slit3;
+      ctx.fillRect(812, 548, 216, 3);
+      ctx.restore();
 
       // Animated Cat Darting Across Hallway when power comes on!
       if (state.catAnim > 0) {

@@ -1856,7 +1856,7 @@
         </div>
         <div class="toggle-row">
           <span>Show Visual Hotspot Labels</span>
-          <button class="switch-btn on" id="tog-hints"></button>
+          <button class="switch-btn" id="tog-hints"></button>
         </div>
         <div class="toggle-row">
           <span>Screen Flicker &amp; Shake Effects</span>
@@ -1959,7 +1959,7 @@
         piperServerUrl: 'http://localhost:8000',
         piperMaleSid: 9,
         piperFemaleSid: 12,
-        hints: true,
+        hints: false,
         fx: true
       },
 
@@ -4703,11 +4703,15 @@
         else sh.navigate(url);
         return;
       }
-      if (_isLocalFs()) HMTE_CORE.setSave({ wantFullscreen: true });
-      window.location.href = url;
+      _chUnloading = true;
+      const _wantFs = Boolean(_isLocalFs() || HMTE_CORE.getSave().wantFullscreen);
+      HMTE_CORE.setSave({ wantFullscreen: _wantFs });
+      const _cleanUrl = url.replace(/([?&])fs=[01](&|$)/, (mm, p1, p2) => p2 ? p1 : '');
+      window.location.href = `${_cleanUrl}${_cleanUrl.includes('?') ? '&' : '?'}fs=${_wantFs ? '1' : '0'}`;
     }
     let _chUnloading = false;
     window.addEventListener('beforeunload', () => { _chUnloading = true; });
+    try { const _fsp = new URLSearchParams(window.location.search).get('fs'); if (_fsp === '1') HMTE_CORE.setSave({ wantFullscreen: true }); else if (_fsp === '0') HMTE_CORE.setSave({ wantFullscreen: false }); } catch (e) {}
     document.addEventListener('fullscreenchange', () => {
       if (!_getShellParent() && !_chUnloading) HMTE_CORE.setSave({ wantFullscreen: _isLocalFs() });
       _syncFsBtn();
@@ -4731,7 +4735,7 @@
 
     if (dom.homeLink) {
       dom.homeLink.addEventListener('click', (e) => {
-        if (_getShellParent()) { e.preventDefault(); navigateGame(HMTE_CORE.withModeUrl('index.html')); }
+        e.preventDefault(); navigateGame(HMTE_CORE.withModeUrl('index.html'));
       });
     }
 
