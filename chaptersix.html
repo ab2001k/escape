@@ -2387,60 +2387,70 @@
               say('Narrator', 'Thick evening fog blankets the Kalain canal fork. Left is the creaking Bamboo Bridge; right is the Brick Path. Shine the Torch before stepping!');
             });
           };
-          openChoice(
-            bn ? '📞 কাকে কল করবে?' : '📞 Who do you call?',
-            bn ? 'ফোনে ৬৫% চার্জ আছে। কোন নম্বরটা ডায়াল করবে?' : 'Your phone is at 65%. Which contact do you dial?',
-            [
-              {
-                label: bn ? '💚 মাসি (সেভ করা আসল নম্বর)' : '💚 Mashi (Saved Family Contact)',
-                sub: bn ? 'আগে থেকেই সেভ করা বিশ্বস্ত নম্বর' : 'Trusted number already in your phonebook',
-                onPick: callRealMashi
-              },
-              {
-                label: bn ? '⚠️ "Mashi NEW" (আগের অচেনা নম্বরে কল ব্যাক)' : '⚠️ "Mashi NEW" (Redial the unknown caller)',
-                sub: bn ? 'বিপদজনক — এটি আগের সেই অচেনা প্রতারকের নম্বর' : 'Risky — same unverified number that demanded ₹500/OTP',
-                cls: 'danger-choice',
-                onPick: () => {
-                  AudioEngine.playSfx('ring');
-                  addPanic(8);
-                  if (state.ended || state.panic >= 100) return;
-                  if (state.caughtScammerEarly) {
+          const openContactPicker = () => {
+            openChoice(
+              bn ? '📞 কাকে কল করবে?' : '📞 Who do you call?',
+              bn ? 'ফোনে ৬৫% চার্জ আছে। কোন নম্বরটা ডায়াল করবে?' : 'Your phone is at 65%. Which contact do you dial?',
+              [
+                {
+                  label: bn ? '💚 মাসি (সেভ করা আসল নম্বর)' : '💚 Mashi (Saved Family Contact)',
+                  sub: bn ? 'আগে থেকেই সেভ করা বিশ্বস্ত নম্বর' : 'Trusted number already in your phonebook',
+                  onPick: callRealMashi
+                },
+                {
+                  label: bn ? '⚠️ "Mashi NEW" (আগের অচেনা নম্বরে কল ব্যাক)' : '⚠️ "Mashi NEW" (Redial the unknown caller)',
+                  sub: bn ? 'বিপদজনক — এটি আগের সেই অচেনা প্রতারকের নম্বর' : 'Risky — same unverified number that demanded ₹500/OTP',
+                  cls: 'danger-choice',
+                  onPick: () => {
+                    AudioEngine.playSfx('ring');
+                    addPanic(8);
+                    if (state.ended || state.panicPending || state.panic >= 100) return;
+                    if (state.caughtScammerEarly) {
+                      AudioEngine.playSfx('alert');
+                      showToast(bn
+                        ? '⚠️ ওটা সেই প্রতারকের নম্বর! মাসির সেভ করা আসল নম্বরে কল করো।'
+                        : '⚠️ Wrong number — that is the scammer! Pick Mashi (Saved Family Contact).');
+                      openContactPicker();
+                      return;
+                    }
                     queueDialogue([
-                      { speaker: 'Abhik', text: 'Ha! Mashi\'s cat is MINTI! That caller was a total scammer. Still, let me charge my phone and call Mashi\'s real number to be 100% sure.' }
-                    ], callRealMashi);
-                    return;
-                  }
-                  queueDialogue([
-                    { speaker: 'Caller', text: '"Hurry! Your Mashi slipped near the clinic! Send ₹500 on UPI or read the 6-digit OTP right now before her bed is cancelled!"' },
-                    { speaker: 'Abhik', text: 'Wait... why is he rushing me so hard? And why did he call from an unknown number?' }
-                  ], () => {
-                    openChoice(
-                      bn ? '⚠️ আবার সেই অচেনা কলার!' : '⚠️ Same Unknown Caller!',
-                      bn ? 'ওটা মাসির নম্বর নয় — একই প্রতারক আবার ₹৫০০ বা ওটিপি চাইছে! এখন কী করবে?' : 'That is NOT Mashi — the same stranger is demanding ₹500 or your OTP again! What do you do?',
-                      [
-                        {
-                          label: bn ? '📵 এখনই কল কেটে দাও ও মাসির আসল নম্বরে কল করো' : '📵 Hang up right now & dial Mashi\'s saved number',
-                          sub: bn ? 'নিরাপদ পথ — প্রতারককে এক টাকাও না দেওয়া' : 'Safe — refuse to send money or OTP',
-                          onPick: callRealMashi
-                        },
-                        {
-                          label: bn ? '💸 চাপে পড়ে ₹৫০০ পাঠাও / ওটিপি বলে দাও' : '💸 Give in & send ₹500 / share the 6-digit OTP',
-                          sub: bn ? 'খারাপ সমাপ্তি — প্রতারণার শিকার হবে' : 'Bad Ending — fall for the scam',
-                          cls: 'danger-choice',
-                          onPick: () => {
-                            AudioEngine.playSfx('fail');
-                            HMTE_CORE.setStoryFlags({ hasNote500: false, ch6Scammed: true });
-                            removeItem('note500');
-                            triggerEnding('scammed');
+                      { speaker: 'Caller', text: '"Hurry! Your Mashi slipped near the clinic! Send ₹500 on UPI or read the 6-digit OTP right now before her bed is cancelled!"' },
+                      { speaker: 'Abhik', text: 'Wait... why is he rushing me so hard? And why did he call from an unknown number?' }
+                    ], () => {
+                      openChoice(
+                        bn ? '⚠️ আবার সেই অচেনা কলার!' : '⚠️ Same Unknown Caller!',
+                        bn ? 'ওটা মাসির নম্বর নয় — একই প্রতারক আবার ₹৫০০ বা ওটিপি চাইছে! এখন কী করবে?' : 'That is NOT Mashi — the same stranger is demanding ₹500 or your OTP again! What do you do?',
+                        [
+                          {
+                            label: bn ? '📵 কল কেটে কন্টাক্ট তালিকায় ফেরো' : '📵 Hang up & go back to contacts',
+                            sub: bn ? 'নিরাপদ পথ — মাসির সেভ করা আসল নম্বর বেছে নাও' : 'Safe — return and choose Mashi\'s saved contact',
+                            onPick: () => {
+                              showToast(bn
+                                ? '💚 এবার "মাসি (সেভ করা আসল নম্বর)" বেছে নাও!'
+                                : '💚 Now pick "Mashi (Saved Family Contact)"!');
+                              openContactPicker();
+                            }
+                          },
+                          {
+                            label: bn ? '💸 চাপে পড়ে ₹৫০০ পাঠাও / ওটিপি বলে দাও' : '💸 Give in & send ₹500 / share the 6-digit OTP',
+                            sub: bn ? 'খারাপ সমাপ্তি — প্রতারণার শিকার হবে' : 'Bad Ending — fall for the scam',
+                            cls: 'danger-choice',
+                            onPick: () => {
+                              AudioEngine.playSfx('fail');
+                              HMTE_CORE.setStoryFlags({ hasNote500: false, ch6Scammed: true });
+                              removeItem('note500');
+                              triggerEnding('scammed');
+                            }
                           }
-                        }
-                      ]
-                    );
-                  });
+                        ]
+                      );
+                    });
+                  }
                 }
-              }
-            ]
-          );
+              ]
+            );
+          };
+          openContactPicker();
           return;
         }
         if (hsId === 'rafiq') {
