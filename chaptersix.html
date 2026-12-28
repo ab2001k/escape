@@ -847,6 +847,15 @@
         margin: 0 auto 8px !important;
       }
     }
+
+    /* 2.5D layered depth, bigger phone icons & raised tactile UI */
+    #stage-wrap { position: relative; box-shadow: inset 0 2px 0 rgba(255,255,255,0.08), inset 0 -22px 38px rgba(0,0,0,0.44); }
+    #stage-wrap::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(160deg, rgba(254, 243, 199, 0.045) 0%, transparent 38%, rgba(2, 6, 23, 0.22) 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06); }
+    .inv-item { background: linear-gradient(180deg, rgba(30, 41, 59, 0.96) 0%, rgba(15, 23, 42, 0.98) 100%); box-shadow: 0 3px 0 rgba(2, 6, 23, 0.72), inset 0 1px 0 rgba(255,255,255,0.1); min-height: 44px; padding: 6px 12px; font-size: 13px; }
+    .inv-item.selected { transform: translateY(-2px); box-shadow: 0 5px 0 rgba(120, 53, 15, 0.7), 0 0 16px rgba(251, 191, 36, 0.45); }
+    .inv-svg { width: 28px !important; height: 28px !important; }
+    .inv-svg svg { width: 28px !important; height: 28px !important; }
+    @media (max-width: 640px) { #dialogue-text { font-size: 13.5px; } .inv-svg, .inv-svg svg { width: 25px !important; height: 25px !important; } .inv-item { padding: 5px 10px; font-size: 12px; } }
 </style>
 </head>
 <body>
@@ -1013,7 +1022,7 @@
           <strong>Narrator Voice (TTS)</strong>
           <span id="voice-status">Ready</span>
         </div>
-        <button type="button" class="switch-btn on" id="btn-set-tts">ON</button>
+        <button type="button" class="switch-btn" id="btn-set-tts">OFF</button>
       </div>
 
       <div class="setting-row">
@@ -1035,7 +1044,7 @@
 
       <div class="setting-row">
         <div class="setting-meta"><strong>Visual Hotspot Rings</strong><span>Pulsing interactive markers</span></div>
-        <button type="button" class="switch-btn on" id="btn-set-hints">ON</button>
+        <button type="button" class="switch-btn" id="btn-set-hints">OFF</button>
       </div>
 
       <div class="setting-row">
@@ -1205,7 +1214,7 @@
         ambience: 0.75,
         sfx: 0.9,
         heartbeat: 0.8,
-        tts: true,
+        voice: false,
         voiceEngine: 'static',
         piperMaleSid: 9,
         piperFemaleSid: 12,
@@ -1259,6 +1268,12 @@
           merged.completedChapters = Array.isArray(parsed.completedChapters) ? parsed.completedChapters : [];
           merged.playedChapters = Array.isArray(parsed.playedChapters) ? parsed.playedChapters : [...merged.completedChapters];
           merged.audio = Object.assign({}, this.DEFAULT_AUDIO, parsed.audio || {});
+          // Unify narration toggle key (`voice`) across index + Ch. 1–6 (migrate legacy `tts` only if `voice` missing)
+          if (typeof (parsed.audio && parsed.audio.voice) === 'boolean') {
+            merged.audio.voice = parsed.audio.voice;
+          } else if (typeof (parsed.audio && parsed.audio.tts) === 'boolean') {
+            merged.audio.voice = parsed.audio.tts;
+          }
           if (merged.audio.voiceEngine !== 'static' && merged.audio.voiceEngine !== 'browser') merged.audio.voiceEngine = 'static';
           merged.audioMuted = Boolean(merged.audio.muted);
           merged.endings = Object.assign({ ch1: {}, ch2: {}, ch3: {}, ch4: {}, ch5: {}, ch6: {} }, parsed.endings || {});
@@ -1297,8 +1312,18 @@
       },
       getStoryFlags() { return Object.assign({}, this.getSave().storyFlags || {}); },
       setStoryFlags(patch) { return this.setSave({ storyFlags: patch || {} }); },
-      getAudioSettings() { return Object.assign({}, this.DEFAULT_AUDIO, this.getSave().audio || {}); },
-      setAudioSettings(patch) { return this.setSave({ audio: Object.assign({}, this.getAudioSettings(), patch || {}) }); },
+      getAudioSettings() {
+        const a = Object.assign({}, this.DEFAULT_AUDIO, this.getSave().audio || {});
+        a.voice = Boolean(a.voice);
+        a.tts = a.voice;
+        return a;
+      },
+      setAudioSettings(patch) {
+        const nextPatch = Object.assign({}, patch || {});
+        if (typeof nextPatch.voice === 'boolean') nextPatch.tts = nextPatch.voice;
+        else if (typeof nextPatch.tts === 'boolean') nextPatch.voice = nextPatch.tts;
+        return this.setSave({ audio: Object.assign({}, this.getAudioSettings(), nextPatch) });
+      },
       getMode() { const m = this.getSave().mode; return this.VALID_MODES.includes(m) ? m : 'horror'; },
       setMode(m) { return this.setSave({ mode: this.VALID_MODES.includes(m) ? m : 'horror' }); },
       getLang() { const l = this.getSave().lang; return this.VALID_LANGS.includes(l) ? l : 'en'; },
@@ -1650,7 +1675,7 @@
       },
       speak(speaker, text) {
         const cfg = HMTE_CORE.getAudioSettings();
-        if (cfg.muted || !cfg.tts) return;
+        if (cfg.muted || !cfg.voice) return;
         this.stop();
         const lang = HMTE_CORE.getLang();
         const prof = this.SPEAKER_PROFILES[speaker] || this.SPEAKER_PROFILES.Narrator;
@@ -2118,14 +2143,13 @@
       if (state.stage === 1) {
         const hs = [];
         // Before answering the ringing phone: only Phone & subtle Photo Box are active (no spoiling Drawer/Door!)
-        if (!state.photoTaken) hs.push({ id: 'photo', x: 250, y: 455, r: 56, label: 'Photo Box', labelBn: 'ছবির বাক্স' });
-        hs.push({ id: 'phone', x: 700, y: 490, r: 66, label: state.answeredCall ? 'Call Ended ✓' : 'Ringing Phone', labelBn: state.answeredCall ? 'কল কাটা হয়েছে ✓' : 'ফোন বাজছে' });
-        // Only AFTER encountering & ending the call do the charging gear, torch & exit door activate!
+        if (!state.photoTaken) hs.push({ id: 'photo', x: 252, y: 444, r: 68, label: 'Photo Box', labelBn: 'ছবির বাক্স' });
+        hs.push({ id: 'phone', x: 700, y: 490, r: 78, label: state.answeredCall ? 'Call Ended ✓' : 'Ringing Phone', labelBn: state.answeredCall ? 'কল কাটা হয়েছে ✓' : 'ফোন বাজছে' });
         if (state.answeredCall) {
-          if (!state.powerbankTaken) hs.push({ id: 'drawer', x: 430, y: 525, r: 58, label: 'Desk Drawer', labelBn: 'টেবিলের ড্রয়ার' });
-          if (!state.cableTaken) hs.push({ id: 'shelf', x: 1030, y: 345, r: 60, label: 'Wall Shelf', labelBn: 'দেয়ালের তাক' });
-          if (!state.torchTaken) hs.push({ id: 'torch', x: 1060, y: 520, r: 56, label: 'Torch Hook', labelBn: 'টর্চ হুক' });
-          hs.push({ id: 'door', x: 1196, y: 372, r: 62, label: 'Step Outside ▶', labelBn: 'বাইরে যাও ▶' });
+          if (!state.powerbankTaken) hs.push({ id: 'drawer', x: 430, y: 525, r: 68, label: 'Desk Drawer', labelBn: 'টেবিলের ড্রয়ার' });
+          if (!state.cableTaken) hs.push({ id: 'shelf', x: 1044, y: 342, r: 70, label: 'Wall Shelf', labelBn: 'দেয়ালের তাক' });
+          if (!state.torchTaken) hs.push({ id: 'torch', x: 1060, y: 524, r: 68, label: 'Torch Hook', labelBn: 'টর্চ হুক' });
+          hs.push({ id: 'door', x: 1196, y: 372, r: 72, label: 'Step Outside ▶', labelBn: 'বাইরে যাও ▶' });
         }
         return hs;
       }
@@ -2246,6 +2270,7 @@
           if (!state.phoneRungOnce) {
             state.phoneRungOnce = true;
             addPanic(12);
+            if (state.ended || state.panic >= 100) return;
           }
           queueDialogue([
             { speaker: 'Caller', text: '"Hurry! Your Mashi slipped near the clinic! Send ₹500 on UPI or read the 6-digit OTP right now before her bed is cancelled!"' },
@@ -2356,6 +2381,19 @@
             }
             return;
           }
+          const callRealMashi = () => {
+            state.calledRealMashi = true;
+            AudioEngine.playSfx('success');
+            addPanic(-12);
+            queueDialogue([
+              { speaker: 'Mashi', text: '"Hello Abhik? Why are you panting, beta? I\'m completely fine — just lighting lamps at the Kalain Temple courtyard! Come over slowly."' },
+              { speaker: 'Abhik', text: 'Thank goodness! Mashi is safe at the temple! Let\'s head down the foggy canal path to meet her.' }
+            ], () => {
+              state.stage = 3;
+              updateHUD();
+              say('Narrator', 'Thick evening fog blankets the Kalain canal fork. Left is the creaking Bamboo Bridge; right is the Brick Path. Shine the Torch before stepping!');
+            });
+          };
           openChoice(
             bn ? '📞 কাকে কল করবে?' : '📞 Who do you call?',
             bn ? 'ফোনে ৬৫% চার্জ আছে। কোন নম্বরটা ডায়াল করবে?' : 'Your phone is at 65%. Which contact do you dial?',
@@ -2363,19 +2401,7 @@
               {
                 label: bn ? '💚 মাসি (সেভ করা আসল নম্বর)' : '💚 Mashi (Saved Family Contact)',
                 sub: bn ? 'আগে থেকেই সেভ করা বিশ্বস্ত নম্বর' : 'Trusted number already in your phonebook',
-                onPick: () => {
-                  state.calledRealMashi = true;
-                  AudioEngine.playSfx('success');
-                  addPanic(-12);
-                  queueDialogue([
-                    { speaker: 'Mashi', text: '"Hello Abhik? Why are you panting, beta? I\'m completely fine — just lighting lamps at the Kalain Temple courtyard! Come over slowly."' },
-                    { speaker: 'Abhik', text: 'Thank goodness! Mashi is safe at the temple! Let\'s head down the foggy canal path to meet her.' }
-                  ], () => {
-                    state.stage = 3;
-                    updateHUD();
-                    say('Narrator', 'Thick evening fog blankets the Kalain canal fork. Left is the creaking Bamboo Bridge; right is the Brick Path. Shine the Torch before stepping!');
-                  });
-                }
+                onPick: callRealMashi
               },
               {
                 label: bn ? '⚠️ "Mashi NEW" (আগের অচেনা নম্বরে কল ব্যাক)' : '⚠️ "Mashi NEW" (Redial the unknown caller)',
@@ -2384,7 +2410,13 @@
                 onPick: () => {
                   AudioEngine.playSfx('ring');
                   addPanic(8);
-                  if (state.panic >= 100) return;
+                  if (state.ended || state.panic >= 100) return;
+                  if (state.caughtScammerEarly) {
+                    queueDialogue([
+                      { speaker: 'Abhik', text: 'Ha! Mashi\'s cat is MINTI! That caller was a total scammer. Still, let me charge my phone and call Mashi\'s real number to be 100% sure.' }
+                    ], callRealMashi);
+                    return;
+                  }
                   queueDialogue([
                     { speaker: 'Caller', text: '"Hurry! Your Mashi slipped near the clinic! Send ₹500 on UPI or read the 6-digit OTP right now before her bed is cancelled!"' },
                     { speaker: 'Abhik', text: 'Wait... why is he rushing me so hard? And why did he call from an unknown number?' }
@@ -2396,10 +2428,7 @@
                         {
                           label: bn ? '📵 এখনই কল কেটে দাও ও মাসির আসল নম্বরে কল করো' : '📵 Hang up right now & dial Mashi\'s saved number',
                           sub: bn ? 'নিরাপদ পথ — প্রতারককে এক টাকাও না দেওয়া' : 'Safe — refuse to send money or OTP',
-                          onPick: () => {
-                            AudioEngine.playSfx('success');
-                            showToast(bn ? '📵 কল কেটে দিয়েছো! এবার বেঞ্চে ট্যাপ করে মাসির সেভ করা নম্বরে কল করো।' : '📵 Hung up safely! Tap the Bench again to call Mashi\'s saved number.');
-                          }
+                          onPick: callRealMashi
                         },
                         {
                           label: bn ? '💸 চাপে পড়ে ₹৫০০ পাঠাও / ওটিপি বলে দাও' : '💸 Give in & send ₹500 / share the 6-digit OTP',
@@ -3320,6 +3349,9 @@
       const bg = ctx.createLinearGradient(0, 0, 0, 520);
       bg.addColorStop(0, '#14172b'); bg.addColorStop(0.65, '#211c32'); bg.addColorStop(1, '#1a1526');
       ctx.fillStyle = bg; ctx.fillRect(0, 0, W, 520);
+      // Subtle dado wall band & plaster shadow depth
+      ctx.fillStyle = 'rgba(15, 11, 24, 0.36)'; ctx.fillRect(0, 396, W, 114);
+      ctx.fillStyle = 'rgba(251, 191, 36, 0.08)'; ctx.fillRect(0, 395, W, 2);
       // Gently spinning ceiling fan at top center with subtle ambient sweep
       ctx.save();
       ctx.translate(640, 38);
@@ -3383,6 +3415,22 @@
       ctx.beginPath(); ctx.moveTo(790, 110); ctx.lineTo(738, 110); ctx.quadraticCurveTo(748 - cSway, 215, 756 - cSway, 320); ctx.lineTo(790, 320); ctx.closePath(); ctx.fill();
       // Wooden window sill
       ctx.fillStyle = '#5c3c24'; roundRect(ctx, 476, 316, 328, 14, 4); ctx.fill();
+      // Angled dusk sunset light beam spilling across the bedroom floor
+      const winBeam = ctx.createLinearGradient(640, 320, 640, 610);
+      winBeam.addColorStop(0, 'rgba(251, 146, 60, 0.14)');
+      winBeam.addColorStop(0.55, 'rgba(217, 119, 6, 0.05)');
+      winBeam.addColorStop(1, 'rgba(217, 119, 6, 0)');
+      ctx.fillStyle = winBeam;
+      ctx.beginPath(); ctx.moveTo(494, 328); ctx.lineTo(786, 328); ctx.lineTo(905, 620); ctx.lineTo(420, 620); ctx.closePath(); ctx.fill();
+      // Woven bedside floor rug
+      ctx.fillStyle = '#3b1d28'; ctx.strokeStyle = 'rgba(251, 191, 36, 0.22)'; ctx.lineWidth = 2;
+      roundRect(ctx, 515, 616, 395, 58, 10); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = 'rgba(244, 114, 182, 0.16)'; ctx.lineWidth = 1.5;
+      roundRect(ctx, 527, 624, 371, 42, 7); ctx.stroke();
+      // Subtle bedroom light switchboard by desk
+      ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4;
+      roundRect(ctx, 108, 368, 22, 34, 3); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#475569'; ctx.fillRect(114, 376, 4, 8); ctx.fillRect(121, 376, 4, 8);
 
       // Wall Clock (5:45 PM) on left wall
       ctx.save(); ctx.translate(345, 195);
@@ -3437,22 +3485,22 @@
         ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(386, 500, 2.4, 0, Math.PI * 2); ctx.arc(395, 500, 2.4, 0, Math.PI * 2); ctx.fill();
       }
 
-      // Mashi's Keepsake Photo Box on desk (clearly showing peeking photo & clasp!)
+      // Enlarged 2.5D Mashi's Keepsake Photo Box on desk (extruded side lid, peeking Polaroid & golden clasp!)
       if (!state.photoTaken) {
-        ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(214, 458, 82, 7);
-        const bgBox = ctx.createLinearGradient(212, 420, 292, 462);
-        bgBox.addColorStop(0, '#c2590c'); bgBox.addColorStop(1, '#8a3908');
-        ctx.fillStyle = bgBox; roundRect(ctx, 212, 424, 80, 38, 6); ctx.fill();
-        ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 2; ctx.stroke();
-        // Peeking sepia photo Polaroid on top
-        ctx.save(); ctx.translate(252, 426); ctx.rotate(-0.12);
-        ctx.fillStyle = '#fef3c7'; ctx.fillRect(-24, -14, 48, 28);
-        ctx.fillStyle = '#475569'; ctx.fillRect(-20, -11, 40, 18);
-        // Tiny Minti cat silhouette on photo!
-        ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(8, -1, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.ellipse(252, 464, 62, 8, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ea580c';
+        ctx.beginPath(); ctx.moveTo(200, 416); ctx.lineTo(212, 405); ctx.lineTo(314, 405); ctx.lineTo(304, 416); ctx.closePath(); ctx.fill();
+        const bgBox = ctx.createLinearGradient(200, 416, 304, 464);
+        bgBox.addColorStop(0, '#c2590c'); bgBox.addColorStop(1, '#7c2d12');
+        ctx.fillStyle = bgBox; roundRect(ctx, 200, 416, 104, 48, 7); ctx.fill();
+        ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 2.4; ctx.stroke();
+        ctx.save(); ctx.translate(252, 414); ctx.rotate(-0.12);
+        ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(-28, -16, 60, 36);
+        ctx.fillStyle = '#fef3c7'; ctx.fillRect(-30, -19, 60, 36);
+        ctx.fillStyle = '#475569'; ctx.fillRect(-25, -15, 50, 23);
+        ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(10, -2, 6, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
-        // Brass box clasp
-        ctx.fillStyle = '#fbbf24'; ctx.fillRect(246, 440, 12, 8);
+        ctx.fillStyle = '#fbbf24'; roundRect(ctx, 244, 434, 16, 11, 2); ctx.fill();
       }
 
       // Wooden Bed with Headboard, Pillow, Patterned Quilt & Ringing Smartphone
@@ -3470,28 +3518,32 @@
       ctx.fillStyle = '#cbd5e1'; roundRect(ctx, 560, 468, 92, 46, 14); ctx.fill();
       ctx.fillStyle = '#94a3b8'; roundRect(ctx, 568, 502, 76, 8, 4); ctx.fill();
 
-      // Ringing Smartphone on bed (animated ring waves + crisp UI)
+      // Ringing Smartphone on bed (animated ring waves + screen glow reflection + crisp UI)
       const vib = state.answeredCall ? 0 : Math.sin(time * 42) * 3.8;
       ctx.save();
       ctx.translate(700 + vib, 492);
+      const scrGlow = ctx.createRadialGradient(0, 0, 10, 0, 0, 76);
+      scrGlow.addColorStop(0, state.answeredCall ? 'rgba(16, 185, 129, 0.24)' : 'rgba(239, 68, 68, 0.32)');
+      scrGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = scrGlow; ctx.beginPath(); ctx.arc(0, 0, 76, 0, Math.PI * 2); ctx.fill();
       if (!state.answeredCall) {
         const rp = (time * 1.8) % 1;
         ctx.strokeStyle = `rgba(239, 68, 68, ${(0.85 * (1 - rp)).toFixed(2)})`;
         ctx.lineWidth = 2.5;
         ctx.beginPath(); ctx.arc(0, 0, 38 + rp * 34, 0, Math.PI * 2); ctx.stroke();
       }
-      ctx.fillStyle = '#090d16'; ctx.strokeStyle = state.answeredCall ? '#10b981' : '#ef4444'; ctx.lineWidth = 3.2;
-      roundRect(ctx, -28, -44, 56, 88, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1e293b'; roundRect(ctx, -31, -46, 70, 108, 12); ctx.fill();
+      ctx.fillStyle = '#090d16'; ctx.strokeStyle = state.answeredCall ? '#10b981' : '#ef4444'; ctx.lineWidth = 3.5;
+      roundRect(ctx, -35, -52, 70, 104, 12); ctx.fill(); ctx.stroke();
       ctx.fillStyle = state.answeredCall ? '#064e3b' : '#7f1d1d';
-      roundRect(ctx, -22, -34, 44, 66, 5); ctx.fill();
-      // Phone battery bar & caller icon
-      ctx.fillStyle = '#ef4444'; ctx.fillRect(6, -30, 12, 5);
-      ctx.fillStyle = '#fef2f2'; ctx.font = '900 11px sans-serif'; ctx.textAlign = 'center';
+      roundRect(ctx, -28, -40, 56, 78, 6); ctx.fill();
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(8, -35, 16, 6);
+      ctx.fillStyle = '#fef2f2'; ctx.font = '900 13px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(state.answeredCall ? 'ENDED' : 'CALL', 0, -4);
       ctx.fillStyle = state.answeredCall ? '#34d399' : '#22c55e';
-      ctx.beginPath(); ctx.arc(-9, 18, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(-12, 22, 8, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#ef4444';
-      ctx.beginPath(); ctx.arc(9, 18, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(12, 22, 8, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
 
       // Wall Shelf with Books & Coiled USB Charging Cable
@@ -3501,31 +3553,35 @@
       ctx.fillStyle = '#1d4ed8'; ctx.fillRect(950, 314, 16, 44);
       ctx.fillStyle = '#b91c1c'; ctx.fillRect(968, 322, 15, 36);
       ctx.fillStyle = '#047857'; ctx.fillRect(985, 318, 16, 40);
-      // Coiled USB Cable (clearly visible plugs!)
+      // Enlarged 2.5D Coiled USB Cable (clearer braided glow + larger plugs!)
       if (!state.cableTaken) {
-        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4.5; ctx.lineCap = 'round';
+        ctx.save();
+        ctx.shadowColor = 'rgba(56, 189, 248, 0.5)'; ctx.shadowBlur = 12;
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 6.5; ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.moveTo(1018, 355); ctx.bezierCurveTo(1012, 312, 1062, 312, 1054, 354);
-        ctx.moveTo(1030, 355); ctx.bezierCurveTo(1036, 322, 1084, 322, 1076, 356);
+        ctx.moveTo(1014, 355); ctx.bezierCurveTo(1004, 300, 1068, 300, 1058, 354);
+        ctx.moveTo(1030, 355); ctx.bezierCurveTo(1038, 310, 1094, 310, 1084, 356);
         ctx.stroke();
-        // Metallic USB plugs
-        ctx.fillStyle = '#e2e8f0'; ctx.fillRect(1013, 350, 10, 12); ctx.fillRect(1071, 350, 10, 12);
+        ctx.restore();
+        ctx.fillStyle = '#f1f5f9'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.4;
+        ctx.fillRect(1008, 346, 14, 16); ctx.strokeRect(1008, 346, 14, 16);
+        ctx.fillRect(1077, 346, 14, 16); ctx.strokeRect(1077, 346, 14, 16);
       }
 
-      // Wall Hook & Detailed Beam Torch
-      ctx.fillStyle = '#475569'; roundRect(ctx, 1046, 488, 28, 22, 4); ctx.fill();
+      // Wall Hook & Enlarged 2.5D Beam Torch
+      ctx.fillStyle = '#475569'; roundRect(ctx, 1044, 486, 32, 24, 5); ctx.fill();
       ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(1060, 506, 6, 0, Math.PI); ctx.stroke();
+      ctx.beginPath(); ctx.arc(1060, 506, 7, 0, Math.PI); ctx.stroke();
       if (!state.torchTaken) {
-        // Hanging wrist strap
-        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(1060, 508); ctx.lineTo(1034, 522); ctx.stroke();
-        // Torch body (amber/black grip + flared lens head)
-        ctx.fillStyle = '#d97706'; roundRect(ctx, 1028, 512, 54, 22, 6); ctx.fill();
-        ctx.fillStyle = '#1e293b'; ctx.fillRect(1042, 514, 20, 18); // grip
-        ctx.fillStyle = '#ef4444'; ctx.fillRect(1049, 509, 8, 4); // red button
-        ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.moveTo(1078, 510); ctx.lineTo(1092, 506); ctx.lineTo(1092, 540); ctx.lineTo(1078, 536); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = '#fef08a'; ctx.fillRect(1090, 509, 5, 28);
+        ctx.fillStyle = 'rgba(0,0,0,0.38)'; ctx.beginPath(); ctx.ellipse(1062, 548, 38, 8, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(1060, 508); ctx.lineTo(1024, 524); ctx.stroke();
+        ctx.fillStyle = '#b45309'; roundRect(ctx, 1020, 514, 72, 30, 8); ctx.fill();
+        ctx.fillStyle = '#f59e0b'; roundRect(ctx, 1020, 510, 72, 28, 8); ctx.fill();
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(1036, 512, 28, 24);
+        ctx.fillStyle = '#ef4444'; ctx.fillRect(1046, 505, 11, 6);
+        ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.moveTo(1086, 508); ctx.lineTo(1106, 502); ctx.lineTo(1106, 546); ctx.lineTo(1086, 540); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#fef08a'; ctx.fillRect(1104, 506, 7, 36);
       }
 
       // Bedroom Exit Door on right wall (glows subtly once scammer call is ended!)
@@ -3593,11 +3649,19 @@
       ctx.beginPath(); ctx.moveTo(0, 130); ctx.quadraticCurveTo(360, 185, 760, 145); ctx.quadraticCurveTo(1020, 175, W, 128); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(0, 148); ctx.quadraticCurveTo(360, 204, 760, 162); ctx.quadraticCurveTo(1020, 192, W, 146); ctx.stroke();
 
-      // Asphalt lane & gravel shoulder
+      // Asphalt lane & gravel shoulder with dashed centerline + warm bulb ground reflections
       const road = ctx.createLinearGradient(0, 492, 0, H);
       road.addColorStop(0, '#171f2e'); road.addColorStop(1, '#0b101b');
       ctx.fillStyle = road; ctx.fillRect(0, 492, W, 228);
       ctx.fillStyle = '#252f42'; ctx.fillRect(0, 490, W, 8);
+      ctx.fillStyle = 'rgba(226, 232, 240, 0.14)';
+      for (let rx = 24; rx < W; rx += 96) ctx.fillRect(rx, 616, 52, 4);
+      const sodiumRef = ctx.createRadialGradient(350, 560, 18, 350, 575, 220);
+      sodiumRef.addColorStop(0, 'rgba(251, 191, 36, 0.16)'); sodiumRef.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      ctx.fillStyle = sodiumRef; ctx.fillRect(120, 500, 460, 160);
+      const stallRef = ctx.createRadialGradient(925, 545, 20, 925, 555, 230);
+      stallRef.addColorStop(0, 'rgba(251, 191, 36, 0.14)'); stallRef.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      ctx.fillStyle = stallRef; ctx.fillRect(680, 500, 490, 150);
 
       // Connected Sodium Streetlight Pole + Curved Arm + Volumetric Cone + Moths!
       const cg = ctx.createRadialGradient(350, 205, 12, 350, 440, 310);
@@ -3640,11 +3704,12 @@
         ctx.lineWidth = 2.2;
         ctx.beginPath(); ctx.arc(351, 480, 34 + rp2 * 24, 0, Math.PI * 2); ctx.stroke();
       }
-      ctx.fillStyle = '#0f172a'; ctx.strokeStyle = state.phoneCharged ? '#10b981' : '#38bdf8'; ctx.lineWidth = 3;
-      roundRect(ctx, 325, 442, 52, 76, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1e293b'; roundRect(ctx, 323, 434, 66, 94, 10); ctx.fill();
+      ctx.fillStyle = '#0f172a'; ctx.strokeStyle = state.phoneCharged ? '#10b981' : '#38bdf8'; ctx.lineWidth = 3.5;
+      roundRect(ctx, 318, 428, 66, 94, 10); ctx.fill(); ctx.stroke();
       ctx.fillStyle = state.phoneCharged ? '#6ee7b7' : '#7dd3fc';
-      ctx.font = '900 13px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(state.phoneCharged ? '⚡65%' : '2%', 351, 484);
+      ctx.font = '900 15px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(state.phoneCharged ? '⚡65%' : '2%', 351, 480);
 
       // Rafiq's Tea & Inverter Stall (richly detailed!)
       ctx.fillStyle = 'rgba(0,0,0,0.48)';
@@ -3659,10 +3724,25 @@
       ctx.beginPath(); ctx.moveTo(925, 250); ctx.lineTo(925, 288); ctx.stroke();
       ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(925, 294, 8, 0, Math.PI * 2); ctx.fill();
 
-      // Friendly Rafiq Da silhouette behind counter
-      ctx.fillStyle = '#1e293b';
-      ctx.beginPath(); ctx.arc(925, 346, 20, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#334155'; roundRect(ctx, 892, 368, 66, 54, 14); ctx.fill();
+      // Friendly Rafiq Da behind counter (warm face, hair, blinking eyes, mustache & apron!)
+      const rBob = Math.sin(time * 2.1) * 1.2;
+      const rBlink = (time % 5.1) > 4.96;
+      ctx.fillStyle = '#334155'; roundRect(ctx, 892, 368 + rBob * 0.4, 66, 54, 14); ctx.fill();
+      ctx.fillStyle = '#92400e'; ctx.fillRect(904, 378 + rBob * 0.4, 42, 44);
+      ctx.fillStyle = '#d49a73'; ctx.beginPath(); ctx.arc(925, 346 + rBob, 20, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#1f2937';
+      ctx.beginPath(); ctx.arc(925, 339 + rBob, 19.5, Math.PI * 1.05, Math.PI * 1.95); ctx.fill();
+      if (!rBlink) {
+        ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(918, 346 + rBob, 2.1, 0, Math.PI * 2); ctx.arc(932, 346 + rBob, 2.1, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = '#1f2937';
+      ctx.beginPath(); ctx.ellipse(921.5, 353 + rBob, 4.2, 1.9, -0.15, 0, Math.PI * 2); ctx.ellipse(928.5, 353 + rBob, 4.2, 1.9, 0.15, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#7c2d12'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(925, 354 + rBob, 4.5, 0.2, Math.PI - 0.2); ctx.stroke();
+      // Small wall menu board inside Rafiq's stall
+      ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4;
+      roundRect(ctx, 998, 286, 68, 52, 4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fde68a'; ctx.font = 'bold 9.5px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('CHA ₹10', 1032, 305); ctx.fillStyle = '#7dd3fc'; ctx.fillText('CHARGE', 1032, 320); ctx.fillText('₹10 / 5m', 1032, 332);
 
       // Shop wooden counter ledge
       ctx.fillStyle = '#5c3419'; roundRect(ctx, 748, 422, 354, 18, 5); ctx.fill();
@@ -3712,6 +3792,12 @@
         ctx.fillStyle = `rgba(226, 232, 240, ${a.toFixed(2)})`;
         ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
       });
+      // Misty crescent moon & soft lunar halo over the canal
+      const mHalo = ctx.createRadialGradient(235, 118, 12, 235, 118, 145);
+      mHalo.addColorStop(0, 'rgba(226, 232, 240, 0.28)'); mHalo.addColorStop(0.5, 'rgba(148, 163, 184, 0.08)'); mHalo.addColorStop(1, 'rgba(148, 163, 184, 0)');
+      ctx.fillStyle = mHalo; ctx.beginPath(); ctx.arc(235, 118, 145, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f1f5f9'; ctx.beginPath(); ctx.arc(235, 118, 22, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0c1626'; ctx.beginPath(); ctx.arc(244, 112, 19, 0, Math.PI * 2); ctx.fill();
 
       // Far Bank Horizon & Recognizable Glowing Kalain Temple Silhouette!
       ctx.fillStyle = '#0d1a24';
@@ -3761,13 +3847,19 @@
       // Bamboo handrail pole
       ctx.strokeStyle = '#854d0e'; ctx.lineWidth = 5;
       ctx.beginPath(); ctx.moveTo(252, 412); ctx.lineTo(515, 482); ctx.stroke();
-      // Shimmering moonlight & distant lantern reflections on canal water
+      // Shimmering moonlight & distant temple lantern reflections on canal water
       for (let w = 0; w < 9; w++) {
         const wy = 470 + w * 26;
         const wx = 585 + Math.sin(time * 1.4 + w * 1.3) * 28;
         const ww = 38 + (w % 3) * 18;
         ctx.fillStyle = `rgba(148, 163, 184, ${(0.08 + 0.04 * Math.sin(time * 2.5 + w)).toFixed(2)})`;
         roundRect(ctx, wx, wy, ww, 3.5, 2); ctx.fill();
+      }
+      for (let tr = 0; tr < 5; tr++) {
+        const ty = 462 + tr * 18;
+        const tx = 928 + Math.sin(time * 2.1 + tr * 1.5) * 12;
+        ctx.fillStyle = `rgba(251, 191, 36, ${(0.14 - tr * 0.02).toFixed(3)})`;
+        roundRect(ctx, tx - (24 - tr * 3), ty, 48 - tr * 6, 3.5, 2); ctx.fill();
       }
 
       // Footbridge cross-planks (all look deceptively intact in mist until checked with Torch!)
@@ -3969,6 +4061,12 @@
       ctx.restore();
 
       // Stone Steps + Flickering Earthen Diyas
+      for (let mp = 0; mp < 7; mp++) {
+        const py = 205 + ((time * 22 + mp * 44) % 290);
+        const px = 310 + mp * 48 + Math.sin(time * 2.1 + mp) * 14;
+        ctx.fillStyle = (mp % 2 === 0) ? 'rgba(251, 191, 36, 0.72)' : 'rgba(234, 88, 12, 0.72)';
+        ctx.beginPath(); ctx.ellipse(px, py, 3.8, 2.2, Math.sin(time * 2 + mp), 0, Math.PI * 2); ctx.fill();
+      }
       ctx.fillStyle = '#57534e'; ctx.fillRect(230, 510, 460, 18); ctx.fillRect(212, 528, 496, 18);
       for (let i = 0; i < 6; i++) {
         const dx = 285 + i * 70;
@@ -4023,9 +4121,14 @@
       ctx.beginPath(); ctx.ellipse(920, 562, 110, 12, 0, 0, Math.PI * 2); ctx.fill();
       // Twin iron signpost legs planted in ground
       ctx.fillStyle = '#475569'; ctx.fillRect(852, 486, 12, 76); ctx.fillRect(976, 486, 12, 76);
-      // Board body & top light (unlit & quiet until AFTER you talk to Mashi!)
+      // Board body & top lamp (unlit & quiet until AFTER you talk to Mashi!)
       const boardLit = state.talkedMashi;
+      // Overhead steel gooseneck lamp hood above Notice Board
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(920, 314); ctx.lineTo(920, 294); ctx.stroke();
+      ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.ellipse(920, 293, 24, 7, 0, Math.PI, 0); ctx.fill();
       if (boardLit) {
+        ctx.fillStyle = '#7dd3fc'; ctx.beginPath(); ctx.arc(920, 296, 5, 0, Math.PI * 2); ctx.fill();
         const bGlow = ctx.createRadialGradient(920, 315, 8, 920, 385, 136);
         bGlow.addColorStop(0, 'rgba(56, 189, 248, 0.30)'); bGlow.addColorStop(1, 'rgba(56, 189, 248, 0)');
         ctx.fillStyle = bGlow; ctx.fillRect(784, 285, 272, 230);
@@ -4166,8 +4269,8 @@
       bm.className = 'switch-btn' + (cfg.muted ? ' danger-on' : '');
 
       const bt = document.getElementById('btn-set-tts');
-      bt.textContent = cfg.tts ? 'ON' : 'OFF';
-      bt.className = 'switch-btn' + (cfg.tts ? ' on' : '');
+      bt.textContent = cfg.voice ? 'ON' : 'OFF';
+      bt.className = 'switch-btn' + (cfg.voice ? ' on' : '');
 
       const bh = document.getElementById('btn-set-hints');
       bh.textContent = cfg.hints ? 'ON' : 'OFF';
@@ -4287,11 +4390,15 @@
       state.inventory = ['note500'];
       const hadCoinFromPrior = !(flags.ch3DrankChai === true && flags.hasCoin10 === false);
       if (hadCoinFromPrior) state.inventory.push('coin10');
+      if (flags.ch5PhotoBoxFound) {
+        state.photoTaken = true;
+        state.inventory.push('photo');
+      }
       state.selectedItem = (flags.ch6Pick && state.inventory.includes(flags.ch6Pick)) ? flags.ch6Pick : null;
 
       const notes = [];
       if (flags.ch5Secret) notes.push('🏆 Ch. 5 Secret: Calm focus bonus (-5 starting Panic)');
-      if (flags.ch5PhotoBoxFound) notes.push('📸 Ch. 5 Photo Box: Mashi\'s photo box sits ready on the table');
+      if (flags.ch5PhotoBoxFound) notes.push('📸 Ch. 5 Photo Box: Already in your Pocket (Minti clue ready!)');
       if (flags.ch5CalledGuddi) notes.push('💬 Ch. 5 Call: Guddi sent a calming reminder');
       if (flags.ch2Called1912) notes.push('⚡ Ch. 2 Memory: You remember 1912 is for electricity');
       if (flags.ch2Torch) notes.push('🔦 Ch. 2 Torch: Hanging on your wall hook');
@@ -4383,7 +4490,13 @@
     document.getElementById('btn-fullscreen').addEventListener('click', toggleFullscreen);
     document.getElementById('btn-settings').addEventListener('click', () => { syncSettingsUI(); document.getElementById('modal-settings').classList.add('open'); });
     document.getElementById('btn-close-settings').addEventListener('click', () => document.getElementById('modal-settings').classList.remove('open'));
-    document.getElementById('btn-close-choice').addEventListener('click', () => document.getElementById('modal-choice').classList.remove('open'));
+    document.getElementById('btn-close-choice').addEventListener('click', () => {
+      document.getElementById('modal-choice').classList.remove('open');
+      if (state.stage === 1 && !state.answeredCall && state.phoneRungOnce) {
+        const bn = HMTE_CORE.getLang() === 'bn';
+        showToast(bn ? '📵 কল রাখা আছে — ছবির বাক্স দেখো বা আবার ফোনে ট্যাপ করো!' : '📵 Call paused — check the Photo Box or tap the phone again!');
+      }
+    });
     document.getElementById('btn-close-photo').addEventListener('click', () => document.getElementById('modal-photo').classList.remove('open'));
     document.getElementById('btn-photo-ok').addEventListener('click', () => document.getElementById('modal-photo').classList.remove('open'));
     document.getElementById('btn-restart').addEventListener('click', () => initChapter6(false));
@@ -4408,8 +4521,9 @@
     });
     document.getElementById('btn-set-tts').addEventListener('click', () => {
       const c = HMTE_CORE.getAudioSettings();
-      HMTE_CORE.setAudioSettings({ tts: !c.tts });
-      if (c.tts) PiperTTS.stop();
+      const next = !c.voice;
+      HMTE_CORE.setAudioSettings({ voice: next, tts: next });
+      if (!next) PiperTTS.stop();
       syncSettingsUI();
     });
     document.getElementById('btn-set-hints').addEventListener('click', () => {
@@ -4427,14 +4541,32 @@
       });
     });
     document.getElementById('btn-test-sfx').addEventListener('click', () => { AudioEngine.playSfx('bell'); AudioEngine.playSfx('ring'); });
-    document.getElementById('btn-test-voice').addEventListener('click', () => PiperTTS.speak('Narrator', t('Dusk settles over Kalain.')));
-    document.getElementById('btn-test-male').addEventListener('click', () => PiperTTS.speak('Abhik', t('Good thing I looked! Mashi always talks about Minti. Nobody outside the family would know that name.')));
-    document.getElementById('btn-test-female').addEventListener('click', () => PiperTTS.speak('Mashi', t('"Hello Abhik? Why are you panting, beta? I\'m completely fine — just lighting lamps at the Kalain Temple courtyard! Come over slowly."')));
+    document.getElementById('btn-test-voice').addEventListener('click', () => {
+      const c = HMTE_CORE.getAudioSettings();
+      const prev = c.voice;
+      if (!prev) HMTE_CORE.setAudioSettings({ voice: true });
+      PiperTTS.speak('Narrator', t('Dusk settles over Kalain.'));
+      if (!prev) HMTE_CORE.setAudioSettings({ voice: false });
+    });
+    document.getElementById('btn-test-male').addEventListener('click', () => {
+      const c = HMTE_CORE.getAudioSettings();
+      const prev = c.voice;
+      if (!prev) HMTE_CORE.setAudioSettings({ voice: true });
+      PiperTTS.speak('Abhik', t('Good thing I looked! Mashi always talks about Minti. Nobody outside the family would know that name.'));
+      if (!prev) HMTE_CORE.setAudioSettings({ voice: false });
+    });
+    document.getElementById('btn-test-female').addEventListener('click', () => {
+      const c = HMTE_CORE.getAudioSettings();
+      const prev = c.voice;
+      if (!prev) HMTE_CORE.setAudioSettings({ voice: true });
+      PiperTTS.speak('Mashi', t('"Hello Abhik? Why are you panting, beta? I\'m completely fine — just lighting lamps at the Kalain Temple courtyard! Come over slowly."'));
+      if (!prev) HMTE_CORE.setAudioSettings({ voice: false });
+    });
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
-      } else if ((e.key === 'Enter' || e.key === ' ') && document.getElementById('btn-next').classList.contains('show')) {
+      } else if ((e.key === 'Enter' || e.key === ' ') && !document.querySelector('.modal-backdrop.open') && document.getElementById('btn-next').classList.contains('show')) {
         e.preventDefault();
         advanceDialogue();
       } else if (e.key.toLowerCase() === 'm' && !e.ctrlKey && !e.metaKey) {
@@ -4443,6 +4575,18 @@
         AudioEngine.syncVolumes(); syncSettingsUI();
         showToast(!c.muted ? 'Audio muted across all chapters' : 'Audio enabled across all chapters');
       }
+    });
+
+    // Live cross-chapter settings sync (index <-> Ch. 1–6)
+    window.addEventListener('storage', (e) => {
+      if (e.key === HMTE_CORE.SAVE_KEY) {
+        AudioEngine.syncVolumes();
+        applyLanguageUI();
+      }
+    });
+    window.addEventListener('focus', () => {
+      AudioEngine.syncVolumes();
+      applyLanguageUI();
     });
 
     const syncViewport = () => {

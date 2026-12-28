@@ -1142,6 +1142,84 @@
         overflow-y: auto !important;
       }
     }
+
+    /* Chapter 6 Unified Settings Screen Design */
+    #modal-settings .modal-card, #modal-settings .modal-box {
+      position: relative; max-width: 500px; width: 100%; max-height: 88dvh; overflow-y: auto;
+      padding: 20px 20px 18px; border-radius: 20px;
+      background: linear-gradient(168deg, rgba(20, 28, 48, 0.97) 0%, rgba(10, 15, 29, 0.99) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.26);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    #modal-settings .modal-card::before, #modal-settings .modal-box::before {
+      content: ''; position: absolute; top: 0; left: 22px; right: 22px; height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.75), transparent); pointer-events: none;
+    }
+    #modal-settings .modal-header { margin-bottom: 8px; padding-bottom: 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); }
+    #modal-settings .modal-title { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: #fef3c7; }
+    #modal-settings .close-btn, #modal-settings .icon-btn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.22); background: rgba(30, 41, 59, 0.65); color: #cbd5e1; }
+    #modal-settings .setting-group { margin: 0; padding: 9px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.12); }
+    #modal-settings .setting-group:has(#lang-pills), #modal-settings .setting-group:has(#settings-mode-pills) { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    #modal-settings .setting-group:has(#lang-pills) .setting-label, #modal-settings .setting-group:has(#settings-mode-pills) .setting-label { margin: 0; flex-direction: column; align-items: flex-start; gap: 2px; }
+    #modal-settings .setting-label > span:first-child { font-size: 13px; font-weight: 700; color: #f1f5f9; }
+    #modal-settings .setting-group:has(input[type="range"]) { display: grid; grid-template-columns: 1fr 112px 38px; align-items: center; gap: 8px; padding: 9px 0; margin: 0; border-bottom: 1px solid rgba(148, 163, 184, 0.12); }
+    #modal-settings .setting-group:has(input[type="range"]) .setting-label { display: contents; }
+    #modal-settings .setting-group:has(input[type="range"]) .setting-label > span:first-child { grid-column: 1; font-size: 13px; font-weight: 700; color: #f1f5f9; }
+    #modal-settings .setting-group:has(input[type="range"]) input[type="range"] { grid-column: 2; width: 112px; accent-color: #f59e0b; margin: 0; }
+    #modal-settings .setting-group:has(input[type="range"]) .setting-label > span:last-child { grid-column: 3; text-align: right; font-size: 11.5px; font-weight: 700; color: #fde68a; }
+    #modal-settings .mode-pills, #modal-settings .settings-mode-pills { display: inline-flex !important; gap: 4px; background: rgba(15, 23, 42, 0.85); padding: 3px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.22); }
+    #modal-settings .mode-pill { padding: 5px 10px; border-radius: 7px; border: none; background: transparent; color: #94a3b8; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    #modal-settings .mode-pill.active { background: rgba(245, 158, 11, 0.24); color: #fef3c7; box-shadow: none; }
+    #modal-settings .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; margin: 0; border-top: none; border-bottom: 1px solid rgba(148, 163, 184, 0.12); }
+    #modal-settings .toggle-row:last-child { border-bottom: none; }
+    #modal-settings .toggle-row > span { font-size: 13px; font-weight: 700; color: #f1f5f9; }
+    #modal-settings .switch-btn { min-width: 58px; width: auto; height: auto; padding: 6px 12px; border-radius: 9px; border: 1px solid rgba(148, 163, 184, 0.3); background: rgba(30, 41, 59, 0.78); color: #cbd5e1; font-size: 11.5px; font-weight: 800; line-height: 1.2; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    #modal-settings .switch-btn::before, #modal-settings .switch-btn::after { content: none !important; display: none !important; }
+    #modal-settings .switch-btn.on { background: rgba(16, 185, 129, 0.22); border-color: rgba(16, 185, 129, 0.55); color: #6ee7b7; }
+    #modal-settings .switch-btn.danger-on { background: rgba(239, 68, 68, 0.22); border-color: rgba(239, 68, 68, 0.6); color: #fca5a5; }
+    #modal-settings #voice-engine-panel { margin: 0 !important; padding: 9px 0 !important; border-radius: 0 !important; background: transparent !important; border: none !important; border-bottom: 1px solid rgba(148, 163, 184, 0.12) !important; }
+    #modal-settings #voice-engine-panel > .setting-label { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-bottom: 6px !important; }
+    #modal-settings #voice-status { font-size: 11px !important; color: #94a3b8 !important; font-weight: 500 !important; }
+    #modal-settings #voice-engine-pills { width: 100%; display: grid !important; grid-template-columns: 1fr 1fr; }
+    #modal-settings .settings-test-btn, #modal-settings .btn-secondary { padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(30, 41, 59, 0.78); color: #e2e8f0; font-size: 11px; font-weight: 700; width: auto; }
+    #modal-settings #voice-cast-test { display: inline-flex !important; width: auto; }
+    @media (max-width: 480px) {
+      #modal-settings .setting-group:has(input[type="range"]) { grid-template-columns: 1fr 92px 34px; }
+      #modal-settings .setting-group:has(input[type="range"]) input[type="range"] { width: 92px; }
+      #modal-settings .setting-group:has(#lang-pills), #modal-settings .setting-group:has(#settings-mode-pills) { flex-wrap: wrap; }
+    }
+    /* 2.5D Layered Hero Depth + Bigger Phone Visibility */
+    .protagonist-stage {
+      perspective: 960px;
+      position: relative;
+    }
+    .protagonist-frame {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.72), 0 8px 0 rgba(15, 23, 42, 0.92), inset 0 1px 0 rgba(254, 243, 199, 0.22);
+    }
+    .protagonist-frame::after {
+      content: ''; position: absolute; inset: 6px -6px -8px 6px; border-radius: inherit;
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.18), rgba(2, 6, 23, 0.75));
+      border: 1px solid rgba(251, 191, 36, 0.18); z-index: -1; pointer-events: none;
+    }
+    .menu-btn, .menu-tile, .chapter-card {
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, transparent 45%, rgba(0, 0, 0, 0.18) 100%);
+      box-shadow: 0 5px 0 rgba(2, 6, 23, 0.65), 0 12px 24px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.2s ease;
+    }
+    .menu-btn:active, .menu-tile:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(2, 6, 23, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+    @media (max-width: 640px) {
+      .protagonist-stage { width: min(215px, 60vw); height: min(245px, 34dvh); }
+      .game-title { font-size: clamp(1.7rem, 7.6vw, 2.2rem); }
+      .menu-btn { padding: 12px 14px; font-size: 0.9rem; }
+      .menu-tile { padding: 11px 6px; font-size: 0.74rem; }
+      .menu-tile svg { width: 20px; height: 20px; }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .chapter-card:hover { transform: translateY(-3px); box-shadow: 0 8px 0 rgba(2, 6, 23, 0.62), 0 18px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(254, 243, 199, 0.22); }
+    }
 </style>
 </head>
 
@@ -3319,6 +3397,30 @@
     syncAudioUI();
     refreshResumeAndChapters();
     window.__HMTE_SHELL.syncFsBtn();
+    (function wireCh6SwitchLabels() {
+      const sync = () => {
+        [['tog-mute', 'MUTED', 'OFF', 'danger-on'], ['tog-voice', 'ON', 'OFF', 'on'], ['tog-hints', 'ON', 'OFF', 'on'], ['tog-fx', 'ON', 'OFF', 'on']].forEach(([id, onT, offT, cls]) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = el.classList.contains(cls) ? onT : offT;
+        });
+      };
+      sync();
+      const m = document.getElementById('modal-settings');
+      if (m) new MutationObserver(sync).observe(m, { attributes: true, attributeFilter: ['class'], subtree: true });
+    })();
+    window.addEventListener('focus', () => { applyHomeLangUI(); syncAudioUI(); refreshResumeAndChapters(); });
+    (function wireHome25DTilt() {
+      const stage = document.querySelector('.protagonist-stage');
+      const frame = document.querySelector('.protagonist-frame');
+      if (!stage || !frame || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      stage.addEventListener('pointermove', (e) => {
+        const r = stage.getBoundingClientRect();
+        const rx = ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * -5.5;
+        const ry = ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * 5.5;
+        frame.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateZ(8px)`;
+      });
+      stage.addEventListener('pointerleave', () => { frame.style.transform = ''; });
+    })();
   </script>
   <iframe id="hmte-shell-frame" title="Help me to escape! Game Stage" allow="fullscreen; autoplay" style="display:none; position:fixed; inset:0; width:100vw; height:100dvh; border:0; background:#05070e; z-index:9999;"></iframe>
 </body>
